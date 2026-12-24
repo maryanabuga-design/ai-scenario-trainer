@@ -31,7 +31,6 @@ The list follows the rows of the canvas. Each line is one screen or state.
 - Loading (black, full app)
 - Loading inside the app (skeleton)
 - Splash → Home transition
-- Hourglass motion options
 
 ### 2 · Sign-in: invite link, sign in with a code, errors, moved to a new team
 
