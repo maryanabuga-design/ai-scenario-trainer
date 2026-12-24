@@ -9,6 +9,7 @@ Every stage is a pull request that the owner reviews; nothing is merged into `ma
 - [x] `DESIGN.md`: tokens, typography, components and colour meaning from the canvas.
 - [x] `docs/mvp-matrix-and-ia.md`: scope and the screen list by group.
 - [x] This plan and the README.
+- [x] `design/`: every canvas screen as static HTML, screenshots, illustrations and `screens.json`.
 
 ## Stage 2 — Foundation
 1. Tokens and Tailwind theme from `DESIGN.md`; Inter as the only font.

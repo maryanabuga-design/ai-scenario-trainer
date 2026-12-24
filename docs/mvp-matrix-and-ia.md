@@ -23,7 +23,7 @@ Out: live AI and Ask AI; students uploading their own materials or generating tr
 - Demo date: about 17 Dec. Demo sign-in code: 482913.
 
 ## Screens by group
-The list follows the rows of the canvas. Each line is one screen or state.
+The list follows the rows of the canvas. Each line is one screen or state; the files are in `design/screens/` (see `design/screens.json`).
 
 ### 1 · Launch and loading
 

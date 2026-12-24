@@ -1,0 +1,1364 @@
+{
+ "source": "Design canvas \"Scenario Trainer\" (2026-12 redesign)",
+ "groups": [
+  {
+   "title": "1 · Launch and loading",
+   "screens": [
+    {
+     "file": "Splash.html",
+     "title": "Splash (app launch)",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "LoadingScreen.html",
+     "title": "Loading (black, full app)",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "HomeLoading.html",
+     "title": "Loading inside the app (skeleton)",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "SplashToHome.html",
+     "title": "Splash → Home transition",
+     "width": 390,
+     "height": 844
+    }
+   ]
+  },
+  {
+   "title": "2 · Sign-in: invite link, sign in with a code, errors, moved to a new team",
+   "screens": [
+    {
+     "file": "AuthInvite.html",
+     "title": "Email invite link",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "AuthName.html",
+     "title": "Check your name (first time) → Home",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "AuthSignIn.html",
+     "title": "Opened the app · Sign in",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "AuthCode.html",
+     "title": "Enter the code",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "AuthNotFound.html",
+     "title": "Error · email not found",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "AuthCodeError.html",
+     "title": "Error · wrong code",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "AuthInviteExpired.html",
+     "title": "Old invite link · sign in instead",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "AuthTeamMoved.html",
+     "title": "Moved to a new team (existing account) → Home",
+     "width": 390,
+     "height": 844
+    }
+   ]
+  },
+  {
+   "title": "3 · Home: first visit · current course (tap a card to switch) · tasks · messages · notifications",
+   "screens": [
+    {
+     "file": "HomeFirstVisit.html",
+     "title": "Home — first visit: nothing started, Fire safety is the current course",
+     "width": 390,
+     "height": 1013
+    },
+    {
+     "file": "HomeFirstVisitElectrical.html",
+     "title": "Home — first visit: Electrical safety is the current course",
+     "width": 390,
+     "height": 1013
+    },
+    {
+     "file": "CtxHome.html",
+     "title": "Home — current course Fire safety, tap a card to switch course",
+     "width": 390,
+     "height": 1025
+    },
+    {
+     "file": "CtxHomeElectrical.html",
+     "title": "Home — switched to Electrical safety (toast)",
+     "width": 390,
+     "height": 1025
+    },
+    {
+     "file": "Tasks.html",
+     "title": "Your tasks — opened from “2 more tasks” on Home",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "StudentMessage.html",
+     "title": "Messages — conversation with the instructor, reply",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "StudentMessageSent.html",
+     "title": "Reply sent",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "Notifications.html",
+     "title": "Notifications — system reminders only",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "NotificationsDeadline.html",
+     "title": "Notifications — deadline moved",
+     "width": 390,
+     "height": 844
+    }
+   ]
+  },
+  {
+   "title": "3b · After switching to Electrical safety: Materials → every topic state — lessons (each ends with a quiz) → scenario → topic test",
+   "screens": [
+    {
+     "file": "CtxMaterials.html",
+     "title": "Materials — Electrical safety (current course): description and topics",
+     "width": 390,
+     "height": 1251
+    },
+    {
+     "file": "TopicShock.html",
+     "title": "Topic — not started",
+     "width": 390,
+     "height": 1006
+    },
+    {
+     "file": "TopicPanels.html",
+     "title": "Topic — lesson in progress",
+     "width": 390,
+     "height": 1175
+    },
+    {
+     "file": "TopicPanelsQuiz.html",
+     "title": "Topic — lesson read, quiz not taken",
+     "width": 390,
+     "height": 1158
+    },
+    {
+     "file": "TopicElectrical.html",
+     "title": "Topic — lessons done, time to practise",
+     "width": 390,
+     "height": 1027
+    },
+    {
+     "file": "TopicElectricalLow.html",
+     "title": "Topic — scenario went badly, worth another try",
+     "width": 390,
+     "height": 1062
+    },
+    {
+     "file": "TopicElectricalReady.html",
+     "title": "Topic — scenario done, ready for the test",
+     "width": 390,
+     "height": 1006
+    },
+    {
+     "file": "TopicCheckElectrical.html",
+     "title": "Topic test — details (Electrical hazards)",
+     "width": 390,
+     "height": 859
+    },
+    {
+     "file": "TopicCheckElectricalConfirm.html",
+     "title": "Topic test — start your first try?",
+     "width": 390,
+     "height": 859
+    },
+    {
+     "file": "TopicElectricalWait.html",
+     "title": "Topic — test not passed, next try tomorrow",
+     "width": 390,
+     "height": 1006
+    },
+    {
+     "file": "TopicElectricalNoTries.html",
+     "title": "Topic — no tries left, ask your instructor",
+     "width": 390,
+     "height": 1006
+    },
+    {
+     "file": "TopicElectricalPassed.html",
+     "title": "Topic — passed, with Practise again (replay scenario, retake quizzes)",
+     "width": 390,
+     "height": 1184
+    },
+    {
+     "file": "ScenarioBriefingCable.html",
+     "title": "Scenario — briefing, play again (A frayed cable, Electrical)",
+     "width": 390,
+     "height": 984
+    },
+    {
+     "file": "ScenarioCableStep1.html",
+     "title": "Scenario step — A frayed cable (Electrical)",
+     "width": 390,
+     "height": 898
+    },
+    {
+     "file": "ScenarioCableResult.html",
+     "title": "Scenario result — practice only (Electrical)",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "LessonElectrical.html",
+     "title": "Lesson — Keeping a safe distance from panels (Electrical)",
+     "width": 390,
+     "height": 1476
+    },
+    {
+     "file": "QuizElectrical.html",
+     "title": "Quiz — question (Electrical)",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "QuizElectricalResult.html",
+     "title": "Quiz result — lesson complete (Electrical)",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "ScenariosListElectrical.html",
+     "title": "Scenarios — Electrical safety (current course)",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "CourseExamsElectrical.html",
+     "title": "Exams — Electrical safety (current course)",
+     "width": 390,
+     "height": 1039
+    },
+    {
+     "file": "ProgressElectrical.html",
+     "title": "Progress — Electrical safety (current course)",
+     "width": 390,
+     "height": 1259
+    }
+   ]
+  },
+  {
+   "title": "4 · Learning: topic → lesson → quiz → result",
+   "screens": [
+    {
+     "file": "Materials.html",
+     "title": "Materials — Fire safety (current course): description and topics",
+     "width": 390,
+     "height": 1571
+    },
+    {
+     "file": "TopicEvacuationPassed.html",
+     "title": "Topic — Evacuation passed, Practise again",
+     "width": 390,
+     "height": 1135
+    },
+    {
+     "file": "Lesson.html",
+     "title": "Lesson — Moving through smoke (Evacuation, read again)",
+     "width": 390,
+     "height": 1457
+    },
+    {
+     "file": "QuizRetake.html",
+     "title": "Quiz — retake from a passed topic (Evacuation)",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "TopicCallingPassed.html",
+     "title": "Topic — Calling for help passed",
+     "width": 390,
+     "height": 949
+    },
+    {
+     "file": "TopicFirstAid.html",
+     "title": "Topic — First aid: lessons done, scenario next, test open",
+     "width": 390,
+     "height": 1131
+    },
+    {
+     "file": "Topic.html",
+     "title": "Topic — Flood, lesson in progress (Retake quiz on done lessons)",
+     "width": 390,
+     "height": 1373
+    },
+    {
+     "file": "QuizRetakeFlood.html",
+     "title": "Quiz — retake (Flood, best score kept)",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "LessonFlood.html",
+     "title": "Lesson — Moving to higher ground (Flood, in progress)",
+     "width": 390,
+     "height": 1439
+    },
+    {
+     "file": "LessonFloodDone.html",
+     "title": "Lesson — Before the water rises (Flood, done: Retake the quiz)",
+     "width": 390,
+     "height": 1429
+    },
+    {
+     "file": "QuizEmpty.html",
+     "title": "Quiz — no answer chosen yet",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "Quiz.html",
+     "title": "Quiz — question",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "QuizFeedback.html",
+     "title": "Quiz — wrong answer feedback",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "QuizTrueFalse.html",
+     "title": "Quiz — true or false",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "QuizTrueFalseFeedback.html",
+     "title": "True or false — feedback",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "QuizMulti.html",
+     "title": "Quiz — choose all that apply",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "QuizMultiFeedback.html",
+     "title": "Choose all — feedback",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "QuizOrder.html",
+     "title": "Quiz — put in order",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "QuizOrderFeedback.html",
+     "title": "Put in order — feedback",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "QuizResult.html",
+     "title": "Result — quiz summary",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "QuizAnswers.html",
+     "title": "Result — review answers (mid-topic, next lesson)",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "QuizResultTopicDone.html",
+     "title": "Result — last lesson of a topic, scenario next",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "QuizResume.html",
+     "title": "Quiz — left before the end: continue or start over",
+     "width": 390,
+     "height": 844
+    }
+   ]
+  },
+  {
+   "title": "5 · Scenarios: briefing → steps → result → review",
+   "screens": [
+    {
+     "file": "ScenariosHowItWorks.html",
+     "title": "Opened from the info button",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "ScenariosList.html",
+     "title": "Scenarios — list",
+     "width": 390,
+     "height": 1036
+    },
+    {
+     "file": "ScenarioBriefing.html",
+     "title": "Scenario — briefing",
+     "width": 390,
+     "height": 930
+    },
+    {
+     "file": "ScenarioBriefingAgain.html",
+     "title": "Scenario — briefing, played before (Evacuating a crowded hall)",
+     "width": 390,
+     "height": 930
+    },
+    {
+     "file": "ScenarioHallStep1.html",
+     "title": "Step 1 — the alarm sounds",
+     "width": 390,
+     "height": 874
+    },
+    {
+     "file": "ScenarioStepA.html",
+     "title": "A · Decision 2 — scene per step",
+     "width": 390,
+     "height": 860
+    },
+    {
+     "file": "ScenarioFeedbackA.html",
+     "title": "A · Consequence (bottom sheet)",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "ScenarioStepA3.html",
+     "title": "A · Step 3 — the scene changes",
+     "width": 390,
+     "height": 898
+    },
+    {
+     "file": "ScenarioHallStep4.html",
+     "title": "Step 4 — closed door",
+     "width": 390,
+     "height": 860
+    },
+    {
+     "file": "ScenarioHallStep5.html",
+     "title": "Step 5 — someone walks slowly",
+     "width": 390,
+     "height": 874
+    },
+    {
+     "file": "ScenarioHallStep6.html",
+     "title": "Step 6 — at the assembly point",
+     "width": 390,
+     "height": 884
+    },
+    {
+     "file": "ScenarioResult.html",
+     "title": "Result — scenario summary (same template)",
+     "width": 390,
+     "height": 858
+    },
+    {
+     "file": "ScenarioResultLow.html",
+     "title": "Result — not quite there yet",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "ScenarioDebriefB.html",
+     "title": "Scenario — review answers",
+     "width": 390,
+     "height": 1077
+    },
+    {
+     "file": "ScenarioResume.html",
+     "title": "Scenario — left before the end: continue or start over",
+     "width": 390,
+     "height": 844
+    }
+   ]
+  },
+  {
+   "title": "6 · Exams tab: the path to the certificate",
+   "screens": [
+    {
+     "file": "ExamsHowItWorks.html",
+     "title": "Opened from the info button",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "CourseExamsStart.html",
+     "title": "Exams — course path, first visit",
+     "width": 390,
+     "height": 1405
+    },
+    {
+     "file": "CourseExams.html",
+     "title": "Exams — course path, 2 tests passed",
+     "width": 390,
+     "height": 1160
+    },
+    {
+     "file": "TrainingDetails.html",
+     "title": "Training details",
+     "width": 390,
+     "height": 1008
+    }
+   ]
+  },
+  {
+   "title": "7 · Topic test: details → start confirm → questions → finish → result",
+   "screens": [
+    {
+     "file": "TopicCheckDetail.html",
+     "title": "Topic test — details (First aid)",
+     "width": 390,
+     "height": 859
+    },
+    {
+     "file": "TopicCheckStartConfirm.html",
+     "title": "Topic test — start confirm",
+     "width": 390,
+     "height": 859
+    },
+    {
+     "file": "TopicCheckQuestion.html",
+     "title": "Topic test — question",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "TopicCheckSubmit.html",
+     "title": "Topic test — finish dialog",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "CourseCheckResult.html",
+     "title": "Topic test — result",
+     "width": 390,
+     "height": 844
+    }
+   ]
+  },
+  {
+   "title": "8 · Final exam: details → start confirm → questions → finish",
+   "screens": [
+    {
+     "file": "CourseFinalDetail.html",
+     "title": "Final exam — details (after all tests passed)",
+     "width": 390,
+     "height": 923
+    },
+    {
+     "file": "CourseFinalStartConfirm.html",
+     "title": "Final exam — start confirm",
+     "width": 390,
+     "height": 923
+    },
+    {
+     "file": "ExamQuestionEmpty.html",
+     "title": "Final exam — question, not answered yet",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "ExamQuestion.html",
+     "title": "Final exam — question, answered",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "ExamLeave.html",
+     "title": "Final exam — leave dialog",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "ExamSubmitConfirm.html",
+     "title": "Final exam — finish dialog",
+     "width": 390,
+     "height": 844
+    }
+   ]
+  },
+  {
+   "title": "9 · Final exam result: passed → certificate · not passed · no attempts left",
+   "screens": [
+    {
+     "file": "ExamResult.html",
+     "title": "Final exam — passed",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "CourseCertificate.html",
+     "title": "Course certificate",
+     "width": 390,
+     "height": 1015
+    },
+    {
+     "file": "ExamNotPassed.html",
+     "title": "Final exam — not passed yet",
+     "width": 390,
+     "height": 980
+    },
+    {
+     "file": "ExamNoAttempts.html",
+     "title": "Final exam — no attempts left",
+     "width": 390,
+     "height": 860
+    }
+   ]
+  },
+  {
+   "title": "10 · Extra attempt from the instructor: revision tasks → attempt opens → start confirm",
+   "screens": [
+    {
+     "file": "HomeExtra.html",
+     "title": "Home — extra attempt given",
+     "width": 390,
+     "height": 936
+    },
+    {
+     "file": "NotificationsExtra.html",
+     "title": "Notifications — extra attempt",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "ExamExtraAttempt.html",
+     "title": "Final exam — extra attempt",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "ExamExtraOpen.html",
+     "title": "Final exam — extra attempt open",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "ExamExtraStartConfirm.html",
+     "title": "Final exam — extra attempt, start confirm",
+     "width": 390,
+     "height": 844
+    },
+    {
+     "file": "CourseExamsExtra.html",
+     "title": "Exams — path with extra attempt",
+     "width": 390,
+     "height": 1092
+    },
+    {
+     "file": "CourseExamsCheckExtra.html",
+     "title": "Exams — extra attempt for a topic test",
+     "width": 390,
+     "height": 1142
+    },
+    {
+     "file": "ExamExtraAttemptCheck.html",
+     "title": "Topic test — revision tasks",
+     "width": 390,
+     "height": 844
+    }
+   ]
+  },
+  {
+   "title": "11 · Progress",
+   "screens": [
+    {
+     "file": "ProgressEmpty.html",
+     "title": "Progress — no data yet",
+     "width": 390,
+     "height": 912
+    },
+    {
+     "file": "Progress.html",
+     "title": "Progress — Fire safety (current course)",
+     "width": 390,
+     "height": 1217
+    }
+   ]
+  },
+  {
+   "title": "12 · Profile, settings · messages with the instructor · notifications",
+   "screens": [
+    {
+     "file": "ProfileAwards.html",
+     "title": "Profile — several certificates as awards",
+     "width": 390,
+     "height": 1297
+    },
+    {
+     "file": "Awards.html",
+     "title": "Awards — all certificates (from Profile)",
+     "width": 390,
+     "height": 1521
+    },
+    {
+     "file": "EditProfile.html",
+     "title": "Edit details",
+     "width": 390,
+     "height": 952
+    },
+    {
+     "file": "NotificationSettings.html",
+     "title": "Notification settings (from Profile)",
+     "width": 390,
+     "height": 844
+    }
+   ]
+  },
+  {
+   "title": "Instructor (desktop)",
+   "screens": []
+  },
+  {
+   "title": "I1 · Sign-in: invite link → details → welcome, sign in with a code, errors",
+   "screens": [
+    {
+     "file": "InstructorInviteAccept.html",
+     "title": "Instructor — 1 · Email invite link",
+     "width": 1440,
+     "height": 1024
+    },
+    {
+     "file": "InstructorDetails.html",
+     "title": "Instructor — 2 · Check your details",
+     "width": 1440,
+     "height": 1024
+    },
+    {
+     "file": "InstructorWelcome.html",
+     "title": "Instructor — 3 · Welcome (first visit)",
+     "width": 1440,
+     "height": 1024
+    },
+    {
+     "file": "InstructorSignIn.html",
+     "title": "Instructor — Opened the app · Sign in",
+     "width": 1440,
+     "height": 1024
+    },
+    {
+     "file": "InstructorCode.html",
+     "title": "Instructor — Enter the code",
+     "width": 1440,
+     "height": 1024
+    },
+    {
+     "file": "InstructorNotFound.html",
+     "title": "Instructor — Error · email not found",
+     "width": 1440,
+     "height": 1024
+    },
+    {
+     "file": "InstructorCodeError.html",
+     "title": "Instructor — Error · wrong code",
+     "width": 1440,
+     "height": 1024
+    },
+    {
+     "file": "InstructorInviteExpired.html",
+     "title": "Instructor — Old invite link · sign in instead",
+     "width": 1440,
+     "height": 1024
+    }
+   ]
+  },
+  {
+   "title": "I2 · First students: empty overview → add students (emails) → invites sent → waiting for students to join",
+   "screens": [
+    {
+     "file": "InstructorOverviewEmpty.html",
+     "title": "Instructor — Overview, no students yet",
+     "width": 1440,
+     "height": 1024
+    },
+    {
+     "file": "InstructorInvite.html",
+     "title": "Instructor — Add students (empty field)",
+     "width": 1440,
+     "height": 1024
+    },
+    {
+     "file": "InstructorInviteMany.html",
+     "title": "Instructor — Add students (24 emails)",
+     "width": 1440,
+     "height": 1024
+    },
+    {
+     "file": "InstructorInvitesSent.html",
+     "title": "Instructor — Invites sent",
+     "width": 1440,
+     "height": 1110
+    },
+    {
+     "file": "InstructorOverviewInvited.html",
+     "title": "Instructor — Overview, students invited",
+     "width": 1440,
+     "height": 1110
+    },
+    {
+     "file": "InstructorStudentMenu.html",
+     "title": "Instructor — Invited student: change email, resend, remove",
+     "width": 1440,
+     "height": 1110
+    }
+   ]
+  },
+  {
+   "title": "I3 · Overview: student details, reminder, live update, invite more students",
+   "screens": [
+    {
+     "file": "InstructorOverview.html",
+     "title": "Instructor — Overview",
+     "width": 1440,
+     "height": 1509
+    },
+    {
+     "file": "InstructorOverviewElectricalToast.html",
+     "title": "Instructor — Overview, switched to Electrical safety: message",
+     "width": 1440,
+     "height": 1479
+    },
+    {
+     "file": "InstructorOverviewElectrical.html",
+     "title": "Instructor — Overview, Electrical safety",
+     "width": 1440,
+     "height": 1479
+    },
+    {
+     "file": "InstructorOverviewAll.html",
+     "title": "Instructor — Overview, all students tab",
+     "width": 1440,
+     "height": 1488
+    },
+    {
+     "file": "InstructorOverviewPanel.html",
+     "title": "Instructor — Overview, student details",
+     "width": 1440,
+     "height": 1488
+    },
+    {
+     "file": "InstructorOverviewPanelMessage.html",
+     "title": "Instructor — Overview, message to student",
+     "width": 1440,
+     "height": 1488
+    },
+    {
+     "file": "InstructorOverviewPanelSent.html",
+     "title": "Instructor — Overview, message sent",
+     "width": 1440,
+     "height": 1488
+    },
+    {
+     "file": "InstructorOverviewPanelReminder.html",
+     "title": "Instructor — Overview, reminder preview",
+     "width": 1440,
+     "height": 1488
+    },
+    {
+     "file": "InstructorOverviewPanelReminderEdit.html",
+     "title": "Instructor — Overview, reminder as message",
+     "width": 1440,
+     "height": 1488
+    },
+    {
+     "file": "InstructorToastReminder.html",
+     "title": "Instructor — Reminder sent (confirmation)",
+     "width": 1440,
+     "height": 1488
+    },
+    {
+     "file": "InstructorNotifyLive.html",
+     "title": "Instructor — New update while working (top right)",
+     "width": 1440,
+     "height": 1488
+    },
+    {
+     "file": "InstructorInviteMore.html",
+     "title": "Instructor — Invite students (from Overview)",
+     "width": 1440,
+     "height": 1488
+    },
+    {
+     "file": "InstructorInviteMoreError.html",
+     "title": "Instructor — Invite students, emails to fix",
+     "width": 1440,
+     "height": 1488
+    },
+    {
+     "file": "InstructorToastInvite.html",
+     "title": "Instructor — Invites sent (confirmation)",
+     "width": 1440,
+     "height": 1488
+    }
+   ]
+  },
+  {
+   "title": "I4 · Message students: whole group or chosen students",
+   "screens": [
+    {
+     "file": "InstructorMessageGroup.html",
+     "title": "Instructor — Message your group",
+     "width": 1440,
+     "height": 1284
+    },
+    {
+     "file": "InstructorMessageGroupOpen.html",
+     "title": "Instructor — Send a message, choose recipients",
+     "width": 1440,
+     "height": 1284
+    },
+    {
+     "file": "InstructorMessagePick.html",
+     "title": "Instructor — Message, choose students",
+     "width": 1440,
+     "height": 1284
+    },
+    {
+     "file": "InstructorMessagePicked.html",
+     "title": "Instructor — Message to chosen students",
+     "width": 1440,
+     "height": 1284
+    },
+    {
+     "file": "InstructorToastMessagePicked.html",
+     "title": "Instructor — Message sent to 3 students",
+     "width": 1440,
+     "height": 1488
+    }
+   ]
+  },
+  {
+   "title": "I5 · Students: list, select, filters, resend invites",
+   "screens": [
+    {
+     "file": "InstructorStudents.html",
+     "title": "Instructor — Students",
+     "width": 1440,
+     "height": 1180
+    },
+    {
+     "file": "InstructorStudentsSelected.html",
+     "title": "Instructor — Students, 3 selected",
+     "width": 1440,
+     "height": 1296
+    },
+    {
+     "file": "InstructorStudentsAttention.html",
+     "title": "Instructor — Students, needs attention (from Overview)",
+     "width": 1440,
+     "height": 1024
+    },
+    {
+     "file": "InstructorStudentsNotJoined.html",
+     "title": "Instructor — Students, not joined (resend)",
+     "width": 1440,
+     "height": 1024
+    },
+    {
+     "file": "InstructorToastResend.html",
+     "title": "Instructor — Invites sent again (confirmation)",
+     "width": 1440,
+     "height": 1024
+    },
+    {
+     "file": "InstructorStudentsEmpty.html",
+     "title": "Instructor — Students, no results",
+     "width": 1440,
+     "height": 1024
+    }
+   ]
+  },
+  {
+   "title": "I6 · Student details → full profile → extra attempt needs permission → allowed, give one more attempt with tasks",
+   "screens": [
+    {
+     "file": "InstructorStudentPanel.html",
+     "title": "Instructor — Student details",
+     "width": 1440,
+     "height": 1167
+    },
+    {
+     "file": "InstructorGiveAttempt.html",
+     "title": "Instructor — Give one more attempt",
+     "width": 1440,
+     "height": 1360
+    },
+    {
+     "file": "InstructorGiveAttemptAdd.html",
+     "title": "Instructor — Give one more attempt, add a task",
+     "width": 1440,
+     "height": 1167
+    },
+    {
+     "file": "InstructorGiveAttemptAdded.html",
+     "title": "Instructor — Give one more attempt, tasks added",
+     "width": 1440,
+     "height": 1360
+    },
+    {
+     "file": "InstructorToastAttempt.html",
+     "title": "Instructor — One more attempt given (confirmation)",
+     "width": 1440,
+     "height": 1167
+    },
+    {
+     "file": "InstructorStudentProfile.html",
+     "title": "Instructor — Student profile (Sofia)",
+     "width": 1440,
+     "height": 1243
+    },
+    {
+     "file": "InstructorStudentProfileDario.html",
+     "title": "Instructor — Student profile, extra attempt needs permission",
+     "width": 1440,
+     "height": 1722
+    },
+    {
+     "file": "InstructorStudentProfileDarioAllowed.html",
+     "title": "Instructor — Student profile, extra attempt allowed",
+     "width": 1440,
+     "height": 1625
+    },
+    {
+     "file": "InstructorStudentProfileTips.html",
+     "title": "Instructor — Student profile, tooltips on hover",
+     "width": 1440,
+     "height": 1722
+    },
+    {
+     "file": "InstructorStudentTestDetail.html",
+     "title": "Instructor — Student profile → Evacuation test answers",
+     "width": 1440,
+     "height": 1341
+    },
+    {
+     "file": "InstructorStudentProfileCourses.html",
+     "title": "Instructor — Student profile, choose a course",
+     "width": 1440,
+     "height": 1722
+    }
+   ]
+  },
+  {
+   "title": "I7 · Training: all courses, final exam, rules → course → topic → lesson, edit training",
+   "screens": [
+    {
+     "file": "InstructorTraining.html",
+     "title": "Instructor — Training, all courses",
+     "width": 1440,
+     "height": 1801
+    },
+    {
+     "file": "InstructorTrainingCourse.html",
+     "title": "Instructor — Training, Fire safety course",
+     "width": 1440,
+     "height": 1024
+    },
+    {
+     "file": "InstructorTrainingCourseElectrical.html",
+     "title": "Instructor — Training → Electrical safety course",
+     "width": 1440,
+     "height": 1024
+    },
+    {
+     "file": "InstructorTrainingCourseHeight.html",
+     "title": "Instructor — Training → Working at height course",
+     "width": 1440,
+     "height": 1024
+    },
+    {
+     "file": "InstructorTrainingCourseHazardous.html",
+     "title": "Instructor — Training → Hazardous substances course",
+     "width": 1440,
+     "height": 1024
+    },
+    {
+     "file": "InstructorTopic.html",
+     "title": "Instructor — Topic (Evacuation)",
+     "width": 1440,
+     "height": 1669
+    },
+    {
+     "file": "InstructorTopicLesson.html",
+     "title": "Instructor — Lesson (Responding to an alarm)",
+     "width": 1440,
+     "height": 1259
+    },
+    {
+     "file": "InstructorTopicLessonEdit.html",
+     "title": "Instructor — Edit lesson (from Training)",
+     "width": 1440,
+     "height": 1441
+    },
+    {
+     "file": "InstructorRequestChange.html",
+     "title": "Instructor — Edit training · Deadline",
+     "width": 1440,
+     "height": 1058
+    },
+    {
+     "file": "InstructorRequestTopics.html",
+     "title": "Instructor — Edit training · Topics",
+     "width": 1440,
+     "height": 1051
+    },
+    {
+     "file": "InstructorRequestRules.html",
+     "title": "Instructor — Edit training · Rules",
+     "width": 1440,
+     "height": 1051
+    },
+    {
+     "file": "InstructorRequestOther.html",
+     "title": "Instructor — Edit training · Something else (message to the Scenario Trainer team)",
+     "width": 1440,
+     "height": 1058
+    }
+   ]
+  },
+  {
+   "title": "I8 · Results: topic tests, question details, final exam",
+   "screens": [
+    {
+     "file": "InstructorResults.html",
+     "title": "Instructor — Results",
+     "width": 1440,
+     "height": 1394
+    },
+    {
+     "file": "InstructorResultsEmpty.html",
+     "title": "Instructor — Results, early state: no one has taken the Flood test yet",
+     "width": 1440,
+     "height": 1024
+    },
+    {
+     "file": "InstructorResultsQuestion.html",
+     "title": "Instructor — Results, question details",
+     "width": 1440,
+     "height": 1424
+    },
+    {
+     "file": "InstructorResultsFinal.html",
+     "title": "Instructor — Results, final exam",
+     "width": 1440,
+     "height": 1727
+    },
+    {
+     "file": "InstructorResultsFinalReady.html",
+     "title": "Instructor — Final exam, ready not started (panel)",
+     "width": 1440,
+     "height": 1727
+    },
+    {
+     "file": "InstructorResultsFinalClose.html",
+     "title": "Instructor — Final exam, close to passing (panel)",
+     "width": 1440,
+     "height": 1727
+    }
+   ]
+  },
+  {
+   "title": "I9 · Content: browse, check questions, edit lessons and scenarios",
+   "screens": [
+    {
+     "file": "InstructorContentNone.html",
+     "title": "Instructor — Content, nothing selected",
+     "width": 1440,
+     "height": 1410
+    },
+    {
+     "file": "InstructorContent.html",
+     "title": "Instructor — Content",
+     "width": 1440,
+     "height": 1410
+    },
+    {
+     "file": "InstructorContentCheck.html",
+     "title": "Instructor — Content, Evacuation test (all questions)",
+     "width": 1440,
+     "height": 1485
+    },
+    {
+     "file": "InstructorContentQuestion.html",
+     "title": "Instructor — Content, edit question",
+     "width": 1440,
+     "height": 1310
+    },
+    {
+     "file": "InstructorLessonEdit.html",
+     "title": "Instructor — Edit lesson",
+     "width": 1440,
+     "height": 1866
+    },
+    {
+     "file": "InstructorScenarioEdit.html",
+     "title": "Instructor — Edit scenario",
+     "width": 1440,
+     "height": 1781
+    }
+   ]
+  },
+  {
+   "title": "I10 · Add content: what → where → how, upload a file, write questions, publish",
+   "screens": [
+    {
+     "file": "InstructorAddContent.html",
+     "title": "Instructor — Add content · 1 What",
+     "width": 1440,
+     "height": 1410
+    },
+    {
+     "file": "InstructorAddContent2.html",
+     "title": "Instructor — Add content · 2 Where",
+     "width": 1440,
+     "height": 1410
+    },
+    {
+     "file": "InstructorAddContent3.html",
+     "title": "Instructor — Add content · 3 How",
+     "width": 1440,
+     "height": 1410
+    },
+    {
+     "file": "InstructorUploadFile.html",
+     "title": "Instructor — Upload a file",
+     "width": 1440,
+     "height": 1024
+    },
+    {
+     "file": "InstructorWriteQuestions.html",
+     "title": "Instructor — Write questions",
+     "width": 1440,
+     "height": 1076
+    },
+    {
+     "file": "InstructorUploadCheck.html",
+     "title": "Instructor — Check uploaded file",
+     "width": 1440,
+     "height": 1206
+    },
+    {
+     "file": "InstructorUploadFix.html",
+     "title": "Instructor — Fix a question from the file",
+     "width": 1440,
+     "height": 1206
+    },
+    {
+     "file": "InstructorToastContent.html",
+     "title": "Instructor — Questions published (confirmation)",
+     "width": 1440,
+     "height": 1410
+    }
+   ]
+  },
+  {
+   "title": "I11 · Updates & Messages: unread, changes requested, all caught up, chat with a student",
+   "screens": [
+    {
+     "file": "InstructorMessages.html",
+     "title": "Instructor — Updates",
+     "width": 1440,
+     "height": 1085
+    },
+    {
+     "file": "InstructorMessagesUnread.html",
+     "title": "Instructor — Updates, unread",
+     "width": 1440,
+     "height": 1146
+    },
+    {
+     "file": "InstructorActivity.html",
+     "title": "Instructor — Updates, question check",
+     "width": 1440,
+     "height": 1024
+    },
+    {
+     "file": "InstructorMessagesEmpty.html",
+     "title": "Instructor — Updates, all caught up",
+     "width": 1440,
+     "height": 1024
+    },
+    {
+     "file": "InstructorInbox.html",
+     "title": "Instructor — Messages, new reply",
+     "width": 1440,
+     "height": 1024
+    },
+    {
+     "file": "InstructorInboxReplied.html",
+     "title": "Instructor — Messages, reply sent",
+     "width": 1440,
+     "height": 1024
+    },
+    {
+     "file": "InstructorInboxNew.html",
+     "title": "Instructor — Messages, new conversation",
+     "width": 1440,
+     "height": 1024
+    }
+   ]
+  },
+  {
+   "title": "I12 · Account: menu, choose a group, profile and settings",
+   "screens": [
+    {
+     "file": "InstructorAccountMenu.html",
+     "title": "Instructor — Account menu",
+     "width": 1440,
+     "height": 1284
+    },
+    {
+     "file": "InstructorGroupSwitch.html",
+     "title": "Instructor — Choose a group",
+     "width": 1440,
+     "height": 1488
+    },
+    {
+     "file": "InstructorProfile.html",
+     "title": "Instructor — Profile and settings",
+     "width": 1440,
+     "height": 1442
+    }
+   ]
+  }
+ ]
+}

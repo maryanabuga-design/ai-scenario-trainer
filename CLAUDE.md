@@ -8,7 +8,7 @@ A clickable prototype of a workplace safety training app with two sides:
 
 All data is prepared and local. There is no server, no email, no live AI and no API keys.
 
-The design source is the Design canvas "Scenario Trainer" (the 2026-12 redesign). If this file and the canvas disagree, the canvas wins. Ask before changing scope.
+The design source is the Design canvas "Scenario Trainer" (the 2026-12 redesign), exported to `design/`: every screen as static HTML (`design/screens/`), a screenshot of each (`design/screenshots/`), the illustrations (`design/assets/`) and the screen list in canvas order (`design/screens.json`); see `design/README.md`. If this file and the design disagree, the design wins. Ask before changing scope.
 
 ## Hard constraints
 - Strictly educational. Content stays in workplace safety: fire safety, electrical safety, working at height, hazardous substances, evacuation, first aid, calling for help. Never write content that teaches weapon use, causes harm or supports combat operations.
@@ -52,6 +52,7 @@ components/     UI components (one folder per component)
 lib/            scoring, progress and data helpers
 content/        prepared course content (workplace safety)
 docs/           scope, build plan and decisions
+design/         exported design screens (reference only, not built or imported)
 public/
 ```
 
@@ -65,5 +66,5 @@ public/
 - Repository files and commit messages describe the product only.
 
 ## Working style
-- Propose a short plan before large changes. Build one screen group at a time and check it against the canvas and `DESIGN.md`.
+- Propose a short plan before large changes. Build one screen group at a time (the groups in `design/screens.json`) and check each screen against its file in `design/screenshots/` and `DESIGN.md`.
 - Ask when a product decision is unclear instead of guessing.
