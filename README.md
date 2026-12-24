@@ -1,10 +1,10 @@
-# AI Scenario Trainer (MVP prototype)
+# Scenario Trainer — workplace safety training
 
-A mobile-first web prototype of a scenario-based trainer. A trainee practises decisions in a scenario built from a study guide, explains each decision, and gets error analysis with links to the source section of the guide.
+A clickable prototype of a workplace safety training app. A student takes one training made of four courses (Fire safety, Electrical safety, Working at height, Hazardous substances) on a phone: lessons with short quizzes, practice scenarios, a topic test per topic, one final exam and one certificate valid for 12 months. An instructor follows a group on a desktop screen: progress, results, content, messages and updates.
 
-AI behavior is simulated for this prototype. All feedback comes from prepared data: the evacuation guide (`content/sample-evacuation-guide.md`, scenario and quiz bank) and the flood preparedness guide (`content/sample-flood-guide.md`, `scenario-flood-preparedness.json`, `question-bank-flood.json`). There are no live AI calls.
+All data is prepared and kept in this browser. There is no server, no email, no live AI and no API keys. The demo sign-in code is `482913`.
 
-The content is educational only: civil-protection and first-aid situations (evacuation, first aid, coordination, communication in a crisis).
+> **Redesign in progress (December 2026).** The app is being rebuilt from the new design in stages (`docs/build-plan.md`). The design rules are in `DESIGN.md`, the scope and screen list in `docs/mvp-matrix-and-ia.md`. Until a stage is merged, the "Status" section below describes the earlier evacuation and first-aid version.
 
 ## Run it
 
@@ -36,7 +36,7 @@ None. No secrets are needed, and the app deploys to Vercel without configuration
 
 ## Scope
 
-Scope comes from `docs/mvp-matrix-and-ia.md`; see `CLAUDE.md` for the full list. Must and Should features are in, Could and Won't are out (live AI, real PDF parsing, chat, audio, instructor panel, gamification, accounts, dark theme).
+Scope comes from `docs/mvp-matrix-and-ia.md`; see `CLAUDE.md` for the product model and constraints. Out of scope: live AI and Ask AI, students uploading their own materials, a public sign-up, real accounts, email and push, payments, dark theme, gamification.
 
 ## Status
 

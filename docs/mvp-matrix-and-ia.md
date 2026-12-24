@@ -1,162 +1,310 @@
-# MVP scope and information architecture
+# Scope and information architecture
 
-Source: the FigJam board sections "Матриця MVP" (feature matrix) and "Інформаційна архітектура MVP" (information architecture). If this file and the board disagree, the board wins. Ask the user before changing scope.
+Source: the Design canvas "Scenario Trainer" (2026-12 redesign). If this file and the canvas disagree, the canvas wins. Ask the owner before changing scope.
 
-## MVP criterion
-One complete learning cycle: upload material → configure the session → answer scenario or quiz questions → see the result and the answers with sources → return to weak topics.
-If the cycle cannot work without a feature, it is Must.
+## Scope
 
-## Feature matrix
-Columns: value and complexity come from the board. "Prototype approach" is a proposal for this version, where AI behaviour is simulated from `content/scenario-building-evacuation.json`.
+In:
+- **Student app (mobile):** launch, sign-in with an invite link or an email code, Home with the current course and tasks, Materials (course → topic → lessons with quizzes), Scenarios, Exams (topic tests, final exam, extra attempt), Progress, Profile with messages, notifications and awards, the certificate.
+- **Instructor app (desktop):** sign-in, the first students and invites, Overview with a course switcher, messages to students, Students and a student's profile (including giving an extra attempt), Training (courses, final exam, rules, reminders), Results (topic tests, questions, final exam), Content (browse, check, edit, add and import), Updates & Messages, Account.
+- Prepared content for 4 courses and 14 topics, kept in `content/`.
+- Progress per simulated account in this browser.
 
-| # | Feature | Priority | Value / complexity | Prototype approach |
-|---|---------|----------|--------------------|--------------------|
-| 1 | Scenario that changes depending on decisions | Must | High / High | Prepared path with consequences and effects from the JSON; each decision shows its consequence |
-| 4 | Own material (PDF) as the base of the scenario | Must | High / Medium | Upload flow works as a screen sequence: choose a file, show processing, open the prepared scenario for the sample guide. Say clearly that this prototype uses a prepared scenario |
-| 5 | Source link + honest "this is not in the material" | Must | High / Low | Source sheet with section ids (S1 to S10); include one "not covered by the material" state |
-| 6 | Session setup: number of decisions and estimated time | Superseded by row 31 | High / Low | Selector for the number of decisions with an estimated time |
-| 7 | Progress and history: weak topics, return without a new prompt | Must | High / Medium | Store sessions in the browser on this device. Home shows what to do now (weak topics and the repeat action); Progress shows how you are doing over time (summary, result by session, error types, guide sections, session history) and only links to Weak topics (reworked 14 Oct 2026) |
-| 8 | Repeat weak topics (from results and from progress) | Must | High / Low | Replay the steps that were wrong or guessed |
-| 9 | Short onboarding | Must | Medium / Low | Restyled 20 Oct 2026 after the simulated accounts: shown once per account after the first verification; three slides per role (Student: Practise real situations, Learn from your mistakes, Get ready for your exam; Instructor: Build an exam from topics, Assign it with a deadline, Students get notified), each with a 3D slot on the plain page (no panel, centred in the free space); Next, a swipe or the arrow keys; Skip on slides 1 and 2, Get started on slide 3. "How the app works" in Profile replays it. The direction is chosen in Profile (one direction is available) |
-| 11 | Document always nearby (source in a sheet) | Should | Medium / Low | Same bottom sheet as feature 5 |
-| 12 | Question about a highlighted fragment | Could | Medium / High | Not in this version (hard on mobile) |
-| 13 | Free chat with the AI tutor outside the scenario | Could | Medium / Medium | Partly covered since 23 Oct 2026 by the simulated Ask AI tab (prepared answers only, no live model) |
-| 14 | Process visualisation (scheme of steps) | Could | Medium / Medium | Not in this version |
-| 15 | Several study formats (cards, podcast, notes) | Won't now | | Out of scope: scatters focus |
-| 16 | Audio mode | Won't now | | Out of scope: test the hypothesis first |
-| 17 | Other sources (YouTube, topic) | Won't now | | Out of scope |
-| 18 | Instructor panel, group analytics | Won't now | | Out of scope: the MVP focuses on the Trainee |
-| 19 | Real-time voice dialogue | Won't now | | Out of scope |
-| 20 | Gamification | Won't now | | Out of scope; only minimal progress |
-| 22 | Uploaded materials with states (simulated) | Must (extends 4; added by the user on 8 Oct 2026) | High / Medium | The Materials list shows sample "uploaded" items in different states: the evacuation guide (ready, the only one with a prepared scenario), a Word document of notes (ready), a link to an article (processing) and a scanned file that failed with a reason and "Try another file". Upload runs a simulated flow (choose a file, progress, Ready or Failed); nothing is read. The material page shows name, type, size, date added, sections and excerpts |
-| 23 | Session length and topic: Extended scenario and Quiz mode | Superseded by row 31 | High / Medium | Scenario lengths are the number of situations (see row 31). Superseded by row 31: lengths of 10, 20 or 30 questions for both modes |
-| 26 | Create training from a material (simulated) | Must (added by the user on 8 Oct 2026; the core of feature 4) | High / Medium | Upload offers sample files (the guide, a one-page quick card with sections S1 and S2, a photo that fails). From a Ready material or Home "New scenario": Create training (Scenario and Quiz, sections to keep), a simulated four-step generation with Cancel, and a Review of every situation and question with sources, then Start training. Too-short material gets "Not enough material for a scenario. A quiz is available." Only the guide's prepared scenario and question bank exist, so the quick card makes a quiz from the bank's S1 and S2 questions. Created trainings are saved in the browser and shown as Scenario and Quiz tags |
-| 27 | Second sample material: flood preparedness | Should (added by the user on 8 Oct 2026) | High / Low | `content/sample-flood-guide.md` (sections F1 to F7) with its own prepared scenario (`scenario-flood-preparedness.json`, 3 decisions, outcome: time lost and water level, no casualty) and quiz (`question-bank-flood.json`, 10 questions). Offered as the second sample file in the upload flow and turned into training like the guide. Only the 3-decision length exists for it. Its steps have no prepared Ask AI answers, so Ask AI is not offered there |
-| 28 | Weak topics redesign and repeat round | Must (refines 7 and 8; added by the user on 9 Oct 2026) | High / Medium | Home shows one repeat summary card (the Next up card) (topics to repeat, error-type counts, "Repeat weak topics") and a sideways row of up to 5 topic cards by priority (misconception, knowledge gap, guess); a card repeats one topic. "See all" opens a Weak topics page grouped by error type with checkboxes and "Repeat selected". A repeat round mixes the weak steps and questions of the chosen topics |
-| 2 | Explain your decision | Removed on 16 Oct 2026 (was a Must) | | Removed with confidence and the free-text explanation: the result of a question is only correct or incorrect. The reason is given as "Why" in the Answer review, from the guide |
-| 3 | Error analysis with sources and what to repeat | Must (simplified on 16 Oct 2026) | High / Medium | Binary result per question; no error types. Results show the percentage against the pass mark, the weak topics (guide sections with a wrong answer) and every answer; the Answer review shows all options, the correct one, the person's choice, "Why" and Guide chips |
-| 10 | Confidence check "are you sure?" | Removed on 16 Oct 2026 (was a Should) | | Not built: it only fed the error types, which are removed |
-| 24 | One question pattern | Must (replaces the five quiz question types and the scenario decision step; changed 16 Oct 2026) | High / Low | A scenario step and a quiz question share one data shape (`id, section, situation?, question, options, correctOptionId, why, guideRef, image?`) and one screen: 3 or 4 options (two for true or false), one correct, Next or Finish, no feedback during the session. Questions that were multiple choice, ordering or short text were rewritten as single choice, keeping their ids |
-| 25 | Explanation match, "still correct" override | Removed (12 and 16 Oct 2026) | | Not built |
-| 29 | Session screen layout | Must (16 Oct 2026) | Medium / Low | Top row (Back, "Question 3 of 10", Exit), a step strip that jumps between questions, a content card with an optional media slot, the situation (scenario only), the question and lettered options, and only the primary Next or Finish at the bottom. Back and the strip show the stored choice filled in. Exit asks Stay or Leave; progress is saved |
-| 30 | Results, weak topics and answer review sequence | Must (16 Oct 2026) | High / Medium | Finish → Results (hero, Passed or Not passed yet against an 80% pass mark, percentage and bar, a Weak topics card, then Review answers and Repeat weak topics) → (A) Weak topics → choose topics → Repeat selected → repeat round → Results; (B) Review answers → Answer review from question 1, with a strip showing right and wrong (Previous, Next or the strip) → Back to results. There is no answers list on Results and no Back to Home: the Back arrow goes Home |
-| 31 | Training screen (replaces Session setup; 17 Oct 2026) | Must (changed by the user) | High / Medium | The main learning flows are not configurable. Parts are derived from the guide sections: for each mode and section the questions are split into parts of 10 (PART_SIZE, changed from 5 on 17 Oct 2026) (scenario in story order, quiz in bank order). Stats card (questions answered of all, accuracy), the Scenario/Quiz switch (last mode remembered), in Quiz mode a Mini-quiz card (own screen, next), and a topic card per section with its parts: ring with the last result, a Start or Continue pill on the next recommended part, a rose "N to repeat" chip with wrong answers. Starting a part has no settings; Back from its Results returns to Training. Session length is fixed: a part has its questions, a repeat round the wrong ones, a mini-quiz 5, 10 or 15 |
-| 32 | 3D placeholders | Should (16 Oct 2026) | Low / Low | One Media3D component (hero, step, icon). Dashed olive placeholder with "3D" until a picture is supplied; used on Session setup, Results and above questions that have an `image` |
-| 33 | Hints and saved questions | Should (added by the user on 17 Oct 2026) | Medium / Medium | A hint button (lightbulb, bottom bar, left of Next) opens a hint card under the options and closes on the next question. A hint never reveals the answer; without one it falls back to "Review: <section title>"; the use is recorded as `hintUsed` on the answer. A bookmark on the question and on the Answer review saves a question; the Saved screen lists them, opens one question and starts "Repeat saved (N)". Scenario questions have exactly 3 options, quiz questions 3 or 4, true-false 2 |
-| 34 | Home, student view (17 Oct 2026, reworked as the Batch 2 part 4 Home) | Must (changed by the user; replaces the Next up / Topics / New scenario Home) | High / Medium | A greeting ("Hi, Maryana" from one demo user constant, one status sentence by priority: unfinished session, nothing started, weak topics, ready; profile button), the hero card (title "Training materials", "Practical scenarios and theory quizzes, by topic", the 3D slot, and a full-width Primary button "Choose a topic") that always opens the Training screen; no readiness percentage on Home, four tiles in a 2x2 grid (Exam, Steps, Weak topics, Saved questions; no Materials tile, Materials is reached from the bottom navigation only) and the row "Mini-quiz". Readiness (not shown on Home, kept as a selector) = unique questions answered correctly in the latest attempt divided by all available questions (0% at the start). Resuming a session lives on the Training screen. Nothing from Progress is on Home. No admin view yet |
-| 35 | Steps (18 Oct 2026; replaces the single-screen Quick checklists) | Should | Medium / Low | Materials, selector Step guides (2 Nov 2026; the Home tile is gone) → a list of the topics that have a step guide (3 now), a header band in the Home hero card colour (title, subtitle, Back) over fixed-height cards with an icon tile, the topic title (one line) and its number of steps → an informational topic screen: a header band in the Home hero card colour with Back and the topic title, a summary card ("Step-by-step guide", the step count) overlapping its edge, and an accordion of standard step cards with green captions (one open at a time). No completion tracking, no progress and no action buttons on the screen. From the reading screen "Steps for this topic" opens the topic screen. Details are expanded only from the guide text (see docs/content-notes.md) |
-| 36 | Mini-quiz (17 Oct 2026) | Must (changed by the user) | High / Medium | The only configurable session, quiz questions only: pick guide sections (all selected by default) and 5, 10 or 15 questions (limited by the pool of the selected topics; "All N" below 5), then Start mini-quiz. The questions are drawn at random without repeats in random order. It counts toward the Training stats and the readiness but not toward part rings; Back from its Results returns to Home or Training, wherever it was started. Opened from the Training card (Quiz mode) and the Home row |
-| 37 | Exam (17 Oct 2026) | Must (added by the user) | High / Medium | A full check from the Exam tile on Home: an intro with the rules (20 questions from all topics, 20 minutes, no hints, pass mark 80%, read from named constants) and the last and best result; a timed session on the existing question screens with a countdown pill (rose in the last 2 minutes, auto-finish at 0:00, unanswered count as incorrect, the end time survives a refresh), no hint button, and a leave confirmation that saves nothing; Results as before with Back to the Exam intro. Finished exams are stored in the history (date, percent, questions, time used) and count toward answered, accuracy and readiness, not part rings |
-| 38 | Content expansion (17 Oct 2026) | Must (added by the user) | High / High | Each topic S1 to S10 has one scenario story and one quiz, targeted at 30 questions per mode and never fewer than 20 where the guide supports it; PART_SIZE = 10 so 30 questions give three parts. Scenario steps carry a `scene` and an `image` slot (a new scene about every 5 steps); quiz questions are theoretical, about one in five true or false, in a fixed order. Every fact comes from the guide; where it cannot support 20 distinct questions the maximum is written without padding and the shortfall is listed in `docs/content-gaps.md`. Piloted on S1 first, then S2 to S5, S6 to S10, then the flood guide. Saved progress carries a content fingerprint, so data for removed questions is cleaned on load and never breaks a screen (see `docs/content-and-saved-data.md`) |
-| 39 | Instant feedback and colour meaning (17 Oct 2026) | Must (changed by the user; overrides "no feedback during a session" for the training modes) | High / Medium | The page background #F6F4F0 and white cards; green means a correct answer and red a wrong one, nothing else uses them (WCAG AA contrast checked by tests, meaning always also an icon and a label). Answer options lose their letters and become white cards with a radio on the left; the selected one gets a deep olive border. Training modes: a "Check" button locks the answer and shows Correct or Not quite, the correct option and a "Why" card, then Next; the Exam has no Check, no colours and no Why. The selected and checked state is saved with the session. Answer review uses the same styles |
-| 40 | Materials and reading (17 Oct 2026) | Must (changed by the user; replaces the Materials tabs and the guide contents screen) | High / Medium | The Materials tab lists every topic of each guide (10 evacuation, 7 flood) as cards with a reading time; a card opens the reading screen with the topic text (subsections as headings, lists, bold) and, at its end, an action block (a sticky-footer pattern, not a fixed bar: at the bottom of the screen when the text is short, after the text when it is long): Practise this topic (starts or resumes a practice session of the topic at once; Exit returns to the reading screen), Steps for this topic; moving between topics only with the header arrows with the neighbouring topic titles. Reading changes no progress. The bottom navigation is hidden on the reading screen. A sticky header (Back, "S3 · 3 of 10", previous and next topic arrows that replace the history entry) stays on top, and on long topics a quick-actions bar (Steps, Practise this topic) appears at the bottom when the reader scrolls up |
-| 41 | Highlights and Copy in the reading screen (17 Oct 2026) | Should (added by the user) | Medium / Medium | Selecting text in a topic's body shows a floating toolbar with Highlight (Unhighlight on an existing highlight) and Copy; highlights merge, are kept per topic in this browser only (max 100) and are placed again from their quote after a reload; a one-line tip shows the first time. An "Ask AI" button is planned as a third action once its screen and content exist |
-| 41 | Exam readiness, assigned exams and the percentage rule (19 Oct 2026) | Must (changed by the user; student side only, the Student/Instructor role switch, Assign exam screen and notification bell are deferred) | High / High | An assigned exam (one seeded demo exam, S1 to S4, due in 7 days) with a deadline text; the exam screen shows Readiness (share of the exam's questions whose latest answer is correct), the pass mark 80%, "Not ready yet" / "You're ready", Repeat weak topics (a 10-question practice session whose summary shows "Readiness 62% -> 71%"), Start exam anyway / Start exam (always startable); Training lists the exams with their deadlines; Progress has an Exam readiness section; exam results show Score. Rule: at most one percentage per screen and one word for each (Readiness, Score); everywhere else counts. Exam assignment is a single-browser simulation of an instructor feature; there is no server |
-| 42 | Notifications (demo) (19 Oct 2026) | Should (added by the user) | Medium / Low | Home header with an avatar (opens Profile), the greeting and a bell with an unread count; the Notifications screen (New and Earlier lists, tap to mark as read and open the target, Mark all as read, empty state). Four demo messages from the instructor come from `content/notifications.json`; in-app events add a notification when an exam is finished and when the daily goal (5 questions) is reached. Local only: no backend, no push, no permission prompt, at most 50 kept |
-| 43 | Progress redesign (19 Oct 2026, simplified the same day) | Must (changed by the user) | High / Medium | The screen answers: how ready am I (Readiness card with one percentage, the remaining correct answers, Repeat weak topics or Start exam) and what to practise next (By topic: In your exam / Other topics, topic cards of fixed height in number order with "X of N correct", a thin bar and a chevron; a card practises the topic). The session blocks (Activity line, Recent sessions, the full list) and the status chips were removed. All counts use the latest answer per question over all questions of the topic, so they agree with Readiness. The Readiness card has a change line ("+9 points since your last session", no percent sign, never red); sessions store `readinessAfter` for it |
-| 44 | Accounts (simulated), roles and Profile (19 Oct 2026) | Should (added by the user) | Medium / Medium | A simulated account system on this device: Welcome, Create account (name, work email, Student or Instructor), Verify (6-digit code, the demo code is always shown, no email is sent), Sign in, Edit profile, Sign out, Delete account. Accounts, the session and the pending verification are kept in this browser; progress is kept per account. Two roles (Student, Instructor) switched with Demo mode on Profile; an Instructor has an Instructor Home stub and a Home and Profile navigation; route guards send a signed-out visitor to Welcome and each role to its Home. Profile: tappable user card, Demo mode, Direction (three Coming soon), Help (How the app works, About this prototype), Settings (Reset progress for a student, Delete account, Sign out). No server, no email, no real accounts; instructor tools (assigning exams) come later |
-| 46 | Completion certificates (23 Oct 2026) | Should (added by the user) | Medium / Low | A passed exam (at least the pass mark) creates a simulated certificate saved in this browser; Results shows "Certificate earned"; Profile lists them; the certificate screen prints to A4 or shares. Not an official document |
-| 47 | Instructor: Exams, assign and details (24 Oct 2026) | Should (added by the user) | High / High | Simulated: demo Group A (14 fictional students) plus local student accounts; exams are shared on the device; statuses are derived (Not started / Not passed / Certified); the assigned exam reaches students through a notification and a Home card. No server |
-| 48 | Instructor: Students (24 Oct 2026) | Should (added by the user) | Medium / Medium | A read-only list of the demo group (Ready / Almost ready / Needs attention from the readiness) and a student detail with readiness, By topic and Exams, from the same participants and helpers as Exams. No actions that change data |
-| 45 | Restart demo (20 Oct 2026) | Should (added by the user) | Low / Low | On About this prototype: a Secondary "Restart demo" with a confirmation that deletes all demo data on this device (accounts, session, progress, exams, notifications, saved questions, and so on) and returns to Welcome; the shortcut /welcome?restart=1 does the same once without a dialog. Different from Reset progress (stays signed in) and Sign out (keeps data) |
-| 21 | Ask AI (23 Oct 2026: a tab with history and thread screens plus "Ask AI about this question" rows; replaces the bottom sheet; simulated from `content/ask-ai.json`) | Should (added by the user on 8 Oct 2026; not on the board) | High / Medium | Prepared question and answer pairs per step in the JSON, suggested question chips and keyword matching for free questions, an honest "not covered by the material" fallback, source chips on every answer. Changed on 15 Oct 2026: there is no Ask AI on the decision step or anywhere during a session; each step in the Answer review (after Finish) has an "Ask AI about this step" link, where it may explain why the other options are worse. This is not feature 13: it lives inside a scenario step, not outside the scenario |
+Out: live AI and Ask AI; students uploading their own materials or generating training; a public sign-up; real accounts, email and push; payments; dark theme; gamification; a student desktop layout.
 
-## Information architecture
-Assumption to confirm with the user: four sections live in the bottom navigation for a Student (Home, Materials, Progress, Ask AI; Profile opens from the avatar button, 23 Oct 2026). Onboarding, Scenario session and Session results are opened from other screens and have no navigation item.
+## Rules that shape every screen
+- Topic test: 20 questions, 20 min, pass mark 80%, 3 attempts 24 h apart; opens when the topic's lessons are read.
+- Final exam: 60 questions from all 4 courses, 60 min, pass mark 80%, 3 attempts 24 h apart; opens when all 14 topic tests are passed.
+- Certificate: one for the whole training, valid 12 months.
+- One deadline for all courses (31 Dec in the demo); courses in any order, at the same time.
+- Quizzes and scenarios are practice only.
+- "Continue" on Home opens the exact step or question; an unfinished scenario or quiz opened from elsewhere asks "Continue or start over".
+- Moving to a new group keeps certificates only; old groups cannot be opened.
+- Demo date: about 17 Dec. Demo sign-in code: 482913.
 
-- Flow (20 Oct 2026): Welcome → Create account or Sign in (Step 1 of 2) → Verify (Step 2 of 2) → Onboarding (once per account, three slides per role) → Home of the role
-- Onboarding (Онбординг): three slides with a 3D slot, per role (student: Practise real situations · Learn from your mistakes · Get ready for your exam; instructor: Build an exam from topics · Assign it with a deadline · Students get notified); Skip on slides 1 and 2, Get started on slide 3; replayed from "How the app works" in Profile
-- Home (Головна; no assigned exam cards since 24 Oct 2026, the Exam tile shows "1 assigned · due 23 Oct"): avatar, greeting and notification bell · status sentence · hero card Training materials (Choose a topic to Training) · 2 by 2 tiles: Exam, Mini-quiz, Weak topics, Saved questions (no Steps tile, no wide Mini-quiz row since 2 Nov 2026)
-- Materials (Матеріали): grouped list of the guide topics (S1 to S10, F1 to F7) · reading screen of a topic (no bottom navigation) · at its end Practise this topic (a practice session of the topic, started or resumed directly), Steps for this topic (the Steps topic screen); moving between topics only with the header arrows. The earlier tabs, upload sheet and material page are no longer reachable from the tab
-- Progress (Прогрес): Exam readiness card (one percentage: Readiness; the sentence says how many more correct answers reach 80%; Repeat weak topics or Start exam) · By topic (In your exam, Other topics; topics in number order, S1 to S10; each card "X of N correct" with a thin bar and a chevron; a card practises the topic). No sessions list on this screen. Rule: Home = what to do now; Progress = how ready you are
-- Welcome / Create account / Verify / Sign in (Вхід, simulated, no email): signed-out screens with no navigation; after verification a Student goes to Home, an Instructor to Instructor Home
-- Ask AI (23 Oct 2026): `/ask-ai` history + suggested questions + pinned input · `/ask-ai/<id>` thread (Back, messages, source pills, quick actions) · a row "Ask AI about this question" on Answer review and Saved question.
-- Certificates (23 Oct 2026, Student): Results (exam, passed) card "Certificate earned" · Profile row "Certificates" · `/profile/certificates` list · `/profile/certificates/<id>` certificate with Save as PDF and Share
-- Instructor map (24 Oct 2026; Content 25 Oct; tile dashboard and Topics 27 Oct 2026; groups 28 Oct 2026; the group switcher is a dropdown under the group pill since 1 Nov 2026, the screen `/instructor/groups` is removed): bottom navigation Overview · Exams · Students · Content (four tabs); Profile opens from the avatar button in every tab root and Back from Profile goes to the Overview.
-  - Overview `/instructor` (action dashboard, 27 Oct 2026): greeting with the avatar · Group readiness with the trend line "↑ Up from 62% last week" · NEEDS YOUR ACTION (up to 3: exam due soon with students not started → Exam detail; students below the pass mark → Students?filter=needs&from=overview; unpublished draft set → Review; no active exam → Assign exam; else "All caught up") · EXAMS (nearest exam → Exam detail, Assign exam) · WEAKEST TOPIC (the link All topics in the header row → Students, Topics view; Assign exam on this topic → Assign exam?topic=S3) · demo note. Back from those screens returns to the Overview.
-  - Topics `/instructor/topics`: all ten topics weakest first → Students?topic=S3&from=topics (Clear filter, Back to Topics).
-  - Content `/instructor/content`: Import questions · Imported sets (Draft / Published) · built-in topics (read-only, toggle) → Import `/instructor/content/import` (file, title, topic → Import and review; the topic picker `/instructor/content/import/topic`) → Review `/instructor/content/<id>` (Ready / Needs attention, Publish or Unpublish, Delete set) → Edit question `/instructor/content/<id>/<n>`. Published sets appear in Training (Quiz) for students, never in readiness or the exam. Word files are not read (a sample result is shown).
-  - Exams `/instructor/exams`: Assign exam · Active · Closed (toggle) → Exam detail `/instructor/exams/<id>` (counts, students → Student detail, Remind, Close) · Assign exam `/instructor/exams/new`.
-  - Students `/instructor/students` (Invite students; All / Attention / Certified; `?topic=S3` below the pass mark in a topic) → Invite `/instructor/students/invite` → Student detail (Send reminder);
-  - Student detail `/instructor/students/<id>` (readiness, By topic, Exams → read-only certificate `/instructor/students/<id>/certificate/<exam>`).
-  - Profile (user card → Edit profile, Group read-only, Demo mode, How the app works, About, Delete account, Sign out).
-  - Flow: Assign exam → students get a notification and the exam appears under "Exams to take" in Notifications (and on the Exam screen), not on Home → a student passes (Certified, certificate) → Overview, Exam detail and Student detail show the same counts.
-- Navigation rule (23 Oct 2026): Back on Profile always goes to the Home of the current role (never the browser history); Back on Edit profile, About and the Certificates list goes to Profile.
-- Profile (Профіль): tappable user card (opens Edit profile) · Demo mode (Student | Instructor) · Direction (Student only) · Help: How the app works (opens onboarding), About this prototype · Settings: Reset progress (Student only), Delete account, Sign out
-- About this prototype (from Profile): four info lines, Restart demo (confirmation; clears every demo key and returns to Welcome; /welcome?restart=1 does it without a dialog)
-- Edit profile: name editable, email and role read-only, Save changes
-- Instructor Home (Інструктор) is the Overview, see the Instructor map below.
-- Notifications (Сповіщення, changed 24 Oct 2026): bell on Home → "Exams to take" (88px cards, from the current exam state: Active and not yet passed; open the exam intro with Start exam) + "Earlier" (72px history rows; an exam row opens its intro only while the exam is active) · opening marks the history as read · the bell counts unread history only (9+) · one notification per assignment and one reminder per exam · empty state (demo data, no backend or push)
-- Saved questions (Збережені): Saved list · single saved question · Repeat saved (from the Saved tile on Home)
-- Steps (Кроки; "step guides" in the UI since 2 Nov 2026): Materials, selector Step guides → informational topic screen with accordion steps (no completion tracking) · Reading → Steps for this topic → topic screen
-- Mini-quiz (Міні-квіз): topics · 5, 10 or 15 questions · start (from Training and Home)
-- Exam (Іспит): exam screen (readiness, deadline, rules, last and best result) · timed question session · results and answer review (from the Exam tile on Home)
-- Training (Тренування): stats · Scenario/Quiz switch · Mini-quiz card (Quiz mode) · topic cards with parts (a part starts at once) · one question screen with the step strip and Next or Finish · Exit confirmation · Source sheet (Should). There is no feedback, confidence, explanation or Ask AI during the session
-- Session results (Результати сесії): Results (hero, Passed or Not passed yet, percentage and pass mark, conclusion, Weak topics card, Review answers and Repeat weak topics) · Weak topics · Answer review (one per question, with Ask AI about this step for scenario steps) · Repeat round
+## Screens by group
+The list follows the rows of the canvas. Each line is one screen or state.
 
-## Instructor on a wide screen (4 Nov 2026)
-Below 1024px the instructor has the phone screens described above. From 1024px the same routes and the same data have a desktop layout (the student role is not affected). Same screens, same routes and links; only the layout changes.
-- Shell: side navigation (Overview, Exams, Students, Content, Profile), content column of at most 1200px, no bottom bar.
-- Page header: Back, title, subtitle and the page actions at the right (the pinned buttons of the phone move there).
-- Overview: group readiness as one wide card, "Needs your action" and "Exams" in two columns (5/12 and 7/12), weakest topic below.
-- Exams: a grid of exam cards (2 or 3 columns); "Show closed exams" is a small inline link. Exam detail: sticky info card at the left, the students as a table at the right.
-- Students: a table (Student, Status, Readiness, To review, Weak topic, Last active), search, a status menu under the filter button with a removable chip, a Topics grid; topic students and the student detail (two columns, merged topics table) follow the same pattern.
-- Content: topic card grid, course topics grid, import and analysing as centred cards with a footer, the topic screen with tabs and tables for Steps and Questions, forms in a narrow column, the question-set review as a table, and Preview as student in a framed phone.
-- Forms (Assign exam, Extend deadline, Invite students, the review walk-through): one centred card with its actions in the footer; Assign exam has a sticky footer with a live summary. Profile: a column of at most 720px.
+### 1 · Launch and loading
 
-## Main flow (the learning cycle)
-Home → Training (choose a part) → Question (choose an option) → Next, for every question (Back and the step strip move between questions and keep the answers) → Finish.
-- Finish: Results (Passed or Not passed yet, percentage, Weak topics) → (A) Weak topics → choose topics → Repeat selected → a repeat round of the questions answered wrong → Results; (B) Review answers → Answer review from the first question (a strip marks right and wrong; all options, the correct one, your choice, Why, Guide chips; Previous and Next) → Back to results. Progress is saved after each session.
-Progress is saved after each session.
+- Splash (app launch)
+- Loading (black, full app)
+- Loading inside the app (skeleton)
+- Splash → Home transition
+- Hourglass motion options
 
-## Build notes
-- No live AI calls. Every AI behaviour is simulated from the prepared scenario. The footer note "AI behavior is simulated for this prototype" is shown on Profile only (and in the README under known limitations); session screens never mention AI or a bot.
-- Mobile-first, following DESIGN.md.
-- Keep to the Must and Should features. Do not build the Could and Won't features.
-| 49 | Instructor: Content, import and publish questions (25 Oct 2026) | Should (added by the user) | High / Medium | Simulated, in the browser: a CSV file is read locally (comma or semicolon, quoted cells, up to 100 questions), every question is flagged Ready or Needs attention, the instructor reviews, edits and publishes a set; published sets show in Training (Quiz) as "From your instructor" and never change readiness or the exam. Word files are not read (a prepared sample result is shown). No upload, no server |
-| 50 | Field of work tunes the simulated Ask AI (26 Oct 2026) | Should (added by the user) | Medium / Low | Flow: Create account, Verify, Field of work (Student only, once; Skip allowed), onboarding, Home. Stored with the account in the browser; set again in Profile (Field of work) and shown on Ask AI as "Answers tuned for: ...". Tunes only the prepared suggested questions and the example sentence, no live AI, no network. Educational and non-combat for every field |
-| 51 | Instructor mobile fixes: honest numbers, Invite students, Send reminder, Import order (27 Oct 2026) | Should (added by the user) | Medium / Medium | Not started participants are left out of the group figures; a topic is passed at 80% of the answered questions; Weakest topics are counts ("7 of 14 students at or above the pass mark") and open the Students list filtered to that topic; one student row everywhere; Import in the order File, Title, Topic with a topic picker; Invite students (code, link, emails, pending list); Send reminder from the Student detail (a notification for a local student). Simulated, no emails, no server |
-| 52 | Instructor: Overview rebuilt to the approved reference and two demo groups (28 Oct 2026) | Should (added by the user) | High / High | Overview blocks: group switcher pill, READINESS card (figure, weekly delta pill, ring, strip to Students), NEEDS YOUR ACTION in one card, EXAMS card with Assign exam, WEAKEST TOPIC, Get started for an empty group. Two simulated groups, Rescue team (14) and Military training (12), and "All groups" (a GROUPS card instead of one average, group prefixes, nearest exam per group, no weakest topic). The group dropdown under the pill (the earlier `/instructor/groups` picker was removed on 1 Nov 2026, see row 56) and the scope (key `ast.instructor-scope.v1`) apply to Overview, Students (list, Invite with the group code), Exams (list, Assign exam audience, Exam detail audience) and notifications for local students. Next steps, not built: create or rename groups, a Profile Groups row, move students between groups |
-| 53 | Instructor: Exams rebuilt from the references, attempts and one vocabulary (29 Oct 2026) | Should (added by the user) | High / High | Statuses Passed, Not passed, In progress, Not started, Missed (no "Certified"; a certificate is a badge next to Passed). Exam lifecycle Active then Closed (deadline end of day or Close exam now), attempts allowed 1, 3 or unlimited, a fixed question set per exam. Instructor: Exams list (Active, Closed toggle, empty), Assign exam (specs, title, topics, deadline, attempts, audience), Exam detail (Active and Closed, roster with status badges, Hardest questions from the same attempts, Send reminder, Extend deadline, Duplicate, Close) and the routes `/instructor/exams/<id>/extend` and `/instructor/exams/<id>/questions/<n>`. Student: intro with attempts left, blocked start, continue an unfinished attempt, results with counts, notifications for assigned, reminder and extended. Not in the prototype: draft and scheduled exams, templates, result export |
-| 54 | Instructor: Students rebuilt from the references (30 Oct 2026) | Should (added by the user) | High / High | Students list with the group pill, a Students and Topics switch, search, a filter icon button beside the search that opens the Filter by status sheet (All, Needs attention, Almost ready, Ready, Not started, each with its count; choosing only marks an option and "Show N students" applies it; All clears the filter) and a "Showing: ... Clear" line, rows with the avatar, name, status chip and chevron (no dot, no right-side chip), the filter line and empty states; the Topics view (weakest first, Needs review tag, Assign exam on weakest topic, a message in All groups); the topic students list; the new Student detail (readiness with the weekly change, by topic, exams, Send reminder); Invite students with a code, a link, emails and a pending list; the join link `/join/<code>` that puts a new Student into the group and marks the invitation Joined. Routes: `/instructor/students`, `?view=topics`, `/instructor/students/topic/<code>`, `/instructor/students/<id>`, `/instructor/students/invite`, `/join/<code>`. Back: topic students to Topics, detail to the list with its filter, from the Overview or an exam to where it came from. Not in the prototype: moving or removing students, messaging |
-| 55 | Instructor: content package import and demo topics (31 Oct 2026) | Should (added by the user) | High / Medium | A demonstration of the import flow: several CSV files and images chosen together become ONE demo topic (N1, N2, ...) with four linked parts, Guide, Steps, Scenario and Quiz, each item tracing back to a guide section; checks and coverage; review, fix, preview as student and publish into an isolated student section "From your instructor" in Materials. Routes: `/instructor/content/import`, `/instructor/content/import/questions`, `/instructor/content/package/<id>` (tabs Guide, Steps, Scenario, Quiz), `.../question/<n>`, `.../preview/<part>`, and the student topic `/materials/package/<id>` with its parts. The demo topic never touches readiness, Progress, exams, Assign exam, Weakest topics, Hardest questions or Ask AI. Not in the prototype: Excel, Word, PDF and ZIP packages |
-| 56 | Instructor: Overview refinements (1 Nov 2026) | Should (added by the user) | High / Medium | The group switcher becomes a dropdown list under the pill (the `/instructor/groups` picker is removed); the weekly pill becomes a plain trend line from last week's stored readiness; "All topics" moves into the Weakest topic header row and opens Students, Topics view; the student counts of the Readiness, Exams and Weakest topic cards come from one group count. Percent rule: one headline percentage (Readiness) plus the comparison value in its trend line |
+### 2 · Sign-in: invite link, sign in with a code, errors, moved to a new team
 
-- Content map (31 Oct 2026): Content root (IMPORTED SETS, YOUR TOPICS, built-in topics) → Import content (package) → Demo topic (Guide | Steps | Scenario | Quiz) → Edit question, Preview as student; Content root → Import questions to a built-in topic (the earlier question-set path). Learning path everywhere: Guide, Steps, Scenario, Quiz.
+- Email invite link
+- Check your name (first time) → Home
+- Opened the app · Sign in
+- Enter the code
+- Error · email not found
+- Error · wrong code
+- Old invite link · sign in instead
+- Moved to a new team (existing account) → Home
 
-| 57 | Steps move into Materials, terminology, Home tile grid, Content labels (2 Nov 2026) | Should (changed by the user) | Medium / Medium | "Step guide" replaces "checklist" in the UI. Materials gets a selector "Topics | Step guides" (`?view=steps`); the Home Steps tile and the wide Mini-quiz row are replaced by a 2 by 2 grid (Exam, Mini-quiz, Weak topics, Saved questions); the reading screen shows "Step guide for this topic" only for S1, S7 and S8; the demo topic's step guide is read-only with the parts grouped READ and PRACTISE; Content: built-in topics open a read-only detail with a Steps tab for S1, S7 and S8, are labelled "Built-in · read-only", the subtitle is "Materials and questions for your students" and the set cards use the neutral icon tile. Target model (docs only): an exam can draw from quiz questions, scenario steps and "put the steps in order" questions of a topic; imported content is practice-only; every step, scenario step and question points to a guide section |
-| 58 | Content package review flow and preview parity (3 Nov 2026) | Should (changed by the user) | High / High | Import -> Fix -> Preview -> Publish with the wording "To fix"; one shared Notice component (info, to fix, success); the import screen shows the real image status, three-line rows and icon Remove buttons; the demo topic screen shows a status notice with "Show next issue", tab dots, per-tab notices with Replace files, Edit question per flagged question and a pinned area (Publish, Preview as student, Delete as a destructive text link); Preview as student is the same reading, step guide and question screens a student uses, with a preview bar; the demo topic's READ/PRACTISE hub screen is removed and the Materials card opens the reading screen |
-| 59 | Calmer package review screens (4 Nov 2026) | Should (changed by the user) | Medium / Medium | The Notice is a white card with a coloured icon tile (no coloured fill); the review screen has ONE notice (to fix with per-part counts, or success), no per-tab banner and no dots; the pinned area has one Primary (Show next issue with issues, Publish when clean) with Preview as student under it; Delete moves into a "⋯" dropdown menu in the header; Replace files is a text link in the meta row and on file-based items; the import rows have a small corner "x" and the Images row shows thumbnails |
-| 60 | Guided review of a content package (5 Nov 2026) | Should (changed by the user) | High / High | Item cards show one small pill (Must fix in the attention style, Please confirm in the neutral style) and a pencil; the pinned area has a Primary "Review N items" and a Secondary "Preview as student", and when nothing remains the notice "All items checked" with Publish; the review walks through the flagged items in the edit screens (Save and next, disabled with a plain sentence until the item is resolvable, / Mark as OK, Skip, "Item N of M") and ends on a summary screen (All items checked with Publish, or N items still need your attention with Review remaining N); edit screens for guide sections, steps, scenario steps and questions with Add image and the image description; "Please confirm" and Mark as OK exist as a state, nothing creates them yet |
-| 61 | One document in, a draft topic out (26 Oct 2026) | Should (changed by the user) | High / High | One simple Import screen (one Excel document, optional images, plain checks), a full-screen Analysing screen with five stages and real counts (simulated: no live AI), finished, partial and error states, then the guided review; the topic menu has Edit title and summary, Replace document and Delete topic; template and sample documents. Word and PDF are not read |
-| 62 | Import polished, question-set import retired (27 Oct 2026) | Should (changed by the user) | Medium / Medium | A helper line under the title, two equal compact Secondary buttons (Download blank template, Try an example), five lines in What to include; the Import questions screen redirects to Import content and has no entry point; earlier question sets still display and work; Content shows Your topics (documents first, earlier sets after) and Course topics |
-| 63 | Corner pencil, Import header and the Content page (28 Oct 2026) | Should (changed by the user) | Medium / Medium | The edit pencil sits inside its card (12px from the corner, 44px tap area); the Import helper line is in the header band and the template and example buttons are outlined tertiary actions; Content has one Primary with an icon, Your topics (illustrated empty state), one Course topics row that opens a full-screen list, and an info card |
-| 64 | One edit pattern for all four tabs (30 Oct 2026; replaces the earlier "one row, one main action") | Should (changed by the user) | Medium / Medium | Every item card on every tab shows its full content, does nothing when tapped and has one corner pencil that opens its edit screen; Steps and Quiz cards show their detail, answers and "Based on: <guide section title>"; no chevrons, no expand, no Edit buttons; a published topic has no pencils |
-| 65 | Clear, compact Quiz and Steps cards (31 Oct 2026) | Should (changed by the user) | Medium / Medium | A Quiz card shows the question, a labelled CORRECT ANSWER (success check) and a labelled GUIDE SECTION ("1. Know your exits") and no list of wrong options; a Steps card shows STEP n, the action, the detail and the same GUIDE SECTION label, so the instructor can check each item before publishing |
-| 66 | Simpler Import and a centred Analysing and result screen (1 Nov 2026) | Should (changed by the user) | Medium / Medium | Import loses "What to include" and has two plain underlined links in one row (template left, example right); the Analysing screen is centred with an illustration, compact stage rows with a calm spinner and a finished state with a summary card, a success badge and the Links to the guide row |
-| 67 | Instructor content flow polish (2 Nov 2026) | Should (changed by the user) | High / Medium | Image rows on Import, an aligned file card, the badge inside the summary card, Open draft as the result action, a compact Previewing as student card, a preview that opens the open tab, answer cards with the radio inside, and one reusable success Notice after saving, publishing, deleting, replacing and image changes |
-| 68 | Result card, one single-choice pattern, floating confirmation, no preview banner (3 Nov 2026) | Should (changed by the user) | High / Medium | No badge or icon on the result card; one single-choice card for quiz and scenario answers and the Guide section list; a light floating confirmation (no x, about 4 seconds, no layout shift) for saving, publishing, unpublishing, deleting, replacing and picture changes; the draft notice only while it is true; Preview as student with a small Preview label instead of a banner |
-| 69 | Students screen light redesign, home-only group switch (4 Nov 2026) | Should (changed by the user) | Medium / Medium | The group chip lives only on the Overview and the stored group drives Students and Exams; Students has a title and a subtitle, Invite students at the top, grouped spacing and quieter toggle chips with no check icon |
-| 70 | Students polish (5 Nov 2026) | Should (changed by the user) | Medium / Medium | Light active chips, a no-results picture with an icon fallback, a Student detail subtitle with plain week-over-week wording and two labelled topic groups, and a topic screen without the filter strip, with a subtitle and a white summary card |
-| 71 | No-results spacing and Invite students redesign (6 Nov 2026) | Should (changed by the user) | High / Medium | One field pattern, copy icons inside the read-only fields, an email combobox with a simulated list of suggested people and recipient tags, Send invitations disabled until a recipient, and a confirmation on Students after sending |
-| 72 | Invite students polish, success notice position, photo-ready avatar (7 Nov 2026) | Should (changed by the user) | Medium / Low | A labelled Copy button with a Copied state, two simulation lines removed from Invite, every floating success notice at the top over the header, an avatar in name suggestions that can show a picture later |
-| 73 | Exams list and exam detail simplified (13 Nov 2026) | Should (changed by the user) | Medium / Medium | The Exams list has the subtitle "Assign exams and see who has passed.", calm cards (title, "Due 4 Nov" pill, "Passed 4 of 15"), no duplicate count in the section header and no demo line. The exam detail moves Extend deadline, Duplicate exam and Close exam now into a "..." menu (Close last, red, with its confirmation), pins the Primary "Send reminder" (active exam with students who have not started) and shows floating notices ("Reminder sent", "Deadline extended", "Exam duplicated", "Exam closed"). |
-| 74 | One status chip for the whole app (14 Nov 2026) | Should (changed by the user) | Medium / Medium | One `StatusChip` (24px pill, 13px semi-bold, no icon, three tones: positive, attention, neutral) for students, exams and materials; no status icons or avatar badges; the Students and exam result rows share one layout (name, then the chip and a wrapping muted description). |
-| 75 | Five small instructor fixes (15 Nov 2026) | Should (changed by the user) | Low / Low | One lighter highlight for every menu and dropdown with no pre-highlight on mouse or touch; Assign exam subtitle, white specs card and a tertiary Select all / Clear all; the exam detail subtitle; Overview label gaps of 8px; the demo line removed from every instructor screen. |
-| 76 | Neutral date pills and an icon tile on exam cards (16 Nov 2026) | Should (changed by the user) | Low / Low | Every "Due ..." and "Closed ..." date pill on the Exams list is the same neutral pill (no amber "due soon"); the exam card shows a 48px icon tile instead of the 3D picture. |
-| 77 | One assign icon, a round group chip and the Overview exam card (17 Nov 2026) | Should (changed by the user) | Low / Low | Every assign-exam button uses the circled plus; the Overview group chip has a 32px circular icon tile; the Overview exam row is the Exams list card (icon tile, neutral date pill, "Passed N of 15"). |
-| 78 | Invitation-only entry (18 Nov 2026) | Should (changed by the user) | High / High | No public sign-up: Welcome has Sign in, a note and "Have a group code?"; Group code, Invitation (four states) and Profile screens; the student home has an empty state without a group. The role comes from the account; the Profile Demo mode stays as a demo shortcut. The administrator that creates groups and their codes is IA only, not built. |
-| 79 | Sign-in rules, wording and demo accounts (19 Nov 2026) | Should (changed by the user) | Medium / Medium | Four simulated sign-in cases (lena active, kofi with no group, pavel deactivated, any other unknown) with their messages; a lock for 60 seconds after 5 wrong codes; the line "The code proves this email is yours."; no device, browser or storage wording on the entry screens. The email list, one-time codes (10 minutes, limited attempts) and deactivation belong to the server in the product (IA only). |
-| 80 | Entry pictures and no language choice (20 Nov 2026) | Should (changed by the user) | Low / Low | "Welcome back" and "Your profile" get a decorative 112px picture (88px on short screens, nothing if it fails to load); the Profile step has only "Your name" and the subtitle "Add your name so your instructor can recognise you."; the language choice returns with the translations. |
-| 81 | Onboarding-style entry screens (21 Nov 2026) | Should (changed by the user) | Low / Low | Welcome back, Join a group, Your profile and the Invitation use a large centred picture (160px; 120px and 96px on short screens), a centred title and subtitle, then the form. |
-| 82 | Invitation picture and a back arrow on every entry screen (22 Nov 2026) | Should (changed by the user) | Low / Medium | The Invitation shows a generic picture (an open door) and a back arrow; every entry screen except Welcome has the arrow with a clear destination; Join a group loses its bottom Back button. |
-| 83 | Practice: answer feedback and hint as bottom sheets (22 Nov 2026) | Should (changed by the user) | Medium / Medium | In practice, Check locks the options and opens a docked feedback sheet (Correct or Not quite, the correct answer, the explanation, Review the guide, Next) with no layout jump and no recolouring; the lightbulb opens a modal hint sheet. The Exam is unchanged: no Check, no feedback, no hint. |
-| 84 | Quiz feedback and hint sheets: a simpler look (23 Nov 2026) | Should (changed by the user) | Low / Low | One sand background for all sheets, the meaning only in the title colour, no placeholder tiles (the picture slot appears only when the file exists), one Primary button per sheet and the Guide chip instead of a guide button. |
-| 85 | Quiz feedback and hint sheets: white surface and a fixed picture slot (23 Nov 2026) | Should (changed by the user) | Low / Low | The sheets are white with a soft shadow; the 72px picture slot is always reserved (a plain sand tile until the pictures exist) so the text never runs under it; the Guide chip sits in the text column and the one Primary below. |
-| 86 | Quiz sheets: header row, full-width body and clearer hints (23 Nov 2026) | Should (changed by the user) | Low / Low | The picture and the short title sit in one row; the explanation and the Guide chip use the full width under it; hints are one short sentence and the fallback reads "Look at the guide section ... before you answer." |
-| 87 | Quiz sheet pictures (23 Nov 2026) | Should (changed by the user) | Low / Low | The three 3D pictures (correct badge, wrong badge, light bulb) fill the 72px slot of the quiz feedback and hint sheets; the sand tile remains the fallback. |
-| 88 | Quiz sheets: a centred title and the Guide as a full screen (23 Nov 2026) | Should (changed by the user) | Medium / Low | The title is centred against the picture; the Guide chip in a quiz sheet opens the Guide as a full screen (a sheet never opens another sheet) and Back returns to the same question with its answer and feedback. |
-| 89 | Results in percent and a richer Weak topics card (24 Nov 2026) | Should (changed by the user) | Low / Low | The Results screen (practice and exam) leads with a large percentage, the exact count under it, a bar with the pass mark in percent; the pass/fail rule is unchanged. The Weak topics card gets an icon tile and chips with the topic names. |
-| 90 | Student polish: Done on a passed result, tabs without numbers, no sector switch in Ask AI (24 Nov 2026) | Should (changed by the user) | Low / Low | A passed practice result gets the Primary Done, which goes where the practice was opened from; the Materials selector reads Topics and Step guides; Ask AI has no sector row and takes the sector from the group when none is saved. |
-| 91 | Instructor exam detail: results only when there are results (24 Nov 2026) | Should (changed by the user) | Medium / Medium | A new exam has no attempts, so its detail shows no tiles, completion, scores or hardest questions, only who it is assigned to; results appear from the first real attempt. Only the two seeded demo exams keep demo attempts. |
-| 92 | One icon tile, a round topic code and a shared note (24 Nov 2026) | Should (changed by the user) | Medium / Low | Every neutral icon tile has one look (lighter sand, radius 14, 48 or 40px); topic codes are circles; the Exam detail "No results yet" uses the same note as Content; the Content empty state shows the 3D document picture (the earlier icon version is the fallback). |
+### 3 · Home: first visit · current course (tap a card to switch) · tasks · messages · notifications
+
+- Home — first visit: nothing started, Fire safety is the current course
+- Home — first visit: Electrical safety is the current course
+- Home — current course Fire safety, tap a card to switch course
+- Home — switched to Electrical safety (toast)
+- Your tasks — opened from “2 more tasks” on Home
+- Messages — conversation with the instructor, reply
+- Reply sent
+- Notifications — system reminders only
+- Notifications — deadline moved
+
+### 3b · After switching to Electrical safety: Materials → every topic state — lessons (each ends with a quiz) → scenario → topic test
+
+- Materials — Electrical safety (current course): description and topics
+- Topic — not started
+- Topic — lesson in progress
+- Topic — lesson read, quiz not taken
+- Topic — lessons done, time to practise
+- Topic — scenario went badly, worth another try
+- Topic — scenario done, ready for the test
+- Topic test — details (Electrical hazards)
+- Topic test — start your first try?
+- Topic — test not passed, next try tomorrow
+- Topic — no tries left, ask your instructor
+- Topic — passed, with Practise again (replay scenario, retake quizzes)
+- Scenario — briefing, play again (A frayed cable, Electrical)
+- Scenario step — A frayed cable (Electrical)
+- Scenario result — practice only (Electrical)
+- Lesson — Keeping a safe distance from panels (Electrical)
+- Quiz — question (Electrical)
+- Quiz result — lesson complete (Electrical)
+- Scenarios — Electrical safety (current course)
+- Exams — Electrical safety (current course)
+- Progress — Electrical safety (current course)
+
+### 4 · Learning: topic → lesson → quiz → result
+
+- Materials — Fire safety (current course): description and topics
+- Topic — Evacuation passed, Practise again
+- Lesson — Moving through smoke (Evacuation, read again)
+- Quiz — retake from a passed topic (Evacuation)
+- Topic — Calling for help passed
+- Topic — First aid: lessons done, scenario next, test open
+- Topic — Flood, lesson in progress (Retake quiz on done lessons)
+- Quiz — retake (Flood, best score kept)
+- Lesson — Moving to higher ground (Flood, in progress)
+- Lesson — Before the water rises (Flood, done: Retake the quiz)
+- Quiz — no answer chosen yet
+- Quiz — question
+- Quiz — wrong answer feedback
+- Quiz — true or false
+- True or false — feedback
+- Quiz — choose all that apply
+- Choose all — feedback
+- Quiz — put in order
+- Put in order — feedback
+- Result — quiz summary
+- Result — review answers (mid-topic, next lesson)
+- Result — last lesson of a topic, scenario next
+- Quiz — left before the end: continue or start over
+
+### 5 · Scenarios: briefing → steps → result → review
+
+- Opened from the info button
+- Scenarios — list
+- Scenario — briefing
+- Scenario — briefing, played before (Evacuating a crowded hall)
+- Step 1 — the alarm sounds
+- A · Decision 2 — scene per step
+- A · Consequence (bottom sheet)
+- A · Step 3 — the scene changes
+- Step 4 — closed door
+- Step 5 — someone walks slowly
+- Step 6 — at the assembly point
+- Result — scenario summary (same template)
+- Result — not quite there yet
+- Scenario — review answers
+- Scenario — left before the end: continue or start over
+
+### 6 · Exams tab: the path to the certificate
+
+- Opened from the info button
+- Exams — course path, first visit
+- Exams — course path, 2 tests passed
+- Training details
+
+### 7 · Topic test: details → start confirm → questions → finish → result
+
+- Topic test — details (First aid)
+- Topic test — start confirm
+- Topic test — question
+- Topic test — finish dialog
+- Topic test — result
+
+### 8 · Final exam: details → start confirm → questions → finish
+
+- Final exam — details (after all tests passed)
+- Final exam — start confirm
+- Final exam — question, not answered yet
+- Final exam — question, answered
+- Final exam — leave dialog
+- Final exam — finish dialog
+
+### 9 · Final exam result: passed → certificate · not passed · no attempts left
+
+- Final exam — passed
+- Course certificate
+- Final exam — not passed yet
+- Final exam — no attempts left
+
+### 10 · Extra attempt from the instructor: revision tasks → attempt opens → start confirm
+
+- Home — extra attempt given
+- Notifications — extra attempt
+- Final exam — extra attempt
+- Final exam — extra attempt open
+- Final exam — extra attempt, start confirm
+- Exams — path with extra attempt
+- Exams — extra attempt for a topic test
+- Topic test — revision tasks
+
+### 11 · Progress
+
+- Progress — no data yet
+- Progress — Fire safety (current course)
+
+### 12 · Profile, settings · messages with the instructor · notifications
+
+- Profile — several certificates as awards
+- Awards — all certificates (from Profile)
+- Edit details
+- Notification settings (from Profile)
+
+### Instructor (desktop)
+
+
+### I1 · Sign-in: invite link → details → welcome, sign in with a code, errors
+
+- Instructor — 1 · Email invite link
+- Instructor — 2 · Check your details
+- Instructor — 3 · Welcome (first visit)
+- Instructor — Opened the app · Sign in
+- Instructor — Enter the code
+- Instructor — Error · email not found
+- Instructor — Error · wrong code
+- Instructor — Old invite link · sign in instead
+
+### I2 · First students: empty overview → add students (emails) → invites sent → waiting for students to join
+
+- Instructor — Overview, no students yet
+- Instructor — Add students (empty field)
+- Instructor — Add students (24 emails)
+- Instructor — Invites sent
+- Instructor — Overview, students invited
+- Instructor — Invited student: change email, resend, remove
+
+### I3 · Overview: student details, reminder, live update, invite more students
+
+- Instructor — Overview
+- Instructor — Overview, switched to Electrical safety: message
+- Instructor — Overview, Electrical safety
+- Instructor — Overview, all students tab
+- Instructor — Overview, student details
+- Instructor — Overview, message to student
+- Instructor — Overview, message sent
+- Instructor — Overview, reminder preview
+- Instructor — Overview, reminder as message
+- Instructor — Reminder sent (confirmation)
+- Instructor — New update while working (top right)
+- Instructor — Invite students (from Overview)
+- Instructor — Invite students, emails to fix
+- Instructor — Invites sent (confirmation)
+
+### I4 · Message students: whole group or chosen students
+
+- Instructor — Message your group
+- Instructor — Send a message, choose recipients
+- Instructor — Message, choose students
+- Instructor — Message to chosen students
+- Instructor — Message sent to 3 students
+
+### I5 · Students: list, select, filters, resend invites
+
+- Instructor — Students
+- Instructor — Students, 3 selected
+- Instructor — Students, needs attention (from Overview)
+- Instructor — Students, not joined (resend)
+- Instructor — Invites sent again (confirmation)
+- Instructor — Students, no results
+
+### I6 · Student details → full profile → extra attempt needs permission → allowed, give one more attempt with tasks
+
+- Instructor — Student details
+- Instructor — Give one more attempt
+- Instructor — Give one more attempt, add a task
+- Instructor — Give one more attempt, tasks added
+- Instructor — One more attempt given (confirmation)
+- Instructor — Student profile (Sofia)
+- Instructor — Student profile, extra attempt needs permission
+- Instructor — Student profile, extra attempt allowed
+- Instructor — Student profile, tooltips on hover
+- Instructor — Student profile → Evacuation test answers
+- Instructor — Student profile, choose a course
+
+### I7 · Training: all courses, final exam, rules → course → topic → lesson, edit training
+
+- Instructor — Training, all courses
+- Instructor — Training, Fire safety course
+- Instructor — Training → Electrical safety course
+- Instructor — Training → Working at height course
+- Instructor — Training → Hazardous substances course
+- Instructor — Topic (Evacuation)
+- Instructor — Lesson (Responding to an alarm)
+- Instructor — Edit lesson (from Training)
+- Instructor — Edit training · Deadline
+- Instructor — Edit training · Topics
+- Instructor — Edit training · Rules
+- Instructor — Edit training · Something else (message to the Scenario Trainer team)
+
+### I8 · Results: topic tests, question details, final exam
+
+- Instructor — Results
+- Instructor — Results, early state: no one has taken the Flood test yet
+- Instructor — Results, question details
+- Instructor — Results, final exam
+- Instructor — Final exam, ready not started (panel)
+- Instructor — Final exam, close to passing (panel)
+
+### I9 · Content: browse, check questions, edit lessons and scenarios
+
+- Instructor — Content, nothing selected
+- Instructor — Content
+- Instructor — Content, Evacuation test (all questions)
+- Instructor — Content, edit question
+- Instructor — Edit lesson
+- Instructor — Edit scenario
+
+### I10 · Add content: what → where → how, upload a file, write questions, publish
+
+- Instructor — Add content · 1 What
+- Instructor — Add content · 2 Where
+- Instructor — Add content · 3 How
+- Instructor — Upload a file
+- Instructor — Write questions
+- Instructor — Check uploaded file
+- Instructor — Fix a question from the file
+- Instructor — Questions published (confirmation)
+
+### I11 · Updates & Messages: unread, changes requested, all caught up, chat with a student
+
+- Instructor — Updates
+- Instructor — Updates, unread
+- Instructor — Updates, question check
+- Instructor — Updates, all caught up
+- Instructor — Messages, new reply
+- Instructor — Messages, reply sent
+- Instructor — Messages, new conversation
+
+### I12 · Account: menu, choose a group, profile and settings
+
+- Instructor — Account menu
+- Instructor — Choose a group
+- Instructor — Profile and settings
