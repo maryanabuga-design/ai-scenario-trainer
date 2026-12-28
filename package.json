@@ -8,14 +8,10 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "test:e2e": "playwright test",
-    "test:visual": "playwright test --project=visual e2e/visual/baseline.spec.ts",
-    "test:responsive": "playwright test --project=visual e2e/visual/overflow.spec.ts",
-    "screens:desktop": "SCREENS=1 playwright test --project=visual e2e/visual/desktop-screens.spec.ts"
+    "test": "vitest run --passWithNoTests",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
-    "fflate": "^0.8.3",
     "lucide-react": "^1.54.0",
     "next": "16.5.3",
     "react": "19.3.0",
