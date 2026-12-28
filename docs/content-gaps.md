@@ -1,57 +1,37 @@
 # Content gaps
 
-The content model asks for 30 questions per topic and mode (never fewer than 20) where the source
-guide supports it. Every fact must come from the guide text, so a topic whose guide section holds
-only a few facts cannot reach 20 distinct questions without padding. This file lists those topics.
-`lib/content-model.test.ts` reads the lines below: a topic that is `limited` or `pending` may have
-fewer than 20 questions; any other topic fails the test below 20, and a `limited` count must match
-the real count.
+What is still to be written for the training. `lib/content.test.ts` compares the numbers with the files in `content/`: update this table when content is added.
 
-Line format: `- limited <topic> <mode>: <number of questions written>` (the guide cannot support 20),
-`- pending <topic> <mode>: <number>` (not expanded yet) or `- accepted <topic> <mode>: <number>`
-(20 or more written, and 20 is accepted as the size for now; the test does not warn about it).
+| Topic | Lesson texts missing | Quiz questions missing | Scenarios to finish | Test questions missing |
+|---|---|---|---|---|
+| Evacuation | 0 of 4 | 4 | 2 of 3 | 4 of 20 |
+| Calling for help and handover | 0 of 2 | 4 | 1 of 1 | 20 of 20 |
+| First aid | 0 of 4 | 9 | 1 of 1 | 18 of 20 |
+| Flood | 0 of 7 | 21 | 1 of 1 | 18 of 20 |
+| Electrical hazards at work | 3 of 3 | 15 | 1 of 1 | 20 of 20 |
+| Working near panels and cables | 3 of 4 | 18 | 1 of 1 | 20 of 20 |
+| If someone gets a shock | 3 of 3 | 14 | 1 of 1 | 20 of 20 |
+| Ladders and step stools | 3 of 3 | 15 | 1 of 1 | 20 of 20 |
+| Platforms and scaffolds | 3 of 3 | 15 | 1 of 1 | 20 of 20 |
+| Fall protection | 3 of 3 | 15 | 1 of 1 | 20 of 20 |
+| Labels and safety sheets | 4 of 4 | 20 | 1 of 1 | 20 of 20 |
+| Storage and handling | 4 of 4 | 20 | 1 of 1 | 20 of 20 |
+| Protective equipment | 3 of 3 | 15 | 1 of 1 | 20 of 20 |
+| Spills and first steps | 3 of 3 | 15 | 1 of 1 | 20 of 20 |
+| **All topics** | 32 of 50 | 200 | 15 of 16 | 260 of 280 |
 
-## Source of the limit
+Final exam questions missing: 59 of 60.
 
-`content/sample-evacuation-guide.md` has 10 sections of 2 to 4 short bullet sentences each (about
-30 sentences in all). The sentences are the only source of facts. Each one supports a few honest
-questions (what to do, what not to do, a true or false check, one scenario decision); beyond that
-the questions would repeat the same fact in other words, which the content rules forbid.
+## How a gap looks in the files
+- A lesson without a name has `"title": null`; without a text its `sections` are empty. `quizLength` is the planned number of questions, `quiz` holds the ones that exist.
+- A scenario without a name has `"title": null`. `stepCount` is the planned number of steps, `steps` holds the ones that exist.
+- Working at height and Hazardous substances have no lesson names, scenario names or course descriptions in the design yet.
 
-## S1 Responding to an alarm (extended with the demo extension, 17 Oct 2026)
+## Where the existing content comes from
+- Fire safety: the design screens and the two training guides in `content/sources/`.
+- Electrical safety: the design screens.
+- New texts must come from an approved source and be reviewed by the owner before they are added.
 
-S1 is no longer limited by the guide: the original section has 4 bullets, and the demo extension
-(`s01-guide-extension.md`, see `docs/content-notes.md`) adds 7 subsections of general public
-safety practice under it. S1 now has 20 scenario steps and 20 quiz questions (two parts of 10 in
-each mode), above the minimum of 20 and below the target of 30. It is therefore not listed as
-limited. 20 per mode is accepted as the size for S1 for now; 30 stays an optional stretch and is not
-warned about. The extension is demo material, not an official procedure.
-
-- accepted S1 scenario: 20
-- accepted S1 quiz: 20
-
-## Not expanded yet
-
-The remaining evacuation topics are written after the S1 pilot is approved. Counts are the
-current ones; their final shortfall is recorded here when each batch is done.
-
-- pending S2 scenario: 3
-- pending S2 quiz: 3
-- pending S3 scenario: 0
-- pending S3 quiz: 4
-- pending S4 scenario: 2
-- pending S4 quiz: 3
-- pending S5 scenario: 2
-- pending S5 quiz: 3
-- pending S6 scenario: 1
-- pending S6 quiz: 3
-- pending S7 scenario: 0
-- pending S7 quiz: 4
-- pending S8 scenario: 0
-- pending S8 quiz: 3
-- pending S9 scenario: 0
-- pending S9 quiz: 3
-- pending S10 scenario: 0
-- pending S10 quiz: 3
-
-The flood guide (F1 to F7) is brought to the same structure after the evacuation topics.
+## Where the design screens disagree
+- **Lessons in Electrical safety:** the student screens show 3, 4 and 3 lessons per topic, the instructor screens 4, 3 and 3. The content uses 3, 4 and 3, because those lessons have names. The instructor screens will show the real numbers.
+- **Reading time of Calling for help and handover:** Materials shows 2 min for the topic, the topic screen 2 min for each of its two lessons. The content uses 1 min each, which matches the 20 min of the course.

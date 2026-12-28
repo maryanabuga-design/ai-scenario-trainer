@@ -1,0 +1,169 @@
+{
+  "id": "height",
+  "title": "Working at height",
+  "summary": null,
+  "topics": [
+    {
+      "id": "ladders",
+      "title": "Ladders and step stools",
+      "summary": null,
+      "lessons": [
+        {
+          "id": "ladders-lesson-1",
+          "title": null,
+          "minutes": null,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        },
+        {
+          "id": "ladders-lesson-2",
+          "title": null,
+          "minutes": null,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        },
+        {
+          "id": "ladders-lesson-3",
+          "title": null,
+          "minutes": null,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "ladders-scenario",
+          "title": null,
+          "minutes": null,
+          "briefing": null,
+          "role": null,
+          "goal": null,
+          "lessonIds": [],
+          "stepCount": null,
+          "steps": []
+        }
+      ],
+      "test": []
+    },
+    {
+      "id": "platforms",
+      "title": "Platforms and scaffolds",
+      "summary": null,
+      "lessons": [
+        {
+          "id": "platforms-lesson-1",
+          "title": null,
+          "minutes": null,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        },
+        {
+          "id": "platforms-lesson-2",
+          "title": null,
+          "minutes": null,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        },
+        {
+          "id": "platforms-lesson-3",
+          "title": null,
+          "minutes": null,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "platforms-scenario",
+          "title": null,
+          "minutes": null,
+          "briefing": null,
+          "role": null,
+          "goal": null,
+          "lessonIds": [],
+          "stepCount": null,
+          "steps": []
+        }
+      ],
+      "test": []
+    },
+    {
+      "id": "fall-protection",
+      "title": "Fall protection",
+      "summary": null,
+      "lessons": [
+        {
+          "id": "fall-protection-lesson-1",
+          "title": null,
+          "minutes": null,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        },
+        {
+          "id": "fall-protection-lesson-2",
+          "title": null,
+          "minutes": null,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        },
+        {
+          "id": "fall-protection-lesson-3",
+          "title": null,
+          "minutes": null,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "fall-protection-scenario",
+          "title": null,
+          "minutes": null,
+          "briefing": null,
+          "role": null,
+          "goal": null,
+          "lessonIds": [],
+          "stepCount": null,
+          "steps": []
+        }
+      ],
+      "test": []
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "id": "hazardous",
+  "title": "Hazardous substances",
+  "summary": null,
+  "topics": [
+    {
+      "id": "labels",
+      "title": "Labels and safety sheets",
+      "summary": null,
+      "lessons": [
+        {
+          "id": "labels-lesson-1",
+          "title": null,
+          "minutes": null,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        },
+        {
+          "id": "labels-lesson-2",
+          "title": null,
+          "minutes": null,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        },
+        {
+          "id": "labels-lesson-3",
+          "title": null,
+          "minutes": null,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        },
+        {
+          "id": "labels-lesson-4",
+          "title": null,
+          "minutes": null,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "labels-scenario",
+          "title": null,
+          "minutes": null,
+          "briefing": null,
+          "role": null,
+          "goal": null,
+          "lessonIds": [],
+          "stepCount": null,
+          "steps": []
+        }
+      ],
+      "test": []
+    },
+    {
+      "id": "storage",
+      "title": "Storage and handling",
+      "summary": null,
+      "lessons": [
+        {
+          "id": "storage-lesson-1",
+          "title": null,
+          "minutes": null,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        },
+        {
+          "id": "storage-lesson-2",
+          "title": null,
+          "minutes": null,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        },
+        {
+          "id": "storage-lesson-3",
+          "title": null,
+          "minutes": null,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        },
+        {
+          "id": "storage-lesson-4",
+          "title": null,
+          "minutes": null,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "storage-scenario",
+          "title": null,
+          "minutes": null,
+          "briefing": null,
+          "role": null,
+          "goal": null,
+          "lessonIds": [],
+          "stepCount": null,
+          "steps": []
+        }
+      ],
+      "test": []
+    },
+    {
+      "id": "protective-equipment",
+      "title": "Protective equipment",
+      "summary": null,
+      "lessons": [
+        {
+          "id": "protective-equipment-lesson-1",
+          "title": null,
+          "minutes": null,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        },
+        {
+          "id": "protective-equipment-lesson-2",
+          "title": null,
+          "minutes": null,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        },
+        {
+          "id": "protective-equipment-lesson-3",
+          "title": null,
+          "minutes": null,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "protective-equipment-scenario",
+          "title": null,
+          "minutes": null,
+          "briefing": null,
+          "role": null,
+          "goal": null,
+          "lessonIds": [],
+          "stepCount": null,
+          "steps": []
+        }
+      ],
+      "test": []
+    },
+    {
+      "id": "spills",
+      "title": "Spills and first steps",
+      "summary": null,
+      "lessons": [
+        {
+          "id": "spills-lesson-1",
+          "title": null,
+          "minutes": null,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        },
+        {
+          "id": "spills-lesson-2",
+          "title": null,
+          "minutes": null,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        },
+        {
+          "id": "spills-lesson-3",
+          "title": null,
+          "minutes": null,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "spills-scenario",
+          "title": null,
+          "minutes": null,
+          "briefing": null,
+          "role": null,
+          "goal": null,
+          "lessonIds": [],
+          "stepCount": null,
+          "steps": []
+        }
+      ],
+      "test": []
+    }
+  ]
+}

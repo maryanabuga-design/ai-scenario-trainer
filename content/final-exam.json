@@ -1,0 +1,32 @@
+{
+  "title": "Workplace safety final exam",
+  "questions": [
+    {
+      "id": "final-exam-q1",
+      "type": "single",
+      "text": "The fire alarm starts while you are working. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wait for the alarm to stop, then leave"
+        },
+        {
+          "id": "b",
+          "text": "Stop what you’re doing and walk to the nearest exit"
+        },
+        {
+          "id": "c",
+          "text": "Finish your task first"
+        },
+        {
+          "id": "d",
+          "text": "Call a colleague to ask what’s happening"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "why": "Treat every alarm as real: stop what you are doing and leave right away."
+    }
+  ]
+}

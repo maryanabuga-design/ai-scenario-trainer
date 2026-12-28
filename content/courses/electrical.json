@@ -1,0 +1,266 @@
+{
+  "id": "electrical",
+  "title": "Electrical safety",
+  "summary": "Spot electrical hazards, work safely near panels and cables, and help if someone gets a shock.",
+  "topics": [
+    {
+      "id": "electrical-hazards",
+      "title": "Electrical hazards at work",
+      "summary": "Spot damaged cables and sockets, keep water away from power and report faults straight away.",
+      "lessons": [
+        {
+          "id": "spotting-damaged-cables",
+          "title": "Spotting damaged cables",
+          "minutes": 2,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        },
+        {
+          "id": "water-and-electricity",
+          "title": "Water and electricity",
+          "minutes": 2,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        },
+        {
+          "id": "reporting-a-fault",
+          "title": "Reporting a fault",
+          "minutes": 2,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "a-frayed-cable",
+          "title": "A frayed cable by the coffee machine",
+          "minutes": 5,
+          "briefing": "It’s a busy morning in the office kitchen. The coffee machine cable is frayed near the plug, and there’s a puddle of water on the counter next to it. Colleagues keep coming in for coffee.",
+          "role": "Office worker",
+          "goal": "Keep people safe and get the fault reported",
+          "lessonIds": [
+            "spotting-damaged-cables",
+            "water-and-electricity"
+          ],
+          "stepCount": 6,
+          "steps": [
+            {
+              "situation": "You see that the coffee machine cable is frayed near the plug. There’s a puddle of water on the counter next to it.",
+              "question": {
+                "id": "a-frayed-cable-s1",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Wipe up the water while it’s still plugged in"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Keep people away and don’t touch the machine or the water"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Wrap tape around the damaged part"
+                  },
+                  {
+                    "id": "d",
+                    "text": "Leave it, someone else will report it"
+                  }
+                ],
+                "correct": [
+                  "b"
+                ],
+                "why": "Water and electricity don’t mix. Keep yourself and others away from both."
+              }
+            }
+          ]
+        }
+      ],
+      "test": []
+    },
+    {
+      "id": "panels-and-cables",
+      "title": "Working near panels and cables",
+      "summary": "Read warning signs, keep a safe distance from panels and run cables so nobody trips or damages them.",
+      "lessons": [
+        {
+          "id": "reading-warning-signs",
+          "title": "Reading warning signs",
+          "minutes": 2,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        },
+        {
+          "id": "safe-distance-from-panels",
+          "title": "Keeping a safe distance from panels",
+          "minutes": 3,
+          "summary": "Why the space around an electrical panel matters, and how to keep it safe.",
+          "intro": "Electrical panels carry a lot of power. Most problems start when people block them, open them or let water get close.",
+          "sections": [
+            {
+              "heading": "Keep the area clear",
+              "text": "Leave at least 1 metre of free space in front of every panel. Don’t park trolleys or store boxes there."
+            },
+            {
+              "heading": "Never open a panel",
+              "text": "Only a qualified electrician opens a panel. If a door is open or a cover is missing, keep away and report it."
+            },
+            {
+              "heading": "Read the warning sign",
+              "text": "A yellow triangle with a lightning bolt means risk of electric shock. Treat it as a stop sign."
+            },
+            {
+              "heading": "Keep water away",
+              "text": "Don’t mop, spray or put drinks near a panel. Water and electricity don’t mix."
+            }
+          ],
+          "remember": [
+            "Keep 1 metre clear in front of panels.",
+            "Never open a panel yourself.",
+            "A lightning sign means stop.",
+            "Keep water away from panels."
+          ],
+          "quizLength": 5,
+          "quiz": [
+            {
+              "id": "safe-distance-from-panels-q1",
+              "type": "single",
+              "text": "A trolley is parked right in front of an electrical panel. What do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Leave it, it’s not yours"
+                },
+                {
+                  "id": "b",
+                  "text": "Move it away and keep the space clear"
+                },
+                {
+                  "id": "c",
+                  "text": "Open the panel to check everything is fine"
+                },
+                {
+                  "id": "d",
+                  "text": "Put a note on the trolley"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "Leave at least 1 metre of free space in front of every panel."
+            }
+          ]
+        },
+        {
+          "id": "extension-leads-and-cable-runs",
+          "title": "Extension leads and cable runs",
+          "minutes": 2,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        },
+        {
+          "id": "switching-off-before-you-clean",
+          "title": "Switching off before you clean",
+          "minutes": 2,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 4,
+          "quiz": []
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "an-open-panel-in-the-corridor",
+          "title": "An open panel in the corridor",
+          "minutes": null,
+          "briefing": null,
+          "role": null,
+          "goal": null,
+          "lessonIds": [
+            "safe-distance-from-panels"
+          ],
+          "stepCount": 5,
+          "steps": []
+        }
+      ],
+      "test": []
+    },
+    {
+      "id": "electric-shock",
+      "title": "If someone gets a shock",
+      "summary": "Make the area safe before you help, call for help and know what to do until it arrives.",
+      "lessons": [
+        {
+          "id": "make-the-area-safe-first",
+          "title": "Make the area safe first",
+          "minutes": 2,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        },
+        {
+          "id": "calling-for-help-after-a-shock",
+          "title": "Calling for help",
+          "minutes": 2,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 4,
+          "quiz": []
+        },
+        {
+          "id": "care-until-help-arrives",
+          "title": "Care until help arrives",
+          "minutes": 3,
+          "summary": null,
+          "intro": null,
+          "sections": [],
+          "remember": [],
+          "quizLength": 5,
+          "quiz": []
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "someone-gets-a-shock-in-the-workshop",
+          "title": "Someone gets a shock in the workshop",
+          "minutes": null,
+          "briefing": null,
+          "role": null,
+          "goal": null,
+          "lessonIds": [],
+          "stepCount": 6,
+          "steps": []
+        }
+      ],
+      "test": []
+    }
+  ]
+}
