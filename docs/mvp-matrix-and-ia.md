@@ -5,7 +5,7 @@ Source: the Design canvas "Scenario Trainer" (2026-12 redesign). If this file an
 ## Scope
 
 In:
-- **Student app (mobile):** launch, sign-in with an invite link or an email code, Home with the current course and tasks, Materials (course → topic → lessons with quizzes), Scenarios, Exams (topic tests, final exam, extra attempt), Progress, Profile with messages, notifications and awards, the certificate.
+- **Student app (mobile):** launch, sign-in with an invite link or an email code, Home with the current course (a course card with Change; the chosen course applies to the whole app) and tasks, Materials (course → topic → lessons with quizzes), Scenarios, Exams (topic tests, final exam, extra attempt), Progress, Profile with messages, notifications and awards, the certificate.
 - **Instructor app (desktop):** sign-in, the first students and invites, Overview with a course switcher, messages to students, Students and a student's profile (including giving an extra attempt), Training (courses, final exam, rules, reminders), Results (topic tests, questions, final exam), Content (browse, check, edit, add and import), Updates & Messages, Account.
 - Prepared content for 4 courses and 14 topics, kept in `content/`.
 - Progress per simulated account in this browser.
@@ -43,12 +43,13 @@ The list follows the rows of the canvas. Each line is one screen or state; the f
 - Old invite link · sign in instead
 - Moved to a new team (existing account) → Home
 
-### 3 · Home: first visit · current course (tap a card to switch) · tasks · messages · notifications
+### 3 · Home: first visit · current course (Change switches the course for the whole app) · tasks · messages · notifications
 
 - Home — first visit: nothing started, Fire safety is the current course
 - Home — first visit: Electrical safety is the current course
-- Home — current course Fire safety, tap a card to switch course
-- Home — switched to Electrical safety (toast)
+- Home — current course Fire safety, Change opens the course list
+- Choose a course — changes the course in the whole app
+- Home — switched to Electrical safety: the course card and the whole app show the new course
 - Your tasks — opened from “2 more tasks” on Home
 - Messages — conversation with the instructor, reply
 - Reply sent
@@ -178,7 +179,6 @@ The list follows the rows of the canvas. Each line is one screen or state; the f
 - Notification settings (from Profile)
 
 ### Instructor (desktop)
-
 
 ### I1 · Sign-in: invite link → details → welcome, sign in with a code, errors
 

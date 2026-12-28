@@ -104,6 +104,8 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes.
 - **Back button:** a 44px square, radius 12, white with `--border`, arrow icon.
 - **Status chip:** 12/16 500, padding 2px 8px, radius 6, with a 12px icon (alert, check, clock) and the status colours above. In a row with a title the chip is aligned to the right edge.
 - **Course chip:** 26px high, radius 8, the course chip colours, 13/600.
+- **Course switcher (student):** on Materials, Scenarios, Exams and Progress the course chip is a button: 36px high, radius 10, the course chip colours, 14/600, with a chevron. It opens the "Choose a course" sheet.
+- **Current course card (student Home):** radius 24 on the course chip background, padding 16; a 72px picture (radius 16), "Your course" in the course chip text colour, the course name 20/600, "N of M topics", a white "Change" button (36px, radius 12) top right, and a 6px progress bar on a white track with the % to its right. "Change" opens the "Choose a course" sheet.
 - **Icon tile:** grey by default (`--surface-muted` with a black icon). Coloured only for status (event rows, summary cards) or content type (lessons, scenarios).
 - **Progress bar:** 6px, radius 6, `--track`; fill black, or the course accent on course screens; the pass mark is a 2px black line.
 - **Step strip:** equal segments 4px high with 4px gaps; done black, current black at 35%, upcoming `--segment-off`.
@@ -120,6 +122,7 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes.
 - **Tasks:** Home shows one "Up next" task; "N more tasks" opens Your tasks, grouped In progress / Ready for you.
 - **Empty states:** a grey icon tile, one sentence, one action.
 - **Errors:** say what happened and what to do, next to the field.
+- **Changing the course:** the student picks a course in the "Choose a course" sheet (from "Change" on Home or the course switcher on any tab). The choice applies to the whole app: Home, Materials, Scenarios, Exams and Progress all show that course; progress in the other courses stays. After a change the app opens Home with a short toast "Switched to <course> for the whole app". There is no colour animation; the card and the switcher simply show the new course. The final exam, the deadline, the certificate and messages are shared by all courses.
 - **Moved to a new group:** shown once at the first opening after the move (from a push, the app or the email link); one button "Open my training", certificates stay in Profile → Awards.
 
 ## 8. Tone
