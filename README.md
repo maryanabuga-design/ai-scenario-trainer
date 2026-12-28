@@ -1,10 +1,10 @@
-# AI Scenario Trainer (MVP prototype)
+# Scenario Trainer — workplace safety training
 
-A mobile-first web prototype of a scenario-based trainer. A trainee practises decisions in a scenario built from a study guide, explains each decision, and gets error analysis with links to the source section of the guide.
+A clickable prototype of a workplace safety training app. A student takes one training made of four courses (Fire safety, Electrical safety, Working at height, Hazardous substances) on a phone: lessons with short quizzes, practice scenarios, a topic test per topic, one final exam and one certificate valid for 12 months. An instructor follows a group on a desktop screen: progress, results, content, messages and updates.
 
-AI behavior is simulated for this prototype. All feedback comes from prepared data: the evacuation guide (`content/sample-evacuation-guide.md`, scenario and quiz bank) and the flood preparedness guide (`content/sample-flood-guide.md`, `scenario-flood-preparedness.json`, `question-bank-flood.json`). There are no live AI calls.
+All data is prepared and kept in this browser. There is no server, no email, no live AI and no API keys. The demo sign-in code is `482913`.
 
-The content is educational only: civil-protection and first-aid situations (evacuation, first aid, coordination, communication in a crisis).
+> **Redesign in progress (December 2026).** The app is being rebuilt from the new design in stages (`docs/build-plan.md`). The design rules are in `DESIGN.md`, the scope and screen list in `docs/mvp-matrix-and-ia.md`. Until a stage is merged, the "Status" section below describes the earlier evacuation and first-aid version.
 
 ## Run it
 
@@ -36,7 +36,7 @@ None. No secrets are needed, and the app deploys to Vercel without configuration
 
 ## Scope
 
-Scope comes from `docs/mvp-matrix-and-ia.md`; see `CLAUDE.md` for the full list. Must and Should features are in, Could and Won't are out (live AI, real PDF parsing, chat, audio, instructor panel, gamification, accounts, dark theme).
+Scope comes from `docs/mvp-matrix-and-ia.md`; see `CLAUDE.md` for the product model and constraints. Out of scope: live AI and Ask AI, students uploading their own materials, a public sign-up, real accounts, email and push, payments, dark theme, gamification.
 
 ## Status
 
@@ -73,6 +73,26 @@ All four sections and the whole learning cycle can be clicked through:
 Sessions, history and the profile are saved in this browser on this device (`localStorage`). A page reload keeps your place.
 
 Build order and decisions: `docs/build-plan.md`.
+
+## Responsive layout
+- The student keeps the phone column (about 430px wide) at every window width.
+- The instructor has the phone layout below 1024px and a desktop layout from 1024px: a side navigation, a wide content column (at most 1200px), tables, grids and centred form cards. It is the same app, the same routes and the same data.
+- To try it: run the app (see Run it), choose Sign in, use `lena@example.org` and the demo code `482913`, open Profile and set Demo mode to Instructor, then make the browser window wider than 1024px. Making it narrower brings the phone layout back at once.
+- Checks (the app must be built first; each command starts its own production server on port 3100):
+  - `npm run test:visual`: compares 45 screens at 360 and 430px with the stored pictures in `tests/visual-baseline`; zero differing pixels are allowed.
+  - `npm run test:responsive`: no sideways scrolling or cut text at twelve widths from 360 to 1920px.
+  - `npx playwright test --project=visual e2e/visual/a11y.spec.ts`: an automatic accessibility audit (axe) and the page structure; `e2e/visual/keyboard.spec.ts` is the keyboard-only walkthrough.
+  - `npm run screens:desktop`: writes the review pictures to `docs/screens/desktop`; `/screens` shows them.
+
+| Screen group | Desktop treatment (from 1024px) |
+| --- | --- |
+| Overview | wide readiness card, two columns, weakest topic below |
+| Exams and exam detail | card grid; sticky info card with a table of students |
+| Students, topics, student detail | tables with sorting; a status menu; two-column student detail |
+| Content, import, topic screen | card grids, centred import cards, tabs and tables |
+| Assign exam, Extend deadline, Invite students | one centred form card with its actions in a footer |
+| Preview as student | the student screen in a framed phone |
+| Profile | a single column of at most 720px |
 
 ## Known limitations
 

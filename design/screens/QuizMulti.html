@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quiz: choose all that apply</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#111111}a:hover{color:#3A3A40}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F7F8; font-family: 'Inter', system-ui, -apple-system, sans-serif; color: #111111; display: flex; flex-direction: column">
+
+  <main style="flex: 1 1 auto; display: flex; flex-direction: column; padding: 20px 16px 24px">
+    <div style="position: relative; min-height: 44px; display: flex; align-items: center; gap: 12px">
+      <a href="LessonFlood.html" aria-label="Back to the lesson" style="width: 104px; height: 44px; flex: 0 0 44px; border-radius: 12px; border: 1px solid #ECECEF; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #111111">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+      </a>
+      <span style="position: absolute; left: 60px; right: 60px; text-align: center; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Moving to higher ground</span>
+    </div>
+
+    <div style="margin-top: 28px; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 13px; color: #6B6B73">Question 4 of 5</span>
+      <div role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px">
+          <div style="height: 4px; border-radius: 4px; background: #111111"></div>
+          <div style="height: 4px; border-radius: 4px; background: #111111"></div>
+          <div style="height: 4px; border-radius: 4px; background: #111111"></div>
+          <div style="height: 4px; border-radius: 4px; background: #111111; opacity: 0.35"></div>
+          <div style="height: 4px; border-radius: 4px; background: #E3E3E8"></div>
+        </div>
+    </div>
+
+    <h1 id="q" style="margin: 16px 0 0; font-size: 22px; line-height: 1.35; font-weight: 600">Before you go upstairs, what do you take with you?</h1>
+    <p id="hint" style="margin: 8px 0 0; font-size: 14px; color: #5C5C64">Choose all that apply.</p>
+    <fieldset aria-labelledby="q" aria-describedby="hint" style="margin: 16px 0 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px">
+      <label style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; border: 1.5px solid #111111; background: #FFFFFF; cursor: pointer; font-size: 15px; line-height: 1.4"><input type="checkbox" checked="" style="position: absolute; opacity: 0; width: 1px; height: 1px"><span aria-hidden="true" style="width: 24px; height: 24px; flex: 0 0 24px; border-radius: 7px; background: #111111; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>Your phone</label>
+      <label style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; border: 1.5px solid #111111; background: #FFFFFF; cursor: pointer; font-size: 15px; line-height: 1.4"><input type="checkbox" checked="" style="position: absolute; opacity: 0; width: 1px; height: 1px"><span aria-hidden="true" style="width: 24px; height: 24px; flex: 0 0 24px; border-radius: 7px; background: #111111; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>Any medication you need</label>
+      <label style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; border: 1px solid #ECECEF; background: #FFFFFF; cursor: pointer; font-size: 15px; line-height: 1.4"><input type="checkbox" style="position: absolute; opacity: 0; width: 1px; height: 1px"><span aria-hidden="true" style="width: 24px; height: 24px; flex: 0 0 24px; box-sizing: border-box; border-radius: 7px; border: 1.5px solid #8A8A93; background: #FFFFFF"></span>Your laptop and files</label>
+      <label style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; border: 1px solid #ECECEF; background: #FFFFFF; cursor: pointer; font-size: 15px; line-height: 1.4"><input type="checkbox" style="position: absolute; opacity: 0; width: 1px; height: 1px"><span aria-hidden="true" style="width: 24px; height: 24px; flex: 0 0 24px; box-sizing: border-box; border-radius: 7px; border: 1.5px solid #8A8A93; background: #FFFFFF"></span>Your keys</label>
+    </fieldset>
+  </main>
+
+  <div style="flex: 0 0 auto; background: #FFFFFF; border-top: 1px solid #ECECEF; padding: 12px 16px 28px">
+    <a href="QuizMultiFeedback.html" style="height: 48px; border-radius: 12px; background: #111111; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500; text-decoration: none">Check answer</a>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>
