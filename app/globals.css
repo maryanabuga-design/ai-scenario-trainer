@@ -1,1 +1,272 @@
 @import "tailwindcss";
+
+/* Tokens from DESIGN.md. Change DESIGN.md first, then this file (lib/design-tokens.test.ts compares them). */
+:root {
+  /* Neutrals */
+  --page: #f7f7f8;
+  --surface: #ffffff;
+  --surface-muted: #f4f4f6;
+  --fill-secondary: #e9e9ec;
+  --track: #efeff2;
+  --segment-off: #e3e3e8;
+  --border: #ececef;
+  --border-strong: #e2e2e7;
+  --border-control: #8a8a93;
+  --text: #111111;
+  --text-hover: #3a3a40;
+  --text-body: #22222a;
+  --text-secondary: #4a4a52;
+  --text-muted: #5c5c64;
+  --text-subtle: #6b6b73;
+  --text-on-dark: #ffffff;
+  --text-on-dark-muted: #c9c9d1;
+  --scrim: rgba(17, 17, 17, 0.16);
+  --scrim-dialog: rgba(17, 17, 17, 0.32);
+  --focus-ring: #111111;
+
+  /* Status */
+  --status-blocking-bg: #f6e8e6;
+  --status-blocking-text: #7a3a32;
+  --status-blocking-border: #ebd3cf;
+  --status-blocking-card: #fbf5f4;
+  --status-blocking-card-border: #f0deda;
+  --status-warning-bg: #f3ede9;
+  --status-warning-text: #6e5244;
+  --status-warning-border: #e5d8cf;
+  --status-warning-card: #faf6f3;
+  --status-warning-card-border: #efe4dd;
+  --status-neutral-bg: #f4f4f6;
+  --status-neutral-text: #4a4a52;
+  --status-neutral-border: #e2e2e7;
+  --status-neutral-card: #f7f7f8;
+  --status-neutral-card-border: #ececef;
+  --status-done-bg: #eaf0ed;
+  --status-done-text: #475b54;
+  --status-done-border: #d3e0d9;
+  --status-done-card: #f4f8f6;
+  --status-done-card-border: #dce7e1;
+  --status-on-track-bg: #e6eef7;
+  --status-on-track-text: #3f5a7a;
+  --status-on-track-border: #cedcec;
+  --status-on-track-card: #f4f7fb;
+  --status-on-track-card-border: #dfe8f2;
+  --status-permission-bg: #efe5cf;
+  --status-permission-text: #7a6436;
+  --status-permission-border: #e8d9b5;
+  --status-permission-card: #f7f2e7;
+  --status-permission-card-border: #e8d9b5;
+
+  /* Answers */
+  --answer-right: #2f6b4f;
+  --answer-right-bg: #eef6f1;
+  --answer-wrong: #a23b2c;
+  --answer-wrong-bg: #fbedea;
+  --answer-wrong-text: #8a2f22;
+
+  /* Content types */
+  --type-lesson-bg: #e6eef7;
+  --type-lesson-icon: #3f5a7a;
+  --type-scenario-bg: #eef0e6;
+  --type-scenario-icon: #56603f;
+
+  /* Course accents */
+  --course-fire-bar: #b8613d;
+  --course-fire-bg: #f7e9e2;
+  --course-fire-text: #8a4428;
+  --course-electrical-bar: #7a5aa8;
+  --course-electrical-bg: #efe9f7;
+  --course-electrical-text: #5b3f86;
+  --course-height-bar: #3f7486;
+  --course-height-bg: #e6f0f2;
+  --course-height-text: #2e5866;
+  --course-hazardous-bar: #6b7843;
+  --course-hazardous-bg: #eef0e4;
+  --course-hazardous-text: #4f5a2e;
+
+  /* Toast */
+  --toast-check: #7fb396;
+
+  /* Avatars */
+  --avatar-1: #f3f2f6;
+  --avatar-2: #f1f4f2;
+  --avatar-3: #f5f3ef;
+  --avatar-4: #f0f3f6;
+  --avatar-5: #f6f1f3;
+  --avatar-6: #eff4f4;
+  --avatar-7: #f5f2ef;
+}
+
+/* Only the tokens are available as colour, type, radius and shadow utilities: the Tailwind defaults are switched off. */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-fill-secondary: var(--fill-secondary);
+  --color-track: var(--track);
+  --color-segment-off: var(--segment-off);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-border-control: var(--border-control);
+  --color-text: var(--text);
+  --color-text-hover: var(--text-hover);
+  --color-text-body: var(--text-body);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-subtle: var(--text-subtle);
+  --color-text-on-dark: var(--text-on-dark);
+  --color-text-on-dark-muted: var(--text-on-dark-muted);
+  --color-focus-ring: var(--focus-ring);
+  --color-scrim: var(--scrim);
+  --color-scrim-dialog: var(--scrim-dialog);
+  --color-status-blocking-bg: var(--status-blocking-bg);
+  --color-status-blocking-text: var(--status-blocking-text);
+  --color-status-blocking-border: var(--status-blocking-border);
+  --color-status-blocking-card: var(--status-blocking-card);
+  --color-status-blocking-card-border: var(--status-blocking-card-border);
+  --color-status-warning-bg: var(--status-warning-bg);
+  --color-status-warning-text: var(--status-warning-text);
+  --color-status-warning-border: var(--status-warning-border);
+  --color-status-warning-card: var(--status-warning-card);
+  --color-status-warning-card-border: var(--status-warning-card-border);
+  --color-status-neutral-bg: var(--status-neutral-bg);
+  --color-status-neutral-text: var(--status-neutral-text);
+  --color-status-neutral-border: var(--status-neutral-border);
+  --color-status-neutral-card: var(--status-neutral-card);
+  --color-status-neutral-card-border: var(--status-neutral-card-border);
+  --color-status-done-bg: var(--status-done-bg);
+  --color-status-done-text: var(--status-done-text);
+  --color-status-done-border: var(--status-done-border);
+  --color-status-done-card: var(--status-done-card);
+  --color-status-done-card-border: var(--status-done-card-border);
+  --color-status-on-track-bg: var(--status-on-track-bg);
+  --color-status-on-track-text: var(--status-on-track-text);
+  --color-status-on-track-border: var(--status-on-track-border);
+  --color-status-on-track-card: var(--status-on-track-card);
+  --color-status-on-track-card-border: var(--status-on-track-card-border);
+  --color-status-permission-bg: var(--status-permission-bg);
+  --color-status-permission-text: var(--status-permission-text);
+  --color-status-permission-border: var(--status-permission-border);
+  --color-status-permission-card: var(--status-permission-card);
+  --color-status-permission-card-border: var(--status-permission-card-border);
+  --color-answer-right: var(--answer-right);
+  --color-answer-right-bg: var(--answer-right-bg);
+  --color-answer-wrong: var(--answer-wrong);
+  --color-answer-wrong-bg: var(--answer-wrong-bg);
+  --color-answer-wrong-text: var(--answer-wrong-text);
+  --color-type-lesson-bg: var(--type-lesson-bg);
+  --color-type-lesson-icon: var(--type-lesson-icon);
+  --color-type-scenario-bg: var(--type-scenario-bg);
+  --color-type-scenario-icon: var(--type-scenario-icon);
+  --color-course-fire-bar: var(--course-fire-bar);
+  --color-course-fire-bg: var(--course-fire-bg);
+  --color-course-fire-text: var(--course-fire-text);
+  --color-course-electrical-bar: var(--course-electrical-bar);
+  --color-course-electrical-bg: var(--course-electrical-bg);
+  --color-course-electrical-text: var(--course-electrical-text);
+  --color-course-height-bar: var(--course-height-bar);
+  --color-course-height-bg: var(--course-height-bg);
+  --color-course-height-text: var(--course-height-text);
+  --color-course-hazardous-bar: var(--course-hazardous-bar);
+  --color-course-hazardous-bg: var(--course-hazardous-bg);
+  --color-course-hazardous-text: var(--course-hazardous-text);
+  --color-toast-check: var(--toast-check);
+  --color-avatar-1: var(--avatar-1);
+  --color-avatar-2: var(--avatar-2);
+  --color-avatar-3: var(--avatar-3);
+  --color-avatar-4: var(--avatar-4);
+  --color-avatar-5: var(--avatar-5);
+  --color-avatar-6: var(--avatar-6);
+  --color-avatar-7: var(--avatar-7);
+
+  --font-*: initial;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+@theme {
+  --text-*: initial;
+  --text-display: 32px;
+  --text-display--line-height: 1.15;
+  --text-display--font-weight: 600;
+  --text-title-1: 28px;
+  --text-title-1--line-height: 1.2;
+  --text-title-1--font-weight: 600;
+  --text-title-1--letter-spacing: -0.5px;
+  --text-title-2: 22px;
+  --text-title-2--line-height: 1.35;
+  --text-title-2--font-weight: 600;
+  --text-title-3: 20px;
+  --text-title-3--line-height: 1.3;
+  --text-title-3--font-weight: 600;
+  --text-heading: 18px;
+  --text-heading--line-height: 1.3;
+  --text-heading--font-weight: 600;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 1.55;
+  --text-body: 15px;
+  --text-body--line-height: 1.45;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 1.45;
+  --text-caption: 13px;
+  --text-caption--line-height: 1.4;
+  --text-micro: 12px;
+  --text-micro--line-height: 16px;
+  --text-micro--font-weight: 500;
+
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --radius-*: initial;
+  --radius-chip: 6px;
+  --radius-tile: 8px;
+  --radius-nav: 10px;
+  --radius-control: 12px;
+  --radius-option: 14px;
+  --radius-card: 16px;
+  --radius-card-lg: 20px;
+  --radius-sheet: 24px;
+  --radius-full: 50%;
+
+  --shadow-*: initial;
+  --shadow-sheet: 0 -8px 30px rgba(17, 17, 17, 0.08);
+  --shadow-dialog: 0 16px 40px rgba(17, 17, 17, 0.12);
+  --shadow-toast: 0 8px 24px rgba(17, 17, 17, 0.1);
+
+  --container-phone: 430px;
+}
+
+body {
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Dialogs and headings that receive focus from the app are not controls. */
+dialog:focus-visible,
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

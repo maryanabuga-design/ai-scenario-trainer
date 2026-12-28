@@ -22,19 +22,26 @@ The design source is the Design canvas "Scenario Trainer" (2026-12 redesign). Th
 | `--page` | #F7F7F8 | page background |
 | `--surface` | #FFFFFF | cards, sheets, bars |
 | `--surface-muted` | #F4F4F6 | icon tiles, neutral chips, inactive fills |
+| `--fill-secondary` | #E9E9EC | secondary button fill |
 | `--track` | #EFEFF2 | progress bar track |
 | `--segment-off` | #E3E3E8 | inactive segment of a step strip |
 | `--border` | #ECECEF | card and bar borders |
 | `--border-strong` | #E2E2E7 | chip borders, secondary button border |
+| `--border-control` | #8A8A93 | outline of an empty control, for example an unanswered question number |
 | `--text` | #111111 | headings, body, primary button fill |
+| `--text-hover` | #3A3A40 | text links and the primary button on hover |
 | `--text-body` | #22222A | long reading text |
 | `--text-secondary` | #4A4A52 | supporting text, chip text on grey |
 | `--text-muted` | #5C5C64 | captions |
 | `--text-subtle` | #6B6B73 | meta lines, labels, chevrons |
-| `--scrim` | rgba(17,17,17,0.16) | behind sheets and dialogs |
+| `--text-on-dark` | #FFFFFF | text on black: primary button, toast |
+| `--text-on-dark-muted` | #C9C9D1 | second line of a toast |
+| `--scrim` | rgba(17,17,17,0.16) | behind sheets |
+| `--scrim-dialog` | rgba(17,17,17,0.32) | behind dialogs |
+| `--focus-ring` | #111111 | 2px ring, 2px away from the focused control |
 
 ### Status (four levels, plus "On track")
-Used for status chips, status cards and status icons. Chips: background + text + 1px border.
+Used for status chips, status cards and status icons. Chips: background + text + 1px border. Token names: `--status-<level>-bg`, `-text`, `-border`, `-card` and `-card-border`, where the level is `blocking`, `warning`, `neutral`, `done`, `on-track` or `permission`.
 
 | Level | Background | Text / icon | Border | Card tint | Card border | Meaning |
 |---|---|---|---|---|---|---|
@@ -50,8 +57,11 @@ Used for status chips, status cards and status icons. Chips: background + text +
 |---|---|---|
 | `--answer-right` / `--answer-right-bg` | #2F6B4F / #EEF6F1 | the correct option after Check |
 | `--answer-wrong` / `--answer-wrong-bg` | #A23B2C / #FBEDEA | the chosen wrong option after Check |
+| `--answer-wrong-text` | #8A2F22 | the "Your answer" label on the wrong option |
 
 ### Content types
+Token names: `--type-lesson-bg`, `--type-lesson-icon`, `--type-scenario-bg`, `--type-scenario-icon`.
+
 | Type | Background | Icon |
 |---|---|---|
 | Lesson | #E6EEF7 | #3F5A7A |
@@ -59,7 +69,7 @@ Used for status chips, status cards and status icons. Chips: background + text +
 | Test, quiz | grey (`--surface-muted`, `--text`) | |
 
 ### Course accents
-Used for the course chip, its progress bars and its score charts, and only for that course.
+Used for the course chip, its progress bars and its score charts, and only for that course. Token names: `--course-<course>-bar`, `-bg` and `-text`, where the course is `fire`, `electrical`, `height` or `hazardous`.
 
 | Course | Bar / chart | Chip background | Chip text |
 |---|---|---|---|
@@ -73,16 +83,23 @@ Everything that covers all courses (the final exam, the training as a whole) is 
 ### Pastel bars (stacked distributions)
 For bars that split students by status (for example a topic test): Passed #A8C6B4, Open not passed #E6C7AF, Not open yet #E3E3E8, No attempts left: stripes #B9776C on #F6E8E6. The legend uses the same swatches.
 
+### Toast
+| Token | Value | Use |
+|---|---|---|
+| `--toast-check` | #7FB396 | the check icon on the black toast |
+
 ### Avatars
+Token names: `--avatar-1` to `--avatar-7`, in the order below.
+
 Students: a 40px (28px in dense lists) circle with initials in `--text-secondary` on a very soft per-person tint (#F3F2F6, #F1F4F2, #F5F3EF, #F0F3F6, #F6F1F3, #EFF4F4, #F5F2EF). The instructor's own avatar and a group avatar are black with white initials.
 
 ## 4. Typography
-One family: **Inter** (400, 500, 600). No other families, no one-off sizes.
+One family: **Inter** (400, 500, 600). No other families, no one-off sizes. Each style is a Tailwind class of the same name (`text-title-1`, `text-body`); the default Tailwind sizes and colours are switched off.
 
 | Style | Size / line height | Weight | Use |
 |---|---|---|---|
-| `display` | 32 / 1.15 | 600 | instructor page titles, large numbers |
-| `title-1` | 28 / 1.2 | 600 | student screen titles |
+| `display` | 32 / 1.15 | 600 | large numbers |
+| `title-1` | 28 / 1.2 | 600 | screen titles, student and instructor |
 | `title-2` | 22 / 1.35 | 600 | questions |
 | `title-3` | 20 / 1.3 | 600 | sheet and dialog titles |
 | `heading` | 18 / 1.3 | 600 | card headings |
@@ -93,13 +110,15 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes.
 | `micro` | 12 / 16px | 500 | chips, small labels; the smallest size |
 
 ## 5. Shape and elevation
-- Radii: chips 6, small tiles 8–10, buttons and inputs 12, option cards 14, cards 16 (student) or 20 (instructor), sheets 24 (top corners), avatars 50%.
-- Cards: `--surface`, 1px `--border`, no shadow. Sheets and toasts: a soft shadow `0 -8px 30px rgba(17,17,17,0.08)` (sheets) or `0 8px 24px rgba(17,17,17,0.10)` (toasts).
+- Radii: chips 6, small tiles 8, sidebar and navigation items 10, buttons and inputs 12, option cards 14, cards 16 (student) or 20 (instructor), sheets 24 (top corners), dialogs 24, avatars 50%.
+- Cards: `--surface`, 1px `--border`, no shadow. Only layers above the page have a soft shadow: sheets `0 -8px 30px rgba(17,17,17,0.08)`, dialogs `0 16px 40px rgba(17,17,17,0.12)`, toasts `0 8px 24px rgba(17,17,17,0.10)`.
 - Icons: Lucide outline, stroke 1.5, 18–20px; icon tiles 32/36/40/44px with radius 10–12.
 
 ## 6. Components
 - **Primary button:** 48px high, radius 12, `--text` fill, white 15/500 label. One per screen.
-- **Secondary button:** 48px, radius 12, white, 1px `--border-strong`, black label.
+- **Secondary button:** 48px, radius 12, `--fill-secondary`, black label.
+- **Outline button:** 48px, radius 12, white, 1px `--border-strong`, black label; the second choice in a sheet ("Start over").
+- **Instructor buttons** are 44px high; the look is the same.
 - **Text link:** black, underlined on hover; used for "View all", "Open Students".
 - **Back button:** a 44px square, radius 12, white with `--border`, arrow icon.
 - **Status chip:** 12/16 500, padding 2px 8px, radius 6, with a 12px icon (alert, check, clock) and the status colours above. In a row with a title the chip is aligned to the right edge.
@@ -112,10 +131,10 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes.
 - **Option card (student):** white, radius 14, 1px `--border`; selected 1.5px black border; after Check the right/wrong answer colours with an icon and a label ("Your answer", "Correct answer").
 - **Bottom sheet:** white, radius 24 on top, a 36×4 handle, over `--scrim`; used for answer feedback, hints and "Continue or start over". A sheet never opens another sheet.
 - **Dialog:** for leaving or finishing a test or exam; it states what happens to the attempt.
-- **Toast:** short confirmation at the top, closes by itself.
+- **Toast:** a short confirmation, black with white text and a check icon or a small picture, closes by itself. Student: above the bottom navigation, radius 14. Instructor: bottom left of the content area, radius 16, with a Dismiss button.
 - **Bottom navigation (student):** Home, Materials, Scenarios, Exams, Progress. Profile opens from the avatar on Home. Learning, test and exam screens hide it.
 - **Course switcher (instructor):** a segmented control on Overview, Students, Results and Content: the four courses plus "Final exam · all courses" where it applies. The active item: white, text #34507A, ring `0 0 0 1px #C9D6E8`.
-- **Sidebar (instructor):** Overview, Students, Training, Results, Content, Updates & Messages; the account menu at the bottom.
+- **Sidebar (instructor):** 248px wide, white: the product name, the group button, then Overview, Students, Training, Results, Content, Messages and Updates (the last two with an unread count); the account menu at the bottom. Items are 44px high, radius 10; the active item has `--surface-muted` and 600 weight.
 
 ## 7. States and patterns
 - **Continue:** "Continue" on Home opens the exact step or question where the student stopped, with no question asked. Opening an unfinished scenario or quiz from another place (a list, a topic page, a briefing) shows the "Continue or start over" sheet.
