@@ -1,0 +1,16 @@
+{
+  "student": {
+    "id": "maryana",
+    "name": "Maryana Buga",
+    "email": "maryana@example.com",
+    "role": "student",
+    "group": "Fire safety team"
+  },
+  "instructor": {
+    "id": "iryna-koval",
+    "name": "Iryna Koval",
+    "email": "iryna.koval@example.com",
+    "role": "instructor",
+    "group": "Fire safety team"
+  }
+}
