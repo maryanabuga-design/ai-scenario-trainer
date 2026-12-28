@@ -12,11 +12,13 @@ Every stage is a pull request that the owner reviews; nothing is merged into `ma
 - [x] `design/`: every canvas screen as static HTML, screenshots, illustrations and `screens.json`.
 
 ## Stage 2 — Foundation
-1. Tokens and Tailwind theme from `DESIGN.md`; Inter as the only font.
-2. Base components: buttons, back button, cards, status and course chips, icon tiles, progress bar, step strip, option card, bottom sheet, dialog, toast, avatar.
-3. Student bottom navigation (Home, Materials, Scenarios, Exams, Progress) and the instructor sidebar.
-4. Content model and data: 4 courses, 14 topics, lessons with quizzes, scenarios, topic tests, the final exam; progress per account in the browser.
-5. Remove what the new scope leaves out: Ask AI, uploads and Create training, the old content import, the old evacuation-only content and their tests.
+1. [x] Tokens and Tailwind theme from `DESIGN.md`; Inter as the only font.
+2. [x] Base components: buttons, back button, cards, status and course chips, icon tiles, progress bar, step strip, option card, bottom sheet, dialog, toast, avatar. They are shown on `/screens`.
+3. [x] Student bottom navigation (Home, Materials, Scenarios, Exams, Progress) and the instructor sidebar, with placeholder pages.
+4. [x] Content model and data: 4 courses, 14 topics, lessons with quizzes, scenarios, topic tests, the final exam; progress per account in the browser. The texts that are still to be written are listed in `docs/content-gaps.md`.
+5. [x] Remove what the new scope leaves out: Ask AI, uploads and Create training, the old content import, the old evacuation-only content and their tests.
+
+After this stage the pages are placeholders: the screens come in Stages 3 and 4. Do not merge it into `main` before the student app is ready, because `main` is published.
 
 ## Stage 3 — Student app
 1. Launch, loading and sign-in (invite link, code, errors, moved to a new group).
