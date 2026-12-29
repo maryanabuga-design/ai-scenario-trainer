@@ -24,6 +24,7 @@ export const contentPageHref = (params: ContentParams) => `${contentHref}?${new 
 export const addQuestionsHref = (step: "write" | "upload" | "upload/check", { kind, id }: Place) => `${contentHref}/${step}?${new URLSearchParams({ to: kind, id })}`;
 /** The spreadsheet for questions. */
 export const QUESTIONS_TEMPLATE = "/templates/questions-template.xlsx";
+export const instructorProfileHref = "/instructor/profile";
 export const messagesHref = "/instructor/messages";
 /** The conversation with a student, or with everyone: "group". */
 export const conversationHref = (id: string) => `${messagesHref}?${new URLSearchParams({ with: id })}`;

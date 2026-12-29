@@ -8,15 +8,16 @@ import { useStudent } from "@/components/StudentGate/StudentGate";
 import accounts from "@/content/accounts.json";
 import { dayAndTime, dayName } from "@/lib/dates";
 import { demoNow } from "@/lib/demo-date";
+import { useMyInstructor } from "@/lib/instructor-profile";
 import { markConversationRead, sendToInstructor, useConversation } from "@/lib/messages";
 import { MessageBubble } from "./MessageBubble";
 
-const { name: instructor, group } = accounts.instructor;
-const firstName = instructor.split(" ")[0];
+const { group } = accounts.instructor;
 const MAX_LENGTH = 500;
 
 export function MessagesView() {
   const { id } = useStudent();
+  const { name: instructor, firstName, photo } = useMyInstructor();
   const { messages } = useConversation(id);
   const [text, setText] = useState("");
   const input = useRef<HTMLInputElement>(null);
@@ -42,7 +43,7 @@ export function MessagesView() {
     <>
       <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-border bg-page px-4 pt-[max(1.25rem,env(safe-area-inset-top))] pb-3.5">
         <BackButton href="/" label="Back to Home" />
-        <Avatar name={instructor} tone="grey" />
+        <Avatar name={instructor} photo={photo} tone="grey" />
         <div className="flex min-w-0 flex-col">
           <h1 className="text-body-lg leading-snug font-semibold">{instructor}</h1>
           <p className="text-caption text-text-subtle">Your instructor · {group}</p>

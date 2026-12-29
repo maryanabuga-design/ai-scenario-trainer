@@ -18,6 +18,9 @@ const firstSettings: Profile["notifications"] = {
   email: false,
 };
 
+/** Only a picture this app made: a small JPEG as a data address. */
+export const cleanPhoto = (photo: unknown) => (typeof photo === "string" && photo.startsWith("data:image/jpeg;base64,") ? photo : null);
+
 export function cleanProfile(saved: unknown): Profile {
   const { phone, photo, notifications } = isRecord(saved) ? saved : {};
   const settings = isRecord(notifications) ? notifications : {};
@@ -27,7 +30,7 @@ export function cleanProfile(saved: unknown): Profile {
   };
   return {
     phone: typeof phone === "string" ? phone : "",
-    photo: typeof photo === "string" && photo.startsWith("data:image/jpeg;base64,") ? photo : null,
+    photo: cleanPhoto(photo),
     notifications: Object.fromEntries([...topicsToTell, ...waysToSend].map(setting)) as Profile["notifications"],
   };
 }

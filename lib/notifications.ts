@@ -49,12 +49,12 @@ function attemptNews(id: string, title: string, record: TestRecord): Notificatio
 }
 
 /** What happened in the training, newest first. Calculated from the progress, so it always agrees with it, plus the reminders and the changes in the training. */
-export function notificationsOf(progress: StudentProgress, reminders: Reminder[] = [], news: TrainingNews[] = []): Notification[] {
+export function notificationsOf(progress: StudentProgress, reminders: Reminder[] = [], news: TrainingNews[] = [], instructor = accounts.instructor.name): Notification[] {
   const list = reminders.map(({ title, text, at, toMany }): Notification => ({
     id: `reminder-${at}`,
     kind: toMany ? "message" : "reminder",
     title,
-    text: `${text} From ${accounts.instructor.name}, your instructor.`,
+    text: `${text} From ${instructor}, your instructor.`,
     at,
     href: "/",
   }));

@@ -10,6 +10,7 @@ import { FieldError, TextField } from "@/components/TextField/TextField";
 import { Toast, type ToastMessage } from "@/components/Toast/Toast";
 import accounts from "@/content/accounts.json";
 import { findStudent, writeName } from "@/lib/auth";
+import { useMyInstructor } from "@/lib/instructor-profile";
 import { isPhone, preparePhoto, updateProfile, useProfile } from "@/lib/profile";
 import { profileHref } from "@/lib/routes";
 
@@ -40,7 +41,7 @@ function EditForm() {
   const fixed = [
     ["Email", findStudent(id)?.email],
     ["Group", instructor.group],
-    ["Instructor", instructor.name],
+    ["Instructor", useMyInstructor().name],
   ];
 
   async function choosePhoto({ target }: ChangeEvent<HTMLInputElement>) {

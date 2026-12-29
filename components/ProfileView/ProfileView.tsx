@@ -15,6 +15,7 @@ import { findStudent, logOut } from "@/lib/auth";
 import { courses } from "@/lib/content";
 import { deadlineDay } from "@/lib/dates";
 import { demoNow } from "@/lib/demo-date";
+import { useMyInstructor } from "@/lib/instructor-profile";
 import { useProfile } from "@/lib/profile";
 import { certificate, type StudentProgress } from "@/lib/progress";
 import { awardsHref, editProfileHref, howExamsWorkHref, howScenariosWorkHref, notificationSettingsHref } from "@/lib/routes";
@@ -36,7 +37,7 @@ export function ProfileView() {
   const subject = encodeURIComponent(`${TRAINING_TITLE} · ${fullName}`);
   const facts = [
     ["Group", instructor.group],
-    ["Instructor", instructor.name],
+    ["Instructor", useMyInstructor().name],
   ];
   return (
     <InnerScreen back={{ href: "/", label: "Back to Home" }} title="Profile">

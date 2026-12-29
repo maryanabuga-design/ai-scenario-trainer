@@ -1,14 +1,18 @@
 "use client";
 
-import { Bell, BookOpen, ChartNoAxesColumn, LayoutDashboard, LogOut, MessageCircle, Route, Users } from "lucide-react";
+import { Bell, BookOpen, ChartNoAxesColumn, LayoutDashboard, MessageCircle, Route, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Avatar } from "@/components/Avatar/Avatar";
+import { useInstructor } from "@/components/InstructorGate/InstructorGate";
 import { Logo } from "@/components/Logo/Logo";
 import { useUpdates } from "@/components/UpdatesView/useUpdates";
-import { logOutInstructor } from "@/lib/instructor-auth";
+import { instructorGroups } from "@/lib/instructor-groups";
+import { useInstructorProfile } from "@/lib/instructor-profile";
+import { instructorProfileHref } from "@/lib/instructor-routes";
 import { useConversations } from "@/lib/messages";
 import { isActive } from "@/lib/navigation";
+import { AccountMenu } from "./AccountMenu";
+import { GroupMenu } from "./GroupMenu";
 
 const HOME = "/instructor";
 
@@ -22,7 +26,9 @@ const items = [
   { href: `${HOME}/updates`, label: "Updates", Icon: Bell },
 ];
 
-export function InstructorSidebar({ name, group }: { name: string; group: string }) {
+export function InstructorSidebar() {
+  const { id, name } = useInstructor();
+  const { photo } = useInstructorProfile(id);
   const pathname = usePathname();
   const { updates, group: students } = useUpdates();
   const conversations = useConversations(students.filter(({ joinedAt }) => joinedAt !== undefined).map(({ id }) => id));
@@ -36,10 +42,7 @@ export function InstructorSidebar({ name, group }: { name: string; group: string
         <Logo />
         <span className="text-body font-semibold">Scenario Trainer</span>
       </div>
-      <p className="flex min-h-11 items-center rounded-nav border border-border px-3 text-body-sm font-medium">
-        <span className="sr-only">Group: </span>
-        {group}
-      </p>
+      <GroupMenu groups={instructorGroups(id, students.length)} />
       <nav aria-label="Main" className="flex flex-col gap-1">
         {items.map(({ href, label, Icon }) => {
           const active = isActive(pathname, href, HOME);
@@ -62,21 +65,7 @@ export function InstructorSidebar({ name, group }: { name: string; group: string
           );
         })}
       </nav>
-      <div className="mt-auto flex min-h-14 items-center gap-3 py-2 pl-3">
-        <Avatar name={name} size={36} tone="muted" />
-        <span className="flex min-w-0 flex-1 flex-col wrap-anywhere">
-          <span className="text-body-sm font-semibold">{name}</span>
-          <span className="text-micro font-normal text-text-subtle">Instructor</span>
-        </span>
-        <button
-          type="button"
-          aria-label="Log out"
-          onClick={logOutInstructor}
-          className="flex size-11 shrink-0 items-center justify-center rounded-nav text-text-subtle hover:bg-surface-muted"
-        >
-          <LogOut aria-hidden size={18} strokeWidth={1.5} />
-        </button>
-      </div>
+      <AccountMenu name={`${name.firstName} ${name.lastName}`} photo={photo} active={pathname === instructorProfileHref} />
     </aside>
   );
 }

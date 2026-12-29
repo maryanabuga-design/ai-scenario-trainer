@@ -16,11 +16,17 @@
     "id": "iryna-koval",
     "name": "Iryna Koval",
     "email": "iryna.koval@example.com",
-    "group": "Fire safety team"
+    "group": "Fire safety team",
+    "phone": "+380 67 123 45 67"
   },
   "invitedInstructor": {
     "id": "iryna-koval-invited",
     "invitedBy": "Hanna Lee",
     "organisation": "Safety Training Centre"
-  }
+  },
+  "admin": {
+    "name": "Hanna Lee",
+    "email": "hanna.lee@example.com"
+  },
+  "supportEmail": "support@example.com"
 }
