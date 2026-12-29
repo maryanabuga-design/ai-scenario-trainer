@@ -23,6 +23,7 @@ test("sign in: splash, unknown email, wrong code, right code, log out", async ({
   expect(await accessibilityProblems(page)).toEqual([]);
 
   const code = page.getByLabel("6-digit code");
+  await expect(code).toBeFocused();
   await code.fill("482917");
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page.getByText("That code doesn’t match. 2 tries left.")).toBeVisible();

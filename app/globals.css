@@ -316,15 +316,18 @@ button:not(:disabled) {
   cursor: pointer;
 }
 
-:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
+/* In the base layer, so a component can change its ring. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
 
-/* Dialogs and headings that receive focus from the app are not controls. */
-dialog:focus-visible,
-[tabindex="-1"]:focus-visible {
-  outline: none;
+  /* Dialogs and headings that receive focus from the app are not controls. */
+  dialog:focus-visible,
+  [tabindex="-1"]:focus-visible {
+    outline: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

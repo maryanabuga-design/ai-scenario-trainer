@@ -26,7 +26,7 @@ export function TextField({
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
-        className={`h-13 w-full rounded-control bg-surface px-3.5 text-body-lg ${error ? "border-[1.5px] border-answer-wrong" : "border border-border-input"}`}
+        className={`h-13 w-full rounded-control bg-surface px-3.5 text-body-lg focus-visible:outline-[1.5px] ${error ? "border-[1.5px] border-answer-wrong focus-visible:outline-offset-0" : "border border-border-input focus-visible:-outline-offset-1"}`}
         {...props}
       />
       {error && <FieldError id={errorId}>{error}</FieldError>}
