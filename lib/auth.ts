@@ -1,4 +1,5 @@
 import accounts from "@/content/accounts.json";
+import { demoNow } from "@/lib/demo-date";
 import { demoProgress } from "@/lib/demo-progress";
 import { markLaunched } from "@/lib/launch";
 import { emptyProgress } from "@/lib/progress";
@@ -79,7 +80,7 @@ function signIn(studentId: string) {
 /** The invite link always starts the training from the beginning. */
 export function acceptInvite(name: StudentName) {
   const { id } = accounts.invitedStudent;
-  writeProgress(id, emptyProgress);
+  writeProgress(id, { ...emptyProgress, joinedAt: demoNow() });
   writeName(id, name);
   signIn(id);
 }

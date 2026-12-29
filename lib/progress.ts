@@ -21,7 +21,10 @@ export type TestRecord = { attempts: Attempt[]; extra?: ExtraAttempt };
 export type Practice = { firstScore?: Score; doneAt?: number; answers?: Record<string, string[]> };
 
 export type StudentProgress = {
+  /** The chosen course: the whole app shows it. */
   courseId: CourseId;
+  /** When the training started. */
+  joinedAt?: number;
   lessons: Record<string, { readAt?: number; quiz?: Practice }>;
   scenarios: Record<string, Practice>;
   tests: Record<string, TestRecord>;

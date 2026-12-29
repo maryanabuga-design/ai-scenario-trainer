@@ -16,10 +16,11 @@ function known<T>(value: unknown, exists: (id: string) => unknown): Record<strin
 /** Damaged data or data of another version is "nothing done yet". */
 export function cleanProgress(saved: unknown): StudentProgress {
   if (!isRecord(saved) || saved.version !== VERSION || !isRecord(saved.progress)) return emptyProgress;
-  const { courseId, lessons, scenarios, tests, exam } = saved.progress;
+  const { courseId, joinedAt, lessons, scenarios, tests, exam } = saved.progress;
   const hasAttempts = (entry: unknown) => isRecord(entry) && Array.isArray(entry.attempts);
   return {
     courseId: (typeof courseId === "string" && findCourse(courseId)?.id) || emptyProgress.courseId,
+    ...(typeof joinedAt === "number" && { joinedAt }),
     lessons: known(lessons, findLesson),
     scenarios: known(scenarios, findScenario),
     tests: known(tests, (id) => findTopic(id) && isRecord(tests) && hasAttempts(tests[id])),
