@@ -73,7 +73,6 @@ Decisions:
 - "Invite students" uses the same dialog as "Add students", with a list instead of the email chips in the design.
 - The message field starts empty and the ideas above it fill it in, so nobody sends a text they did not choose. In the design it is already filled in.
 - The texts use the name of the student instead of "he" or "she", and "On a phone" instead of "On her phone".
-- "Open in Messages" comes with group 8. "View all" leads to a placeholder page until then.
 - A message from "Message students" goes to the notifications of the student, as the design says, not to Messages. Students who have not joined get it by email only.
 - The prepared text of "Message students" follows who gets it until the instructor changes it. The design has no text for "Haven’t joined", so the app has its own.
 - With one course chosen on Overview, "Need attention" in "Message students" means the problems in that course.
@@ -117,6 +116,12 @@ Decisions:
 - Every choice of a scenario can have its own feedback. The prepared scenarios have one explanation per step: students read it after every choice until the instructor writes more.
 - A question that is live can be changed but not deleted, and its type stays: old results need it.
 - "Published by you · 14 Nov" is shown only for what the instructor really published or changed.
+- Updates are calculated from the group and the content, so an update is gone when its work is done: the extra attempt is given or the questions are fixed. An update is read after one of its buttons or "Mark all as read"; the same update then does not pop up on Overview.
+- "New fire safety rules from 1 Jan · Updated lessons are ready in Content" is left out: there are no such lessons. The news from Scenario Trainer is about the file check, which exists.
+- The new reply comes from Chloe Martin, as in the design. The demo student has a conversation too: what they write in the student app shows up in Messages, and the answer in the student app.
+- A message becomes read when its conversation is open, so the dot of the design is only on conversations that are not open.
+- "New message" opens "Message students", as in the design. A conversation with one student starts from the search, also with a student who has no messages yet. Only students who joined are there.
+- The conversation with the whole group shows what was sent to everyone. It is a notification for the students, as before. Messages to a part of the group are only in Updates, under "Sent to group".
 
 1. [x] Sign-in and the first students (empty state, invites). Screenshots: `docs/screens/stage-4-first-students/`.
 2. [x] Overview with the course switcher, student panel, reminders, live update. Screenshots: `docs/screens/stage-4-overview/`.
@@ -125,7 +130,7 @@ Decisions:
 5. [x] Training: courses, topics, lessons, final exam, rules, edit. Screenshots: `docs/screens/stage-4-training/`.
 6. [x] Results: topic tests, question details, final exam. Screenshots: `docs/screens/stage-4-results/`.
 7. [x] Content: browse, check, edit lessons and scenarios, add and import. Screenshots: `docs/screens/stage-4-content/`.
-8. Updates & Messages.
+8. [x] Updates & Messages: news of the group and the content, the question check, conversations with students. Screenshots: `docs/screens/stage-4-updates-messages/`.
 9. Account: menu, group, profile and settings.
 
 ## Stage 5 — Final pass
