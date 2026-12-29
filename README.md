@@ -55,16 +55,17 @@ Ready:
 - Launch and sign-in of the student app: splash, invite, name check, code, errors, moved to a new team, log out (Stage 3, group 1).
 - Home with the next task, changing the course, Your tasks, messages to the instructor, notifications (Stage 3, group 2).
 - Materials: the course with search and filters, topics in every state, lessons, quizzes with an explanation after each answer, results and review (Stage 3, group 3).
+- Scenarios: the list, briefing, steps with feedback, result, review, continue or start over (Stage 3, group 4).
 - Design tokens and the base components.
 - The student bottom navigation and the instructor sidebar.
 - The content model with 4 courses, 14 topics, 50 lessons and 16 scenarios (`content/`, `lib/content.ts`).
 - The rules for tests, attempts, the final exam and the certificate, and progress saved per account (`lib/progress.ts`, `lib/progress-store.ts`).
 
 Known limits:
-- Scenarios, Exams, Progress and Profile, and the instructor pages, are placeholders. The student screens come in Stage 3, the instructor screens in Stage 4.
+- Exams, Progress and Profile, and the instructor pages, are placeholders. The student screens come in Stage 3, the instructor screens in Stage 4.
 - The student sign-in is simulated: one demo email, one code, no email is sent. The instructor app has no sign-in yet.
 - After "Open my training" on the moved screen the student sees the same training: the new team has none of its own.
-- Buttons and tasks that lead to scenarios and tests open the matching tab, which is still a placeholder.
-- The topics of Working at height and Hazardous substances have an icon instead of a picture: the design has no illustrations for them.
+- Buttons and tasks that lead to tests open the matching tab, which is still a placeholder.
+- The topics and scenarios of Working at height and Hazardous substances have an icon instead of a picture: the design has no illustrations for them.
 - The instructor does not answer messages: the instructor side comes in Stage 4.
 - The demo date is always 17 December 2026.

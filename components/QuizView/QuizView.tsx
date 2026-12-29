@@ -14,7 +14,7 @@ import { topics } from "@/lib/content";
 import { demoNow } from "@/lib/demo-date";
 import { answerQuestion, isRetake } from "@/lib/practice";
 import { updateProgress } from "@/lib/progress-store";
-import { lessonHref, quizAnswersHref, quizResultHref, scenarioHref, topicHref, topicTestHref } from "@/lib/routes";
+import { lessonHref, quizAnswersHref, quizResultHref, scenarioHref, scenarioPlayHref, topicHref, topicTestHref } from "@/lib/routes";
 import { scoreAnswers } from "@/lib/scoring";
 import { topicStep } from "@/lib/topic-step";
 
@@ -93,7 +93,7 @@ export function QuizResultView({ lessonId }: { lessonId: string }) {
       actions={
         <>
           {scenarioNext && (
-            <ButtonLink href={scenarioHref()} wide>
+            <ButtonLink href={step.stoppedAt ? scenarioPlayHref(step.scenario.id) : scenarioHref(step.scenario.id)} wide>
               {step.stoppedAt ? "Continue the scenario" : "Start the scenario"}
             </ButtonLink>
           )}
@@ -150,7 +150,7 @@ export function QuizAnswersView({ lessonId }: { lessonId: string }) {
       <p className="mt-2 text-body text-text-secondary">
         {topic.title} · {lesson.title} · {score.correct} of {score.total} correct
       </p>
-      <AnswerReview items={lesson.quiz.map((question) => ({ question, lessonHref: lessonHref(lessonId) }))} answers={last.answers} />
+      <AnswerReview items={lesson.quiz.map((question) => ({ question, read: { href: lessonHref(lessonId), label: "Read in the lesson" } }))} answers={last.answers} />
     </LearnScreen>
   );
 }

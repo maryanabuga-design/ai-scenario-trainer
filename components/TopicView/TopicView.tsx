@@ -12,10 +12,9 @@ import { TopicPicture } from "@/components/TopicPicture/TopicPicture";
 import { courses, type Course, type Lesson, type Scenario, type Topic } from "@/lib/content";
 import { dayAndTime } from "@/lib/dates";
 import { demoNow } from "@/lib/demo-date";
-import { latestScore } from "@/lib/practice";
 import { topicTestStatus, type StudentProgress } from "@/lib/progress";
 import { restartQuiz, restartScenario } from "@/lib/progress-store";
-import { lessonHref, quizHref, scenarioHref, topicHref, topicTestHref } from "@/lib/routes";
+import { lessonHref, quizHref, scenarioHref, scenarioPlayHref, topicHref, topicTestHref } from "@/lib/routes";
 import { percent } from "@/lib/scoring";
 import { nextTopic, questionsOf, topicPath, topicStep, type TopicStep } from "@/lib/topic-step";
 import { PASS_MARK, TOPIC_TEST } from "@/lib/training-rules";
@@ -92,7 +91,8 @@ function nextStep(props: NextStepProps): { label?: string; title: string; text: 
     <PracticeButton
       kind="scenario"
       title={scenario.title}
-      href={scenarioHref()}
+      href={scenarioPlayHref(scenario.id)}
+      startHref={scenarioHref(scenario.id)}
       questions={questionsOf(scenario)}
       practice={progress.scenarios[scenario.id]}
       onStartOver={() => restartScenario(studentId, scenario.id)}
@@ -251,7 +251,7 @@ function Scenarios({ topic, progress }: { topic: Topic; progress: StudentProgres
       <ul className="mt-3 divide-y divide-border overflow-hidden rounded-card-lg border border-border bg-surface">
         {topic.scenarios.map((scenario) => {
           const practice = progress.scenarios[scenario.id];
-          const score = latestScore(practice, questionsOf(scenario));
+          const score = practice?.firstScore;
           const action = practice?.answers ? "Continue" : score ? "Play again" : "Play";
           return (
             <li key={scenario.id} className="flex items-center gap-3 px-3.5 py-3">
@@ -263,7 +263,7 @@ function Scenarios({ topic, progress }: { topic: Topic; progress: StudentProgres
                 </span>
               </span>
               <Link
-                href={scenarioHref()}
+                href={scenarioHref(scenario.id)}
                 aria-label={`${action}: ${scenario.title}`}
                 className="flex h-11 shrink-0 items-center gap-1.5 rounded-nav border border-border-input bg-surface px-3 text-body-sm font-medium hover:bg-surface-muted"
               >
