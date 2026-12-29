@@ -1,9 +1,16 @@
 import { courses, findCourse, findTopic, topics, type CourseId, type Topic } from "@/lib/content";
 import { isPass, type Score } from "@/lib/scoring";
-import { ATTEMPTS, CERTIFICATE_MONTHS, FINAL_EXAM, HOURS_BETWEEN_ATTEMPTS, TOPIC_TEST } from "@/lib/training-rules";
+import { CERTIFICATE_MONTHS, FINAL_EXAM, HOURS_BETWEEN_ATTEMPTS, TOPIC_TEST } from "@/lib/training-rules";
 
 /** Times are milliseconds since 1970. An attempt without a score was left before the end: it is used. */
-export type Attempt = { startedAt: number; finishedAt?: number; score?: Score; answers?: Record<string, string[]> };
+export type Attempt = {
+  startedAt: number;
+  finishedAt?: number;
+  score?: Score;
+  answers?: Record<string, string[]>;
+  /** The rules when it started: a change does not reach an attempt that is running. */
+  rules?: { minutes: number; questions: number; passMark: number };
+};
 
 /** `id` is a topic for "lessons" and a lesson for "quiz". */
 export type RevisionTask = { kind: "lessons" | "scenario" | "quiz"; id: string };
@@ -77,14 +84,14 @@ export function revisionDone(progress: StudentProgress, { kind, id }: RevisionTa
   return { done: after(practice?.last?.at) ? 1 : 0, total: 1 };
 }
 
-export const endOf = ({ startedAt, finishedAt }: Attempt, minutes: number) => finishedAt ?? startedAt + minutes * MINUTE;
+export const endOf = ({ startedAt, finishedAt, rules }: Attempt, minutes: number) => finishedAt ?? startedAt + (rules?.minutes ?? minutes) * MINUTE;
 
 /** Started, not finished, and the time is not over. The clock of the demo can also go back, at midnight. */
 export const isRunning = (attempt: Attempt, minutes: number, now: number) =>
   attempt.finishedAt === undefined && now >= attempt.startedAt && now < endOf(attempt, minutes);
 
 /** The state of a topic test or the final exam. `unlocked`: the lessons are read, or all topic tests are passed. */
-function testStatus(progress: StudentProgress, { attempts, extra }: TestRecord, minutes: number, unlocked: boolean, now: number): TestStatus {
+function testStatus(progress: StudentProgress, { attempts, extra }: TestRecord, { minutes, attempts: allowed }: { minutes: number; attempts: number }, unlocked: boolean, now: number): TestStatus {
   for (const attempt of attempts) {
     if (attempt.score && isPass(attempt.score)) {
       return { state: "passed", score: attempt.score, passedAt: endOf(attempt, minutes) };
@@ -95,8 +102,8 @@ function testStatus(progress: StudentProgress, { attempts, extra }: TestRecord, 
   const last = attempts.at(-1);
   if (last && isRunning(last, minutes, now)) return { state: "inProgress", endsAt: endOf(last, minutes) };
 
-  if (attempts.length >= ATTEMPTS) {
-    if (!extra || attempts.length > ATTEMPTS) return { state: "noAttempts" };
+  if (attempts.length >= allowed) {
+    if (!extra || attempts.length > allowed) return { state: "noAttempts" };
     const tasksLeft = extra.tasks.filter((task) => {
       const { done, total } = revisionDone(progress, task, extra.givenAt);
       return done < total;
@@ -108,14 +115,14 @@ function testStatus(progress: StudentProgress, { attempts, extra }: TestRecord, 
     return { state: "open", attemptsLeft: 1 };
   }
 
-  const attemptsLeft = ATTEMPTS - attempts.length;
+  const attemptsLeft = allowed - attempts.length;
   const opensAt = last ? endOf(last, minutes) + HOURS_BETWEEN_ATTEMPTS * HOUR : 0;
   return now < opensAt ? { state: "waiting", opensAt, attemptsLeft } : { state: "open", attemptsLeft };
 }
 
 export function topicTestStatus(progress: StudentProgress, topic: Topic, now: number): TestStatus {
   const lessonsRead = topic.lessons.every((lesson) => progress.lessons[lesson.id]?.readAt !== undefined);
-  return testStatus(progress, progress.tests[topic.id] ?? { attempts: [] }, TOPIC_TEST.minutes, lessonsRead, now);
+  return testStatus(progress, progress.tests[topic.id] ?? { attempts: [] }, TOPIC_TEST, lessonsRead, now);
 }
 
 export function isTopicPassed(progress: StudentProgress, topic: Topic) {
@@ -124,7 +131,7 @@ export function isTopicPassed(progress: StudentProgress, topic: Topic) {
 
 export function finalExamStatus(progress: StudentProgress, now: number): TestStatus {
   const allPassed = topics.every((topic) => isTopicPassed(progress, topic));
-  return testStatus(progress, progress.exam, FINAL_EXAM.minutes, allPassed, now);
+  return testStatus(progress, progress.exam, FINAL_EXAM, allPassed, now);
 }
 
 /** A lesson is done when its quiz has been finished once. */

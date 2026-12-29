@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, Fragment, useContext, useEffect, useState, type ReactNode } from "react";
 import { HomeSkeleton } from "@/components/HomeSkeleton/HomeSkeleton";
 import { Splash } from "@/components/Splash/Splash";
 import { closeEndedAttempts, hasUnfinishedAttempt } from "@/lib/assessment";
@@ -11,6 +11,7 @@ import { hasLaunched, markLaunched } from "@/lib/launch";
 import type { PersonName } from "@/lib/names";
 import type { StudentProgress } from "@/lib/progress";
 import { updateProgress, useProgress } from "@/lib/progress-store";
+import { useTrainingChanges } from "@/lib/training-changes";
 
 const SPLASH_MS = 1200;
 
@@ -39,8 +40,15 @@ function StudentProvider({ id, children }: { id: string; children: ReactNode }) 
     return () => clearInterval(timer);
   }, [id, unfinished]);
 
+  // a change in the training draws every screen again
+  const training = JSON.stringify(useTrainingChanges());
+
   if (name === "loading" || progress === "loading") return <HomeSkeleton />;
-  return <StudentContext value={{ id, name, progress }}>{children}</StudentContext>;
+  return (
+    <StudentContext value={{ id, name, progress }}>
+      <Fragment key={training}>{children}</Fragment>
+    </StudentContext>
+  );
 }
 
 /** Lets a signed-in student in and sends everyone else to Sign in. Opening the app at Home shows the splash. */

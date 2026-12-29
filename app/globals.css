@@ -91,6 +91,13 @@
   --course-hazardous-bg: #eef0e4;
   --course-hazardous-text: #4f5a2e;
 
+  /* Pastel bars */
+  --bar-passed: #a8c6b4;
+  --bar-open: #e6c7af;
+  --bar-locked: #e3e3e8;
+  --bar-stripe: #b9776c;
+  --bar-stripe-bg: #f6e8e6;
+
   /* Toast */
   --toast-check: #7fb396;
 
@@ -188,6 +195,10 @@
   --color-course-hazardous-bar: var(--course-hazardous-bar);
   --color-course-hazardous-bg: var(--course-hazardous-bg);
   --color-course-hazardous-text: var(--course-hazardous-text);
+  --color-bar-passed: var(--bar-passed);
+  --color-bar-open: var(--bar-open);
+  --color-bar-locked: var(--bar-locked);
+  --background-image-bar-no-attempts: repeating-linear-gradient(135deg, var(--bar-stripe) 0 2px, var(--bar-stripe-bg) 2px 5px);
   --color-toast-check: var(--toast-check);
   --color-avatar-1: var(--avatar-1);
   --color-avatar-2: var(--avatar-2);

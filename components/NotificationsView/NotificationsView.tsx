@@ -10,12 +10,13 @@ import { timeAgo } from "@/lib/dates";
 import { demoNow } from "@/lib/demo-date";
 import { notificationsOf, readNotificationsSeenAt, writeNotificationsSeenAt, type Notification } from "@/lib/notifications";
 import { useReminders } from "@/lib/reminders";
+import { useTrainingChanges } from "@/lib/training-changes";
 
 const icons = { test: ClipboardList, training: Calendar, extra: RotateCcw, reminder: Bell, message: MessageCircle };
 
 export function NotificationsView() {
   const { id, progress } = useStudent();
-  const list = notificationsOf(progress, useReminders(id));
+  const list = notificationsOf(progress, useReminders(id), useTrainingChanges().news);
   // what was new when the page opened stays under "New" until the student leaves it
   const [seenAt, setSeenAt] = useState(() => readNotificationsSeenAt(id));
   const latest = Math.max(demoNow(), list[0]?.at ?? 0);

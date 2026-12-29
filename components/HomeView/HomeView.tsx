@@ -14,7 +14,7 @@ import { useStudent } from "@/components/StudentGate/StudentGate";
 import { UnreadDot } from "@/components/UnreadDot/UnreadDot";
 import { entryHref, findAssessment, FINAL_ID, openExtra } from "@/lib/assessment";
 import { courses, type Course } from "@/lib/content";
-import { deadlineTimestamp, formatDay } from "@/lib/dates";
+import { formatDay } from "@/lib/dates";
 import { demoNow } from "@/lib/demo-date";
 import { useConversation } from "@/lib/messages";
 import { notificationsOf, useNotificationsSeenAt } from "@/lib/notifications";
@@ -23,15 +23,17 @@ import { useProfile } from "@/lib/profile";
 import { finalExamStatus, topicsPassed, type StudentProgress, type TestStatus } from "@/lib/progress";
 import { percent } from "@/lib/scoring";
 import { courseTasks, isCourseStarted, type Task } from "@/lib/tasks";
-import { FINAL_EXAM } from "@/lib/training-rules";
+import { FINAL_EXAM, trainingDeadline } from "@/lib/training-rules";
+import { useTrainingChanges } from "@/lib/training-changes";
 
 export function HomeView() {
   const { id, name, progress } = useStudent();
   const { unread } = useConversation(id);
   const { photo } = useProfile(id);
   const seenAt = useNotificationsSeenAt(id);
+  const changes = useTrainingChanges();
   const reminders = useReminders(id);
-  const news = seenAt === "loading" ? 0 : notificationsOf(progress, reminders).filter(({ at }) => at > seenAt).length;
+  const news = seenAt === "loading" ? 0 : notificationsOf(progress, reminders, changes.news).filter(({ at }) => at > seenAt).length;
   const changeCourse = useCourseSwitch();
 
   const course = courses.find((item) => item.id === progress.courseId) ?? courses[0];
@@ -187,7 +189,7 @@ function FinalExam({ course, progress }: { course: Course; progress: StudentProg
   const now = demoNow();
   const status = finalExamStatus(progress, now);
   const exam = findAssessment(FINAL_ID);
-  const extra = openExtra(progress.exam);
+  const extra = openExtra(progress.exam, FINAL_ID);
   return (
     <section aria-labelledby="exam" className="mt-6 flex flex-col gap-3">
       <div className="flex flex-col gap-1">
@@ -211,7 +213,7 @@ function FinalExam({ course, progress }: { course: Course; progress: StudentProg
           </span>
           <span className="text-caption text-text-subtle">{status.state === "passed"
               ? "Your certificate is ready"
-              : `Due ${formatDay(extra?.dueAt ?? deadlineTimestamp)} · one certificate for all courses`}</span>
+              : `Due ${formatDay(extra?.dueAt ?? trainingDeadline())} · one certificate for all courses`}</span>
         </span>
         <ChevronRight aria-hidden size={18} strokeWidth={1.5} className="shrink-0 text-text-subtle" />
       </Link>

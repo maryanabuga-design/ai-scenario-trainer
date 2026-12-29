@@ -17,7 +17,7 @@ import { restartQuiz, restartScenario } from "@/lib/progress-store";
 import { lessonHref, quizHref, scenarioHref, scenarioPlayHref, testExtraHref, testHref, testRunHref, topicHref } from "@/lib/routes";
 import { percent } from "@/lib/scoring";
 import { nextTopic, questionsOf, topicPath, topicStep, type TopicStep } from "@/lib/topic-step";
-import { PASS_MARK, TOPIC_TEST } from "@/lib/training-rules";
+import { TOPIC_TEST } from "@/lib/training-rules";
 import { TopicPath } from "./TopicPath";
 
 export function TopicView({ topicId }: { topicId: string }) {
@@ -160,7 +160,7 @@ function nextStep(props: NextStepProps): { label?: string; title: string; text: 
     case "test":
       return {
         title: "Ready for the test",
-        text: `${TOPIC_TEST.questions} questions, ${TOPIC_TEST.minutes} min. You have ${tries(step.attemptsLeft)}${step.attemptsLeft < 3 ? " left" : ""}. Once you start, the timer can’t be paused.`,
+        text: `${TOPIC_TEST.questions} questions, ${TOPIC_TEST.minutes} min. You have ${tries(step.attemptsLeft)}${step.attemptsLeft < TOPIC_TEST.attempts ? " left" : ""}. Once you start, the timer can’t be paused.`,
         actions: link(testHref(topic.id), "Start the test"),
       };
     case "testRunning":
@@ -174,7 +174,7 @@ function nextStep(props: NextStepProps): { label?: string; title: string; text: 
       return {
         label: "Test not passed yet",
         title: `Next try ${dayAndTimeInText(step.opensAt, demoNow())}`,
-        text: `${step.lastScore ? `You got ${percent(step.lastScore)}%, and you need ${PASS_MARK}%.` : "You left the last try before the end."} You have ${tries(step.attemptsLeft)} left. Go over the lessons while you wait.`,
+        text: `${step.lastScore ? `You got ${percent(step.lastScore)}%, and you need ${TOPIC_TEST.passMark}%.` : "You left the last try before the end."} You have ${tries(step.attemptsLeft)} left. Go over the lessons while you wait.`,
         actions: link("#lessons", "Review the lessons"),
       };
     }

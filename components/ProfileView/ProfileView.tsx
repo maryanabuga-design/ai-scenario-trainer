@@ -26,7 +26,7 @@ const { instructor } = accounts;
 function trainingState(progress: StudentProgress) {
   if (certificate(progress, demoNow())) return "Completed · your certificate is ready";
   const started = courses.some((course) => isCourseStarted(progress, course));
-  return `${started ? "In progress" : "Not started"} · finish by ${deadlineDay}`;
+  return `${started ? "In progress" : "Not started"} · finish by ${deadlineDay()}`;
 }
 
 export function ProfileView() {

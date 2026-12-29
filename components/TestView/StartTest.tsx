@@ -10,14 +10,13 @@ import { startAttempt, type Assessment } from "@/lib/assessment";
 import { demoNow } from "@/lib/demo-date";
 import { updateProgress } from "@/lib/progress-store";
 import { testRunHref } from "@/lib/routes";
-import { ATTEMPTS } from "@/lib/training-rules";
 
 /** The timer starts only after the student confirms. `used`: how many attempts there were before. */
 export function StartTest({ test, used }: { test: Assessment; used: number }) {
   const { id } = useStudent();
   const router = useRouter();
   const [asking, setAsking] = useState(false);
-  const extra = used >= ATTEMPTS;
+  const extra = used >= test.attempts;
 
   useEffect(() => () => setAsking(false), []);
 
@@ -35,7 +34,7 @@ export function StartTest({ test, used }: { test: Assessment; used: number }) {
         open={asking}
         onClose={() => setAsking(false)}
         icon={Clock}
-        title={extra ? "Start your extra attempt?" : `Start attempt ${used + 1} of ${ATTEMPTS}?`}
+        title={extra ? "Start your extra attempt?" : `Start attempt ${used + 1} of ${test.attempts}?`}
         actions={
           <>
             <Button wide onClick={start}>

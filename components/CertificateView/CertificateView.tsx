@@ -39,7 +39,7 @@ export function CertificateView({ back }: { back: { href: string; label: string 
       exam
       facts={[
         ["Final exam", `${percent(earned.score)}%`],
-        ["Training time", formatDuration(trainingMinutes)],
+        ["Training time", formatDuration(trainingMinutes())],
         ["Issued", issued],
         ["Valid until", formatDayYear(earned.validUntil)],
         ["Training dates", progress.joinedAt === undefined ? issued : `${formatDay(progress.joinedAt)} – ${issued}`],

@@ -80,7 +80,7 @@ export function StudentPanelHost({
         {/* the page behind a dialog cannot be used, so its message is inside */}
         {message}
       </SidePanel>
-      {giving && used && canGiveExtra(used.record) && (
+      {giving && used && canGiveExtra(used) && (
         <GiveAttemptDialog
           student={giving}
           testId={used.id}

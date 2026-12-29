@@ -27,7 +27,7 @@ import { demoNow } from "@/lib/demo-date";
 import { topicsPassed, type StudentProgress, type TestStatus } from "@/lib/progress";
 import { topicHref } from "@/lib/routes";
 import { percent } from "@/lib/scoring";
-import { ATTEMPTS, CERTIFICATE_MONTHS, FINAL_EXAM, PASS_MARK } from "@/lib/training-rules";
+import { CERTIFICATE_MONTHS, FINAL_EXAM, PASS_MARK } from "@/lib/training-rules";
 
 const attempts = (count: number) => `${count} ${count === 1 ? "attempt" : "attempts"}`;
 
@@ -89,7 +89,7 @@ export function ExamsView() {
 }
 
 function PathCard({ progress, passed, total }: { progress: StudentProgress; passed: number; total: number }) {
-  const extra = openExtra(progress.exam);
+  const extra = openExtra(progress.exam, FINAL_ID);
   const done = statusOf(progress, findAssessment(FINAL_ID)!, demoNow()).state === "passed";
   const line = done
     ? "Training complete · your certificate is ready"
@@ -104,7 +104,7 @@ function PathCard({ progress, passed, total }: { progress: StudentProgress; pass
       <h2 id="training" className="-mt-1 text-title-2">
         {TRAINING_TITLE}
       </h2>
-      <DateChip>{extra?.dueAt ? `Extra attempt due ${formatDay(extra.dueAt)}` : `Finish by ${deadlineDay}`}</DateChip>
+      <DateChip>{extra?.dueAt ? `Extra attempt due ${formatDay(extra.dueAt)}` : `Finish by ${deadlineDay()}`}</DateChip>
       <div className="mt-1.5">
         <ProgressBar label="Topic tests passed in all courses" percent={percent({ correct: passed, total })} onDark />
       </div>
@@ -139,7 +139,7 @@ const Line = ({ children }: { children: ReactNode }) => <p className="text-capti
 function TestState({ test, status, progress, now }: { test: Assessment; status: TestStatus; progress: StudentProgress; now: number }) {
   const { attempts: used, extra } = recordOf(progress, test.id);
   const href = entryHref(progress, test, now);
-  const isExtra = extra !== undefined && used.length >= ATTEMPTS;
+  const isExtra = extra !== undefined && used.length >= test.attempts;
   const button = (label: string) => (
     <div className="mt-2 flex flex-col">
       <ButtonLink href={href} size="desktop" wide>
@@ -223,8 +223,8 @@ function TestStop({
   const locked = status.state === "locked" && !highlighted;
   const used = recordOf(progress, test.id).attempts.length;
   const facts = [`${test.questions.length} questions · ${test.minutes} min`];
-  if (status.state === "open" && used < ATTEMPTS) facts.push(used > 0 ? `${attempts(status.attemptsLeft)} left` : attempts(ATTEMPTS));
-  if (used >= ATTEMPTS && !passed) facts.push(`${ATTEMPTS} of ${ATTEMPTS} attempts used`);
+  if (status.state === "open" && used < test.attempts) facts.push(used > 0 ? `${attempts(status.attemptsLeft)} left` : attempts(test.attempts));
+  if (used >= test.attempts && !passed) facts.push(`${test.attempts} of ${test.attempts} attempts used`);
   return (
     <li className={`relative flex gap-3.5 ${last ? "" : "pb-3"}`}>
       {!last && <span aria-hidden className={`absolute top-7.5 -bottom-1 left-[13px] w-0.5 ${passed ? "bg-text" : "bg-border-input"}`} />}
@@ -297,7 +297,7 @@ function FinalExamCard({ progress, now, passed, total }: { progress: StudentProg
               </span>
               <span className="text-caption text-text-subtle">{facts}</span>
               <span className="text-caption text-text-subtle">
-                Pass mark {PASS_MARK}% · {attempts(ATTEMPTS)}
+                Pass mark {PASS_MARK}% · {attempts(exam.attempts)}
               </span>
               <span className="text-caption">
                 Opens after all {total} topic tests · {passed} of {total} passed

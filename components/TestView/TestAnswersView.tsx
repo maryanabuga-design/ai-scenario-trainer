@@ -3,6 +3,7 @@
 import { AnswerReview } from "@/components/AnswerReview/AnswerReview";
 import { ButtonLink } from "@/components/Button/Button";
 import { LearnScreen } from "@/components/LearnScreen/LearnScreen";
+import { questionsOf } from "@/lib/assessment";
 import { finalExam } from "@/lib/content";
 import { testResultHref, topicHref } from "@/lib/routes";
 import { NoTestResult } from "./TestResultView";
@@ -29,7 +30,7 @@ export function TestAnswersView({ testId }: { testId: string }) {
         {subtitle} · {attempt.score.correct} of {attempt.score.total} correct
       </p>
       <AnswerReview
-        items={test.questions.map((question, index) => ({
+        items={questionsOf(test, attempt).map((question, index) => ({
           question,
           label: `Question ${index + 1}`,
           read: { href: `${topicHref(test.topic?.id ?? examTopics.get(question.id) ?? "")}#lessons`, label: "Read the lessons" },

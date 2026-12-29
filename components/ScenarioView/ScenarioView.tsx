@@ -13,7 +13,7 @@ import { PracticeRun } from "@/components/PracticeRun/PracticeRun";
 import { ResultScreen, ScoreCard } from "@/components/ResultScreen/ResultScreen";
 import { ScenarioPicture } from "@/components/ScenarioPicture/ScenarioPicture";
 import { useStudent } from "@/components/StudentGate/StudentGate";
-import { courses, findLesson, type Course, type Scenario, type Topic } from "@/lib/content";
+import { allTopics, findLesson, type Course, type Scenario, type Topic } from "@/lib/content";
 import { demoNow } from "@/lib/demo-date";
 import { answerQuestion, isRetake } from "@/lib/practice";
 import { topicTestStatus, type StudentProgress } from "@/lib/progress";
@@ -23,8 +23,8 @@ import { scoreAnswers, type Score } from "@/lib/scoring";
 import { isLow, nextTopic, questionsOf } from "@/lib/topic-step";
 import { TOPIC_TEST } from "@/lib/training-rules";
 
-const all = courses.flatMap((course) =>
-  course.topics.flatMap((topic) => topic.scenarios.map((scenario) => ({ course, topic, scenario }))),
+const all = allTopics.flatMap(({ course, topics }) =>
+  topics.flatMap((topic) => topic.scenarios.map((scenario) => ({ course, topic, scenario }))),
 );
 
 function useScenario(scenarioId: string) {

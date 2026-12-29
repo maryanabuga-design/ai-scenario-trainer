@@ -28,7 +28,8 @@ function writeRaw(key: string, raw: string | null) {
   listeners.forEach((listener) => listener());
 }
 
-function subscribe(listener: () => void) {
+/** Every change of any saved value, in this tab or another one. */
+export function subscribe(listener: () => void) {
   // another tab saved something
   const onStorage = ({ key }: StorageEvent) => {
     if (key === null) memory.clear();

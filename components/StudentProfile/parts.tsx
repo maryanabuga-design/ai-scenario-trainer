@@ -16,7 +16,7 @@ export function BackLink({ href, children }: { href: string; children: string })
 
 export const cardLook = "rounded-card-lg border border-border bg-surface p-6";
 
-export function ProfileCard({ icon, title, text, children }: { icon: LucideIcon; title: string; text: string; children: ReactNode }) {
+export function ProfileCard({ icon, title, text, aside, children }: { icon: LucideIcon; title: string; text?: string; aside?: ReactNode; children: ReactNode }) {
   const id = useId();
   return (
     <section aria-labelledby={id} className={`${cardLook} flex flex-col gap-3`}>
@@ -25,8 +25,9 @@ export function ProfileCard({ icon, title, text, children }: { icon: LucideIcon;
         <h2 id={id} className="text-title-3">
           {title}
         </h2>
+        {aside && <div className="ml-auto">{aside}</div>}
       </div>
-      <p className="text-caption text-text-muted">{text}</p>
+      {text && <p className="text-caption text-text-muted">{text}</p>}
       {children}
     </section>
   );

@@ -11,7 +11,7 @@ import { courses } from "@/lib/content";
 import { dayAndTimeInText, daysLeft, deadlineTime } from "@/lib/dates";
 import { topicsPassed } from "@/lib/progress";
 import { testResultHref, topicHref } from "@/lib/routes";
-import { ATTEMPTS, HOURS_BETWEEN_ATTEMPTS, PASS_MARK } from "@/lib/training-rules";
+import { HOURS_BETWEEN_ATTEMPTS } from "@/lib/training-rules";
 import { SkipWait } from "./SkipWait";
 import { StartTest } from "./StartTest";
 import { useAssessment } from "./useAssessment";
@@ -22,14 +22,14 @@ export function TestDetailView({ testId }: { testId: string }) {
   const { topic } = test;
   const bar = useRef<HTMLDivElement>(null);
   const { passed, total } = topicsPassed(progress);
-  const left = Math.max(0, ATTEMPTS - record.attempts.length);
+  const left = Math.max(0, test.attempts - record.attempts.length);
   const days = daysLeft(now);
   const href = entryHref(progress, test, now);
 
   function footer(): { note?: string; action: ReactNode } {
     switch (status.state) {
       case "open":
-        return { action: record.attempts.length < ATTEMPTS ? <StartTest test={test} used={record.attempts.length} /> : <Go href={href}>See your extra attempt</Go> };
+        return { action: record.attempts.length < test.attempts ? <StartTest test={test} used={record.attempts.length} /> : <Go href={href}>See your extra attempt</Go> };
       case "inProgress":
         return { note: "The time is running.", action: <Go href={href}>{`Back to the ${test.name}`}</Go> };
       case "waiting":
@@ -55,7 +55,7 @@ export function TestDetailView({ testId }: { testId: string }) {
     <>
       <DarkHeader
         back={{ href: "/exams", label: "Back to exams" }}
-        date={`Due ${deadlineTime}${!topic && days ? ` · ${days}` : ""}`}
+        date={`Due ${deadlineTime()}${!topic && days ? ` · ${days}` : ""}`}
         label={topic ? `${test.course?.title} · topic test` : "Final exam"}
         title={test.title}
         text={
@@ -68,8 +68,8 @@ export function TestDetailView({ testId }: { testId: string }) {
         <ul className="grid grid-cols-2 gap-2.5">
           <Tile icon={CircleQuestionMark} value={`${test.questions.length}`} label="questions" />
           <Tile icon={Clock} value={`${test.minutes} min`} label="no pauses" />
-          <Tile icon={Target} value={`${PASS_MARK}%`} label="pass mark" />
-          <Tile icon={RotateCcw} value={`${left} of ${ATTEMPTS}`} label="attempts left" />
+          <Tile icon={Target} value={`${test.passMark}%`} label="pass mark" />
+          <Tile icon={RotateCcw} value={`${left} of ${test.attempts}`} label="attempts left" />
         </ul>
         <h2 className="mt-6 text-heading">{topic ? "Before you begin" : "How it works"}</h2>
         <ul className="mt-3 flex flex-col gap-4">
@@ -88,8 +88,8 @@ export function TestDetailView({ testId }: { testId: string }) {
           ) : (
             <Point
               icon={RotateCcw}
-              title={`Up to ${ATTEMPTS} attempts`}
-              text={`${HOURS_BETWEEN_ATTEMPTS} hours apart. After ${ATTEMPTS}, your instructor decides.`}
+              title={`Up to ${test.attempts} attempts`}
+              text={`${HOURS_BETWEEN_ATTEMPTS} hours apart. After ${test.attempts}, your instructor decides.`}
             />
           )}
         </ul>

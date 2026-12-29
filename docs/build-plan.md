@@ -28,7 +28,6 @@ Decisions:
 - The invite opens a student who has done nothing; signing in with the code opens the student with progress (`lib/demo-progress.ts`).
 - Every number on the screens is calculated from that progress, so some differ from the design pictures.
 - Privacy policy and Terms of use are left out until their texts exist.
-- The "Deadline moved" notification comes with Stage 4, because the instructor moves the deadline.
 - The next task, "Your tasks" and the notifications are calculated from the progress (`lib/tasks.ts`, `lib/notifications.ts`). Scenarios nobody started are practice and not listed as tasks.
 - A lesson is read when its quiz is opened and done when the quiz is finished. The first try counts in the progress; a retake is practice.
 - The next step of a topic (`lib/topic-step.ts`) suggests a scenario before the first try at the test. A scenario with less than 60% right steps is "worth another try".
@@ -74,7 +73,7 @@ Decisions:
 - "Invite students" uses the same dialog as "Add students", with a list instead of the email chips in the design.
 - The message field starts empty and the ideas above it fill it in, so nobody sends a text they did not choose. In the design it is already filled in.
 - The texts use the name of the student instead of "he" or "she", and "On a phone" instead of "On her phone".
-- "Open in Messages" comes with group 8. "Open course", "See results" and "View all" lead to placeholder pages until then.
+- "Open in Messages" comes with group 8. "See results" and "View all" lead to placeholder pages until then.
 - A message from "Message students" goes to the notifications of the student, as the design says, not to Messages. Students who have not joined get it by email only.
 - The prepared text of "Message students" follows who gets it until the instructor changes it. The design has no text for "Haven’t joined", so the app has its own.
 - With one course chosen on Overview, "Need attention" in "Message students" means the problems in that course.
@@ -90,12 +89,24 @@ Decisions:
 - A profile has no "Send reminder" while the student waits for the instructor: a reminder says what the next step is, and there is none.
 - The answers show the explanation of a question instead of "Covered in Lesson 2": the questions have no link to a lesson. When a test has several attempts, the page can switch between them.
 - Some texts are neutral instead of "he" or "she", for example "If this person isn’t in the group yet, invite them."
+- What the instructor changes in Training is real: the student app in the same browser shows the new deadline, rules, topics and lesson texts (`lib/training-changes.ts`). "Demo: undo all changes in the training" puts everything back; it is not in the design.
+- Results stay as they are after a change of the rules. An attempt that is running keeps the rules it started with. The number of attempts can only go up, to 5 at most, because students may have used theirs. A topic test has 10, 15 or 20 questions: there are 20 prepared ones. The final exam keeps its pass mark and its 60 questions.
+- "Add or remove courses" is "Add or remove topics, change their order": there is no content for a fifth course, and the final exam needs all four. A course keeps at least one topic. When a topic is removed, its results are kept and the final exam stays the same.
+- A new topic has no lessons yet. Only the instructor sees it, so it cannot block the final exam.
+- "Something else" shows that the request was sent; nothing leaves the browser.
+- The automatic reminders are saved as a setting, but nothing is sent. "Sent this week" is calculated from the group.
+- A student is stuck in a topic after a failed attempt, or with a problem on Overview while the topic is not passed.
+- Pace compares the passed topic tests with one topic a week since a student joined, on average.
+- The lesson editor also has the introduction of a lesson, which the design leaves out. Moving a section works with "Move up" and "Move down" only. The picture of a section, "Edit" and "Add a question" for the quiz, and a page for a scenario come with Content (group 7).
+- "See as a student" opens the lesson in a side panel, also with changes that are not saved.
+- "See full results" and "See final exam results" lead to the placeholder of Results until group 6.
+- The wrong answers in the quizzes of the prepared students are made up from their scores, like the ones in the tests.
 
 1. [x] Sign-in and the first students (empty state, invites). Screenshots: `docs/screens/stage-4-first-students/`.
 2. [x] Overview with the course switcher, student panel, reminders, live update. Screenshots: `docs/screens/stage-4-overview/`.
 3. [x] Message students: the whole group, a part of it or chosen students. Screenshots: `docs/screens/stage-4-message-students/`.
 4. [x] Students, student profile with test answers, extra attempt. Screenshots: `docs/screens/stage-4-students/`.
-5. Training: courses, final exam, rules, edit.
+5. [x] Training: courses, topics, lessons, final exam, rules, edit. Screenshots: `docs/screens/stage-4-training/`.
 6. Results: topic tests, question details, final exam.
 7. Content: browse, check, edit lessons and scenarios, add and import.
 8. Updates & Messages.

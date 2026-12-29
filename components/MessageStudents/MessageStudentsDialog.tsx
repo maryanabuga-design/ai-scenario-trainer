@@ -55,7 +55,7 @@ export function MessageStudentsDialog({
     chosen: statuses.filter(({ student }) => chosen.includes(student.id)),
   };
   const to = audience ? lists[audience] : [];
-  const first = firstTexts[audience ?? "all"];
+  const first = firstTexts()[audience ?? "all"];
   const subject = ownSubject ?? first.subject;
   const message = ownMessage ?? first.message;
   const choosing = ticked !== null;

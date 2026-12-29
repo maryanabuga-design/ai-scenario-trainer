@@ -4,7 +4,7 @@ import { finalExamStatus, isTopicPassed, type StudentProgress } from "@/lib/prog
 import { practiceScore, readiness } from "@/lib/readiness";
 import { isPass, percent } from "@/lib/scoring";
 import { hasStarted, isRead, passedIn, statusOf } from "@/lib/student-status";
-import { ATTEMPTS, SCENARIO_RETRY_BELOW } from "@/lib/training-rules";
+import { FINAL_EXAM, SCENARIO_RETRY_BELOW, TOPIC_TEST } from "@/lib/training-rules";
 
 const mean = (values: number[]) => (values.length ? Math.round(values.reduce((sum, value) => sum + value, 0) / values.length) : null);
 
@@ -75,7 +75,7 @@ function recentActivity(students: GroupStudent[], only?: Course): Activity[] {
           if (finishedAt === undefined) return;
           const entry = { key: `${id}-${topic.id}-${index}`, students: [student], course, at: finishedAt };
           if (score && isPass(score)) list.push({ ...entry, kind: "test", text: `${name} passed ${topic.title} · ${percent(score)}%` });
-          else if (index === length - 1 && length >= ATTEMPTS) list.push({ ...entry, kind: "lastAttempt", text: `${name} used the last ${topic.title} test attempt` });
+          else if (index === length - 1 && length >= TOPIC_TEST.attempts) list.push({ ...entry, kind: "lastAttempt", text: `${name} used the last ${topic.title} test attempt` });
         });
         for (const scenario of topic.scenarios) {
           const { firstScore, doneAt } = progress.scenarios[scenario.id] ?? {};
@@ -105,7 +105,7 @@ function recentActivity(students: GroupStudent[], only?: Course): Activity[] {
         } else {
           list.push({ key: `certificate-${day}`, kind: "certificate", text: `${name} earned the certificate`, students: [student], at: finishedAt });
         }
-      } else if (index === length - 1 && length >= ATTEMPTS) {
+      } else if (index === length - 1 && length >= FINAL_EXAM.attempts) {
         list.push({ key: `${id}-exam`, kind: "lastAttempt", text: `${name} used the last final exam attempt`, students: [student], at: finishedAt });
       }
     });

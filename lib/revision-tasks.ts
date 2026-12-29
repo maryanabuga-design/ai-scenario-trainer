@@ -1,6 +1,6 @@
 import { answersOf, examTopicOf } from "@/lib/attempt-answers";
-import { recordOf, type Assessment } from "@/lib/assessment";
-import { courses, findLesson, findScenario, findTopic, topics, type Topic } from "@/lib/content";
+import { questionsOf, recordOf, type Assessment } from "@/lib/assessment";
+import { allTopics, courses, findLesson, findScenario, findTopic, type Topic } from "@/lib/content";
 import type { RevisionTask, StudentProgress } from "@/lib/progress";
 import { isCorrect, percent } from "@/lib/scoring";
 
@@ -12,7 +12,7 @@ export function taskTitle({ kind, id }: RevisionTask) {
 }
 
 export const topicOfTask = ({ kind, id }: RevisionTask) =>
-  topics.find((topic) => (kind === "lessons" ? topic.id === id : (kind === "scenario" ? topic.scenarios : topic.lessons).some((item) => item.id === id)));
+  allTopics.flatMap((item) => item.topics).find((topic) => (kind === "lessons" ? topic.id === id : (kind === "scenario" ? topic.scenarios : topic.lessons).some((item) => item.id === id)));
 
 /** How each topic went in the last finished attempt, the weakest first. */
 export function topicResults(studentId: string, progress: StudentProgress, test: Assessment) {
@@ -20,7 +20,7 @@ export function topicResults(studentId: string, progress: StudentProgress, test:
   const answers = last && answersOf(studentId, progress, test, last);
   if (!answers) return [];
   const results = new Map<Topic, { correct: number; total: number }>();
-  for (const question of test.questions) {
+  for (const question of questionsOf(test, last)) {
     const topic = test.topic ?? examTopicOf(question.id);
     if (!topic) continue;
     const { correct, total } = results.get(topic) ?? { correct: 0, total: 0 };

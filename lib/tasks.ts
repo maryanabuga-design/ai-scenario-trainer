@@ -46,7 +46,7 @@ export function isCourseStarted(progress: StudentProgress, course: Course) {
 /** One more attempt from the instructor, for a topic test or the final exam. */
 function extraTask(progress: StudentProgress, testId: string, title: string, now: number): Task | undefined {
   const test = findAssessment(testId);
-  const extra = openExtra(recordOf(progress, testId));
+  const extra = openExtra(recordOf(progress, testId), testId);
   if (!test || !extra) return undefined;
   const { state } = statusOf(progress, test, now);
   if (state !== "revision" && state !== "open") return undefined;

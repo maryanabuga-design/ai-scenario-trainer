@@ -12,14 +12,14 @@ import { questionText } from "@/components/Question/Question";
 import { StatusChip } from "@/components/StatusChip/StatusChip";
 import { PAGE_SIZE, Pages } from "@/components/StudentsView/Pages";
 import { answersOf, examTopicOf } from "@/lib/attempt-answers";
-import { findAssessment, recordOf, TRAINING_TITLE, type Assessment } from "@/lib/assessment";
+import { findAssessment, questionsOf, recordOf, TRAINING_TITLE, type Assessment } from "@/lib/assessment";
 import type { Question } from "@/lib/content";
 import { formatDay } from "@/lib/dates";
 import type { GroupStudent } from "@/lib/group-students";
 import { studentAnswersHref, studentHref } from "@/lib/instructor-routes";
 import type { Attempt } from "@/lib/progress";
 import { isCorrect, isPass, percent } from "@/lib/scoring";
-import { ATTEMPTS, PASS_MARK } from "@/lib/training-rules";
+import { PASS_MARK } from "@/lib/training-rules";
 import { BackLink, BigFact, cardLook, NotPassed } from "./parts";
 
 const MINUTE = 60 * 1000;
@@ -64,7 +64,7 @@ function Answers({ student, test, attempt, number }: { student: GroupStudent; te
 
   const items = useMemo(() => {
     const answers = answersOf(id, progress, test, attempt) ?? {};
-    return test.questions.map((question, index) => {
+    return questionsOf(test, attempt).map((question, index) => {
       const answer = answers[question.id] ?? [];
       return { question, number: index + 1, answer, right: isCorrect(question, answer) };
     });
@@ -91,7 +91,7 @@ function Answers({ student, test, attempt, number }: { student: GroupStudent; te
               {isPass(score) ? <StatusChip level="done">Passed</StatusChip> : <NotPassed />}
             </div>
             <p className="text-body-sm text-text-muted">
-              {`${name} · ${testName}, ${number > ATTEMPTS ? "extra attempt" : `attempt ${number} of ${ATTEMPTS}`}`}
+              {`${name} · ${testName}, ${number > test.attempts ? "extra attempt" : `attempt ${number} of ${test.attempts}`}`}
             </p>
           </div>
           {attempts.length > 1 && (
@@ -101,7 +101,7 @@ function Answers({ student, test, attempt, number }: { student: GroupStudent; te
                 return (
                   item.score && (
                     <Link key={index} href={studentAnswersHref(id, test.id, index + 1)} replace aria-current={current ? "page" : undefined} className={pillLook(current)}>
-                      {index < ATTEMPTS ? `Attempt ${index + 1}` : "Extra attempt"}
+                      {index < test.attempts ? `Attempt ${index + 1}` : "Extra attempt"}
                     </Link>
                   )
                 );
@@ -110,12 +110,12 @@ function Answers({ student, test, attempt, number }: { student: GroupStudent; te
           )}
         </div>
         <dl className="mt-5 grid grid-cols-4 gap-4 border-t border-border pt-5">
-          <BigFact label="Score" value={`${percent(score)}%`} text={`Pass mark ${PASS_MARK}%`} />
+          <BigFact label="Score" value={`${percent(score)}%`} text={`Pass mark ${score.passMark ?? PASS_MARK}%`} />
           <BigFact label="Correct answers" value={`${score.correct} of ${score.total}`} text={wrong.length === 0 ? "No mistakes" : `${wrong.length} wrong`} />
           <BigFact
             label={`${testName} attempts`}
-            value={`${Math.min(attempts.length, ATTEMPTS)} of ${ATTEMPTS}`}
-            text={attempts.length > ATTEMPTS ? "And 1 extra" : `Used ${attempts.length} of its own ${ATTEMPTS}`}
+            value={`${Math.min(attempts.length, test.attempts)} of ${test.attempts}`}
+            text={attempts.length > test.attempts ? "And 1 extra" : `Used ${attempts.length} of its own ${test.attempts}`}
           />
           <BigFact label="Taken" value={formatDay(finishedAt)} text={`${Math.max(1, Math.round((finishedAt - startedAt) / MINUTE))} min`} />
         </dl>

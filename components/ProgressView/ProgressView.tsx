@@ -32,7 +32,7 @@ export function ProgressView() {
     <div className="flex flex-col">
       <TabHeader
         title="Progress"
-        description={`${started ? `${passed} of ${total} topics done` : "Nothing started yet"} · all courses due ${deadlineDay}`}
+        description={`${started ? `${passed} of ${total} topics done` : "Nothing started yet"} · all courses due ${deadlineDay()}`}
       />
       <ReadinessCard progress={progress} now={now} />
       <section aria-labelledby="topics" className="mt-7">

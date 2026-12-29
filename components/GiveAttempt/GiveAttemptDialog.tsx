@@ -10,13 +10,13 @@ import { FieldError } from "@/components/TextField/TextField";
 import type { ToastMessage } from "@/components/Toast/Toast";
 import { bestScore, FINAL_ID, findAssessment, recordOf } from "@/lib/assessment";
 import { courses } from "@/lib/content";
-import { daysBetween, deadlineDay, deadlineTimestamp, formatDay } from "@/lib/dates";
+import { daysBetween, deadlineDay, formatDay } from "@/lib/dates";
 import { giveExtraAttempt } from "@/lib/extra-attempts";
 import type { GroupStudent } from "@/lib/group-students";
 import type { RevisionTask } from "@/lib/progress";
 import { suggestedTasks, taskKey, taskTitle, topicOfTask, topicResults } from "@/lib/revision-tasks";
 import { percent } from "@/lib/scoring";
-import { MAX_EXTENSION_DAYS, PASS_MARK } from "@/lib/training-rules";
+import { MAX_EXTENSION_DAYS, trainingDeadline } from "@/lib/training-rules";
 import { AddTask } from "./AddTask";
 
 const field = "w-full rounded-control border border-border-input bg-surface px-3 text-body focus-visible:-outline-offset-1 focus-visible:outline-[1.5px]";
@@ -30,11 +30,10 @@ const toField = (time: number) => {
 };
 /** The same time of day as the deadline of the training. */
 function deadlinePlus(days: number) {
-  const date = new Date(deadlineTimestamp);
+  const date = new Date(trainingDeadline());
   date.setDate(date.getDate() + days);
   return date.getTime();
 }
-const latest = deadlinePlus(MAX_EXTENSION_DAYS);
 
 function Fact({ label, value, text }: { label: string; value: string; text: string }) {
   return (
@@ -81,10 +80,11 @@ export function GiveAttemptDialog({
 
   if (!test) return null;
 
+  const latest = deadlinePlus(MAX_EXTENSION_DAYS);
   const tasks: RevisionTask[] = [...suggested.filter((task) => !unticked.includes(taskKey(task))).map(({ kind, id: taskId }) => ({ kind, id: taskId })), ...added];
   const dueAt = due ? new Date(`${due}T18:00:00`).getTime() : NaN;
   const dueIsRight = dueAt >= now && dueAt <= latest;
-  const extension = daysBetween(deadlineTimestamp, dueAt);
+  const extension = daysBetween(trainingDeadline(), dueAt);
   const best = bestScore(record);
 
   if (picked) {
@@ -167,7 +167,7 @@ export function GiveAttemptDialog({
         <Fact
           label={testId === FINAL_ID ? "Final exam" : `${test.title} test`}
           value={best ? `${percent(best)}%` : "No score"}
-          text={`Best of ${record.attempts.length} · pass mark ${PASS_MARK}%`}
+          text={`Best of ${record.attempts.length} · pass mark ${test.passMark}%`}
         />
         <Fact label="Attempts" value={`${record.attempts.length} of ${record.attempts.length}`} text="All used" />
         {weakest && testId === FINAL_ID ? (
@@ -250,7 +250,7 @@ export function GiveAttemptDialog({
         {dueIsRight && extension > 0 && (
           <p className="flex items-center gap-1.5 text-caption text-status-permission-text">
             <CircleAlert aria-hidden size={14} strokeWidth={1.75} />
-            {`Later than the training deadline (${deadlineDay}) · +${extension} ${extension === 1 ? "day" : "days"}`}
+            {`Later than the training deadline (${deadlineDay()}) · +${extension} ${extension === 1 ? "day" : "days"}`}
           </p>
         )}
         <p id={`${id}-due-hint`} className="text-caption text-text-muted">

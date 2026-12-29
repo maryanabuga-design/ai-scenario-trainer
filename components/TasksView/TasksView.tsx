@@ -29,7 +29,7 @@ export function TasksView() {
       </p>
       <div className="-mt-2 flex items-center gap-2.5 rounded-option border border-border bg-surface px-3 py-2.5">
         <Calendar aria-hidden size={20} strokeWidth={1.5} className="shrink-0" />
-        <p className="flex-1 text-body-sm font-medium">All due {deadlineDay}</p>
+        <p className="flex-1 text-body-sm font-medium">All due {deadlineDay()}</p>
         <p className="rounded-tile bg-text px-2 py-1 text-micro font-semibold text-text-on-dark">{timeLeft(now)}</p>
       </div>
       {tasks.length === 0 && (
