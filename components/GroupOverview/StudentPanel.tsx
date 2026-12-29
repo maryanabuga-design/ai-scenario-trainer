@@ -6,10 +6,10 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Avatar } from "@/components/Avatar/Avatar";
 import { Button, ButtonLink } from "@/components/Button/Button";
 import { IconTile } from "@/components/IconTile/IconTile";
+import { useInstructor } from "@/components/InstructorGate/InstructorGate";
 import { MessageBubble } from "@/components/MessagesView/MessageBubble";
 import { PanelButton } from "@/components/SidePanel/SidePanel";
 import { StatusChip, type StatusLevel } from "@/components/StatusChip/StatusChip";
-import accounts from "@/content/accounts.json";
 import { bestScore } from "@/lib/assessment";
 import { topics, type Course } from "@/lib/content";
 import { dayAndTime, dayAndTimeInText, dayName, daysAgo, daysBetween, formatDay } from "@/lib/dates";
@@ -284,6 +284,7 @@ function PanelNote({ children }: { children: ReactNode }) {
 
 export function ReminderView({ titleId, status, course, now, onClose, onBack, onSent, onWrite }: PanelProps & { onBack?: () => void; onSent: () => void; onWrite: () => void }) {
   const { student } = status;
+  const { name: instructor } = useInstructor();
   const reminder = reminderFor(student, now, course);
   const last = useReminders(student.id).findLast(({ toMany }) => !toMany);
   return (
@@ -296,7 +297,7 @@ export function ReminderView({ titleId, status, course, now, onClose, onBack, on
           <div className="flex flex-col gap-1">
             <p className="text-body font-semibold">{reminder.title}</p>
             <p className="text-body-sm text-text-secondary">{reminder.text}</p>
-            <p className="text-micro font-normal text-text-subtle">From {accounts.instructor.name}, your instructor</p>
+            <p className="text-micro font-normal text-text-subtle">From {`${instructor.firstName} ${instructor.lastName}`}, your instructor</p>
           </div>
         </div>
         <PanelNote>

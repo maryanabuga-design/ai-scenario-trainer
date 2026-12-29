@@ -4,7 +4,9 @@
     "instructor": "Iryna Koval",
     "training": "Workplace safety training",
     "size": "4 courses",
-    "deadline": "31 Dec"
+    "deadline": "31 Dec",
+    "addedOn": "2026-11-03",
+    "picture": "course-fire-safety-exit"
   },
   "movedTo": {
     "name": "Flood response team",
@@ -12,5 +14,25 @@
     "training": "Flood readiness",
     "size": "5 topics",
     "deadline": "28 Feb"
-  }
+  },
+  "others": [
+    {
+      "id": "warehouse",
+      "name": "Warehouse night shift",
+      "students": 14,
+      "training": "First aid basics",
+      "finish": "15 Jan",
+      "addedOn": "2026-11-20",
+      "picture": "course-first-aid-cabinet"
+    },
+    {
+      "id": "new-starters",
+      "name": "New starters · January",
+      "students": 8,
+      "training": "Fire safety training",
+      "start": "6 Jan",
+      "addedOn": "2026-11-24",
+      "picture": "course-fire-safety-exit"
+    }
+  ]
 }

@@ -69,6 +69,7 @@ Ready:
 - Results: every topic test and the final exam with scores, the answers to each question, who got it wrong, who is close to passing and who is ready for the exam (Stage 4, group 6).
 - Content: every lesson, scenario, test and exam question with its results; edit them, preview them as a student, write new ones or check a file with questions; the student app follows (Stage 4, group 7).
 - Messages and Updates: conversations with students, messages to the whole group, and what needs attention in the group and the content (Stage 4, group 8).
+- Account of the instructor: the account menu, the groups, and "Profile and settings" with the details, a photo, email settings and who to contact (Stage 4, group 9).
 - Design tokens and the base components.
 - The student bottom navigation and the instructor sidebar.
 - The content model with 4 courses, 14 topics, 50 lessons and 16 scenarios (`content/`, `lib/content.ts`).
@@ -76,10 +77,11 @@ Ready:
 
 Known limits:
 - The check of a question file is a prepared example: the app does not read the file you choose, and says so on the page.
-- The account menu, the choice of a group and the settings of the instructor are not there yet: they come with group 9 of Stage 4. The invite shows the instructor app with an empty group.
+- Only one group of the instructor has students and results; the other two can be seen in the group menu, but not opened. The invite shows the instructor app with an empty group.
+- The email settings of the instructor are saved, but no email is sent.
 - Students invited by a new instructor stay "Invited": nobody can join in the demo.
 - Notification settings are saved, but nothing is sent. "Contact your instructor" opens the email app with an example address.
-- Privacy policy and Terms of use are left out until their texts exist.
+- Privacy policy, Terms of use and the Help centre are left out until their texts exist.
 - Earlier certificates in Awards are examples.
 - Both sign-ins are simulated: one demo email each, one code, no email is sent.
 - After "Open my training" on the moved screen the student sees the same training: the new team has none of its own.

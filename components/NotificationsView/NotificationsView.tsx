@@ -8,6 +8,7 @@ import { InnerScreen } from "@/components/InnerScreen/InnerScreen";
 import { useStudent } from "@/components/StudentGate/StudentGate";
 import { timeAgo } from "@/lib/dates";
 import { demoNow } from "@/lib/demo-date";
+import { useMyInstructor } from "@/lib/instructor-profile";
 import { notificationsOf, readNotificationsSeenAt, writeNotificationsSeenAt, type Notification } from "@/lib/notifications";
 import { useReminders } from "@/lib/reminders";
 import { useTrainingChanges } from "@/lib/training-changes";
@@ -16,7 +17,7 @@ const icons = { test: ClipboardList, training: Calendar, extra: RotateCcw, remin
 
 export function NotificationsView() {
   const { id, progress } = useStudent();
-  const list = notificationsOf(progress, useReminders(id), useTrainingChanges().news);
+  const list = notificationsOf(progress, useReminders(id), useTrainingChanges().news, useMyInstructor().name);
   // what was new when the page opened stays under "New" until the student leaves it
   const [seenAt, setSeenAt] = useState(() => readNotificationsSeenAt(id));
   const latest = Math.max(demoNow(), list[0]?.at ?? 0);

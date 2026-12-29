@@ -60,3 +60,4 @@ export const instructorName: PersonName = { firstName, lastName };
 const names = (id: string) => nameStore(id, instructorName);
 
 export const useInstructorName = (id: string) => names(id).useValue();
+export const writeInstructorName = (id: string, name: PersonName) => names(id).write(name);

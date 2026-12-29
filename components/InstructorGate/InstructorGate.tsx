@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, type ReactNode } from "react";
 import { InstructorSidebar } from "@/components/InstructorSidebar/InstructorSidebar";
-import groups from "@/content/groups.json";
 import { useInstructorAuth, useInstructorName } from "@/lib/instructor-auth";
 import type { PersonName } from "@/lib/names";
 import { CourseChoiceProvider } from "./CourseChoice";
@@ -26,7 +25,7 @@ function InstructorApp({ id, children }: { id: string; children: ReactNode }) {
   return (
     <InstructorContext value={{ id, name }}>
       <div className="flex min-h-dvh min-w-[1024px]">
-        <InstructorSidebar name={`${name.firstName} ${name.lastName}`} group={groups.current.name} />
+        <InstructorSidebar />
         <main className="min-w-0 flex-1 px-12 pt-10 pb-14">
           <div className="mx-auto flex max-w-[1080px] flex-col gap-6">
             <CourseChoiceProvider>{children}</CourseChoiceProvider>

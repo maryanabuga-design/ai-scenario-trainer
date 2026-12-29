@@ -65,7 +65,7 @@ Decisions:
 - The design has an older Overview behind the welcome message; the app shows the newer one. The invite by one shared link is left out of the welcome text, because the newer screens invite by email only.
 - The design has the menu of an invited student, but no screens behind it: "Change email" and "Remove from group" use the instructor dialog, "Send invite again" the toast.
 - An email with a typo stays in the field with a message. An email that is already in the group, or in another group (`content/other-group-emails.json`), is not added.
-- "Demo: add 24 example students" is not in the design: it is for the demo only. "Log out" is a small button next to the name until the account menu is built (group 9).
+- "Demo: add 24 example students" is not in the design: it is for the demo only.
 
 - Every number on Overview is calculated from the progress of 26 students (`content/group-students.json`), so a few differ from the design pictures: the readiness, the weakest topic and how many students read a topic or played every scenario.
 - A student needs attention with no attempts left, when falling behind (less than half of the topic tests passed and fewer than 3 lessons in 7 days), with a practice score under 60%, after 7 days without the app, or with no lesson opened (`lib/student-status.ts`). A certificate, or a finished course, clears it.
@@ -122,6 +122,11 @@ Decisions:
 - A message becomes read when its conversation is open, so the dot of the design is only on conversations that are not open.
 - "New message" opens "Message students", as in the design. A conversation with one student starts from the search, also with a student who has no messages yet. Only students who joined are there.
 - The conversation with the whole group shows what was sent to everyone. It is a notification for the students, as before. Messages to a part of the group are only in Updates, under "Sent to group".
+- The demo has students and results for one group. The other two are in the group menu and on "Profile and settings", but choosing one opens a message that says so (`content/groups.json`). A new instructor has one group.
+- The name and the photo of the instructor from "Profile and settings" are what the demo student sees in Messages, Profile and Notifications. The certificate and the invite screens of the student keep the prepared name.
+- "Change photo" is "Add photo" while there is none. "Edit details" has no screen in the design: it is a dialog with the name and the phone, and removes a photo.
+- The email settings are saved, but nothing is sent, and the page says so. "Email", "Contact support" and "Send feedback" open the email app with an example address.
+- "Help centre", "Terms of use" and "Privacy policy" are left out until their texts exist.
 
 1. [x] Sign-in and the first students (empty state, invites). Screenshots: `docs/screens/stage-4-first-students/`.
 2. [x] Overview with the course switcher, student panel, reminders, live update. Screenshots: `docs/screens/stage-4-overview/`.
@@ -131,7 +136,7 @@ Decisions:
 6. [x] Results: topic tests, question details, final exam. Screenshots: `docs/screens/stage-4-results/`.
 7. [x] Content: browse, check, edit lessons and scenarios, add and import. Screenshots: `docs/screens/stage-4-content/`.
 8. [x] Updates & Messages: news of the group and the content, the question check, conversations with students. Screenshots: `docs/screens/stage-4-updates-messages/`.
-9. Account: menu, group, profile and settings.
+9. [x] Account: menu, group, profile and settings. Screenshots: `docs/screens/stage-4-account/`.
 
 ## Stage 5 — Final pass
 Accessibility check, README, release notes, screenshots of every group.
