@@ -34,7 +34,8 @@ test("sign in: unknown email, wrong code, right code, log out", async ({ page })
   await page.goto("/profile");
   await expect(page).toHaveURL("/sign-in");
   await page.goto("/instructor");
-  await page.getByRole("button", { name: "Log out" }).click();
+  await page.getByRole("button", { name: /Account menu$/ }).click();
+  await page.getByRole("menuitem", { name: "Log out" }).click();
   await expect(page).toHaveURL("/instructor/sign-in");
 });
 
@@ -56,7 +57,7 @@ test("the invite leads through the details to the welcome message", async ({ pag
   expect(await accessibilityProblems(page)).toEqual([]);
   await welcome.getByRole("button", { name: "Got it" }).click();
   await expect(welcome).toBeHidden();
-  await expect(page.getByText("Ira Koval")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Ira Koval, Instructor. Account menu" })).toBeVisible();
   await page.reload();
   await expect(page.getByText("Add your students to start the training")).toBeVisible();
   await expect(welcome).toBeHidden();
