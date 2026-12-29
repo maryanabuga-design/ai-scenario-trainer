@@ -31,6 +31,7 @@ Final exam questions missing: 59 of 60.
 - Fire safety: the design screens and the two training guides in `content/sources/`.
 - Electrical safety: the design screens.
 - New texts must come from an approved source and be reviewed by the owner before they are added.
+- Approved texts that fill the gaps above (lessons, quiz and test questions, final exam questions and scenarios) are in `content/sources/approved/`. They are not yet in the course files; the table above counts what is still missing from `content/`.
 
 ## Where the design screens disagree
 - **Lessons in Electrical safety:** the student screens show 3, 4 and 3 lessons per topic, the instructor screens 4, 3 and 3. The content uses 3, 4 and 3, because those lessons have names. The instructor screens will show the real numbers.
