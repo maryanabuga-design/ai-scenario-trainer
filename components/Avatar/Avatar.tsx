@@ -2,7 +2,7 @@ import Image from "next/image";
 
 const tints = ["bg-avatar-1", "bg-avatar-2", "bg-avatar-3", "bg-avatar-4", "bg-avatar-5", "bg-avatar-6", "bg-avatar-7"];
 
-const sizes = { 28: "size-7 text-micro", 36: "size-9 text-caption font-semibold", 40: "size-10 text-caption font-semibold", 44: "size-11 text-body font-semibold", 64: "size-16 text-title-2", 88: "size-22 text-title-1" };
+const sizes = { 28: "size-7 text-micro", 36: "size-9 text-caption font-semibold", 40: "size-10 text-caption font-semibold", 44: "size-11 text-body font-semibold", 52: "size-13 text-body-lg font-semibold", 64: "size-16 text-title-2", 88: "size-22 text-title-1" };
 
 const tones = { dark: "bg-text text-text-on-dark", grey: "bg-fill-secondary text-text", muted: "bg-surface-muted text-text", white: "bg-surface text-text" };
 

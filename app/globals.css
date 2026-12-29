@@ -28,6 +28,8 @@
   --scrim: rgba(17, 17, 17, 0.16);
   --scrim-dialog: rgba(17, 17, 17, 0.32);
   --scrim-desktop: rgba(17, 17, 17, 0.44);
+  --switch-text: #34507a;
+  --switch-ring: #c9d6e8;
   --focus-ring: #111111;
 
   /* Status */
@@ -125,6 +127,8 @@
   --color-text-subtle: var(--text-subtle);
   --color-text-on-dark: var(--text-on-dark);
   --color-text-on-dark-muted: var(--text-on-dark-muted);
+  --color-switch-text: var(--switch-text);
+  --color-switch-ring: var(--switch-ring);
   --color-focus-ring: var(--focus-ring);
   --color-track-on-dark: var(--track-on-dark);
   --color-border-on-dark: var(--border-on-dark);
@@ -252,6 +256,8 @@
   --shadow-dialog: 0 16px 40px rgba(17, 17, 17, 0.12);
   --shadow-dialog-desktop: 0 24px 64px rgba(17, 17, 17, 0.18);
   --shadow-menu: 0 12px 32px rgba(17, 17, 17, 0.12);
+  --shadow-panel: -12px 0 32px rgba(17, 17, 17, 0.08);
+  --shadow-switch: 0 1px 2px rgba(17, 17, 17, 0.06), 0 0 0 1px var(--switch-ring);
   --shadow-toast: 0 8px 24px rgba(17, 17, 17, 0.1);
 
   --container-phone: 430px;

@@ -13,10 +13,10 @@ export default defineConfig({
     timeout: 240_000,
   },
   projects: [
-    { name: "student", testMatch: /student.*\.spec\.ts/, use: { ...devices["iPhone 13"] } },
+    { name: "student", testMatch: /\/student-.*\.spec\.ts/, use: { ...devices["iPhone 13"] } },
     {
       name: "instructor",
-      testMatch: /instructor.*\.spec\.ts/,
+      testMatch: /\/instructor-.*\.spec\.ts/,
       use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 1024 } },
     },
   ],

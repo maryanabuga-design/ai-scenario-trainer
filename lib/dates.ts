@@ -23,9 +23,7 @@ export const deadlineTime = formatDayTime(deadlineTimestamp);
 
 /** "Today", "Yesterday", "Tomorrow" or "6 Nov". */
 export function dayName(time: number, now: number) {
-  const midnight = (value: number) => new Date(value).setHours(0, 0, 0, 0);
-  // rounded, because a day is 23 or 25 hours long when the clocks change
-  const days = Math.round((midnight(now) - midnight(time)) / DAY);
+  const days = daysBetween(time, now);
   if (days === 0) return "Today";
   if (days === -1) return "Tomorrow";
   return days === 1 ? "Yesterday" : formatDay(time);
@@ -49,11 +47,26 @@ export function timeAgo(time: number, now: number) {
   return `${count(Math.floor(passed / HOUR), "hour")} ago`;
 }
 
+const midnight = (time: number) => new Date(time).setHours(0, 0, 0, 0);
+
+/** Whole days between two times: 1 from today to tomorrow. Rounded, because a day is 23 or 25 hours long when the clocks change. */
+export const daysBetween = (from: number, to: number) => Math.round((midnight(to) - midnight(from)) / DAY);
+
+/** "14 days", or "Today" on the last day and "Overdue" later. */
+export function daysToDeadline(now: number) {
+  const days = daysBetween(now, deadlineTimestamp);
+  return days > 0 ? count(days, "day") : days === 0 ? "Today" : "Overdue";
+}
+
 /** "in 14 days", or nothing on the last day and later. */
 export function daysLeft(now: number) {
-  const midnight = (time: number) => new Date(time).setHours(0, 0, 0, 0);
-  const days = Math.round((midnight(deadlineTimestamp) - midnight(now)) / DAY);
-  return days > 0 ? `in ${count(days, "day")}` : null;
+  return daysBetween(now, deadlineTimestamp) > 0 ? `in ${daysToDeadline(now)}` : null;
+}
+
+/** "today", "yesterday" or "5 days ago", inside a sentence. */
+export function daysAgo(time: number, now: number) {
+  const days = daysBetween(time, now);
+  return days <= 0 ? "today" : days === 1 ? "yesterday" : `${days} days ago`;
 }
 
 /** "8 h 10 min", rounded to 10 minutes. */

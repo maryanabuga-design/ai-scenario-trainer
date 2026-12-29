@@ -18,12 +18,16 @@ const ROWS_SHOWN = 5;
 export function AddStudentsDialog({
   open,
   onClose,
+  title,
+  text: description,
   instructor,
   group,
   onSend,
 }: {
   open: boolean;
   onClose: () => void;
+  title: string;
+  text: string;
   instructor: string;
   /** The emails that are in the group already. */
   group: string[];
@@ -79,8 +83,8 @@ export function AddStudentsDialog({
           {groupName}
         </p>
       }
-      title="Add students"
-      text={`Each student gets an email with a personal link to join ${groupName}.`}
+      title={title}
+      text={description}
       actions={
         <>
           <Button

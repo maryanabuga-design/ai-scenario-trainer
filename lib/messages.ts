@@ -52,11 +52,14 @@ export function useConversation(accountId: string): { messages: Message[]; unrea
   };
 }
 
-export function sendToInstructor(accountId: string, text: string) {
+function send(accountId: string, from: Message["from"], text: string) {
   const store = storeOf(accountId);
   const { sent, readAt } = store.read();
-  store.write({ sent: [...sent, { from: "student", text, at: demoNow() }], readAt });
+  store.write({ sent: [...sent, { from, text, at: demoNow() }], readAt });
 }
+
+export const sendToInstructor = (studentId: string, text: string) => send(studentId, "student", text);
+export const sendToStudent = (studentId: string, text: string) => send(studentId, "instructor", text);
 
 export function markConversationRead(accountId: string) {
   const store = storeOf(accountId);
