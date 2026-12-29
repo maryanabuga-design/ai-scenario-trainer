@@ -58,7 +58,18 @@ Decisions:
 7. [x] Profile, settings and awards. Screenshots: `docs/screens/stage-3-profile/`.
 
 ## Stage 4 — Instructor app
-1. Sign-in and the first students (empty state, invites).
+One pull request per group into `feat/stage-2-foundation`.
+
+Decisions:
+- The invite link opens a new instructor whose group is empty, and starts again every time it is accepted. Signing in with the code opens the instructor whose group is already learning; that group comes with the next groups of screens. The student and the instructor sign in separately.
+- Nobody can join a new group in the demo, so its students stay "Invited".
+- The design has an older Overview behind the welcome message; the app shows the newer one. The invite by one shared link is left out of the welcome text, because the newer screens invite by email only.
+- "Invites sent" says that an invite can be sent again "from this list", because the menu is on Overview. Change it to "from Students" when that screen is ready.
+- The design has the menu of an invited student, but no screens behind it: "Change email" and "Remove from group" use the instructor dialog, "Send invite again" the toast.
+- An email with a typo stays in the field with a message. An email that is already in the group, or in another group (`content/other-group-emails.json`), is not added.
+- "Demo: add 24 example students" is not in the design: it is for the demo only. "Log out" is a small button next to the name until the account menu is built (group 9).
+
+1. [x] Sign-in and the first students (empty state, invites). Screenshots: `docs/screens/stage-4-first-students/`.
 2. Overview with the course switcher, student panel, reminders, live update.
 3. Message students.
 4. Students, student profile, extra attempt.
