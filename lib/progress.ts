@@ -11,6 +11,8 @@ export type RevisionTask = { kind: "lessons" | "scenario" | "quiz"; id: string }
 /** One more attempt from the instructor. It opens when every revision task is done after `givenAt`. */
 export type ExtraAttempt = {
   note?: string;
+  /** Why the deadline moved. Only for instructors: the student app never shows it. */
+  reason?: string;
   tasks: RevisionTask[];
   givenAt: number;
   opensAt?: number;

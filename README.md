@@ -64,13 +64,14 @@ Ready:
 - Instructor sign-in, invite and the first students: add them by email, send an invite again, change an email, remove (Stage 4, group 1).
 - Instructor Overview: the group in numbers for all courses or one, who needs help, the student panel with reminders and messages, inviting more students (Stage 4, group 2).
 - Message students: one message to the whole group, a part of it or chosen students (Stage 4, group 3).
+- Students: search, filters, sorting, messages and invites for several students at once; the full profile of a student with the answers of every test; one more attempt with revision tasks and a deadline (Stage 4, group 4).
 - Design tokens and the base components.
 - The student bottom navigation and the instructor sidebar.
 - The content model with 4 courses, 14 topics, 50 lessons and 16 scenarios (`content/`, `lib/content.ts`).
 - The rules for tests, attempts, the final exam and the certificate, and progress saved per account (`lib/progress.ts`, `lib/progress-store.ts`).
 
 Known limits:
-- Most instructor pages are placeholders: they come in the next groups of Stage 4. Overview is ready; the invite shows it with an empty group.
+- Most instructor pages are placeholders: they come in the next groups of Stage 4. Overview and Students are ready; the invite shows it with an empty group.
 - Students invited by a new instructor stay "Invited": nobody can join in the demo.
 - Notification settings are saved, but nothing is sent. "Contact your instructor" opens the email app with an example address.
 - Privacy policy and Terms of use are left out until their texts exist.
@@ -79,7 +80,7 @@ Known limits:
 - After "Open my training" on the moved screen the student sees the same training: the new team has none of its own.
 - Because the demo date never changes, the 24 hours between two attempts do not pass by themselves. "Demo: skip the 24-hour wait" on the waiting screen of a test opens the next attempt.
 - "Reset demo progress" in Profile puts the progress back to the start of the demo. The name, the photo, the settings and the messages stay. It only changes data in this browser.
-- One more attempt from the instructor works, but the instructor can only give it in Stage 4. Until then it is seen in the browser tests and the screenshots.
+- The answers of the prepared students are made up from their scores. Only the demo student has real ones.
 - The certificate number, the code on it and the address to check it are examples. "Download PDF" opens the print window of the browser, where the certificate can be saved as PDF.
 - The topics and scenarios of Working at height and Hazardous substances have an icon instead of a picture: the design has no illustrations for them.
 - Nobody answers by themselves: open the student and the instructor app in the same browser to see messages and reminders on both sides. Only the demo student, Maryana Buga, can be opened as a student.

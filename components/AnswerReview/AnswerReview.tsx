@@ -14,7 +14,7 @@ export type ReviewItem = {
   read?: { href: string; label: string };
 };
 
-function answerLines({ type, options }: Question, answer: string[]) {
+export function answerLines({ type, options }: Question, answer: string[]) {
   const texts = answer.map((id) => options.find((option) => option.id === id)?.text ?? "");
   if (texts.length === 0) return ["No answer"];
   if (type === "order") return texts.map((text, index) => `${index + 1}. ${text}`);

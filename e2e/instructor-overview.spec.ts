@@ -71,8 +71,10 @@ test("invites more students and sends invites again", async ({ page }) => {
   await page.getByRole("button", { name: "Send 1 invite" }).click();
   await page.getByRole("button", { name: "View" }).click();
   await expect(page.getByRole("list", { name: "Not joined" }).getByRole("listitem")).toHaveCount(4);
-  await page.getByRole("button", { name: "Resend invites" }).click();
-  await expect(page.getByText("Invites sent to 4 students")).toBeVisible();
+  await page.getByRole("link", { name: "Resend invites" }).click();
+  // the invite of today cannot be sent again
+  await page.getByRole("button", { name: "Resend 3 invites" }).click();
+  await expect(page.getByText("Invites sent to 3 students")).toBeVisible();
 });
 
 test("shows a new update once", async ({ page }) => {

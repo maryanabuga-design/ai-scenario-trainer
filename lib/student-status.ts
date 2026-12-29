@@ -1,8 +1,8 @@
-import { bestScore, FINAL_ID } from "@/lib/assessment";
+import { bestScore, FINAL_ID, openExtra } from "@/lib/assessment";
 import { courses, topics, type Course, type Topic } from "@/lib/content";
-import { daysAgo, daysBetween, timeLeft } from "@/lib/dates";
+import { daysAgo, daysBetween, formatDay, timeLeft } from "@/lib/dates";
 import type { GroupStudent } from "@/lib/group-students";
-import { finalExamStatus, isTopicPassed, topicTestStatus, type StudentProgress, type TestRecord } from "@/lib/progress";
+import { finalExamStatus, isTopicPassed, topicTestStatus, type ExtraAttempt, type StudentProgress, type TestRecord } from "@/lib/progress";
 import { practiceScore, readiness } from "@/lib/readiness";
 import { percent } from "@/lib/scoring";
 import { ATTEMPTS, PASS_MARK } from "@/lib/training-rules";
@@ -19,7 +19,10 @@ export type Problem = "noAttempts" | "behind" | "low" | "inactive" | "notStarted
 /** Most urgent first. */
 const urgency: Problem[] = ["noAttempts", "behind", "low", "inactive", "notStarted"];
 
-export type Standing = "attention" | "onTrack" | "finished" | "notStarted" | "notJoined";
+export type Standing = "attention" | "onTrack" | "finished" | "certified" | "notStarted" | "notJoined";
+
+/** A test with one more attempt from the instructor. */
+export type OpenExtra = { id: string; title: string; extra: ExtraAttempt };
 
 /** How a student is doing in a course, or in the whole training. */
 export type StudentStatus = {
@@ -30,6 +33,8 @@ export type StudentStatus = {
   reason?: string;
   /** One short line for a list of all students. */
   summary: string;
+  /** The instructor gave one more attempt and it is not used yet. */
+  extra?: OpenExtra;
 };
 
 const scopeOf = (course?: Course) => course?.topics ?? topics;
@@ -70,6 +75,19 @@ export function usedAttempts(progress: StudentProgress, now: number, course?: Co
   const topic = scopeOf(course).find((item) => topicTestStatus(progress, item, now).state === "noAttempts");
   return topic && { id: topic.id, title: `${topic.title} test`, record: progress.tests[topic.id] };
 }
+
+/** One more attempt that waits for the student, in the final exam first. */
+export function extraOf(progress: StudentProgress, course?: Course): OpenExtra | undefined {
+  const exam = course ? undefined : openExtra(progress.exam);
+  if (exam) return { id: FINAL_ID, title: "Final exam", extra: exam };
+  for (const { id, title } of scopeOf(course)) {
+    const extra = progress.tests[id] && openExtra(progress.tests[id]);
+    if (extra) return { id, title: `${title} test`, extra };
+  }
+}
+
+/** Each test can have one extra attempt. */
+export const canGiveExtra = ({ attempts, extra }: TestRecord) => attempts.length === ATTEMPTS && !extra;
 
 function attemptsText(title: string, record: TestRecord) {
   const best = bestScore(record);
@@ -154,6 +172,11 @@ export function statusOf(student: GroupStudent, now: number, course?: Course): S
       summary: problemSummary(problem, student, now, course),
     };
   }
+  const extra = extraOf(progress, course);
+  if (extra) {
+    const due = extra.extra.dueAt === undefined ? "" : ` · due ${formatDay(extra.extra.dueAt)}`;
+    return { student, standing: "onTrack", summary: `${extra.title}: one more attempt${due}`, extra };
+  }
   const passed = `${passedIn(progress, course)} of ${scopeOf(course).length} topic tests passed`;
   if (course) {
     const standing = passedIn(progress, course) === course.topics.length ? "finished" : hasStarted(progress, course) ? "onTrack" : "notStarted";
@@ -161,7 +184,7 @@ export function statusOf(student: GroupStudent, now: number, course?: Course): S
   }
   const exam = finalExamStatus(progress, now);
   return exam.state === "passed"
-    ? { student, standing: "finished", summary: `Certified · final exam ${percent(exam.score)}%` }
+    ? { student, standing: "certified", summary: `Certified · final exam ${percent(exam.score)}%` }
     : { student, standing: "onTrack", summary: passed };
 }
 
@@ -187,6 +210,11 @@ export function nextStep(progress: StudentProgress, now: number, course?: Course
 /** The text of a reminder, made from the progress. */
 export function reminderFor({ progress }: GroupStudent, now: number, course?: Course) {
   const total = scopeOf(course).length;
+  const extra = extraOf(progress, course);
+  if (extra) {
+    const due = extra.extra.dueAt === undefined ? "" : ` Take it by ${formatDay(extra.extra.dueAt)}.`;
+    return { title: `${extra.title}: one more attempt`, text: `Do your revision tasks to open it.${due}` };
+  }
   return {
     title: `${course?.title ?? "Your training"}: ${timeLeft(now).toLowerCase()}`,
     text: `You’ve passed ${passedIn(progress, course)} of ${total} topic tests. Next step: ${nextStep(progress, now, course)}.`,

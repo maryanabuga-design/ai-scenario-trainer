@@ -81,7 +81,7 @@ export function entryHref(progress: StudentProgress, test: Assessment, now: numb
   return openExtra(recordOf(progress, test.id)) ? testExtraHref(test.id) : testHref(test.id);
 }
 
-function withRecord(progress: StudentProgress, id: string, record: TestRecord): StudentProgress {
+export function withRecord(progress: StudentProgress, id: string, record: TestRecord): StudentProgress {
   return id === FINAL_ID ? { ...progress, exam: record } : { ...progress, tests: { ...progress.tests, [id]: record } };
 }
 

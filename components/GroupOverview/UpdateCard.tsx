@@ -10,10 +10,12 @@ const APPEARS_AFTER_MS = 3000;
 /** Something new while the instructor is working. Stays on the page while empty, so screen readers announce it. */
 export function UpdateCard({
   update,
+  onGive,
   onOpen,
   onClose,
 }: {
   update: { title: string; text: string } | null;
+  onGive: () => void;
   onOpen: () => void;
   onClose: () => void;
 }) {
@@ -33,9 +35,14 @@ export function UpdateCard({
             <p className="text-micro font-normal text-text-muted">Students · New update</p>
             <p className="text-body font-semibold">{update.title}</p>
             <p className="mb-2.5 text-caption text-text-secondary">{update.text}</p>
-            <Button variant="secondary" size="desktop" onClick={onOpen}>
-              Open student
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              <Button size="desktop" onClick={onGive}>
+                Give one more attempt
+              </Button>
+              <Button variant="secondary" size="desktop" onClick={onOpen}>
+                Open student
+              </Button>
+            </div>
           </div>
           <button
             type="button"

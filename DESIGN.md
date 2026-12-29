@@ -166,9 +166,14 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes. Each
 - **Number card (instructor):** white, radius 20, padding 20: a 13/500 label, the number in `display` and a 13px line; readiness has a bar with the pass mark.
 - **Filter tabs (instructor):** 36px high, radius 10, `--surface-muted` with a count; the chosen one is black.
 - **Select (instructor):** a 48px field with a chevron. The list opens below it as a white card, radius 14: per option a 15px name, a 12px explanation and a number; the chosen one is bold with a check.
+- **Table (instructor):** a white card, radius 20, with 12px bold column titles and a thin line between the rows. A click on a row opens it, and its name is the link for the keyboard. Below: "Showing 1–10 of 26" and grey Previous and Next. Column titles that sort have an arrow when they are in use.
+- **Message above a table:** a card in the "On track" card colours (grey when there is nothing left to do) with a 48px icon tile, an 18px title, one sentence and an underlined action.
+- **Question to the instructor:** a card in the permission card colours with a key icon, a small line in capitals ("Needs your permission"), an 18px question, and a black and a white button.
+- **Select in a row (instructor):** the label is on the left, and the explanation of the chosen option inside the field.
+- **Tooltip (instructor):** black, 12px, radius 8, above the text on hover. Only for extra help: the page has to make sense without it.
 - **Checkbox:** 24px, radius 8, border 1.5px `--border-control`; ticked it is black with a white check. The whole row is the touch area.
 - **People chips:** the people a message goes to, 36px, radius 10, `--surface-muted` with a `--border-strong` border and a remove button, inside a field.
-- **Update card (instructor):** white, radius 16, 400px wide, at the top right: a 40px status icon tile, a 12px line, a 15/600 title and one action. It stays until it is closed, and each update shows once.
+- **Update card (instructor):** white, radius 16, 400px wide, at the top right: a 40px status icon tile, a 12px line, a 15/600 title and up to two actions. It stays until it is closed, and each update shows once.
 - **Actions menu:** opened by a 44px button with three dots; white, 220px wide, radius 14, with rows of 44px: an 18px icon and a 14/500 label. An action that removes something is last, below a line, in `--answer-wrong-text`. The row it belongs to is `--page` while the menu is open.
 - **Start card (instructor Overview):** black, radius 24, padding 36, two columns: a 13px line, a title in `display`, text in `--text-on-dark-muted`, chips on `--chip-on-dark` (radius 8, 13/500) and a white 48px button; on the right a picture of each course, 112px high, radius 14.
 - **Emails to invite:** a list with a thin border, radius 12, rows of 48px with a 28px letter circle and a button to remove the email. It scrolls after five rows; the end of a longer list fades to white.

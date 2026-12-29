@@ -64,7 +64,6 @@ Decisions:
 - The invite link opens a new instructor whose group is empty, and starts again every time it is accepted. Signing in with the code opens the instructor whose group is already learning; The student and the instructor sign in separately.
 - Nobody can join a new group in the demo, so its students stay "Invited".
 - The design has an older Overview behind the welcome message; the app shows the newer one. The invite by one shared link is left out of the welcome text, because the newer screens invite by email only.
-- "Invites sent" says that an invite can be sent again "from this list", because the menu is on Overview. Change it to "from Students" when that screen is ready.
 - The design has the menu of an invited student, but no screens behind it: "Change email" and "Remove from group" use the instructor dialog, "Send invite again" the toast.
 - An email with a typo stays in the field with a message. An email that is already in the group, or in another group (`content/other-group-emails.json`), is not added.
 - "Demo: add 24 example students" is not in the design: it is for the demo only. "Log out" is a small button next to the name until the account menu is built (group 9).
@@ -75,17 +74,27 @@ Decisions:
 - "Invite students" uses the same dialog as "Add students", with a list instead of the email chips in the design.
 - The message field starts empty and the ideas above it fill it in, so nobody sends a text they did not choose. In the design it is already filled in.
 - The texts use the name of the student instead of "he" or "she", and "On a phone" instead of "On her phone".
-- "Give one more attempt", "Review extra attempt" and "Open full profile" come with group 4, "Open in Messages" with group 8. "Open Students", "Open course", "See results" and "View all" lead to placeholder pages until then.
+- "Open in Messages" comes with group 8. "Open course", "See results" and "View all" lead to placeholder pages until then.
 - A message from "Message students" goes to the notifications of the student, as the design says, not to Messages. Students who have not joined get it by email only.
 - The prepared text of "Message students" follows who gets it until the instructor changes it. The design has no text for "Haven’t joined", so the app has its own.
 - With one course chosen on Overview, "Need attention" in "Message students" means the problems in that course.
 - When the last chosen student is removed, the list "To" comes back empty, so nothing goes to the whole group by mistake.
-- The training and course progress rows are not links yet: Students with a filter comes with group 4.
+- The rows of the training and course progress lead to Students, "Resend invites" to its "Not joined" list.
+- The course chosen on Overview stays chosen on Students, and the other way round. With one course, Students has the filters of Overview: "Finished" and "Not started" instead of "Certified".
+- An invite can be sent again once a day. When only some invites can be sent, the message on Students says how many.
+- Students can be sorted by name, readiness, topic tests and last active. The design says "Sort" but shows no control: the column titles sort.
+- The prepared students have only scores (`content/group-students.json`). Their answers are made up from the score, always the same ones, with most mistakes in the weakest course (`lib/attempt-answers.ts`). The suggested revision tasks come from these answers.
+- An extra attempt is given per test, also for a topic test, and only once. The deadline can move by up to 14 days after the training deadline. The reason is seen only by the instructor, on the profile.
+- "Cancel" takes the extra attempt away at once, and the message has "Undo". "Not now" hides the question until the profile is opened again.
+- A single lesson is a revision task with its quiz: the task is done when the quiz is finished again. "Add a task" has the four courses as filters, because the final exam is about all of them; the design has the topics of one course.
+- A profile has no "Send reminder" while the student waits for the instructor: a reminder says what the next step is, and there is none.
+- The answers show the explanation of a question instead of "Covered in Lesson 2": the questions have no link to a lesson. When a test has several attempts, the page can switch between them.
+- Some texts are neutral instead of "he" or "she", for example "If this person isn’t in the group yet, invite them."
 
 1. [x] Sign-in and the first students (empty state, invites). Screenshots: `docs/screens/stage-4-first-students/`.
 2. [x] Overview with the course switcher, student panel, reminders, live update. Screenshots: `docs/screens/stage-4-overview/`.
 3. [x] Message students: the whole group, a part of it or chosen students. Screenshots: `docs/screens/stage-4-message-students/`.
-4. Students, student profile, extra attempt.
+4. [x] Students, student profile with test answers, extra attempt. Screenshots: `docs/screens/stage-4-students/`.
 5. Training: courses, final exam, rules, edit.
 6. Results: topic tests, question details, final exam.
 7. Content: browse, check, edit lessons and scenarios, add and import.

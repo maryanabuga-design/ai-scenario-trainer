@@ -12,6 +12,7 @@ export function Select<Value extends string>({
   placeholder,
   value,
   options,
+  inline = false,
   onChoose,
 }: {
   ref?: Ref<HTMLButtonElement>;
@@ -19,6 +20,8 @@ export function Select<Value extends string>({
   placeholder: string;
   value: Value | null;
   options: SelectOption<Value>[];
+  /** The label on the left, and the line of explanation inside the button. */
+  inline?: boolean;
   onChoose: (value: Value) => void;
 }) {
   const id = useId();
@@ -56,56 +59,59 @@ export function Select<Value extends string>({
   }
 
   return (
-    <div className="relative flex flex-col gap-1.5">
+    <div className={inline ? "flex items-center gap-3" : "flex flex-col gap-1.5"}>
       <span id={`${id}-label`} className="text-body-sm font-semibold">
         {label}
       </span>
-      <button
-        ref={ref}
-        type="button"
-        role="combobox"
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        aria-controls={`${id}-list`}
-        aria-activedescendant={open ? `${id}-${active}` : undefined}
-        aria-labelledby={`${id}-label ${id}-value`}
-        onClick={() => (open ? setOpen(false) : show())}
-        onBlur={() => setOpen(false)}
-        onKeyDown={onKeyDown}
-        className={`flex h-12 items-center justify-between gap-3 rounded-control bg-surface px-3.5 text-left text-body focus-visible:-outline-offset-1 focus-visible:outline-[1.5px] ${open ? "border-[1.5px] border-text" : "border border-border-input"}`}
-      >
-        <span id={`${id}-value`} className={shown ? "" : "text-text-subtle"}>
-          {shown ? [shown.label, shown.count].filter((part) => part !== undefined).join(" · ") : placeholder}
-        </span>
-        <ChevronDown aria-hidden size={18} strokeWidth={1.75} className={open ? "rotate-180" : ""} />
-      </button>
-      <ul
-        id={`${id}-list`}
-        role="listbox"
-        aria-labelledby={`${id}-label`}
-        className={`absolute inset-x-0 top-full z-10 mt-2 flex-col gap-0.5 rounded-option border border-border bg-surface p-1.5 shadow-dialog ${open ? "flex" : "hidden"}`}
-      >
-        {options.map((option, index) => (
-          <li
-            key={option.value}
-            id={`${id}-${index}`}
-            role="option"
-            aria-selected={index === chosen}
-            // the button keeps the focus
-            onMouseDown={(event) => event.preventDefault()}
-            onMouseMove={() => setActive(index)}
-            onClick={() => choose(index)}
-            className={`flex min-h-13 cursor-pointer items-center gap-3 rounded-nav px-3 py-2 ${index === active ? "bg-surface-muted" : ""}`}
-          >
-            <span className="flex flex-1 flex-col gap-px">
-              <span className={`text-body ${index === chosen ? "font-semibold" : "font-medium"}`}>{option.label}</span>
-              <span className="text-micro font-normal text-text-muted">{option.text}</span>
-            </span>
-            {option.count !== undefined && <span className="text-caption text-text-secondary">{option.count}</span>}
-            <span className="w-[18px]">{index === chosen && <Check aria-hidden size={18} strokeWidth={1.75} />}</span>
-          </li>
-        ))}
-      </ul>
+      <div className={`relative flex flex-col ${inline ? "w-[320px]" : ""}`}>
+        <button
+          ref={ref}
+          type="button"
+          role="combobox"
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          aria-controls={`${id}-list`}
+          aria-activedescendant={open ? `${id}-${active}` : undefined}
+          aria-labelledby={`${id}-label ${id}-value`}
+          onClick={() => (open ? setOpen(false) : show())}
+          onBlur={() => setOpen(false)}
+          onKeyDown={onKeyDown}
+          className={`flex h-12 items-center justify-between gap-3 rounded-control bg-surface px-3.5 text-left text-body focus-visible:-outline-offset-1 focus-visible:outline-[1.5px] ${open ? "border-[1.5px] border-text" : "border border-border-input"}`}
+        >
+          <span id={`${id}-value`} className={shown ? "" : "text-text-subtle"}>
+            {shown ? [shown.label, shown.count].filter((part) => part !== undefined).join(" · ") : placeholder}
+          </span>
+          {inline && shown && <span className="ml-auto text-caption text-text-muted">{shown.text}</span>}
+          <ChevronDown aria-hidden size={18} strokeWidth={1.75} className={open ? "rotate-180" : ""} />
+        </button>
+        <ul
+          id={`${id}-list`}
+          role="listbox"
+          aria-labelledby={`${id}-label`}
+          className={`absolute inset-x-0 top-full z-10 mt-2 flex-col gap-0.5 rounded-option border border-border bg-surface p-1.5 shadow-dialog ${open ? "flex" : "hidden"}`}
+        >
+          {options.map((option, index) => (
+            <li
+              key={option.value}
+              id={`${id}-${index}`}
+              role="option"
+              aria-selected={index === chosen}
+              // the button keeps the focus
+              onMouseDown={(event) => event.preventDefault()}
+              onMouseMove={() => setActive(index)}
+              onClick={() => choose(index)}
+              className={`flex min-h-13 cursor-pointer items-center gap-3 rounded-nav px-3 py-2 ${index === active ? "bg-surface-muted" : ""}`}
+            >
+              <span className="flex flex-1 flex-col gap-px">
+                <span className={`text-body ${index === chosen ? "font-semibold" : "font-medium"}`}>{option.label}</span>
+                <span className="text-micro font-normal text-text-muted">{option.text}</span>
+              </span>
+              {option.count !== undefined && <span className="text-caption text-text-secondary">{option.count}</span>}
+              <span className="w-[18px]">{index === chosen && <Check aria-hidden size={18} strokeWidth={1.75} />}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

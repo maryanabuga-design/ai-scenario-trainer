@@ -67,7 +67,7 @@ export function NewGroupView() {
           onClose={close}
           icon={Check}
           title={`Invites sent to ${step.count} ${step.count === 1 ? "student" : "students"}`}
-          text="They’re in your group now as “Invited”. When someone opens the link and joins, you’ll see it here. If they don’t, you can send the invite again from this list."
+          text="They’re in your group now as “Invited”. When someone opens the link and joins, you’ll see it here. If they don’t, you can send the invite again from Students."
           actions={<Button onClick={close}>Done</Button>}
         />
       )}
