@@ -16,3 +16,13 @@ export const testResultHref = (testId: string) => `${testHref(testId)}/result`;
 export const testAnswersHref = (testId: string) => `${testHref(testId)}/answers`;
 export const testExtraHref = (testId: string) => `${testHref(testId)}/extra`;
 export const certificateHref = "/exams/certificate";
+export const profileHref = "/profile";
+export const editProfileHref = `${profileHref}/edit`;
+export const notificationSettingsHref = `${profileHref}/notifications`;
+export const awardsHref = `${profileHref}/awards`;
+/** The certificate of an earlier training. */
+export const awardHref = (awardId: string) => `${awardsHref}/${awardId}`;
+/** The certificate of this training, opened from Awards. */
+export const trainingAwardHref = `${awardsHref}/training`;
+export const howScenariosWorkHref = `${profileHref}/how-scenarios-work`;
+export const howExamsWorkHref = `${profileHref}/how-exams-work`;

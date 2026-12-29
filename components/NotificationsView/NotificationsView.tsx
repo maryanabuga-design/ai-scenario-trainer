@@ -3,8 +3,8 @@
 import { Calendar, ClipboardList, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { BackButton } from "@/components/BackButton/BackButton";
 import { IconTile } from "@/components/IconTile/IconTile";
+import { InnerScreen } from "@/components/InnerScreen/InnerScreen";
 import { useStudent } from "@/components/StudentGate/StudentGate";
 import { timeAgo } from "@/lib/dates";
 import { demoNow } from "@/lib/demo-date";
@@ -31,15 +31,11 @@ export function NotificationsView() {
   }, [id, latest]);
 
   return (
-    <main className="flex flex-1 flex-col px-4 pt-[max(1.25rem,env(safe-area-inset-top))] pb-8">
-      <div className="relative flex min-h-11 items-center">
-        <BackButton href="/" label="Back to Home" />
-        <h1 className="pointer-events-none absolute inset-x-15 text-center text-body font-semibold">Notifications</h1>
-      </div>
+    <InnerScreen back={{ href: "/", label: "Back to Home" }} title="Notifications">
       {list.length === 0 && <p className="mt-6 text-body text-text-secondary">Nothing yet. Test results and news will be here.</p>}
       <Group id="new" title="New" unread list={list.filter(({ at }) => at > seenAt)} />
       <Group id="earlier" title="Earlier" list={list.filter(({ at }) => at <= seenAt)} />
-    </main>
+    </InnerScreen>
   );
 }
 

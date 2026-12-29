@@ -136,14 +136,19 @@ export function topicsPassed(progress: StudentProgress, courseId?: CourseId) {
   return { passed: scope.filter((topic) => isTopicPassed(progress, topic)).length, total: scope.length };
 }
 
+/** The last day of a certificate, 12 months after it was issued. */
+export function validUntil(issuedAt: number) {
+  const until = new Date(issuedAt);
+  const day = until.getDate();
+  until.setMonth(until.getMonth() + CERTIFICATE_MONTHS);
+  // 29 Feb plus 12 months is 28 Feb, not 1 Mar
+  if (until.getDate() !== day) until.setDate(0);
+  return until.getTime();
+}
+
 /** One certificate for the whole training, from the day the final exam is passed. */
 export function certificate(progress: StudentProgress, now: number) {
   const status = finalExamStatus(progress, now);
   if (status.state !== "passed") return null;
-  const validUntil = new Date(status.passedAt);
-  const day = validUntil.getDate();
-  validUntil.setMonth(validUntil.getMonth() + CERTIFICATE_MONTHS);
-  // 29 Feb plus 12 months is 28 Feb, not 1 Mar
-  if (validUntil.getDate() !== day) validUntil.setDate(0);
-  return { issuedAt: status.passedAt, validUntil: validUntil.getTime(), score: status.score };
+  return { issuedAt: status.passedAt, validUntil: validUntil(status.passedAt), score: status.score };
 }

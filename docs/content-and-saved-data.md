@@ -5,12 +5,13 @@
 | Key | What it keeps |
 | --- | --- |
 | `auth` | who is signed in, or the code that was sent and the tries left |
-| `name.<account id>` | the name from "Check your name" |
+| `name.<account id>` | the name from "Check your name" or "Edit details" |
+| `profile.<account id>` | the phone, the photo (a small copy, 256 by 256) and the notification settings |
 | `progress.<account id>` | the chosen course, lessons, scenarios, tests and the exam |
 | `messages.<account id>` | what the student wrote to the instructor, and when the conversation was last open; the earlier messages are in `content/messages.json` |
 | `notifications-seen.<account id>` | when the notifications were last open |
 
-The first sign-in of the demo student writes the prepared progress; later sign-ins keep what is saved. Accepting the invite always starts from the beginning. "Reset demo progress" in Profile writes the first progress again (`lib/demo-reset.ts`) and clears `notifications-seen`; the name and the messages stay. To clear everything, clear the site data in the browser. "Demo: skip the 24-hour wait" moves the saved attempts of that test back in time.
+The first sign-in of the demo student writes the prepared progress; later sign-ins keep what is saved. Accepting the invite always starts from the beginning. "Reset demo progress" in Profile writes the first progress again (`lib/demo-reset.ts`) and clears `notifications-seen`; the name, the profile and the messages stay. To clear everything, clear the site data in the browser. "Demo: skip the 24-hour wait" moves the saved attempts of that test back in time.
 
 ## Progress
 

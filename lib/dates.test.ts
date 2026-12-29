@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { dayAndTime, timeAgo, timeLeft } from "./dates";
+import { dayAndTime, timeAgo, timeLeft, formatDayYear } from "./dates";
 
 const at = (text: string) => new Date(text).getTime();
 const now = at("2026-12-17T10:30:00");
@@ -21,4 +21,8 @@ it("says how much time is left until the deadline", () => {
   expect(timeLeft(at("2026-12-30T10:00:00"))).toBe("1 day left");
   expect(timeLeft(at("2026-12-31T10:00:00"))).toBe("Less than a day left");
   expect(timeLeft(at("2027-01-01T10:00:00"))).toBe("Overdue");
+});
+
+it("writes every month with three letters", () => {
+  expect(formatDayYear(new Date(2025, 8, 12).getTime())).toBe("12 Sep 2025");
 });
