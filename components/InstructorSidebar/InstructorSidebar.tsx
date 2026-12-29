@@ -5,7 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Avatar } from "@/components/Avatar/Avatar";
 import { Logo } from "@/components/Logo/Logo";
+import { useUpdates } from "@/components/UpdatesView/useUpdates";
 import { logOutInstructor } from "@/lib/instructor-auth";
+import { useConversations } from "@/lib/messages";
 import { isActive } from "@/lib/navigation";
 
 const HOME = "/instructor";
@@ -22,6 +24,12 @@ const items = [
 
 export function InstructorSidebar({ name, group }: { name: string; group: string }) {
   const pathname = usePathname();
+  const { updates, group: students } = useUpdates();
+  const conversations = useConversations(students.filter(({ joinedAt }) => joinedAt !== undefined).map(({ id }) => id));
+  const counts: Record<string, number> = {
+    Messages: conversations.filter(({ unread }) => unread > 0).length,
+    Updates: updates.filter(({ unread }) => unread).length,
+  };
   return (
     <aside className="sticky top-0 flex h-dvh w-62 shrink-0 flex-col gap-6 overflow-y-auto border-r border-border bg-surface px-4 py-6">
       <div className="flex items-center gap-2.5 px-1">
@@ -44,6 +52,12 @@ export function InstructorSidebar({ name, group }: { name: string; group: string
             >
               <Icon aria-hidden size={20} strokeWidth={1.5} />
               {label}
+              {counts[label] > 0 && (
+                <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-text px-1.5 text-micro font-semibold text-text-on-dark">
+                  {counts[label]}
+                  <span className="sr-only"> new</span>
+                </span>
+              )}
             </Link>
           );
         })}

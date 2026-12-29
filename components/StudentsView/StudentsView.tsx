@@ -13,7 +13,7 @@ import { IconTile } from "@/components/IconTile/IconTile";
 import { useCourseChoice, type StudentsFilter } from "@/components/InstructorGate/CourseChoice";
 import { useInstructor } from "@/components/InstructorGate/InstructorGate";
 import { MessageStudentsDialog } from "@/components/MessageStudents/MessageStudentsDialog";
-import { sendMessage } from "@/components/MessageStudents/sendMessage";
+import { useSendMessage } from "@/components/MessageStudents/useSendMessage";
 import { InviteMoreDialog } from "@/components/NewGroup/InviteMoreDialog";
 import { PageHeader } from "@/components/PageHeader/PageHeader";
 import groups from "@/content/groups.json";
@@ -54,6 +54,7 @@ export function StudentsView() {
   const { group, now } = useGroupStudents();
   const { course, setCourse, studentsFilter, setStudentsFilter } = useCourseChoice();
   const panel = usePanel();
+  const sendMessage = useSendMessage();
   const { setToast } = panel;
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(0);

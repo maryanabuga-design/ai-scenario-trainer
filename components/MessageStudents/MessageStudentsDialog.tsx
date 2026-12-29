@@ -34,7 +34,7 @@ export function MessageStudentsDialog({
   course?: Course;
   /** Starts with these students instead of everyone. */
   chosenAtFirst?: string[];
-  onSend: (to: GroupStudent[], subject: string, message: string) => void;
+  onSend: (to: GroupStudent[], subject: string, message: string, wholeGroup: boolean) => void;
 }) {
   const id = useId();
   const select = useRef<HTMLButtonElement>(null);
@@ -146,6 +146,7 @@ export function MessageStudentsDialog({
                 to.map(({ student }) => student),
                 subject.trim(),
                 message.trim(),
+                audience === "all",
               );
               clear();
             }}

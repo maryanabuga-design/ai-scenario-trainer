@@ -1,4 +1,7 @@
+import { useMemo } from "react";
+import accounts from "@/content/accounts.json";
 import { demoNow } from "@/lib/demo-date";
+import { preparedGroupMessages } from "@/lib/group-messages";
 import { isRecord, storedValue } from "@/lib/stored-value";
 
 /** From the instructor. The student gets it in the notifications, not in Messages. `toMany`: written to several students at once. */
@@ -19,11 +22,13 @@ function storeOf(studentId: string) {
 }
 
 const none: Reminder[] = [];
+/** The demo student got the earlier messages to the whole group too. */
+const toWholeGroup: Reminder[] = preparedGroupMessages.map(({ title, text, at }) => ({ title, text, at, toMany: true }));
 
 /** Oldest first. */
 export function useReminders(studentId: string) {
   const saved = storeOf(studentId).useValue();
-  return saved === "loading" ? none : saved;
+  return useMemo(() => (saved === "loading" ? none : studentId === accounts.student.id ? [...toWholeGroup, ...saved] : saved), [saved, studentId]);
 }
 
 function send(studentId: string, reminder: Reminder) {

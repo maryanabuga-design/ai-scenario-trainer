@@ -5,5 +5,37 @@
       "text": "Good progress. Try the collapse scenario before the First aid test.",
       "at": "2026-12-16T16:20:00"
     }
+  ],
+  "chloe-martin": [
+    {
+      "from": "instructor",
+      "text": "Good progress, Chloe. You are close at First aid. Play the collapse scenario before you try the test again.",
+      "at": "2026-12-16T16:35:00"
+    },
+    {
+      "from": "student",
+      "text": "Will do, thanks! Can I take it tomorrow?",
+      "at": "2026-12-17T09:12:00",
+      "new": true
+    }
+  ],
+  "tom-reyes": [
+    {
+      "from": "instructor",
+      "text": "Hi Tom, you haven’t opened the app for a while. Is everything all right? Write to me if you need more time or help with a topic.",
+      "at": "2026-12-12T11:05:00"
+    }
+  ],
+  "dario-pell": [
+    {
+      "from": "instructor",
+      "text": "Hi Dario, you are almost done with the topic tests, well done! Before the final exam, repeat the lessons in Hazardous substances. It’s your weakest course.",
+      "at": "2026-12-10T10:30:00"
+    },
+    {
+      "from": "student",
+      "text": "Thanks, I’ll go through them first.",
+      "at": "2026-12-10T12:48:00"
+    }
   ]
 }

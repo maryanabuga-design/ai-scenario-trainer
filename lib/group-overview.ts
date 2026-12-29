@@ -65,7 +65,7 @@ export type Activity = {
 };
 
 /** What the students did, newest first. Lessons are left out: there are too many. */
-function recentActivity(students: GroupStudent[], only?: Course): Activity[] {
+export function recentActivity(students: GroupStudent[], only?: Course): Activity[] {
   const list: Activity[] = [];
   for (const student of students) {
     const { id, name, progress } = student;

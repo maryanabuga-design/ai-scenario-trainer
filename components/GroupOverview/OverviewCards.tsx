@@ -10,6 +10,7 @@ import { ProgressBar } from "@/components/ProgressBar/ProgressBar";
 import type { Course } from "@/lib/content";
 import { deadlineDay, timeAgo } from "@/lib/dates";
 import type { Activity, GroupOverview } from "@/lib/group-overview";
+import { someNames } from "@/lib/names";
 
 function Card({ icon, title, aside, children }: { icon: LucideIcon; title: string; aside?: ReactNode; children: ReactNode }) {
   const id = `card-${title.toLowerCase().replace(/ /g, "-")}`;
@@ -126,8 +127,7 @@ export function ActivityCard({ activity, course, now }: { activity: Activity[]; 
       <ol className="-my-3">
         {activity.slice(0, SHOWN).map(({ key, kind, text, students, course: where, at }) => {
           const more = students.length - FACES;
-          const names = students.slice(0, FACES).map(({ name }) => name);
-          const who = students.length > 1 && `${names.join(more > 0 ? ", " : " and ")}${more > 0 ? ` and ${more} more` : ""}`;
+          const who = students.length > 1 && someNames(students.map(({ name }) => name), FACES);
           return (
             <li key={key} className="flex items-start gap-3 border-b border-border py-3 last:border-b-0">
               <IconTile icon={activityLooks[kind].icon} tone={activityLooks[kind].tone} size={36} />

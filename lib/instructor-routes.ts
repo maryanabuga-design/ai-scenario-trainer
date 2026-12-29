@@ -24,6 +24,11 @@ export const contentPageHref = (params: ContentParams) => `${contentHref}?${new 
 export const addQuestionsHref = (step: "write" | "upload" | "upload/check", { kind, id }: Place) => `${contentHref}/${step}?${new URLSearchParams({ to: kind, id })}`;
 /** The spreadsheet for questions. */
 export const QUESTIONS_TEMPLATE = "/templates/questions-template.xlsx";
+export const messagesHref = "/instructor/messages";
+/** The conversation with a student, or with everyone: "group". */
+export const conversationHref = (id: string) => `${messagesHref}?${new URLSearchParams({ with: id })}`;
+export const updatesHref = "/instructor/updates";
+export const questionCheckHref = `${updatesHref}/check`;
 /** The results of a topic test, or of the final exam with the id "final". */
 export const resultsHref = (testId: string) => `/instructor/results?test=${testId}`;
 /** `attempt` counts from 1. */

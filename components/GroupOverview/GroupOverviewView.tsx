@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/Button/Button";
 import { useCourseChoice, type StudentsFilter as Filter } from "@/components/InstructorGate/CourseChoice";
 import { MessageStudentsDialog } from "@/components/MessageStudents/MessageStudentsDialog";
-import { sendMessage } from "@/components/MessageStudents/sendMessage";
+import { useSendMessage } from "@/components/MessageStudents/useSendMessage";
 import { InviteMoreDialog } from "@/components/NewGroup/InviteMoreDialog";
 import { PageHeader } from "@/components/PageHeader/PageHeader";
 import { bestScore } from "@/lib/assessment";
@@ -14,8 +14,9 @@ import type { Course } from "@/lib/content";
 import { groupOverview } from "@/lib/group-overview";
 import type { GroupStudent } from "@/lib/group-students";
 import { percent } from "@/lib/scoring";
-import { canGiveExtra, hasStarted, mostUrgentFirst, statusOf, usedAttempts } from "@/lib/student-status";
+import { hasStarted } from "@/lib/student-status";
 import { PASS_MARK } from "@/lib/training-rules";
+import { usedAllAttempts } from "@/lib/updates";
 import { CourseTabs } from "./CourseTabs";
 import { ActivityCard, JoinedCard, ProgressCard, TopicsCard, WeakestCard } from "./OverviewCards";
 import { StudentPanelHost, usePanel } from "./StudentPanelHost";
@@ -39,6 +40,7 @@ export function GroupOverviewView() {
   const [inviting, setInviting] = useState(false);
   const [writing, setWriting] = useState(false);
   const panel = usePanel();
+  const sendMessage = useSendMessage();
   const { setToast } = panel;
   const closed = useClosedUpdates();
 
@@ -143,19 +145,16 @@ export function GroupOverviewView() {
   );
 }
 
-/** The most urgent student without attempts, once: the update does not come back after it was closed. */
+/** The most urgent student without attempts, once: the update does not come back after it was closed or read. */
 function findUpdate(group: GroupStudent[], now: number, closed: string[]) {
-  for (const { student, problem } of mostUrgentFirst(group.map((item) => statusOf(item, now)))) {
-    const used = problem === "noAttempts" && usedAttempts(student.progress, now);
-    if (!used || !canGiveExtra(used)) continue;
-    const updateId = `${student.id}-${used.id}-${used.record.attempts.length}`;
-    if (closed.includes(updateId)) continue;
-    const best = bestScore(used.record);
-    return {
-      id: updateId,
-      studentId: student.id,
-      title: `${student.name} used all attempts on the ${used.title.replace(/^Final/, "final")}`,
-      text: `${best ? `Best score ${percent(best)}% · ` : ""}Pass mark ${PASS_MARK}%`,
-    };
-  }
+  const news = usedAllAttempts(group, now).find(({ key }) => !closed.includes(key));
+  if (!news) return;
+  const { key, student, title, record } = news;
+  const best = bestScore(record);
+  return {
+    id: key,
+    studentId: student.id,
+    title: `${student.name} used all attempts on the ${title}`,
+    text: `${best ? `Best score ${percent(best)}% · ` : ""}Pass mark ${PASS_MARK}%`,
+  };
 }

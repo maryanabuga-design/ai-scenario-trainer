@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { GiveAttemptDialog } from "@/components/GiveAttempt/GiveAttemptDialog";
@@ -8,9 +7,10 @@ import { StudentPanelHost, usePanel } from "@/components/GroupOverview/StudentPa
 import { useGroupStudents } from "@/components/GroupOverview/useGroupStudents";
 import { useCourseChoice } from "@/components/InstructorGate/CourseChoice";
 import { MessageStudentsDialog } from "@/components/MessageStudents/MessageStudentsDialog";
-import { sendMessage } from "@/components/MessageStudents/sendMessage";
+import { useSendMessage } from "@/components/MessageStudents/useSendMessage";
 import { PageHeader } from "@/components/PageHeader/PageHeader";
 import { TabLinks } from "@/components/TabLinks/TabLinks";
+import { UnderlineTabs } from "@/components/TabLinks/UnderlineTabs";
 import { FINAL_ID, findAssessment, type Assessment } from "@/lib/assessment";
 import { courses } from "@/lib/content";
 import type { GroupStudent } from "@/lib/group-students";
@@ -60,20 +60,7 @@ function TestChoice({ test }: { test: Assessment }) {
         />
       </div>
       {current && (
-        <nav aria-label="Choose a test" className="flex flex-wrap gap-1 border-b border-border">
-          {current.topics.map(({ id, title }) => (
-            <Link
-              key={id}
-              href={resultsHref(id)}
-              replace
-              scroll={false}
-              aria-current={id === test.id ? "page" : undefined}
-              className={`-mb-px flex h-11 items-center border-b-2 px-3.5 text-body-sm ${id === test.id ? "border-text font-semibold" : "border-transparent font-medium text-text-subtle hover:text-text"}`}
-            >
-              {`${title} test`}
-            </Link>
-          ))}
-        </nav>
+        <UnderlineTabs label="Choose a test" links={current.topics.map(({ id, title }) => ({ id, title: `${title} test`, href: resultsHref(id) }))} current={test.id} />
       )}
     </div>
   );
@@ -85,6 +72,7 @@ type Open = { kind: "question"; id: string } | { kind: "close" | "ready" } | nul
 function Results({ test }: { test: Assessment }) {
   const { group, now } = useGroupStudents();
   const panel = usePanel();
+  const sendMessage = useSendMessage();
   const { setOpenId, setToast } = panel;
   const [open, setOpen] = useState<Open>(null);
   const [giving, setGiving] = useState<GroupStudent | null>(null);
@@ -175,8 +163,8 @@ function Results({ test }: { test: Assessment }) {
           onClose={() => setWritingTo(null)}
           statuses={statuses}
           chosenAtFirst={writingTo}
-          onSend={(to, subject, message) => {
-            setToast(sendMessage(to, subject, message));
+          onSend={(...message) => {
+            setToast(sendMessage(...message));
             setWritingTo(null);
             setOpen(null);
           }}

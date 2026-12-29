@@ -17,3 +17,10 @@ export function nameStore(id: string, first: PersonName) {
   }
   return store;
 }
+
+/** "Lena Ortiz, Mark Chen and 1 more", or all of them when there are only `shown`. */
+export function someNames(names: string[], shown = 2) {
+  const more = names.length - shown;
+  if (more > 0) return `${names.slice(0, shown).join(", ")} and ${more} more`;
+  return names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+}

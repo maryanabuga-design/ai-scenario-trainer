@@ -10,9 +10,9 @@ test("the sidebar opens every section and marks it", async ({ page }) => {
   const nav = page.getByRole("navigation", { name: "Main" });
   for (const label of sections) {
     await nav.getByRole("link", { name: label }).click();
-    await expect(page).toHaveURL(label === "Overview" ? "/instructor" : `/instructor/${label.toLowerCase()}`);
+    await expect(page).toHaveURL(label === "Overview" ? "/instructor" : new RegExp(`/instructor/${label.toLowerCase()}`));
     await expect(page.getByRole("heading", { level: 1, name: label })).toBeVisible();
-    await expect(nav.locator("[aria-current=page]")).toHaveText(label);
+    await expect(nav.locator("[aria-current=page]")).toContainText(label);
     expect(await accessibilityProblems(page)).toEqual([]);
   }
 });
