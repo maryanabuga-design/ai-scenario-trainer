@@ -39,9 +39,10 @@ Decisions:
 - A revision task counts only when it is done after the instructor gave the extra attempt. A lesson is read again when its quiz is opened.
 - "Courses to revise" lists the courses under the pass mark. For this, every final exam question in `content/final-exam.json` has the topic it belongs to.
 - The final exam and its extra attempt are tasks in every course, because they belong to all of them.
-- The line "18 basic · 30 medium · 12 hard" of the design is left out: the questions have no level. The training time is added up from the content (8 h 10 min, not 8 h 30 min).
 - The two older layouts for the extra attempt (a step bar on the path card, the row of courses on Home) follow the newer Exams and Home screens.
 - The search in Materials looks through topic and lesson names in all courses.
+- Progress uses first tries (`lib/readiness.ts`): the readiness is the average of the last 30 days in all courses. A topic shows its practice score, and the score of its test once it is passed. A topic at 80% or more that is not passed yet is "On track"; the design has no example of it.
+- "What to practise next" lists the lowest first scores. A quiz or scenario leaves the list when its last try had no mistakes. A scenario that was not done takes the last place when the lessons of its topic are read.
 - `/profile` is a placeholder with Log out and "Reset demo progress" until group 7. Keep the reset item when Profile is built.
 - "Demo: skip the 24-hour wait" and "Reset demo progress" are not in the design: they are for the demo only.
 
@@ -50,7 +51,7 @@ Decisions:
 3. [x] Materials: course, topic in every state, lesson, quiz and quiz result. Screenshots: `docs/screens/stage-3-materials/`.
 4. [x] Scenarios: list, briefing, steps with feedback, result, review, continue or start over. Screenshots: `docs/screens/stage-3-scenarios/`.
 5. [x] Exams: path to the certificate, topic test, final exam, results, certificate, extra attempt. Screenshots: `docs/screens/stage-3-exams/`.
-6. Progress.
+6. [x] Progress. Screenshots: `docs/screens/stage-3-progress/`.
 7. Profile, settings and awards.
 
 ## Stage 4 — Instructor app

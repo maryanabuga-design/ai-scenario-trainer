@@ -141,7 +141,9 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes. Each
 - **Course switcher (student):** on Materials, Scenarios, Exams and Progress the course chip is a button: 36px high, radius 10, the course chip colours, 14/600, with a chevron. It opens the "Choose a course" sheet.
 - **Current course card (student Home):** radius 24 on the course chip background, padding 16; a 72px picture (radius 16), "Your course" in the course chip text colour, the course name 20/600, "N of M topics", a white "Change" button (36px, radius 12) top right, and a 6px progress bar on a white track with the % to its right. "Change" opens the "Choose a course" sheet.
 - **Icon tile:** grey by default (`--surface-muted` with a black icon). Coloured only for status (event rows, summary cards) or content type (lessons, scenarios).
-- **Progress bar:** 6px, radius 6, `--track`; fill black, or the course accent on course screens; the pass mark is a 2px black line.
+- **Progress bar:** 6px, radius 6, `--track`; fill black, or the course accent on course screens; the pass mark is a 2px black line. The main score of a screen has a 10px bar.
+- **Readiness card (Progress):** white, radius 20: the practice score in `score`, the change this week, a 10px bar with the pass mark and one link to what to do next. It is about all courses, so it is black.
+- **Practice link (Progress):** `--fill-secondary`, radius 14, a 40px white icon tile, a 15/600 title, a 13px line and a chevron.
 - **Step strip:** equal segments 4px high with 4px gaps; done black, current black at 35%, upcoming `--segment-off`.
 - **Text field:** 52px high, radius 12, white, 1px `--border-input`, 16px text, a 14/500 label above. An error has a 1.5px `--answer-wrong` border and a message with an alert icon below the field; the focus ring then goes around the red border.
 - **Code field:** six 56px boxes, radius 12, 22/600 digits; while the field has the focus, only the next box has the 1.5px ring (the last box when the code is full). The field has the focus when the screen opens. It is one input for the keyboard and screen readers.

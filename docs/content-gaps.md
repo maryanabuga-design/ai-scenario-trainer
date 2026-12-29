@@ -26,7 +26,6 @@ Final exam questions missing: 0 of 60.
 - Fire safety and parts of Electrical safety: the design screens and the two training guides in `content/sources/`.
 - Everything else: the approved texts in `content/sources/approved/`.
 - New texts must come from an approved source and be reviewed by the owner before they are added.
-- Approved texts that fill the gaps above (lessons, quiz and test questions, final exam questions and scenarios) are in `content/sources/approved/`. They are not yet in the course files; the table above counts what is still missing from `content/`.
 
 ## How the approved texts were added
 - The wording is the same. What was already in the course files did not change; the new questions come after it.
