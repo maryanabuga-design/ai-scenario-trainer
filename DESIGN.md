@@ -131,6 +131,9 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes. Each
 - **Step strip:** equal segments 4px high with 4px gaps; done black, current black at 35%, upcoming `--segment-off`.
 - **Text field:** 52px high, radius 12, white, 1px `--border-input`, 16px text, a 14/500 label above. An error has a 1.5px `--answer-wrong` border and a message with an alert icon below the field; the focus ring then goes around the red border.
 - **Code field:** six 56px boxes, radius 12, 22/600 digits; while the field has the focus, only the next box has the 1.5px ring (the last box when the code is full). The field has the focus when the screen opens. It is one input for the keyboard and screen readers.
+- **Progress ring:** 56px, 6px line in the course colour on `--track`, 13/600 percent inside. For one task that is partly done; a test has an icon tile instead.
+- **Unread dot:** 7px black with a white edge, on the corner of the Messages and Notifications buttons. The button label says how many are unread.
+- **Message bubble:** radius 18 with a 6px corner on the sender's side, at most 300px wide. The instructor: white with a border, left. The student: black, right. The time is below in 12px.
 - **Note:** `--track` background, radius 16, a white icon tile, a 15/600 title and a 13px line.
 - **Option card (student):** white, radius 14, 1px `--border`; selected 1.5px black border; after Check the right/wrong answer colours with an icon and a label ("Your answer", "Correct answer").
 - **Bottom sheet:** white, radius 24 on top, a 36×4 handle, over `--scrim`; used for answer feedback, hints and "Continue or start over". A sheet never opens another sheet.

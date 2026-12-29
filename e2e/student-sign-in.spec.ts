@@ -36,6 +36,7 @@ test("sign in: splash, unknown email, wrong code, right code, log out", async ({
   await expect(page).toHaveURL("/");
   await expect(heading(page, "What will you practise today?")).toBeVisible();
 
+  await page.getByRole("link", { name: "Your profile" }).click();
   await page.getByRole("button", { name: "Log out" }).click();
   await expect(page).toHaveURL("/sign-in");
 });
@@ -59,6 +60,8 @@ test("the invite leads through the name check to Home", async ({ page }) => {
   await expect(page).toHaveURL("/");
   await expect(heading(page, "What will you practise today?")).toBeVisible();
   await expect(page.getByText("Hi, Marta")).toBeVisible();
+  await expect(page.getByText("Your first lesson: Responding to an alarm")).toBeVisible();
+  expect(await accessibilityProblems(page)).toEqual([]);
 });
 
 test("an old invite link and a move to a new team", async ({ page }) => {

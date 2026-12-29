@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, X } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 
 const SHOWN_FOR_MS = 6000;
 
@@ -12,7 +12,8 @@ const places = {
   instructor: "bottom-8 left-[280px] max-w-[520px] min-w-[360px]",
 };
 
-export type ToastMessage = { title: string; detail?: string };
+/** `picture` takes the place of the check mark. */
+export type ToastMessage = { title: string; detail?: string; picture?: ReactNode };
 
 /** Stays on the page while empty, so screen readers announce the message when it appears. */
 export function Toast({
@@ -36,7 +37,7 @@ export function Toast({
         <div
           className={`flex items-center gap-3 bg-text py-1.5 pr-1.5 pl-4 text-text-on-dark shadow-toast ${side === "student" ? "rounded-option" : "rounded-card"}`}
         >
-          <Check aria-hidden size={20} strokeWidth={2.25} className="shrink-0 text-toast-check" />
+          {message.picture ?? <Check aria-hidden size={20} strokeWidth={2.25} className="shrink-0 text-toast-check" />}
           <p className="flex flex-1 flex-col text-body-sm">
             <span className="font-semibold">{message.title}</span>
             {message.detail && <span className="text-caption text-text-on-dark-muted">{message.detail}</span>}

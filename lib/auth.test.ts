@@ -72,7 +72,7 @@ it("starts the training from the beginning after an invite", async () => {
   const { acceptInvite, readProgress } = await reload();
   acceptInvite({ firstName: "Maryana", lastName: "Buga" });
   expect(savedAuth().studentId).toBe("maryana-invited");
-  expect(readProgress("maryana-invited")).toEqual(emptyProgress);
+  expect(readProgress("maryana-invited")).toEqual({ ...emptyProgress, joinedAt: expect.any(Number) });
 });
 
 it("has demo progress that fits the content and the demo date", async () => {

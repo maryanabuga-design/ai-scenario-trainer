@@ -91,7 +91,7 @@ export default function ScreensPage() {
           <IconTile icon={Signpost} tone="scenario" size={44} />
           <Avatar name="Sofia Marsh" />
           <Avatar name="Tom Reyes" size={28} />
-          <Avatar name="Iryna Koval" size={36} dark />
+          <Avatar name="Iryna Koval" size={36} tone="dark" />
         </div>
       </Group>
       <Group title="Progress">

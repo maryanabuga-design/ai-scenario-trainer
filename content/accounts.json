@@ -3,7 +3,8 @@
     "id": "maryana",
     "firstName": "Maryana",
     "lastName": "Buga",
-    "email": "maryana@example.com"
+    "email": "maryana@example.com",
+    "notificationsSeenAt": "2026-12-15T18:00:00"
   },
   "invitedStudent": {
     "id": "maryana-invited",

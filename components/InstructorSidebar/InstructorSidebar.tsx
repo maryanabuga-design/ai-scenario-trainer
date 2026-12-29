@@ -48,7 +48,7 @@ export function InstructorSidebar({ name, group }: { name: string; group: string
         })}
       </nav>
       <div className="mt-auto flex min-h-14 items-center gap-3 px-3 py-2">
-        <Avatar name={name} size={36} dark />
+        <Avatar name={name} size={36} tone="dark" />
         <span className="flex flex-col">
           <span className="text-body-sm font-semibold">{name}</span>
           <span className="text-micro font-normal text-text-subtle">Instructor</span>

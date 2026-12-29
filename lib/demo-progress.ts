@@ -13,6 +13,7 @@ const test = (correct: number, startedAt: number) => ({
  */
 export const demoProgress: StudentProgress = {
   courseId: "fire",
+  joinedAt: day(11, 3, 9),
   lessons: {
     "responding-to-an-alarm": lesson(5, 5, day(11, 3)),
     "checking-the-route": lesson(5, 5, day(11, 4)),
