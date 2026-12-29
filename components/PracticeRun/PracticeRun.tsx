@@ -36,7 +36,7 @@ export function PracticeRun({
   resultHref: string;
   /** Above the first line, for a retake. */
   note?: string;
-  /** What the student sees before the question. */
+  /** What the student sees before the question. It has the id "situation". */
   intro?: (index: number) => ReactNode;
 }) {
   const [draft, setDraft] = useState<string[] | null>(null);
@@ -89,7 +89,9 @@ export function PracticeRun({
           <StepStrip label={`${unit}s answered`} done={checked ? index + 1 : index} total={questions.length} current={!checked} />
         </div>
         {intro?.(index)}
-        <h1 id="question" ref={heading} tabIndex={-1} className={intro ? "mt-3 text-title-3" : "mt-4 text-title-2"}>
+        <h1 id="question" ref={heading} tabIndex={-1}
+          aria-describedby={intro && "situation"}
+          className={intro ? "mt-3 text-title-3" : "mt-4 text-title-2"}>
           {questionText(question)}
         </h1>
         <QuestionHint question={question} id="question-hint" />

@@ -11,7 +11,7 @@ export type ReviewItem = {
   /** Instead of the question text, for a scenario step. */
   title?: string;
   /** Where to read about it again. */
-  lessonHref?: string;
+  read?: { href: string; label: string };
 };
 
 function answerLines({ type, options }: Question, answer: string[]) {
@@ -36,7 +36,7 @@ function Answer({ label, look, lines }: { label: string; look: string; lines: st
 }
 
 function Item({ item, answer, right }: { item: ReviewItem; answer: string[]; right: boolean }) {
-  const { question, label, title, lessonHref } = item;
+  const { question, label, title, read } = item;
   const Icon = right ? CircleCheck : CircleX;
   return (
     <details open={!right} className="rounded-card border border-border bg-surface px-4">
@@ -51,9 +51,9 @@ function Item({ item, answer, right }: { item: ReviewItem; answer: string[]; rig
         {!right && <Answer label="Your answer" look="text-answer-wrong-text" lines={answerLines(question, answer)} />}
         <Answer label="Correct answer" look="text-answer-right" lines={answerLines(question, question.correct)} />
         <p className="text-text-secondary">{question.why}</p>
-        {!right && lessonHref && (
-          <Link href={lessonHref} className="flex min-h-11 items-center gap-1 self-start font-medium hover:underline">
-            Read in the lesson
+        {!right && read && (
+          <Link href={read.href} className="flex min-h-11 items-center gap-1 self-start font-medium hover:underline">
+            {read.label}
             <ArrowRight aria-hidden size={16} strokeWidth={1.75} />
           </Link>
         )}

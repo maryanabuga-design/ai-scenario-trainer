@@ -1,7 +1,7 @@
 import type { Course } from "@/lib/content";
 import { answeredCount } from "@/lib/practice";
 import { topicTestStatus, type StudentProgress } from "@/lib/progress";
-import { lessonHref, quizHref, scenarioHref, topicHref, topicTestHref } from "@/lib/routes";
+import { lessonHref, quizHref, scenarioPlayHref, topicHref, topicTestHref } from "@/lib/routes";
 import { TOPIC_TEST } from "@/lib/training-rules";
 
 export type TaskKind = "test" | "scenario" | "lessons" | "topic";
@@ -86,7 +86,7 @@ export function courseTasks(progress: StudentProgress, course: Course, now: numb
         headline: `Finish the scenario: ${scenario.title}`,
         detail: `You stopped at step ${step} of ${scenario.stepCount}`,
         percent: (step / scenario.stepCount) * 100,
-        href: scenarioHref(),
+        href: scenarioPlayHref(scenario.id),
       });
     }
 

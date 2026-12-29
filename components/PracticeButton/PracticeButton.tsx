@@ -37,6 +37,8 @@ export function PracticeButton({
   kind,
   title,
   href,
+  startHref = href,
+  askAtOnce = false,
   questions,
   practice,
   onStartOver,
@@ -45,7 +47,12 @@ export function PracticeButton({
 }: {
   kind: keyof typeof words;
   title: string;
+  /** The first open question or step. */
   href: string;
+  /** Where a new run starts, when it is not the first question: the briefing of a scenario. */
+  startHref?: string;
+  /** Asks as soon as the screen opens. */
+  askAtOnce?: boolean;
   questions: Question[];
   practice: Practice | undefined;
   onStartOver: () => void;
@@ -60,9 +67,16 @@ export function PracticeButton({
   // Next.js keeps the page and its state after leaving it: do not show the sheet again
   useEffect(() => () => setAsking(false), []);
 
+  const ask = askAtOnce && done > 0;
+  useEffect(() => {
+    if (!ask) return;
+    const frame = requestAnimationFrame(() => setAsking(true));
+    return () => cancelAnimationFrame(frame);
+  }, [ask]);
+
   if (done === 0) {
     return (
-      <ButtonLink href={href} variant={variant} wide>
+      <ButtonLink href={startHref} variant={variant} wide>
         {children}
       </ButtonLink>
     );

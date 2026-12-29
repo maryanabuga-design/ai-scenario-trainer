@@ -34,6 +34,8 @@ Decisions:
 - The next task, "Your tasks" and the notifications are calculated from the progress (`lib/tasks.ts`, `lib/notifications.ts`). Scenarios nobody started are practice and not listed as tasks.
 - A lesson is read when its quiz is opened and done when the quiz is finished. The first try counts in the progress; a retake is practice.
 - The next step of a topic (`lib/topic-step.ts`) suggests a scenario before the first try at the test. A scenario with less than 60% right steps is "worth another try".
+- The list and the progress show the first run of a scenario, like the quizzes. The advice "worth another try" looks at the last run.
+- Only "Evacuating a crowded hall" has a picture for every step; the other scenarios show their own picture. The design list for Electrical safety has the pictures in the wrong rows, so the app matches them to the scenarios.
 - Every topic that is passed lists its scenarios under "Practise again".
 - The search in Materials looks through topic and lesson names in all courses.
 - `/profile` is a placeholder with Log out until group 7.
@@ -41,7 +43,7 @@ Decisions:
 1. [x] Launch, loading and sign-in (invite link, code, errors, moved to a new group). Screenshots: `docs/screens/stage-3-sign-in/`.
 2. [x] Home, course switching, Your tasks, messages and notifications. Screenshots: `docs/screens/stage-3-home/`.
 3. [x] Materials: course, topic in every state, lesson, quiz and quiz result. Screenshots: `docs/screens/stage-3-materials/`.
-4. Scenarios: list, briefing, steps with feedback, result, review, continue or start over.
+4. [x] Scenarios: list, briefing, steps with feedback, result, review, continue or start over. Screenshots: `docs/screens/stage-3-scenarios/`.
 5. Exams: path to the certificate, topic test, final exam, results, certificate, extra attempt.
 6. Progress.
 7. Profile, settings and awards.
