@@ -75,12 +75,16 @@ Decisions:
 - "Invite students" uses the same dialog as "Add students", with a list instead of the email chips in the design.
 - The message field starts empty and the ideas above it fill it in, so nobody sends a text they did not choose. In the design it is already filled in.
 - The texts use the name of the student instead of "he" or "she", and "On a phone" instead of "On her phone".
-- "Message students" comes with group 3. "Give one more attempt", "Review extra attempt" and "Open full profile" come with group 4, "Open in Messages" with group 8. "Open Students", "Open course", "See results" and "View all" lead to placeholder pages until then.
+- "Give one more attempt", "Review extra attempt" and "Open full profile" come with group 4, "Open in Messages" with group 8. "Open Students", "Open course", "See results" and "View all" lead to placeholder pages until then.
+- A message from "Message students" goes to the notifications of the student, as the design says, not to Messages. Students who have not joined get it by email only.
+- The prepared text of "Message students" follows who gets it until the instructor changes it. The design has no text for "Haven’t joined", so the app has its own.
+- With one course chosen on Overview, "Need attention" in "Message students" means the problems in that course.
+- When the last chosen student is removed, the list "To" comes back empty, so nothing goes to the whole group by mistake.
 - The training and course progress rows are not links yet: Students with a filter comes with group 4.
 
 1. [x] Sign-in and the first students (empty state, invites). Screenshots: `docs/screens/stage-4-first-students/`.
 2. [x] Overview with the course switcher, student panel, reminders, live update. Screenshots: `docs/screens/stage-4-overview/`.
-3. Message students.
+3. [x] Message students: the whole group, a part of it or chosen students. Screenshots: `docs/screens/stage-4-message-students/`.
 4. Students, student profile, extra attempt.
 5. Training: courses, final exam, rules, edit.
 6. Results: topic tests, question details, final exam.

@@ -63,6 +63,7 @@ Ready:
 - Profile: details with a photo, awards with earlier certificates, notification settings, help, log out (Stage 3, group 7).
 - Instructor sign-in, invite and the first students: add them by email, send an invite again, change an email, remove (Stage 4, group 1).
 - Instructor Overview: the group in numbers for all courses or one, who needs help, the student panel with reminders and messages, inviting more students (Stage 4, group 2).
+- Message students: one message to the whole group, a part of it or chosen students (Stage 4, group 3).
 - Design tokens and the base components.
 - The student bottom navigation and the instructor sidebar.
 - The content model with 4 courses, 14 topics, 50 lessons and 16 scenarios (`content/`, `lib/content.ts`).

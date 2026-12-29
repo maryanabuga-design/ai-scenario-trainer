@@ -23,3 +23,6 @@ const standings: Record<Standing, Look> = {
 /** In a list of all students the design says only "Needs attention". */
 export const standingLook = ({ standing }: StudentStatus) => standings[standing];
 export const problemLook = ({ standing, problem }: StudentStatus) => (problem ? problems[problem] : standings[standing]);
+/** In a list the chip also says which attempts are used. */
+export const listLook = (status: StudentStatus) =>
+  status.problem === "noAttempts" ? { ...problems.noAttempts, label: status.summary } : problemLook(status);

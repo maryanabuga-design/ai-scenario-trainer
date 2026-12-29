@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, Calendar, ClipboardList, RotateCcw } from "lucide-react";
+import { Bell, Calendar, ClipboardList, MessageCircle, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { IconTile } from "@/components/IconTile/IconTile";
@@ -11,7 +11,7 @@ import { demoNow } from "@/lib/demo-date";
 import { notificationsOf, readNotificationsSeenAt, writeNotificationsSeenAt, type Notification } from "@/lib/notifications";
 import { useReminders } from "@/lib/reminders";
 
-const icons = { test: ClipboardList, training: Calendar, extra: RotateCcw, reminder: Bell };
+const icons = { test: ClipboardList, training: Calendar, extra: RotateCcw, reminder: Bell, message: MessageCircle };
 
 export function NotificationsView() {
   const { id, progress } = useStudent();
@@ -55,7 +55,7 @@ function Group({ id, title, list, unread = false }: { id: string; title: string;
               <IconTile icon={icons[item.kind]} tone="white" />
               <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
                 <span className={`text-body ${unread ? "font-semibold" : "font-medium"}`}>{item.title}</span>
-                <span className="text-body-sm text-text-secondary">{item.text}</span>
+                <span className="text-body-sm wrap-anywhere text-text-secondary">{item.text}</span>
                 <span className="text-micro font-normal text-text-subtle">{timeAgo(item.at, now)}</span>
               </span>
               <span className="w-2 shrink-0 pt-1.5">

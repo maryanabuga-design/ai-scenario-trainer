@@ -165,6 +165,9 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes. Each
 - **Side panel (instructor):** white, 460px wide, on the right over the full height, padding 28, over `--scrim`: 44px square buttons at the top, the actions of a message or a reminder at the bottom above a thin line. It is a dialog; previous and next go through the list it was opened from.
 - **Number card (instructor):** white, radius 20, padding 20: a 13/500 label, the number in `display` and a 13px line; readiness has a bar with the pass mark.
 - **Filter tabs (instructor):** 36px high, radius 10, `--surface-muted` with a count; the chosen one is black.
+- **Select (instructor):** a 48px field with a chevron. The list opens below it as a white card, radius 14: per option a 15px name, a 12px explanation and a number; the chosen one is bold with a check.
+- **Checkbox:** 24px, radius 8, border 1.5px `--border-control`; ticked it is black with a white check. The whole row is the touch area.
+- **People chips:** the people a message goes to, 36px, radius 10, `--surface-muted` with a `--border-strong` border and a remove button, inside a field.
 - **Update card (instructor):** white, radius 16, 400px wide, at the top right: a 40px status icon tile, a 12px line, a 15/600 title and one action. It stays until it is closed, and each update shows once.
 - **Actions menu:** opened by a 44px button with three dots; white, 220px wide, radius 14, with rows of 44px: an 18px icon and a 14/500 label. An action that removes something is last, below a line, in `--answer-wrong-text`. The row it belongs to is `--page` while the menu is open.
 - **Start card (instructor Overview):** black, radius 24, padding 36, two columns: a 13px line, a title in `display`, text in `--text-on-dark-muted`, chips on `--chip-on-dark` (radius 8, 13/500) and a white 48px button; on the right a picture of each course, 112px high, radius 14.

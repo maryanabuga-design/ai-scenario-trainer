@@ -252,7 +252,7 @@ function PanelNote({ children }: { children: ReactNode }) {
 function ReminderView({ titleId, status, course, now, onClose, onBack, onSent, onWrite }: PanelProps & { onBack: () => void; onSent: () => void; onWrite: () => void }) {
   const { student } = status;
   const reminder = reminderFor(student, now, course);
-  const last = useReminders(student.id).at(-1);
+  const last = useReminders(student.id).findLast(({ toMany }) => !toMany);
   return (
     <>
       <PanelHeader titleId={titleId} title="Send a reminder" text={`To ${student.name}`} student={student} onBack={onBack} onClose={onClose} />
