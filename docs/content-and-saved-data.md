@@ -11,6 +11,7 @@
 | `messages.<account id>` | what the student and the instructor wrote to each other, and when the conversation was last open; the earlier messages are in `content/messages.json` |
 | `notifications-seen.<account id>` | when the notifications were last open |
 | `reminders.<account id>` | the reminders the instructor sent to the student, and the messages written to several students (`toMany`) |
+| `extra-attempts` | the extra attempts the instructor gave to the prepared students, by student and test; the demo student has them in the progress |
 | `closed-updates` | the updates the instructor closed or opened, so they do not pop up again |
 | `instructor-auth` | the same as `auth`, for the instructor |
 | `group.<instructor id>` | the students the instructor invited or invited again, and if the welcome message was closed |
