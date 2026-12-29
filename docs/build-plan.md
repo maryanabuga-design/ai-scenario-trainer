@@ -42,7 +42,8 @@ Decisions:
 - The line "18 basic · 30 medium · 12 hard" of the design is left out: the questions have no level. The training time is added up from the content (8 h 10 min, not 8 h 30 min).
 - The two older layouts for the extra attempt (a step bar on the path card, the row of courses on Home) follow the newer Exams and Home screens.
 - The search in Materials looks through topic and lesson names in all courses.
-- `/profile` is a placeholder with Log out until group 7.
+- `/profile` is a placeholder with Log out and "Reset demo progress" until group 7. Keep the reset item when Profile is built.
+- "Demo: skip the 24-hour wait" and "Reset demo progress" are not in the design: they are for the demo only.
 
 1. [x] Launch, loading and sign-in (invite link, code, errors, moved to a new group). Screenshots: `docs/screens/stage-3-sign-in/`.
 2. [x] Home, course switching, Your tasks, messages and notifications. Screenshots: `docs/screens/stage-3-home/`.

@@ -10,7 +10,7 @@ import { PracticeButton } from "@/components/PracticeButton/PracticeButton";
 import { useStudent } from "@/components/StudentGate/StudentGate";
 import { TopicPicture } from "@/components/TopicPicture/TopicPicture";
 import { courses, type Course, type Lesson, type Scenario, type Topic } from "@/lib/content";
-import { dayAndTime } from "@/lib/dates";
+import { dayAndTimeInText } from "@/lib/dates";
 import { demoNow } from "@/lib/demo-date";
 import { topicTestStatus, type StudentProgress } from "@/lib/progress";
 import { restartQuiz, restartScenario } from "@/lib/progress-store";
@@ -171,10 +171,9 @@ function nextStep(props: NextStepProps): { label?: string; title: string; text: 
         actions: link(testRunHref(topic.id), "Back to the test"),
       };
     case "waiting": {
-      const when = dayAndTime(step.opensAt, demoNow());
       return {
         label: "Test not passed yet",
-        title: `Next try ${when.startsWith("To") ? when[0].toLowerCase() + when.slice(1) : when}`,
+        title: `Next try ${dayAndTimeInText(step.opensAt, demoNow())}`,
         text: `${step.lastScore ? `You got ${percent(step.lastScore)}%, and you need ${PASS_MARK}%.` : "You left the last try before the end."} You have ${tries(step.attemptsLeft)} left. Go over the lessons while you wait.`,
         actions: link("#lessons", "Review the lessons"),
       };

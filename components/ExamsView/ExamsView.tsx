@@ -22,7 +22,7 @@ import {
   type Assessment,
 } from "@/lib/assessment";
 import { courses, findCourse } from "@/lib/content";
-import { dayAndTime, deadlineDay, formatDay } from "@/lib/dates";
+import { dayAndTimeInText, deadlineDay, formatDay } from "@/lib/dates";
 import { demoNow } from "@/lib/demo-date";
 import { topicsPassed, type StudentProgress, type TestStatus } from "@/lib/progress";
 import { topicHref } from "@/lib/routes";
@@ -180,11 +180,9 @@ function TestState({ test, status, progress, now }: { test: Assessment; status: 
         <>
           {isExtra && <ExtraChip />}
           <Line>
-            Next attempt opens {dayAndTime(status.opensAt, now)} · {attempts(status.attemptsLeft)} left
+            Next attempt opens {dayAndTimeInText(status.opensAt, now)} · {attempts(status.attemptsLeft)} left
           </Line>
-          {isExtra
-            ? textLink(href, "See your extra attempt")
-            : textLink(test.topic ? `${topicHref(test.id)}#lessons` : href, test.topic ? "Review the lessons" : "See details")}
+          {textLink(href, isExtra ? "See your extra attempt" : "See details")}
         </>
       );
     case "revision":

@@ -100,7 +100,39 @@ test("leaving a test uses the attempt", async ({ page }) => {
   await page.getByRole("button", { name: "Leave the topic test" }).click();
   await expect(page.getByRole("dialog", { name: "Leave the topic test?" })).toContainText("you’ll have 2 attempts left");
   await page.getByRole("button", { name: "Leave and end attempt" }).click();
-  await expect(page.getByText(/^Next attempt opens .* 2 attempts left$/)).toBeVisible();
+  await expect(page.getByText(/^Next attempt opens tomorrow, .* 2 attempts left$/)).toBeVisible();
+
+  // the demo can skip the wait, and the used attempt stays used
+  await page.getByRole("link", { name: "See details" }).click();
+  await expect(page.getByRole("button", { name: "Demo: skip the 24-hour wait" })).toBeVisible();
+  expect(await accessibilityProblems(page)).toEqual([]);
+  await page.getByRole("button", { name: "Demo: skip the 24-hour wait" }).click();
+  await page.getByRole("button", { name: "Start topic test" }).click();
+  await expect(page.getByRole("dialog", { name: "Start attempt 2 of 3?" })).toBeVisible();
+});
+
+test("the final exam can skip the wait from its result", async ({ page }) => {
+  await signedIn(page, { ...examReady, exam: { attempts: [examAttempt(0, 40)] } });
+  await page.goto("/exams/final/result");
+  await page.getByRole("button", { name: "Demo: skip the 24-hour wait" }).click();
+  await page.getByRole("button", { name: "Start final exam" }).click();
+  await expect(page.getByRole("dialog", { name: "Start attempt 2 of 3?" })).toBeVisible();
+});
+
+test("Profile puts the demo progress back to the start", async ({ page }) => {
+  await signedIn(page, { ...examReady, courseId: "height" });
+  await page.goto("/profile");
+  await page.getByRole("button", { name: /Reset demo progress/ }).click();
+  const dialog = page.getByRole("dialog", { name: "Reset demo progress?" });
+  expect(await accessibilityProblems(page)).toEqual([]);
+  await dialog.getByRole("button", { name: "Cancel" }).click();
+  await expect(dialog).toBeHidden();
+  await page.getByRole("button", { name: /Reset demo progress/ }).click();
+  await dialog.getByRole("button", { name: "Reset progress" }).click();
+  await expect(page.getByText("Done. Your progress is back to the start of the demo.")).toBeVisible();
+  await page.goto("/exams");
+  await expect(page.getByText("3 of 14 topic tests passed · then one final exam")).toBeVisible();
+  await expect(page.getByRole("button", { name: /Fire safety/ })).toBeVisible();
 });
 
 test("when the time is over, the answers so far are sent", async ({ page }) => {

@@ -66,7 +66,8 @@ Known limits:
 - Progress and Profile, and the instructor pages, are placeholders. The student screens come in Stage 3, the instructor screens in Stage 4.
 - The student sign-in is simulated: one demo email, one code, no email is sent. The instructor app has no sign-in yet.
 - After "Open my training" on the moved screen the student sees the same training: the new team has none of its own.
-- Because the demo date never changes, the 24 hours between two attempts do not pass: a test that was not passed stays closed. Clear the site data to start again.
+- Because the demo date never changes, the 24 hours between two attempts do not pass by themselves. "Demo: skip the 24-hour wait" on the waiting screen of a test opens the next attempt.
+- "Reset demo progress" in Profile puts the progress back to the start of the demo. The name and the messages stay. It only changes data in this browser.
 - One more attempt from the instructor works, but the instructor can only give it in Stage 4. Until then it is seen in the browser tests and the screenshots.
 - The certificate number, the code on it and the address to check it are examples. "Download PDF" opens the print window of the browser, where the certificate can be saved as PDF.
 - The topics and scenarios of Working at height and Hazardous substances have an icon instead of a picture: the design has no illustrations for them.

@@ -143,3 +143,4 @@ function seenStore(accountId: string) {
 export const useNotificationsSeenAt = (accountId: string) => seenStore(accountId).useValue();
 export const readNotificationsSeenAt = (accountId: string) => seenStore(accountId).read();
 export const writeNotificationsSeenAt = (accountId: string, time: number) => seenStore(accountId).write(time);
+export const clearNotificationsSeenAt = (accountId: string) => seenStore(accountId).clear();

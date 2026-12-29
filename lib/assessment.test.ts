@@ -6,6 +6,7 @@ import {
   findAssessment,
   leaveAttempt,
   saveAnswer,
+  skipWait,
   startAttempt,
   statusOf,
   submitAttempt,
@@ -49,6 +50,19 @@ describe("an attempt", () => {
     let progress = saveAnswer(startAttempt(ready, flood, start), flood, first.id, first.correct, start);
     progress = leaveAttempt(progress, flood, start + MINUTE);
     expect(progress.tests.flood.attempts).toEqual([{ startedAt: start, finishedAt: start + MINUTE }]);
+  });
+
+  it("opens at once when the demo skips the wait, and stays used", () => {
+    const left = leaveAttempt(startAttempt(ready, flood, start), flood, start + MINUTE);
+    const skipped = skipWait(left, flood, start + 2 * MINUTE);
+    expect(statusOf(skipped, flood, start + 2 * MINUTE)).toEqual({ state: "open", attemptsLeft: 2 });
+    expect(skipWait(skipped, flood, start + 2 * MINUTE)).toBe(skipped);
+    const score = { correct: 1, total: 20 };
+    const attempts = [1, 2, 3].map((startedAt) => ({ startedAt, finishedAt: startedAt, score }));
+    const extra = { tasks: [], givenAt: start, opensAt: start + 60 * MINUTE };
+    const waiting = { ...ready, tests: { flood: { attempts, extra } } };
+    expect(statusOf(waiting, flood, start).state).toBe("waiting");
+    expect(statusOf(skipWait(waiting, flood, start), flood, start)).toEqual({ state: "open", attemptsLeft: 1 });
   });
 
   it("sends the answers when the time is over", () => {

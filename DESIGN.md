@@ -159,7 +159,7 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes. Each
 
 ## 7. States and patterns
 - **Launch:** opening the app at Home shows the splash. A signed-in student sees the mark turn over and Home appear behind it; a signed-out student goes to Sign in. Other pages show the skeleton while they load. With reduced motion there is no animation.
-- **Demo notes:** a small muted line ("Demo: …") tells what is simulated, for example the sign-in code. It is not part of the design.
+- **Demo notes:** a small muted line ("Demo: …") tells what is simulated, for example the sign-in code. A demo action ("Demo: skip the 24-hour wait") is the same line, underlined, with a 44px touch area. They are not part of the design.
 - **Continue:** "Continue" on Home opens the exact step or question where the student stopped, with no question asked. Opening an unfinished scenario or quiz from another place (a list, a topic page, a briefing) shows the "Continue or start over" sheet.
 - **Tasks:** Home shows one "Up next" task; "N more tasks" opens Your tasks, grouped In progress / Ready for you.
 - **Empty states:** a grey icon tile, one sentence, one action.

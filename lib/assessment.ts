@@ -120,6 +120,24 @@ export const submitAttempt = (progress: StudentProgress, test: Assessment, now: 
 export const leaveAttempt = (progress: StudentProgress, test: Assessment, now: number) =>
   changeRunning(progress, test, now, ({ startedAt }) => ({ startedAt, finishedAt: now }));
 
+/** For the demo: moves the attempts back in time, or opens the extra attempt, so that the wait is over now. */
+export function skipWait(progress: StudentProgress, test: Assessment, now: number) {
+  const status = statusOf(progress, test, now);
+  if (status.state !== "waiting") return progress;
+  const record = recordOf(progress, test.id);
+  const extra = openExtra(record);
+  if (extra) return withRecord(progress, test.id, { ...record, extra: { ...extra, opensAt: now } });
+  const wait = status.opensAt - now;
+  return withRecord(progress, test.id, {
+    ...record,
+    attempts: record.attempts.map((attempt) => ({
+      ...attempt,
+      startedAt: attempt.startedAt - wait,
+      ...(attempt.finishedAt !== undefined && { finishedAt: attempt.finishedAt - wait }),
+    })),
+  });
+}
+
 /** When the time runs out, the answers so far are sent, also while the app was closed. */
 export function closeEndedAttempts(progress: StudentProgress, now: number) {
   return assessments.reduce((current, test) => {

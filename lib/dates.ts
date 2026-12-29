@@ -30,6 +30,9 @@ export function dayName(time: number, now: number) {
 /** "Yesterday, 16:20" */
 export const dayAndTime = (time: number, now: number) => `${dayName(time, now)}, ${formatTime(time)}`;
 
+/** The same inside a sentence: "tomorrow, 16:20" */
+export const dayAndTimeInText = (time: number, now: number) => dayAndTime(time, now).replace(/^(To|Y)/, (start) => start.toLowerCase());
+
 const count = (value: number, unit: string) => `${value} ${unit}${value === 1 ? "" : "s"}`;
 
 /** "Just now", "20 min ago", "2 hours ago", "Yesterday" or "6 Nov". */

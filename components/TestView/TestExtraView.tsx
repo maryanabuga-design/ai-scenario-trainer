@@ -15,6 +15,7 @@ import { revisionDone, type RevisionTask, type StudentProgress } from "@/lib/pro
 import { lessonHref, scenarioHref, testRunHref } from "@/lib/routes";
 import { questionsOf } from "@/lib/topic-step";
 import { PASS_MARK } from "@/lib/training-rules";
+import { SkipWait } from "./SkipWait";
 import { StartTest } from "./StartTest";
 import { useAssessment } from "./useAssessment";
 
@@ -91,9 +92,12 @@ export function TestExtraView({ testId }: { testId: string }) {
         ) : status.state === "open" ? (
           <StartTest test={test} used={record.attempts.length} />
         ) : (
-          <ButtonLink href="/exams" wide>
-            Back to exams
-          </ButtonLink>
+          <>
+            <ButtonLink href="/exams" wide>
+              Back to exams
+            </ButtonLink>
+            <SkipWait test={test} />
+          </>
         )
       }
     >

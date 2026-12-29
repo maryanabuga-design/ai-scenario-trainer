@@ -1,17 +1,18 @@
 "use client";
 
 import { CircleQuestionMark, Clock, Eye, Pencil, RotateCcw, Target, type LucideIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { ButtonLink } from "@/components/Button/Button";
 import { DarkHeader } from "@/components/DarkHeader/DarkHeader";
 import { IconTile } from "@/components/IconTile/IconTile";
 import { Point } from "@/components/InfoRow/InfoRow";
 import { entryHref } from "@/lib/assessment";
 import { courses } from "@/lib/content";
-import { dayAndTime, daysLeft, deadlineTime } from "@/lib/dates";
+import { dayAndTimeInText, daysLeft, deadlineTime } from "@/lib/dates";
 import { topicsPassed } from "@/lib/progress";
 import { testResultHref, topicHref } from "@/lib/routes";
 import { ATTEMPTS, HOURS_BETWEEN_ATTEMPTS, PASS_MARK } from "@/lib/training-rules";
+import { SkipWait } from "./SkipWait";
 import { StartTest } from "./StartTest";
 import { useAssessment } from "./useAssessment";
 
@@ -19,6 +20,7 @@ import { useAssessment } from "./useAssessment";
 export function TestDetailView({ testId }: { testId: string }) {
   const { progress, test, now, record, status } = useAssessment(testId);
   const { topic } = test;
+  const bar = useRef<HTMLDivElement>(null);
   const { passed, total } = topicsPassed(progress);
   const left = Math.max(0, ATTEMPTS - record.attempts.length);
   const days = daysLeft(now);
@@ -32,7 +34,7 @@ export function TestDetailView({ testId }: { testId: string }) {
         return { note: "The time is running.", action: <Go href={href}>{`Back to the ${test.name}`}</Go> };
       case "waiting":
         return {
-          note: `Next attempt opens ${dayAndTime(status.opensAt, now)}.`,
+          note: `Next attempt opens ${dayAndTimeInText(status.opensAt, now)}.`,
           action: topic ? <Go href={`${topicHref(topic.id)}#lessons`}>Review the lessons</Go> : <Go href={testResultHref(test.id)}>See what to revise</Go>,
         };
       case "revision":
@@ -92,9 +94,15 @@ export function TestDetailView({ testId }: { testId: string }) {
           )}
         </ul>
       </main>
-      <div className="sticky bottom-0 z-10 flex flex-col gap-2.5 border-t border-border bg-surface px-4 pt-3 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
+      <div
+        ref={bar}
+        tabIndex={-1}
+        className="sticky bottom-0 z-10 flex flex-col gap-2.5 border-t border-border bg-surface px-4 pt-3 pb-[max(1.75rem,env(safe-area-inset-bottom))]"
+      >
         {note && <p className="text-center text-caption text-text-muted">{note}</p>}
         {action}
+        {/* the link goes away, so the focus moves to the bar with the start button */}
+        {status.state === "waiting" && <SkipWait test={test} onSkipped={() => bar.current?.focus()} />}
       </div>
     </>
   );
