@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowLeft, Bell, ChevronLeft, ChevronRight, Info, Lock, LockOpen, MessageCircle, RotateCcw, X } from "lucide-react";
+import { ArrowLeft, Bell, ChevronLeft, ChevronRight, Info, KeyRound, Lock, LockOpen, MessageCircle, RotateCcw, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Avatar } from "@/components/Avatar/Avatar";
-import { Button } from "@/components/Button/Button";
+import { Button, ButtonLink } from "@/components/Button/Button";
 import { IconTile } from "@/components/IconTile/IconTile";
 import { MessageBubble } from "@/components/MessagesView/MessageBubble";
 import { PanelButton } from "@/components/SidePanel/SidePanel";
@@ -11,14 +11,15 @@ import { StatusChip, type StatusLevel } from "@/components/StatusChip/StatusChip
 import accounts from "@/content/accounts.json";
 import { bestScore } from "@/lib/assessment";
 import { topics, type Course } from "@/lib/content";
-import { dayAndTime, dayAndTimeInText, dayName, daysAgo, daysBetween, deadlineDay, timeLeft } from "@/lib/dates";
+import { dayAndTime, dayAndTimeInText, dayName, daysAgo, daysBetween, deadlineDay, formatDay, timeLeft } from "@/lib/dates";
 import { nameFromEmail } from "@/lib/group";
 import type { GroupStudent } from "@/lib/group-students";
 import { sendToStudent, useConversation } from "@/lib/messages";
 import { finalExamStatus, topicTestStatus, type TestStatus } from "@/lib/progress";
 import { sendReminder, useReminders } from "@/lib/reminders";
 import { percent } from "@/lib/scoring";
-import { currentCourse, nextStep, passedIn, reminderFor, weekText, type StudentStatus } from "@/lib/student-status";
+import { canGiveExtra, currentCourse, nextStep, passedIn, reminderFor, usedAttempts, weekText, type StudentStatus } from "@/lib/student-status";
+import { studentHref } from "@/lib/instructor-routes";
 import { problemLook } from "./looks";
 
 const tints: Record<StatusLevel, string> = {
@@ -46,6 +47,7 @@ type PanelProps = {
 export function StudentPanel({
   position,
   onMove,
+  onReview,
   onResend,
   onReminded,
   ...props
@@ -54,6 +56,8 @@ export function StudentPanel({
   position: string;
   /** Without it there is nobody else in the list. */
   onMove?: (step: 1 | -1) => void;
+  /** Opens "Give one more attempt". */
+  onReview: () => void;
   onResend: () => void;
   onReminded: () => void;
 }) {
@@ -82,6 +86,9 @@ export function StudentPanel({
   const certified = finalExamStatus(student.progress, now).state === "passed";
   // a reminder says what the next step is: without attempts, or with the certificate, there is none
   const canRemind = joined && problem !== "noAttempts" && !certified;
+  const used = usedAttempts(student.progress, now, course);
+  const canReview = used !== undefined && canGiveExtra(used.record);
+  const sentToday = daysBetween(student.invitedAt ?? 0, now) <= 0;
   return (
     <>
       <div className="flex items-center gap-2">
@@ -107,34 +114,58 @@ export function StudentPanel({
       </div>
       {joined ? (
         <>
-          <div className="flex gap-2 *:flex-1">
+          <div className="flex gap-2 *:flex-auto">
+            {canReview && (
+              <Button onClick={onReview}>
+                <KeyRound aria-hidden size={18} strokeWidth={1.75} />
+                Review extra attempt
+              </Button>
+            )}
             {canRemind && (
               <Button onClick={() => setView({ name: "reminder" })}>
                 <Bell aria-hidden size={18} strokeWidth={1.75} />
                 Send reminder
               </Button>
             )}
-            <Button variant={canRemind ? "secondary" : "primary"} onClick={() => setView({ name: "message", fromReminder: false })}>
+            <Button variant={canRemind || canReview ? "secondary" : "primary"} onClick={() => setView({ name: "message", fromReminder: false })}>
               <MessageCircle aria-hidden size={18} strokeWidth={1.75} />
               Message
             </Button>
           </div>
           <Facts student={student} now={now} />
           <TopicTests student={student} course={course ?? currentCourse(student.progress)} now={now} />
+          <div className="mt-auto border-t border-border pt-4">
+            <ButtonLink href={studentHref(student.id)} variant="secondary" wide>
+              Open full profile
+              <ChevronRight aria-hidden size={18} strokeWidth={1.75} />
+            </ButtonLink>
+          </div>
         </>
       ) : (
-        standing === "notJoined" && <Button onClick={onResend}>Send invite again</Button>
+        standing === "notJoined" &&
+        (sentToday ? (
+          <p className="text-body-sm text-text-muted">The invite was sent today. You can send it again tomorrow.</p>
+        ) : (
+          <Button onClick={onResend}>Send invite again</Button>
+        ))
       )}
     </>
   );
 }
 
-function explain({ student, standing, problem, reason, summary }: StudentStatus, now: number, course?: Course) {
+function explain({ student, standing, problem, reason, summary, extra }: StudentStatus, now: number, course?: Course) {
   const { progress, invitedAt = now } = student;
   if (standing === "notJoined") return `Invited ${daysAgo(invitedAt, now)}. The link in the email works for 7 days.`;
-  if (problem === "noAttempts") return `${reason} Only you can allow one more attempt.`;
+  if (problem === "noAttempts") {
+    const used = usedAttempts(progress, now, course);
+    return `${reason} ${used && canGiveExtra(used.record) ? "Only you can allow one more attempt." : "The extra attempt is used too."}`;
+  }
   if (problem === "behind") return course ? reason : `${reason} ${weekText(progress, now)}`;
   if (problem) return reason;
+  if (extra) {
+    const due = extra.extra.dueAt === undefined ? "" : ` Take it by ${formatDay(extra.extra.dueAt)}.`;
+    return `One more attempt at the ${extra.title.replace(/^Final/, "final")} opens after the revision tasks.${due} ${student.firstName} was notified.`;
+  }
   if (!course && standing === "onTrack") return `${summary}. Next step: ${nextStep(progress, now)}.`;
   return `${summary}.`;
 }
@@ -151,7 +182,7 @@ function Fact({ label, value, text }: { label: string; value: string; text: stri
   );
 }
 
-function examFact({ progress }: GroupStudent, now: number): { value: string; text: string } {
+export function examFact({ progress }: GroupStudent, now: number): { value: string; text: string } {
   const exam = finalExamStatus(progress, now);
   const best = bestScore(progress.exam);
   if (exam.state === "passed") return { value: `${percent(exam.score)}%`, text: "Passed" };
@@ -175,7 +206,7 @@ function Facts({ student, now }: { student: GroupStudent; now: number }) {
   );
 }
 
-function TestChip({ status, now }: { status: TestStatus; now: number }) {
+export function TestChip({ status, now }: { status: TestStatus; now: number }) {
   switch (status.state) {
     case "passed":
       return <StatusChip level="done">Passed</StatusChip>;
@@ -224,10 +255,10 @@ function TopicTests({ student, course, now }: { student: GroupStudent; course: C
   );
 }
 
-function PanelHeader({ titleId, title, text, student, onBack, onClose }: { titleId: string; title: string; text: string; student: GroupStudent; onBack: () => void; onClose: () => void }) {
+function PanelHeader({ titleId, title, text, student, onBack, onClose }: { titleId: string; title: string; text: string; student: GroupStudent; onBack?: () => void; onClose: () => void }) {
   return (
     <div className="flex items-center gap-3">
-      <PanelButton icon={ArrowLeft} label={`Back to ${student.firstName}’s details`} onClick={onBack} />
+      {onBack && <PanelButton icon={ArrowLeft} label={`Back to ${student.firstName}’s details`} onClick={onBack} />}
       <Avatar name={student.name} />
       <div className="flex min-w-0 flex-1 flex-col">
         <h2 id={titleId} className="text-heading">
@@ -249,7 +280,7 @@ function PanelNote({ children }: { children: ReactNode }) {
   );
 }
 
-function ReminderView({ titleId, status, course, now, onClose, onBack, onSent, onWrite }: PanelProps & { onBack: () => void; onSent: () => void; onWrite: () => void }) {
+export function ReminderView({ titleId, status, course, now, onClose, onBack, onSent, onWrite }: PanelProps & { onBack?: () => void; onSent: () => void; onWrite: () => void }) {
   const { student } = status;
   const reminder = reminderFor(student, now, course);
   const last = useReminders(student.id).findLast(({ toMany }) => !toMany);
@@ -287,7 +318,7 @@ function ReminderView({ titleId, status, course, now, onClose, onBack, onSent, o
   );
 }
 
-function MessageView({ titleId, status, course, now, onClose, onBack, fromReminder }: PanelProps & { onBack: () => void; fromReminder: boolean }) {
+export function MessageView({ titleId, status, course, now, onClose, onBack, fromReminder }: PanelProps & { onBack?: () => void; fromReminder: boolean }) {
   const { student } = status;
   const { id, firstName, name, progress } = student;
   const { messages } = useConversation(id);

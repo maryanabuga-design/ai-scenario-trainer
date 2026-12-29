@@ -19,7 +19,7 @@ function NumberCard({ label, value, text, children }: { label: string; value: st
 export function SummaryCards({ overview, course, now }: { overview: GroupOverview; course?: Course; now: number }) {
   const { readiness, total, statuses, passedTests, topics } = overview;
   const attention = statuses.filter(({ standing }) => standing === "attention").length;
-  const onTrack = statuses.filter(({ standing }) => standing === "onTrack" || standing === "finished").length;
+  const onTrack = statuses.filter(({ standing }) => standing === "onTrack" || standing === "certified").length;
   const label = course ? "Course readiness" : "Group readiness";
   return (
     <ul aria-label="Your group in numbers" className="grid grid-cols-4 gap-4">

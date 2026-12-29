@@ -1,6 +1,7 @@
-import { Check, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Avatar } from "@/components/Avatar/Avatar";
+import { Checkbox } from "@/components/Checkbox/Checkbox";
 import { listLook } from "@/components/GroupOverview/looks";
 import { StatusChip } from "@/components/StatusChip/StatusChip";
 import groups from "@/content/groups.json";
@@ -64,16 +65,11 @@ export function ChooseStudents({
             return (
               <li key={id} className="border-t border-border first:border-t-0">
                 <label className="flex min-h-15 cursor-pointer items-center gap-3 px-1 py-2">
-                  <span className="relative flex size-11 shrink-0 items-center justify-center">
-                    <input
-                      type="checkbox"
-                      aria-label={name}
-                      checked={checked}
-                      onChange={() => onChange(checked ? ticked.filter((other) => other !== id) : [...ticked, id])}
-                      className="peer size-6 appearance-none rounded-tile border-[1.5px] border-border-control bg-surface checked:border-text checked:bg-text"
-                    />
-                    <Check aria-hidden size={14} strokeWidth={2.5} className="pointer-events-none absolute hidden text-text-on-dark peer-checked:block" />
-                  </span>
+                  <Checkbox
+                    label={name}
+                    checked={checked}
+                    onChange={() => onChange(checked ? ticked.filter((other) => other !== id) : [...ticked, id])}
+                  />
                   <Avatar name={nameFromEmail(name)} size={36} />
                   <span className="flex min-w-0 flex-1 flex-col gap-px">
                     <span className="truncate text-body font-semibold">{name}</span>

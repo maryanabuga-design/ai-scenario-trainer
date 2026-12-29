@@ -24,6 +24,7 @@ export function MessageStudentsDialog({
   onClose,
   statuses,
   course,
+  chosenAtFirst,
   onSend,
 }: {
   open: boolean;
@@ -31,13 +32,15 @@ export function MessageStudentsDialog({
   statuses: StudentStatus[];
   /** Only the problems in this course count as "Need attention". */
   course?: Course;
+  /** Starts with these students instead of everyone. */
+  chosenAtFirst?: string[];
   onSend: (to: GroupStudent[], subject: string, message: string) => void;
 }) {
   const id = useId();
   const select = useRef<HTMLButtonElement>(null);
   const change = useRef<HTMLButtonElement>(null);
-  const [audience, setAudience] = useState<Audience | null>("all");
-  const [chosen, setChosen] = useState<string[]>([]);
+  const [audience, setAudience] = useState<Audience | null>(chosenAtFirst ? "chosen" : "all");
+  const [chosen, setChosen] = useState<string[]>(chosenAtFirst ?? []);
   /** The ticks while the instructor is choosing, or null in the message. */
   const [ticked, setTicked] = useState<string[] | null>(null);
   // null until the instructor changes the text: it then follows who gets it
@@ -65,8 +68,8 @@ export function MessageStudentsDialog({
   }, [open, choosing]);
 
   function clear() {
-    setAudience("all");
-    setChosen([]);
+    setAudience(chosenAtFirst ? "chosen" : "all");
+    setChosen(chosenAtFirst ?? []);
     setSubject(null);
     setMessage(null);
   }

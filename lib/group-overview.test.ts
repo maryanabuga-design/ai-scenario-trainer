@@ -55,7 +55,7 @@ describe("Overview", () => {
       ["Tom Reyes", "inactive"],
       ["Anna Bilyk", "notStarted"],
     ]);
-    expect(statuses.filter(({ standing }) => standing === "onTrack" || standing === "finished")).toHaveLength(18);
+    expect(statuses.filter(({ standing }) => standing === "onTrack" || standing === "certified")).toHaveLength(18);
     expect(numbers.weakest).toMatchObject({ topic: { id: "first-aid" }, lesson: { title: "Recovery position" } });
     expect(numbers.activity[0].text).toBe("Dario Pell used the last final exam attempt");
     expect(numbers.activity.find(({ kind }) => kind === "certificate")?.text).toBe("3 students earned the certificate");

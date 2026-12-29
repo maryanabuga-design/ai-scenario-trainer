@@ -1,9 +1,10 @@
-import { Activity as ActivityIcon, ArrowRight, Award, ChartNoAxesColumn, Check, Route, Users, X, type LucideIcon } from "lucide-react";
+import { Activity as ActivityIcon, ArrowRight, Award, ChartNoAxesColumn, Check, ChevronRight, Route, Users, X, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Avatar } from "@/components/Avatar/Avatar";
-import { Button, ButtonLink } from "@/components/Button/Button";
+import { ButtonLink } from "@/components/Button/Button";
 import { IconTile } from "@/components/IconTile/IconTile";
+import { useCourseChoice } from "@/components/InstructorGate/CourseChoice";
 import { ProgressBar } from "@/components/ProgressBar/ProgressBar";
 import type { Course } from "@/lib/content";
 import { deadlineDay, timeAgo } from "@/lib/dates";
@@ -36,7 +37,8 @@ function CardLink({ href, children }: { href: string; children: string }) {
 
 const share = (count: number, total: number) => (total ? (count / total) * 100 : 0);
 
-export function JoinedCard({ joined, total, onResend }: { joined: number; total: number; onResend: () => void }) {
+export function JoinedCard({ joined, total }: { joined: number; total: number }) {
+  const { setStudentsFilter } = useCourseChoice();
   const waiting = total - joined;
   return (
     <Card icon={Users} title="Joined" aside={<span className="text-body font-semibold">{`${joined} of ${total}`}</span>}>
@@ -45,9 +47,10 @@ export function JoinedCard({ joined, total, onResend }: { joined: number; total:
         {waiting === 0 ? "Everyone has joined." : waiting === 1 ? "1 student hasn’t joined yet." : `${waiting} students haven’t joined yet.`}
       </p>
       {waiting > 0 && (
-        <Button variant="secondary" size="desktop" wide onClick={onResend}>
+        <ButtonLink href="/instructor/students" variant="secondary" size="desktop" wide onClick={() => setStudentsFilter("notJoined")}>
           Resend invites
-        </Button>
+          <ArrowRight aria-hidden size={16} strokeWidth={1.75} />
+        </ButtonLink>
       )}
     </Card>
   );
@@ -55,6 +58,7 @@ export function JoinedCard({ joined, total, onResend }: { joined: number; total:
 
 export function ProgressCard({ overview, course }: { overview: GroupOverview; course?: Course }) {
   const { total, readAll, passedTests, passedExam, playedAll } = overview;
+  const { setStudentsFilter } = useCourseChoice();
   const rows = [
     { label: "Read all lessons", count: readAll },
     { label: "Passed all topic tests", count: passedTests },
@@ -65,12 +69,17 @@ export function ProgressCard({ overview, course }: { overview: GroupOverview; co
       <p className="-mt-1 text-caption text-text-muted">{course ? `${course.title} only.` : "Where your group is on the way to the certificate."}</p>
       <ul className="-my-1.5">
         {rows.map(({ label, count }) => (
-          <li key={label} className="flex flex-col gap-1.5 py-2.5">
-            <span className="flex justify-between gap-3 text-body-sm">
-              <span>{label}</span>
-              <span className="font-semibold">{`${count} of ${total}`}</span>
-            </span>
-            <ProgressBar label={label} percent={share(count, total)} />
+          <li key={label}>
+            <Link href="/instructor/students" onClick={() => setStudentsFilter("all")} className="group flex items-center gap-3 py-2.5">
+              <span className="flex flex-1 flex-col gap-1.5">
+                <span className="flex justify-between gap-3 text-body-sm">
+                  <span className="group-hover:underline">{label}</span>
+                  <span className="font-semibold">{`${count} of ${total}`}</span>
+                </span>
+                <ProgressBar label={label} percent={share(count, total)} />
+              </span>
+              <ChevronRight aria-hidden size={18} strokeWidth={1.5} className="shrink-0 text-text-subtle" />
+            </Link>
           </li>
         ))}
       </ul>

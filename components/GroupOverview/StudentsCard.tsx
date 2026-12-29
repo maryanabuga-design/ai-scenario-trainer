@@ -2,19 +2,20 @@ import { ArrowRight, ChevronRight, Search } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Avatar } from "@/components/Avatar/Avatar";
+import { useCourseChoice, type StudentsFilter as Filter } from "@/components/InstructorGate/CourseChoice";
 import { StatusChip } from "@/components/StatusChip/StatusChip";
 import type { Course } from "@/lib/content";
 import { nameFromEmail } from "@/lib/group";
 import { mostUrgentFirst, type StudentStatus } from "@/lib/student-status";
 import { listLook, standingLook } from "./looks";
 
-export type Filter = "all" | "attention" | "onTrack" | "finished" | "notStarted" | "notJoined";
 
 export const filterLabels: Record<Filter, string> = {
   all: "All",
   attention: "Needs attention",
   onTrack: "On track",
   finished: "Finished",
+  certified: "Certified",
   notStarted: "Not started",
   notJoined: "Not joined",
 };
@@ -30,7 +31,7 @@ export function studentsIn(filter: Filter, statuses: StudentStatus[], notStarted
     case "attention":
       return mostUrgentFirst(statuses);
     case "onTrack":
-      return statuses.filter(({ standing }) => standing === "onTrack" || standing === "finished");
+      return statuses.filter(({ standing }) => standing === "onTrack" || standing === "certified");
     case "notStarted":
       return statuses.filter(notStarted);
     default:
@@ -51,6 +52,7 @@ export function StudentsCard({
   studentsOf: (filter: Filter) => StudentStatus[];
   onOpen: (studentId: string) => void;
 }) {
+  const { setStudentsFilter } = useCourseChoice();
   const [search, setSearch] = useState("");
   const words = search.trim().toLowerCase();
   const list = studentsOf(filter);
@@ -63,7 +65,7 @@ export function StudentsCard({
         <h2 id="students" className="text-heading">
           Students
         </h2>
-        <Link href="/instructor/students" className="-my-2.5 flex min-h-11 items-center gap-1 text-body-sm font-medium hover:underline">
+        <Link href="/instructor/students" onClick={() => setStudentsFilter(filter)} className="-my-2.5 flex min-h-11 items-center gap-1 text-body-sm font-medium hover:underline">
           Open Students
           <ArrowRight aria-hidden size={14} strokeWidth={1.75} />
         </Link>

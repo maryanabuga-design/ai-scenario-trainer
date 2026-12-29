@@ -1,6 +1,7 @@
 import accounts from "@/content/accounts.json";
 import data from "@/content/group-students.json";
 import { courses, topics, type Topic } from "@/lib/content";
+import { applyExtras, type ExtraAttempts } from "@/lib/extra-attempts";
 import type { Invite } from "@/lib/group";
 import { emptyProgress, type Practice, type StudentProgress, type TestRecord } from "@/lib/progress";
 import type { Score } from "@/lib/scoring";
@@ -157,6 +158,9 @@ export function demoStudent(name: { firstName: string; lastName: string }, progr
     progress,
   };
 }
+
+export const withExtras = (students: GroupStudent[], extras: ExtraAttempts) =>
+  students.map((student) => (extras[student.id] ? { ...student, progress: applyExtras(student.progress, extras[student.id]) } : student));
 
 /** Everyone by name, with the invites this instructor sent. An invite that was sent again has its new date. */
 export function groupStudents(students: GroupStudent[], invites: Invite[]): GroupStudent[] {

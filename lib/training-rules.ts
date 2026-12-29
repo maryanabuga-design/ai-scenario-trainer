@@ -3,6 +3,8 @@
 export const PASS_MARK = 80;
 export const ATTEMPTS = 3;
 export const HOURS_BETWEEN_ATTEMPTS = 24;
+/** How far the deadline of an extra attempt can be after the deadline of the training. */
+export const MAX_EXTENSION_DAYS = 14;
 export const CERTIFICATE_MONTHS = 12;
 
 export const TOPIC_TEST = { questions: 20, minutes: 20 };
