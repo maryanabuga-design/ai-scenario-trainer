@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRightLeft, Award, Bell, ChevronRight, ClipboardCheck, MessageCircle, Signpost, type LucideIcon } from "lucide-react";
+import { ArrowRightLeft, Award, Bell, ChevronRight, ClipboardCheck, MessageCircle, RotateCcw, Signpost, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { Avatar } from "@/components/Avatar/Avatar";
 import { ButtonLink } from "@/components/Button/Button";
@@ -12,8 +12,9 @@ import { ProgressBar } from "@/components/ProgressBar/ProgressBar";
 import { ProgressRing } from "@/components/ProgressRing/ProgressRing";
 import { useStudent } from "@/components/StudentGate/StudentGate";
 import { UnreadDot } from "@/components/UnreadDot/UnreadDot";
+import { entryHref, findAssessment, FINAL_ID, openExtra } from "@/lib/assessment";
 import { courses, type Course } from "@/lib/content";
-import { deadlineDay, formatDay } from "@/lib/dates";
+import { deadlineTimestamp, formatDay } from "@/lib/dates";
 import { demoNow } from "@/lib/demo-date";
 import { useConversation } from "@/lib/messages";
 import { notificationsOf, useNotificationsSeenAt } from "@/lib/notifications";
@@ -107,24 +108,25 @@ function UpNext({ course, tasks: [next, ...more], started }: { course: Course; t
   return (
     <section aria-labelledby="next" className="mt-6 flex flex-col gap-3">
       <h2 id="next" className="text-heading">
-        {started ? "Up next in" : "Start with"} {course.title}
+        {next?.allCourses ? "Up next" : `${started ? "Up next in" : "Start with"} ${course.title}`}
       </h2>
       <div className="overflow-hidden rounded-card-lg border border-border bg-surface">
         {next ? (
           <div className="flex flex-col gap-3.5 p-4">
             <div className="flex items-center gap-3.5">
               {next.percent === undefined ? (
-                <IconTile icon={ClipboardCheck} size={48} />
+                <IconTile icon={next.extra ? RotateCcw : ClipboardCheck} tone={next.extra ? "black" : "neutral"} size={48} />
               ) : (
                 <ProgressRing percent={next.percent} course={course.id} />
               )}
               <div className="flex min-w-0 flex-col gap-1">
+                {next.extra?.due && <p className="text-micro text-text-muted">{next.extra.due}</p>}
                 <p className="text-body font-semibold">{next.headline}</p>
                 <p className="text-caption text-text-subtle">{next.detail}</p>
               </div>
             </div>
             <ButtonLink href={next.href} wide>
-              {next.inProgress || next.kind === "lessons" ? "Continue" : "Start"}
+              {next.extra?.button ?? (next.inProgress || next.kind === "lessons" ? "Continue" : "Start")}
             </ButtonLink>
           </div>
         ) : (
@@ -178,7 +180,10 @@ function examTitle(status: TestStatus, total: number) {
 
 function FinalExam({ course, progress }: { course: Course; progress: StudentProgress }) {
   const { passed, total } = topicsPassed(progress);
-  const status = finalExamStatus(progress, demoNow());
+  const now = demoNow();
+  const status = finalExamStatus(progress, now);
+  const exam = findAssessment(FINAL_ID);
+  const extra = openExtra(progress.exam);
   return (
     <section aria-labelledby="exam" className="mt-6 flex flex-col gap-3">
       <div className="flex flex-col gap-1">
@@ -188,7 +193,7 @@ function FinalExam({ course, progress }: { course: Course; progress: StudentProg
         <p className="text-caption text-text-subtle">One exam for all your courses, not just {course.title}</p>
       </div>
       <Link
-        href="/exams"
+        href={exam ? entryHref(progress, exam, now) : "/exams"}
         className="flex items-center gap-3 rounded-card-lg border border-border bg-surface px-4 py-3.5 hover:bg-surface-muted"
       >
         <IconTile icon={Award} />
@@ -200,7 +205,9 @@ function FinalExam({ course, progress }: { course: Course; progress: StudentProg
               {passed} of {total}
             </span>
           </span>
-          <span className="text-caption text-text-subtle">Due {deadlineDay} · one certificate for all courses</span>
+          <span className="text-caption text-text-subtle">{status.state === "passed"
+              ? "Your certificate is ready"
+              : `Due ${formatDay(extra?.dueAt ?? deadlineTimestamp)} · one certificate for all courses`}</span>
         </span>
         <ChevronRight aria-hidden size={18} strokeWidth={1.5} className="shrink-0 text-text-subtle" />
       </Link>

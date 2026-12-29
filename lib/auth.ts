@@ -2,7 +2,7 @@ import accounts from "@/content/accounts.json";
 import { demoNow } from "@/lib/demo-date";
 import { demoProgress } from "@/lib/demo-progress";
 import { markLaunched } from "@/lib/launch";
-import { emptyProgress } from "@/lib/progress";
+import { emptyProgress, type StudentProgress } from "@/lib/progress";
 import { hasProgress, writeProgress } from "@/lib/progress-store";
 import { isRecord, storedValue } from "@/lib/stored-value";
 
@@ -71,8 +71,12 @@ export function checkCode(code: string): CodeResult {
   return "wrong";
 }
 
+/** What a student has done when the demo starts. */
+export const firstProgress = (studentId: string): StudentProgress =>
+  studentId === accounts.student.id ? demoProgress : { ...emptyProgress, joinedAt: demoNow() };
+
 function signIn(studentId: string) {
-  if (!hasProgress(studentId)) writeProgress(studentId, studentId === accounts.student.id ? demoProgress : emptyProgress);
+  if (!hasProgress(studentId)) writeProgress(studentId, firstProgress(studentId));
   markLaunched();
   store.write({ studentId, pending: null });
 }
@@ -80,7 +84,7 @@ function signIn(studentId: string) {
 /** The invite link always starts the training from the beginning. */
 export function acceptInvite(name: StudentName) {
   const { id } = accounts.invitedStudent;
-  writeProgress(id, { ...emptyProgress, joinedAt: demoNow() });
+  writeProgress(id, firstProgress(id));
   writeName(id, name);
   signIn(id);
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { Calendar, ClipboardList } from "lucide-react";
+import { Calendar, ClipboardList, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { BackButton } from "@/components/BackButton/BackButton";
@@ -10,7 +10,7 @@ import { timeAgo } from "@/lib/dates";
 import { demoNow } from "@/lib/demo-date";
 import { notificationsOf, readNotificationsSeenAt, writeNotificationsSeenAt, type Notification } from "@/lib/notifications";
 
-const icons = { test: ClipboardList, training: Calendar };
+const icons = { test: ClipboardList, training: Calendar, extra: RotateCcw };
 
 export function NotificationsView() {
   const { id, progress } = useStudent();

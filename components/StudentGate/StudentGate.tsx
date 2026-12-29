@@ -4,10 +4,12 @@ import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { HomeSkeleton } from "@/components/HomeSkeleton/HomeSkeleton";
 import { Splash } from "@/components/Splash/Splash";
+import { closeEndedAttempts, hasUnfinishedAttempt } from "@/lib/assessment";
 import { useAuth, useStudentName, type StudentName } from "@/lib/auth";
+import { demoNow } from "@/lib/demo-date";
 import { hasLaunched, markLaunched } from "@/lib/launch";
 import type { StudentProgress } from "@/lib/progress";
-import { useProgress } from "@/lib/progress-store";
+import { updateProgress, useProgress } from "@/lib/progress-store";
 
 const SPLASH_MS = 1200;
 
@@ -25,6 +27,17 @@ export function useStudent() {
 function StudentProvider({ id, children }: { id: string; children: ReactNode }) {
   const name = useStudentName(id);
   const progress = useProgress(id);
+  const unfinished = progress !== "loading" && hasUnfinishedAttempt(progress);
+
+  // a test ends on time on every screen, and right after opening the app when its time ran out before
+  useEffect(() => {
+    if (!unfinished) return;
+    const close = () => updateProgress(id, (current) => closeEndedAttempts(current, demoNow()));
+    close();
+    const timer = setInterval(close, 1000);
+    return () => clearInterval(timer);
+  }, [id, unfinished]);
+
   if (name === "loading" || progress === "loading") return <HomeSkeleton />;
   return <StudentContext value={{ id, name, progress }}>{children}</StudentContext>;
 }

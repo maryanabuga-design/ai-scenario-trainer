@@ -62,7 +62,8 @@ export const courses = [fire, electrical, height, hazardous] as Course[];
 export const topics = courses.flatMap((course) => course.topics);
 export const lessons = topics.flatMap((topic) => topic.lessons);
 export const scenarios = topics.flatMap((topic) => topic.scenarios);
-export const finalExam = exam as { title: string; questions: Question[] };
+/** Every question of the final exam belongs to a topic, so the result can say what to revise. */
+export const finalExam = exam as { title: string; questions: (Question & { topicId: string })[] };
 
 export const findCourse = (id: string) => courses.find((course) => course.id === id);
 export const findTopic = (id: string) => topics.find((topic) => topic.id === id);

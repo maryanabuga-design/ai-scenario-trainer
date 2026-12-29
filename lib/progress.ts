@@ -1,15 +1,20 @@
-import { courses, findCourse, topics, type CourseId, type Topic } from "@/lib/content";
+import { courses, findCourse, findTopic, topics, type CourseId, type Topic } from "@/lib/content";
 import { isPass, type Score } from "@/lib/scoring";
 import { ATTEMPTS, CERTIFICATE_MONTHS, FINAL_EXAM, HOURS_BETWEEN_ATTEMPTS, TOPIC_TEST } from "@/lib/training-rules";
 
 /** Times are milliseconds since 1970. An attempt without a score was left before the end: it is used. */
-export type Attempt = { startedAt: number; finishedAt?: number; score?: Score };
+export type Attempt = { startedAt: number; finishedAt?: number; score?: Score; answers?: Record<string, string[]> };
 
-/** One more attempt from the instructor. It opens when every revision task is done. */
+/** `id` is a topic for "lessons" and a lesson for "quiz". */
+export type RevisionTask = { kind: "lessons" | "scenario" | "quiz"; id: string };
+
+/** One more attempt from the instructor. It opens when every revision task is done after `givenAt`. */
 export type ExtraAttempt = {
   note?: string;
-  tasks: { kind: "lessons" | "scenario"; id: string; done: boolean }[];
+  tasks: RevisionTask[];
+  givenAt: number;
   opensAt?: number;
+  dueAt?: number;
 };
 
 export type TestRecord = { attempts: Attempt[]; extra?: ExtraAttempt };
@@ -31,7 +36,8 @@ export type StudentProgress = {
   courseId: CourseId;
   /** When the training started. */
   joinedAt?: number;
-  lessons: Record<string, { readAt?: number; quiz?: Practice }>;
+  /** `readAt` is the first time, `rereadAt` the last time after that. */
+  lessons: Record<string, { readAt?: number; rereadAt?: number; quiz?: Practice }>;
   scenarios: Record<string, Practice>;
   tests: Record<string, TestRecord>;
   exam: TestRecord;
@@ -57,23 +63,42 @@ export type TestStatus =
 const HOUR = 60 * 60 * 1000;
 const MINUTE = 60 * 1000;
 
-/** The state of a topic test or the final exam. `unlocked`: the lessons are read, or all topic tests are passed. */
-function testStatus({ attempts, extra }: TestRecord, minutes: number, unlocked: boolean, now: number): TestStatus {
-  const endOf = (attempt: Attempt) => attempt.finishedAt ?? attempt.startedAt + minutes * MINUTE;
+/** How much of a revision task is done since the instructor gave it. */
+export function revisionDone(progress: StudentProgress, { kind, id }: RevisionTask, since: number) {
+  const after = (time: number | undefined) => time !== undefined && time >= since;
+  if (kind === "lessons") {
+    const lessons = findTopic(id)?.lessons ?? [];
+    const read = lessons.filter((lesson) => after(progress.lessons[lesson.id]?.rereadAt ?? progress.lessons[lesson.id]?.readAt));
+    return { done: read.length, total: lessons.length };
+  }
+  const practice = kind === "quiz" ? progress.lessons[id]?.quiz : progress.scenarios[id];
+  return { done: after(practice?.last?.at) ? 1 : 0, total: 1 };
+}
 
+export const endOf = ({ startedAt, finishedAt }: Attempt, minutes: number) => finishedAt ?? startedAt + minutes * MINUTE;
+
+/** Started, not finished, and the time is not over. The clock of the demo can also go back, at midnight. */
+export const isRunning = (attempt: Attempt, minutes: number, now: number) =>
+  attempt.finishedAt === undefined && now >= attempt.startedAt && now < endOf(attempt, minutes);
+
+/** The state of a topic test or the final exam. `unlocked`: the lessons are read, or all topic tests are passed. */
+function testStatus(progress: StudentProgress, { attempts, extra }: TestRecord, minutes: number, unlocked: boolean, now: number): TestStatus {
   for (const attempt of attempts) {
     if (attempt.score && isPass(attempt.score)) {
-      return { state: "passed", score: attempt.score, passedAt: endOf(attempt) };
+      return { state: "passed", score: attempt.score, passedAt: endOf(attempt, minutes) };
     }
   }
   if (!unlocked) return { state: "locked" };
 
   const last = attempts.at(-1);
-  if (last && last.finishedAt === undefined && now < endOf(last)) return { state: "inProgress", endsAt: endOf(last) };
+  if (last && isRunning(last, minutes, now)) return { state: "inProgress", endsAt: endOf(last, minutes) };
 
   if (attempts.length >= ATTEMPTS) {
     if (!extra || attempts.length > ATTEMPTS) return { state: "noAttempts" };
-    const tasksLeft = extra.tasks.filter((task) => !task.done).length;
+    const tasksLeft = extra.tasks.filter((task) => {
+      const { done, total } = revisionDone(progress, task, extra.givenAt);
+      return done < total;
+    }).length;
     if (tasksLeft > 0) return { state: "revision", tasksLeft };
     if (extra.opensAt !== undefined && now < extra.opensAt) {
       return { state: "waiting", opensAt: extra.opensAt, attemptsLeft: 1 };
@@ -82,13 +107,13 @@ function testStatus({ attempts, extra }: TestRecord, minutes: number, unlocked: 
   }
 
   const attemptsLeft = ATTEMPTS - attempts.length;
-  const opensAt = last ? endOf(last) + HOURS_BETWEEN_ATTEMPTS * HOUR : 0;
+  const opensAt = last ? endOf(last, minutes) + HOURS_BETWEEN_ATTEMPTS * HOUR : 0;
   return now < opensAt ? { state: "waiting", opensAt, attemptsLeft } : { state: "open", attemptsLeft };
 }
 
 export function topicTestStatus(progress: StudentProgress, topic: Topic, now: number): TestStatus {
   const lessonsRead = topic.lessons.every((lesson) => progress.lessons[lesson.id]?.readAt !== undefined);
-  return testStatus(progress.tests[topic.id] ?? { attempts: [] }, TOPIC_TEST.minutes, lessonsRead, now);
+  return testStatus(progress, progress.tests[topic.id] ?? { attempts: [] }, TOPIC_TEST.minutes, lessonsRead, now);
 }
 
 export function isTopicPassed(progress: StudentProgress, topic: Topic) {
@@ -97,7 +122,7 @@ export function isTopicPassed(progress: StudentProgress, topic: Topic) {
 
 export function finalExamStatus(progress: StudentProgress, now: number): TestStatus {
   const allPassed = topics.every((topic) => isTopicPassed(progress, topic));
-  return testStatus(progress.exam, FINAL_EXAM.minutes, allPassed, now);
+  return testStatus(progress, progress.exam, FINAL_EXAM.minutes, allPassed, now);
 }
 
 /** A lesson is done when its quiz has been finished once. */

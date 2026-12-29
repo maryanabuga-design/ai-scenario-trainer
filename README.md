@@ -56,16 +56,20 @@ Ready:
 - Home with the next task, changing the course, Your tasks, messages to the instructor, notifications (Stage 3, group 2).
 - Materials: the course with search and filters, topics in every state, lessons, quizzes with an explanation after each answer, results and review (Stage 3, group 3).
 - Scenarios: the list, briefing, steps with feedback, result, review, continue or start over (Stage 3, group 4).
+- Exams: the path to the certificate, topic tests and the final exam with a timer, results, review, the certificate and one more attempt from the instructor (Stage 3, group 5).
 - Design tokens and the base components.
 - The student bottom navigation and the instructor sidebar.
 - The content model with 4 courses, 14 topics, 50 lessons and 16 scenarios (`content/`, `lib/content.ts`).
 - The rules for tests, attempts, the final exam and the certificate, and progress saved per account (`lib/progress.ts`, `lib/progress-store.ts`).
 
 Known limits:
-- Exams, Progress and Profile, and the instructor pages, are placeholders. The student screens come in Stage 3, the instructor screens in Stage 4.
+- Progress and Profile, and the instructor pages, are placeholders. The student screens come in Stage 3, the instructor screens in Stage 4.
 - The student sign-in is simulated: one demo email, one code, no email is sent. The instructor app has no sign-in yet.
 - After "Open my training" on the moved screen the student sees the same training: the new team has none of its own.
-- Buttons and tasks that lead to tests open the matching tab, which is still a placeholder.
+- Because the demo date never changes, the 24 hours between two attempts do not pass by themselves. "Demo: skip the 24-hour wait" on the waiting screen of a test opens the next attempt.
+- "Reset demo progress" in Profile puts the progress back to the start of the demo. The name and the messages stay. It only changes data in this browser.
+- One more attempt from the instructor works, but the instructor can only give it in Stage 4. Until then it is seen in the browser tests and the screenshots.
+- The certificate number, the code on it and the address to check it are examples. "Download PDF" opens the print window of the browser, where the certificate can be saved as PDF.
 - The topics and scenarios of Working at height and Hazardous substances have an icon instead of a picture: the design has no illustrations for them.
 - The instructor does not answer messages: the instructor side comes in Stage 4.
 - The demo date is always 17 December 2026.

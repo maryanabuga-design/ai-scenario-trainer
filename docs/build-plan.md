@@ -27,9 +27,7 @@ Decisions:
 - The demo always takes place on 17 Dec 2026 (`lib/demo-date.ts`), so "2 weeks left" stays true.
 - The invite opens a student who has done nothing; signing in with the code opens the student with progress (`lib/demo-progress.ts`).
 - Every number on the screens is calculated from that progress, so some differ from the design pictures.
-- Links to screens that are not built yet open the matching tab.
 - Privacy policy and Terms of use are left out until their texts exist.
-- The Home and notification variants for the extra attempt come with group 5.
 - The "Deadline moved" notification comes with Stage 4, because the instructor moves the deadline.
 - The next task, "Your tasks" and the notifications are calculated from the progress (`lib/tasks.ts`, `lib/notifications.ts`). Scenarios nobody started are practice and not listed as tasks.
 - A lesson is read when its quiz is opened and done when the quiz is finished. The first try counts in the progress; a retake is practice.
@@ -37,14 +35,21 @@ Decisions:
 - The list and the progress show the first run of a scenario, like the quizzes. The advice "worth another try" looks at the last run.
 - Only "Evacuating a crowded hall" has a picture for every step; the other scenarios show their own picture. The design list for Electrical safety has the pictures in the wrong rows, so the app matches them to the scenarios.
 - Every topic that is passed lists its scenarios under "Practise again".
+- A test can be closed and opened again while its time runs: the answers are saved and the timer goes on. Only "Leave and end attempt" ends it without a score. When the time is over, the answers so far are sent, on every screen and also when the app was closed.
+- A revision task counts only when it is done after the instructor gave the extra attempt. A lesson is read again when its quiz is opened.
+- "Courses to revise" lists the courses under the pass mark. For this, every final exam question in `content/final-exam.json` has the topic it belongs to.
+- The final exam and its extra attempt are tasks in every course, because they belong to all of them.
+- The line "18 basic · 30 medium · 12 hard" of the design is left out: the questions have no level. The training time is added up from the content (8 h 10 min, not 8 h 30 min).
+- The two older layouts for the extra attempt (a step bar on the path card, the row of courses on Home) follow the newer Exams and Home screens.
 - The search in Materials looks through topic and lesson names in all courses.
-- `/profile` is a placeholder with Log out until group 7.
+- `/profile` is a placeholder with Log out and "Reset demo progress" until group 7. Keep the reset item when Profile is built.
+- "Demo: skip the 24-hour wait" and "Reset demo progress" are not in the design: they are for the demo only.
 
 1. [x] Launch, loading and sign-in (invite link, code, errors, moved to a new group). Screenshots: `docs/screens/stage-3-sign-in/`.
 2. [x] Home, course switching, Your tasks, messages and notifications. Screenshots: `docs/screens/stage-3-home/`.
 3. [x] Materials: course, topic in every state, lesson, quiz and quiz result. Screenshots: `docs/screens/stage-3-materials/`.
 4. [x] Scenarios: list, briefing, steps with feedback, result, review, continue or start over. Screenshots: `docs/screens/stage-3-scenarios/`.
-5. Exams: path to the certificate, topic test, final exam, results, certificate, extra attempt.
+5. [x] Exams: path to the certificate, topic test, final exam, results, certificate, extra attempt. Screenshots: `docs/screens/stage-3-exams/`.
 6. Progress.
 7. Profile, settings and awards.
 

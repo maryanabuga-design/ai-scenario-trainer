@@ -4,6 +4,7 @@ import { BackButton } from "@/components/BackButton/BackButton";
 import { EmptyState } from "@/components/EmptyState/EmptyState";
 import { PageHeader } from "@/components/PageHeader/PageHeader";
 import { LogOutButton } from "./LogOutButton";
+import { ResetDemoItem } from "./ResetDemoItem";
 
 export const metadata: Metadata = { title: "Profile" };
 
@@ -15,6 +16,7 @@ export default function ProfilePage() {
       <EmptyState icon={UserRound} action={<LogOutButton />}>
         Your details, awards and settings will be here.
       </EmptyState>
+      <ResetDemoItem />
     </main>
   );
 }

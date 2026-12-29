@@ -18,7 +18,7 @@ import { demoNow } from "@/lib/demo-date";
 import { answerQuestion, isRetake } from "@/lib/practice";
 import { topicTestStatus, type StudentProgress } from "@/lib/progress";
 import { restartScenario, updateProgress } from "@/lib/progress-store";
-import { lessonHref, scenarioAnswersHref, scenarioHref, scenarioPlayHref, scenarioResultHref, topicHref, topicTestHref } from "@/lib/routes";
+import { lessonHref, scenarioAnswersHref, scenarioHref, scenarioPlayHref, scenarioResultHref, testHref, topicHref } from "@/lib/routes";
 import { scoreAnswers, type Score } from "@/lib/scoring";
 import { isLow, nextTopic, questionsOf } from "@/lib/topic-step";
 import { TOPIC_TEST } from "@/lib/training-rules";
@@ -175,7 +175,7 @@ function nextAfter(progress: StudentProgress, course: Course, topic: Topic): Aft
         title: `Next: the ${topic.title} test`,
         text: `${test}, ${status.attemptsLeft === 1 ? "1 try" : `${status.attemptsLeft} tries`}.`,
       },
-      action: { href: topicTestHref(), label: "Go to the test" },
+      action: { href: testHref(topic.id), label: "Go to the test" },
     };
   }
   const next = status.state === "passed" ? nextTopic(progress, course, topic) : undefined;
@@ -188,7 +188,7 @@ function nextAfter(progress: StudentProgress, course: Course, topic: Topic): Aft
             title: `Next in ${course.title}: the ${next.title} test`,
             text: `You passed ${topic.title} already. ${next.title} is the next test to pass: ${test}.`,
           },
-          action: { href: topicTestHref(), label: "Go to the test" },
+          action: { href: testHref(next.id), label: "Go to the test" },
         }
       : {
           note: {
