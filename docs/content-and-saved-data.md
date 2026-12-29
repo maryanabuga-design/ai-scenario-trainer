@@ -6,7 +6,7 @@
 | --- | --- |
 | `auth` | who is signed in, or the code that was sent and the tries left |
 | `name.<account id>` | the name from "Check your name" or "Edit details" |
-| `profile.<account id>` | the phone, the photo (a small copy, 256 by 256) and the notification settings |
+| `profile.<account id>` | the phone, the photo (a small copy, 256 by 256) and the notification settings; for the instructor, the email settings |
 | `progress.<account id>` | the chosen course, lessons, scenarios, tests and the exam |
 | `messages.<account id>` | what the student and the instructor wrote to each other, when the student last had it open (`readAt`) and how many messages of the student the instructor has seen (`seen`); the earlier messages are in `content/messages.json` |
 | `notifications-seen.<account id>` | when the notifications were last open |
