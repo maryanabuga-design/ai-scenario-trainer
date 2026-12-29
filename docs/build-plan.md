@@ -73,7 +73,7 @@ Decisions:
 - "Invite students" uses the same dialog as "Add students", with a list instead of the email chips in the design.
 - The message field starts empty and the ideas above it fill it in, so nobody sends a text they did not choose. In the design it is already filled in.
 - The texts use the name of the student instead of "he" or "she", and "On a phone" instead of "On her phone".
-- "Open in Messages" comes with group 8. "See results" and "View all" lead to placeholder pages until then.
+- "Open in Messages" comes with group 8. "View all" leads to a placeholder page until then.
 - A message from "Message students" goes to the notifications of the student, as the design says, not to Messages. Students who have not joined get it by email only.
 - The prepared text of "Message students" follows who gets it until the instructor changes it. The design has no text for "Haven’t joined", so the app has its own.
 - With one course chosen on Overview, "Need attention" in "Message students" means the problems in that course.
@@ -99,15 +99,21 @@ Decisions:
 - Pace compares the passed topic tests with one topic a week since a student joined, on average.
 - The lesson editor also has the introduction of a lesson, which the design leaves out. Moving a section works with "Move up" and "Move down" only. The picture of a section, "Edit" and "Add a question" for the quiz, and a page for a scenario come with Content (group 7).
 - "See as a student" opens the lesson in a side panel, also with changes that are not saved.
-- "See full results" and "See final exam results" lead to the placeholder of Results until group 6.
 - The wrong answers in the quizzes of the prepared students are made up from their scores, like the ones in the tests.
+- In Results every student counts once, with the best attempt. The test is in the address, so other pages can open the right one.
+- Some prepared students failed a topic test before they passed it, or have not passed it yet (`failedTests` in `content/group-students.json`). Nobody has used all attempts at a topic test: it would change the numbers on Overview.
+- The questions of a test have no link to a lesson, so Results leaves out "Lesson: …", like the answers in the profile.
+- "Most correct first" is the order of the design. The app can also show the hardest questions first.
+- "Check wording" stands next to a question under the pass mark where at least three out of four mistakes are the same answer. When the mistakes are spread out, the details say it is a knowledge gap. The design has no rule for it.
+- "Close to passing" opens the same panel for a topic test and the final exam: who is up to 10 points under the pass mark. In the design, a topic test leads to Students.
+- "Open in Content" in the question details comes with Content (group 7).
 
 1. [x] Sign-in and the first students (empty state, invites). Screenshots: `docs/screens/stage-4-first-students/`.
 2. [x] Overview with the course switcher, student panel, reminders, live update. Screenshots: `docs/screens/stage-4-overview/`.
 3. [x] Message students: the whole group, a part of it or chosen students. Screenshots: `docs/screens/stage-4-message-students/`.
 4. [x] Students, student profile with test answers, extra attempt. Screenshots: `docs/screens/stage-4-students/`.
 5. [x] Training: courses, topics, lessons, final exam, rules, edit. Screenshots: `docs/screens/stage-4-training/`.
-6. Results: topic tests, question details, final exam.
+6. [x] Results: topic tests, question details, final exam. Screenshots: `docs/screens/stage-4-results/`.
 7. Content: browse, check, edit lessons and scenarios, add and import.
 8. Updates & Messages.
 9. Account: menu, group, profile and settings.

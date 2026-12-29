@@ -11,7 +11,7 @@ import { PageHeader } from "@/components/PageHeader/PageHeader";
 import { ProgressBar } from "@/components/ProgressBar/ProgressBar";
 import { cardLook, ProfileCard } from "@/components/StudentProfile/parts";
 import { findTopic } from "@/lib/content";
-import { studentsHref, trainingCourseHref, trainingLessonHref } from "@/lib/instructor-routes";
+import { resultsHref, studentsHref, trainingCourseHref, trainingLessonHref } from "@/lib/instructor-routes";
 import { sendReminder } from "@/lib/reminders";
 import { reminderFor, statusOf } from "@/lib/student-status";
 import { PASS_MARK } from "@/lib/training-rules";
@@ -142,7 +142,7 @@ export function TopicStatsView({ topicId }: { topicId: string }) {
                 ))}
               </ol>
             )}
-            <Link href="/instructor/results" className={smallLink}>
+            <Link href={resultsHref(topic.id)} className={smallLink}>
               See full results
               <ArrowRight aria-hidden size={16} strokeWidth={1.75} />
             </Link>

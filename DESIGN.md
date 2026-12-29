@@ -177,6 +177,10 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes. Each
 - **Message above a table:** a card in the "On track" card colours (grey when there is nothing left to do) with a 48px icon tile, an 18px title, one sentence and an underlined action.
 - **Question to the instructor:** a card in the permission card colours with a key icon, a small line in capitals ("Needs your permission"), an 18px question, and a black and a white button.
 - **Option card (instructor):** a white card, radius 14, with a 40px icon tile, a 15px name, a 13px explanation and a round radio on the right. The chosen one has a black border and a black tile. The fields of the chosen option are below in a grey box, radius 14.
+- **Score chart (instructor):** six columns 12px apart, 80px high at most, with the number above and the band of scores below. Bands from the pass mark up have the `-text` colour of the course, the others its `-bar` colour at 40%. The final exam is black and `--segment-off`. A black 2px line with a label marks the pass mark.
+- **Test tabs (instructor):** the topic tests of a course on Results, 44px high, 14/500 in `--text-subtle` over a thin line. The chosen tab is 14/600 in `--text` with a black 2px line under it.
+- **Tip box (instructor):** in a side panel, an icon tile, a 14/600 title and a short text on a tinted card. Blue with a lightbulb says what to do; yellow marks a knowledge gap; brown asks to check the wording.
+- **Answer row (instructor):** a 24px letter, the answer and its share, over a 6px bar. The right answer is green and says "Correct", the others are grey.
 - **Section editor (instructor):** a list of cards, radius 14. The open one has a black border and its fields; "Move up", "Move down" and "Delete" are text buttons in its top line. A closed one is a 56px row with its number, heading and a chevron.
 - **Breadcrumb (instructor):** 14px, from "Training" with a back arrow to the current page, which is grey and not a link.
 - **Select in a row (instructor):** the label is on the left, and the explanation of the chosen option inside the field.

@@ -53,8 +53,8 @@ export function NotPassed() {
   );
 }
 
-/** A small table. `label` says what is in it, `heads` are the column titles. */
-export function SmallTable({ label, heads, widths, right = [], children }: { label: string; heads: string[]; widths: string[]; right?: number[]; children: ReactNode }) {
+/** A small table. `label` says what is in it, `heads` are the column titles. The columns in `quiet` have a title only for screen readers. */
+export function SmallTable({ label, heads, widths, right = [], quiet = [], children }: { label: string; heads: string[]; widths: string[]; right?: number[]; quiet?: number[]; children: ReactNode }) {
   return (
     <table className="w-full table-fixed border-collapse">
       <caption className="sr-only">{label}</caption>
@@ -67,7 +67,7 @@ export function SmallTable({ label, heads, widths, right = [], children }: { lab
         <tr>
           {heads.map((head, index) => (
             <th key={head} scope="col" className={`h-9 ${index === heads.length - 1 && right.includes(index) ? "pr-7" : "pr-4"} text-micro font-semibold text-text-secondary ${right.includes(index) ? "text-right" : "text-left"}`}>
-              {head}
+              {quiet.includes(index) ? <span className="sr-only">{head}</span> : head}
             </th>
           ))}
         </tr>
