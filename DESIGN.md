@@ -182,7 +182,14 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes. Each
 - **Tip box (instructor):** in a side panel, an icon tile, a 14/600 title and a short text on a tinted card. Blue with a lightbulb says what to do; yellow marks a knowledge gap; brown asks to check the wording.
 - **Answer row (instructor):** a 24px letter, the answer and its share, over a 6px bar. The right answer is green and says "Correct", the others are grey.
 - **Section editor (instructor):** a list of cards, radius 14. The open one has a black border and its fields; "Move up", "Move down" and "Delete" are text buttons in its top line. A closed one is a 56px row with its number, heading and a chevron.
-- **Breadcrumb (instructor):** 14px, from "Training" with a back arrow to the current page, which is grey and not a link.
+- **Content library (instructor):** a white card, radius 20, padding 16, on the left (5 of 12 columns), or the full width when nothing is open: a search field, filter tabs 44px high, and the topics as a list that opens. A row is 64px with a 32px icon tile in the colour of its type; the open one is `--surface-muted` with a black tile. What our check found has a red tile.
+- **Content details (instructor):** a white card on the right (7 of 12 columns), padding 24 to 28: a 13px line, a `title-2` title, a chip, the buttons, and three numbers in a `--page` box, radius 14. Editing opens in the same card.
+- **Question editor (instructor):** each answer has a round or square mark in front (`--answer-right` when chosen) and a 44px field; the field of the right answer has a green border. A missing answer puts a red border around all answers, with the reason below.
+- **Problem box (instructor):** radius 14, a 40px icon tile, a 15/600 title and a 13px text. Red for what our check found, brown for a wording to check.
+- **Save note (instructor):** a shield tile and one sentence on when a change goes live, in the "On track" card colours, or in the white bar with the buttons at the bottom of a page.
+- **Drop area (instructor):** at least 320px high, radius 14, a 2px dashed `--border-control` border on `--page`; black while a file is over it. The button inside does the same.
+- **Steps to add content (instructor):** a dialog 620px wide with the step strip, "Step 1 of 3" and option cards; Back is on the left.
+- **Breadcrumb (instructor):** 14px, from "Training" or "Content" with a back arrow to the current page, which is grey and not a link.
 - **Select in a row (instructor):** the label is on the left, and the explanation of the chosen option inside the field.
 - **Tooltip (instructor):** black, 12px, radius 8, above the text on hover. Only for extra help: the page has to make sense without it.
 - **Checkbox:** 24px, radius 8, border 1.5px `--border-control`; ticked it is black with a white check. The whole row is the touch area.

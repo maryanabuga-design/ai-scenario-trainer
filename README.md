@@ -67,13 +67,15 @@ Ready:
 - Students: search, filters, sorting, messages and invites for several students at once; the full profile of a student with the answers of every test; one more attempt with revision tasks and a deadline (Stage 4, group 4).
 - Training: courses, topics and lessons with the results of the group, the final exam, rules and automatic reminders; the instructor can move the deadline, change rules and topics and edit lessons, and the student app follows (Stage 4, group 5).
 - Results: every topic test and the final exam with scores, the answers to each question, who got it wrong, who is close to passing and who is ready for the exam (Stage 4, group 6).
+- Content: every lesson, scenario, test and exam question with its results; edit them, preview them as a student, write new ones or check a file with questions; the student app follows (Stage 4, group 7).
 - Design tokens and the base components.
 - The student bottom navigation and the instructor sidebar.
 - The content model with 4 courses, 14 topics, 50 lessons and 16 scenarios (`content/`, `lib/content.ts`).
 - The rules for tests, attempts, the final exam and the certificate, and progress saved per account (`lib/progress.ts`, `lib/progress-store.ts`).
 
 Known limits:
-- Most instructor pages are placeholders: they come in the next groups of Stage 4. Overview, Students, Training and Results are ready; the invite shows it with an empty group.
+- The check of a question file is a prepared example: the app does not read the file you choose, and says so on the page.
+- Messages and Updates of the instructor are placeholders: they come in the next groups of Stage 4. The other pages are ready; the invite shows it with an empty group.
 - Students invited by a new instructor stay "Invited": nobody can join in the demo.
 - Notification settings are saved, but nothing is sent. "Contact your instructor" opens the email app with an example address.
 - Privacy policy and Terms of use are left out until their texts exist.
