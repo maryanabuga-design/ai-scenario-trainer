@@ -9,11 +9,11 @@ export const percentText = (value: number | null) => (value === null ? "–" : `
 export const counted = (value: number, one: string, many = `${one}s`) => `${value} ${value === 1 ? one : many}`;
 
 /** Training / Fire safety / Evacuation. The last one is the page itself. */
-export function Breadcrumb({ path, current }: { path: { href: string; label: string }[]; current: string }) {
+export function Breadcrumb({ start = { href: trainingHref, label: "Training" }, path = [], current }: { start?: { href: string; label: string }; path?: { href: string; label: string }[]; current: string }) {
   return (
     <nav aria-label="Breadcrumb" className="-my-3">
       <ol className="flex flex-wrap items-center gap-x-2 text-body-sm">
-        {[{ href: trainingHref, label: "Training" }, ...path].map(({ href, label }, index) => (
+        {[start, ...path].map(({ href, label }, index) => (
           <li key={href} className="flex items-center gap-2">
             <Link href={href} className="flex min-h-11 items-center gap-2 font-medium hover:underline">
               {index === 0 && <ArrowLeft aria-hidden size={16} strokeWidth={1.75} />}

@@ -5,7 +5,7 @@ import { StatusChip } from "@/components/StatusChip/StatusChip";
 import { cell, SmallTable } from "@/components/StudentProfile/parts";
 import { Pages } from "@/components/StudentsView/Pages";
 import type { Assessment } from "@/lib/assessment";
-import { examTopicOf } from "@/lib/attempt-answers";
+import { examTopicOf } from "@/lib/content";
 import type { QuestionResult } from "@/lib/results";
 
 const ON_PAGE = 6;

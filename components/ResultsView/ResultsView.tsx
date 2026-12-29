@@ -10,6 +10,7 @@ import { useCourseChoice } from "@/components/InstructorGate/CourseChoice";
 import { MessageStudentsDialog } from "@/components/MessageStudents/MessageStudentsDialog";
 import { sendMessage } from "@/components/MessageStudents/sendMessage";
 import { PageHeader } from "@/components/PageHeader/PageHeader";
+import { TabLinks } from "@/components/TabLinks/TabLinks";
 import { FINAL_ID, findAssessment, type Assessment } from "@/lib/assessment";
 import { courses } from "@/lib/content";
 import type { GroupStudent } from "@/lib/group-students";
@@ -52,24 +53,11 @@ function TestChoice({ test }: { test: Assessment }) {
         <span aria-hidden className="text-caption font-medium text-text-subtle">
           Showing
         </span>
-        <nav aria-label="Choose a course or the final exam" className="inline-flex gap-0.5 rounded-control bg-track p-1">
-          {shown.map(({ id, title, testId }) => {
-            const chosen = id === (current?.id ?? FINAL_ID);
-            return (
-              // 36px high in the design; the touch area is 44px
-              <Link
-                key={id}
-                href={resultsHref(testId)}
-                replace
-                scroll={false}
-                aria-current={chosen ? "true" : undefined}
-                className={`relative flex h-9 items-center rounded-nav px-3.5 text-body-sm whitespace-nowrap after:absolute after:-inset-y-1 after:inset-x-0 ${chosen ? "bg-surface font-semibold text-switch-text shadow-switch" : "font-medium text-text-hover hover:text-text"}`}
-              >
-                {title}
-              </Link>
-            );
-          })}
-        </nav>
+        <TabLinks
+          label="Choose a course or the final exam"
+          links={shown.map(({ id, title, testId }) => ({ id, title, href: resultsHref(testId) }))}
+          current={current?.id ?? FINAL_ID}
+        />
       </div>
       {current && (
         <nav aria-label="Choose a test" className="flex flex-wrap gap-1 border-b border-border">

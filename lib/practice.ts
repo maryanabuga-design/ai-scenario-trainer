@@ -22,10 +22,11 @@ export function answerQuestion(
   const { firstScore, doneAt, last } = practice ?? {};
   const answers = { ...practice?.answers, [questionId]: answer };
   if (questions.some(({ id }) => !answers[id])) return { ...practice, answers, answeredAt: now };
+  const score = scoreAnswers(questions, answers);
   return {
-    firstScore: firstScore ?? scoreAnswers(questions, answers),
+    firstScore: firstScore ?? score,
     doneAt: firstScore ? doneAt : now,
-    last: { answers, at: Math.max(now, (last?.at ?? 0) + 1) },
+    last: { answers, at: Math.max(now, (last?.at ?? 0) + 1), score },
   };
 }
 
@@ -34,9 +35,13 @@ export function startOver({ firstScore, doneAt, last }: Practice): Practice {
   return { ...(firstScore && { firstScore, doneAt }), ...(last && { last }) };
 }
 
-/** The score of the last finished try, or undefined when there is none. */
+/** The questions of a finished try: the instructor can add more later. */
+export const triedQuestions = <T>(items: T[], { answers }: { answers: Record<string, string[]> }, idOf: (item: T) => string) => items.filter((item) => answers[idOf(item)]);
+
+/** The score of the last finished try, or undefined when there is none. A later change of a question does not change it. */
 export function latestScore(practice: Practice | undefined, questions: Question[]): Score | undefined {
-  return practice?.last ? scoreAnswers(questions, practice.last.answers) : practice?.firstScore;
+  const last = practice?.last;
+  return last ? (last.score ?? scoreAnswers(triedQuestions(questions, last, ({ id }) => id), last.answers)) : practice?.firstScore;
 }
 
 export const isRetake = ({ doneAt, last }: Practice) => last !== undefined && last.at !== doneAt;

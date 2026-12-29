@@ -83,7 +83,7 @@ export function Select<Value extends string>({
           onKeyDown={onKeyDown}
           className={`flex h-12 items-center justify-between gap-3 rounded-control bg-surface px-3.5 text-left text-body focus-visible:-outline-offset-1 focus-visible:outline-[1.5px] ${open ? "border-[1.5px] border-text" : "border border-border-input"}`}
         >
-          <span id={`${id}-value`} className={shown ? "" : "text-text-subtle"}>
+          <span id={`${id}-value`} className={`line-clamp-1 ${shown ? "" : "text-text-subtle"}`}>
             {shown ? [shown.label, shown.count].filter((part) => part !== undefined).join(" · ") : placeholder}
           </span>
           {inline && shown && <span className="ml-auto text-caption text-text-muted">{shown.text}</span>}

@@ -97,7 +97,7 @@ Decisions:
 - The automatic reminders are saved as a setting, but nothing is sent. "Sent this week" is calculated from the group.
 - A student is stuck in a topic after a failed attempt, or with a problem on Overview while the topic is not passed.
 - Pace compares the passed topic tests with one topic a week since a student joined, on average.
-- The lesson editor also has the introduction of a lesson, which the design leaves out. Moving a section works with "Move up" and "Move down" only. The picture of a section, "Edit" and "Add a question" for the quiz, and a page for a scenario come with Content (group 7).
+- The lesson editor also has the introduction of a lesson, which the design leaves out. Moving a section works with "Move up" and "Move down" only.
 - "See as a student" opens the lesson in a side panel, also with changes that are not saved.
 - The wrong answers in the quizzes of the prepared students are made up from their scores, like the ones in the tests.
 - In Results every student counts once, with the best attempt. The test is in the address, so other pages can open the right one.
@@ -106,7 +106,17 @@ Decisions:
 - "Most correct first" is the order of the design. The app can also show the hardest questions first.
 - "Check wording" stands next to a question under the pass mark where at least three out of four mistakes are the same answer. When the mistakes are spread out, the details say it is a knowledge gap. The design has no rule for it.
 - "Close to passing" opens the same panel for a topic test and the final exam: who is up to 10 points under the pass mark. In the design, a topic test leads to Students.
-- "Open in Content" in the question details comes with Content (group 7).
+- What is open in Content is in the address, so Results and Training can open a lesson, a scenario or a question there.
+- A low score in Content is under 65%, for a quiz, a scenario or one question of a test. The design gives no number. "Needs a fix", "Low scores" and "Drafts" count the course that is shown.
+- Questions that are not published have their own place in the list ("Not published"), so they can be found without a filter. The three prepared ones are in `content/content-drafts.json`.
+- A changed question reaches new attempts only; old attempts keep the version they were taken with. New questions of a topic test are asked first and the test keeps its length, so the last ones wait. In the final exam a new question takes the place of one of the same topic: it always has 60.
+- A new lesson is live when its quiz has a question, because a lesson is done when its quiz is finished. It does not close a topic test that is open. There is room for 10 new lessons and 10 new scenarios.
+- **The file check is prepared.** The app does not read the chosen file: it shows the result for an example file with 20 questions (`content/example-import.json`), and the page says so. The same question is not added twice. "Add another file" is "Choose another file", because there is one example.
+- The cover of a lesson is one of the pictures of the app; there is no upload. The picture is the one students see after the first section.
+- Sections and steps are moved with "Move up" and "Move down", without the drag handles of the design. The editor also has what students see and the design leaves out: the introduction of a lesson, the role and the goal of a scenario and the question of a step.
+- Every choice of a scenario can have its own feedback. The prepared scenarios have one explanation per step: students read it after every choice until the instructor writes more.
+- A question that is live can be changed but not deleted, and its type stays: old results need it.
+- "Published by you · 14 Nov" is shown only for what the instructor really published or changed.
 
 1. [x] Sign-in and the first students (empty state, invites). Screenshots: `docs/screens/stage-4-first-students/`.
 2. [x] Overview with the course switcher, student panel, reminders, live update. Screenshots: `docs/screens/stage-4-overview/`.
@@ -114,7 +124,7 @@ Decisions:
 4. [x] Students, student profile with test answers, extra attempt. Screenshots: `docs/screens/stage-4-students/`.
 5. [x] Training: courses, topics, lessons, final exam, rules, edit. Screenshots: `docs/screens/stage-4-training/`.
 6. [x] Results: topic tests, question details, final exam. Screenshots: `docs/screens/stage-4-results/`.
-7. Content: browse, check, edit lessons and scenarios, add and import.
+7. [x] Content: browse, check, edit lessons and scenarios, add and import. Screenshots: `docs/screens/stage-4-content/`.
 8. Updates & Messages.
 9. Account: menu, group, profile and settings.
 

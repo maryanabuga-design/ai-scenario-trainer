@@ -1,6 +1,7 @@
 "use client";
 
 import { BookOpen, ChevronRight, CircleAlert, Target } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ButtonLink } from "@/components/Button/Button";
 import { StudentPanelHost, usePanel } from "@/components/GroupOverview/StudentPanelHost";
@@ -8,7 +9,7 @@ import { useGroupStudents } from "@/components/GroupOverview/useGroupStudents";
 import { PageHeader } from "@/components/PageHeader/PageHeader";
 import { cell, ProfileCard, SmallTable } from "@/components/StudentProfile/parts";
 import { findLesson, topicOfLesson } from "@/lib/content";
-import { editLessonHref, trainingCourseHref, trainingLessonHref, trainingTopicHref } from "@/lib/instructor-routes";
+import { contentPageHref, editLessonHref, trainingCourseHref, trainingLessonHref, trainingTopicHref } from "@/lib/instructor-routes";
 import { statusOf } from "@/lib/student-status";
 import { courseOf, lessonStats } from "@/lib/training-stats";
 import { LessonPreview } from "./LessonPreview";
@@ -61,13 +62,15 @@ export function LessonStatsView({ lessonId }: { lessonId: string }) {
         <div className="flex flex-col gap-5">
           <ProfileCard icon={Target} title="Quiz questions" text={`${counted(lesson.quiz.length, "question")} at the end of the lesson. Hardest first.`}>
             <SmallTable label="Quiz questions" heads={["Question", "Right on first try", "Students"]} widths={["", "w-[20%]", "w-[16%]"]} right={[1]}>
-              {questions.map(({ question, number, percent, right }) => (
+              {questions.map(({ question, number, percent, right, asked }) => (
                 <tr key={question.id}>
                   <th scope="row" className={`${cell} py-2.5 text-left font-medium`}>
-                    {`${number}. ${question.text}`}
+                    <Link href={contentPageHref({ question: question.id })} className="hover:underline">
+                      {`${number}. ${question.text}`}
+                    </Link>
                   </th>
                   <td className={`${cell} text-right font-semibold`}>{percentText(percent)}</td>
-                  <td className={cell}>{`${right} of ${tried}`}</td>
+                  <td className={cell}>{`${right} of ${asked}`}</td>
                 </tr>
               ))}
             </SmallTable>

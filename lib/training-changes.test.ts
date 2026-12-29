@@ -80,7 +80,7 @@ describe("content", () => {
   it("shows an edited lesson and the first text again", () => {
     const [{ id, title, quiz }] = lessons;
     const edit = { title: "New title", intro: "Short.", minutes: 1, remember: ["One"], sections: [{ heading: "A", text: "B" }] };
-    applyContent({}, { [id]: edit });
+    applyContent({}, { lessons: { [id]: edit } });
     expect(findLesson(id)).toMatchObject({ ...edit, quiz });
     applyContent({}, {});
     expect(findLesson(id)?.title).toBe(title);

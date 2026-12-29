@@ -11,7 +11,7 @@ import { PageHeader } from "@/components/PageHeader/PageHeader";
 import { ProgressBar } from "@/components/ProgressBar/ProgressBar";
 import { cardLook, ProfileCard } from "@/components/StudentProfile/parts";
 import { findTopic } from "@/lib/content";
-import { resultsHref, studentsHref, trainingCourseHref, trainingLessonHref } from "@/lib/instructor-routes";
+import { contentPageHref, resultsHref, studentsHref, trainingCourseHref, trainingLessonHref } from "@/lib/instructor-routes";
 import { sendReminder } from "@/lib/reminders";
 import { reminderFor, statusOf } from "@/lib/student-status";
 import { PASS_MARK } from "@/lib/training-rules";
@@ -86,11 +86,14 @@ export function TopicStatsView({ topicId }: { topicId: string }) {
             </h2>
             <ol className="mt-2">
               {scenarios.map(({ scenario, done, score: result }, index) => (
-                <li key={scenario.id} className="flex min-h-16 items-center gap-3.5 border-t border-border py-3 pr-8 first:border-t-0">
-                  <NumberTile>{index + 1}</NumberTile>
-                  <span className="flex-1 text-body font-medium">{scenario.title}</span>
-                  <RowFact label="Completed" value={`${done} of ${total}`} />
-                  <RowFact label="Average score" value={percentText(result)} />
+                <li key={scenario.id} className="border-t border-border first:border-t-0">
+                  <Link href={contentPageHref({ scenario: scenario.id })} className="group flex min-h-16 items-center gap-3.5 py-3">
+                    <NumberTile>{index + 1}</NumberTile>
+                    <span className="flex-1 text-body font-medium group-hover:underline">{scenario.title}</span>
+                    <RowFact label="Completed" value={`${done} of ${total}`} />
+                    <RowFact label="Average score" value={percentText(result)} />
+                    <ChevronRight aria-hidden size={18} strokeWidth={1.75} className="shrink-0 text-text-subtle" />
+                  </Link>
                 </li>
               ))}
             </ol>

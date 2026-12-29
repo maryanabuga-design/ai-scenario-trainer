@@ -8,7 +8,7 @@ import { IconTile } from "@/components/IconTile/IconTile";
 import { Note } from "@/components/InfoRow/InfoRow";
 import { LearnScreen } from "@/components/LearnScreen/LearnScreen";
 import { ResultScreen, ScoreCard } from "@/components/ResultScreen/ResultScreen";
-import { bestScore, coursesToRevise, FINAL_ID, openExtra } from "@/lib/assessment";
+import { bestScore, coursesToRevise, FINAL_ID, openExtra, questionsOf } from "@/lib/assessment";
 import type { Course, Topic } from "@/lib/content";
 import { formatDayTime } from "@/lib/dates";
 import { finalExamStatus, topicsPassed, topicTestStatus, type StudentProgress } from "@/lib/progress";
@@ -30,7 +30,7 @@ export function TestResultView({ testId }: { testId: string }) {
   const passed = score !== undefined && isPass(score);
   const noneLeft = !passed && (status.state === "noAttempts" || extra !== undefined);
   const best = bestScore(record);
-  const revise = !passed && !test.topic && attempt?.answers ? coursesToRevise(attempt.answers) : [];
+  const revise = !passed && !test.topic && attempt?.answers ? coursesToRevise(attempt.answers, questionsOf(test, attempt)) : [];
   const review = attempt?.answers && (
     <ButtonLink href={testAnswersHref(test.id)} variant={!passed && !noneLeft ? "primary" : "secondary"} wide>
       Review answers

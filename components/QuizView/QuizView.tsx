@@ -1,6 +1,7 @@
 "use client";
 
 import { BookOpen, ClipboardCheck, ClipboardList } from "lucide-react";
+import { notFound } from "next/navigation";
 import { useEffect } from "react";
 import { AnswerReview } from "@/components/AnswerReview/AnswerReview";
 import { ButtonLink } from "@/components/Button/Button";
@@ -10,18 +11,19 @@ import { LearnScreen } from "@/components/LearnScreen/LearnScreen";
 import { PracticeRun } from "@/components/PracticeRun/PracticeRun";
 import { ResultScreen, ScoreCard } from "@/components/ResultScreen/ResultScreen";
 import { useStudent } from "@/components/StudentGate/StudentGate";
-import { topicOfLesson, topics } from "@/lib/content";
+import { topicOfLesson } from "@/lib/content";
 import { demoNow } from "@/lib/demo-date";
-import { answerQuestion, isRetake } from "@/lib/practice";
+import { answerQuestion, isRetake, latestScore, triedQuestions } from "@/lib/practice";
 import { updateProgress } from "@/lib/progress-store";
 import { lessonHref, quizAnswersHref, quizResultHref, scenarioHref, scenarioPlayHref, topicHref, testHref } from "@/lib/routes";
-import { scoreAnswers } from "@/lib/scoring";
 import { topicStep } from "@/lib/topic-step";
 
 function useLesson(lessonId: string) {
   const { id: studentId, progress } = useStudent();
-  const topic = topicOfLesson(lessonId) ?? topics[0];
-  const index = topic.lessons.findIndex(({ id }) => id === lessonId);
+  const topic = topicOfLesson(lessonId);
+  const index = topic?.lessons.findIndex(({ id }) => id === lessonId) ?? -1;
+  // a new lesson of the instructor that is not in this browser, or has no quiz yet
+  if (!topic || index < 0) notFound();
   return { studentId, progress, topic, index, lesson: topic.lessons[index], record: progress.lessons[lessonId] };
 }
 
@@ -77,7 +79,7 @@ export function QuizResultView({ lessonId }: { lessonId: string }) {
   const { progress, topic, index, lesson, record } = useLesson(lessonId);
   const quiz = record?.quiz;
   if (!quiz?.last) return <NoResult lessonId={lessonId} />;
-  const score = scoreAnswers(lesson.quiz, quiz.last.answers);
+  const score = latestScore(quiz, lesson.quiz)!;
   const retake = isRetake(quiz);
   const step = topicStep(progress, topic, demoNow());
   const lessonsLeft = step.kind === "lesson" || step.kind === "quiz";
@@ -143,14 +145,14 @@ export function QuizAnswersView({ lessonId }: { lessonId: string }) {
   const { topic, lesson, record } = useLesson(lessonId);
   const last = record?.quiz?.last;
   if (!last) return <NoResult lessonId={lessonId} />;
-  const score = scoreAnswers(lesson.quiz, last.answers);
+  const score = latestScore(record.quiz, lesson.quiz)!;
   return (
     <LearnScreen back={{ href: quizResultHref(lessonId), label: "Back to the result" }}>
       <h1 className="mt-4.5 text-title-1">Your answers</h1>
       <p className="mt-2 text-body text-text-secondary">
         {topic.title} · {lesson.title} · {score.correct} of {score.total} correct
       </p>
-      <AnswerReview items={lesson.quiz.map((question) => ({ question, read: { href: lessonHref(lessonId), label: "Read in the lesson" } }))} answers={last.answers} />
+      <AnswerReview items={triedQuestions(lesson.quiz, last, ({ id }) => id).map((question) => ({ question, read: { href: lessonHref(lessonId), label: "Read in the lesson" } }))} answers={last.answers} />
     </LearnScreen>
   );
 }

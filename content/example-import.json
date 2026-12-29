@@ -1,0 +1,263 @@
+{
+  "file": "evacuation-smoke-quiz.xlsx",
+  "lessonId": "moving-through-smoke",
+  "questions": [
+    {
+      "row": 3,
+      "type": "single",
+      "text": "You see smoke under the ceiling of the corridor. How do you move?",
+      "options": [
+        "Upright and fast",
+        "Bent down or crawling, below the smoke",
+        "Backwards, to watch the smoke",
+        "On tiptoe, close to the wall"
+      ],
+      "correct": [1],
+      "why": "The cleanest air is close to the floor, so move below the smoke."
+    },
+    {
+      "row": 4,
+      "type": "single",
+      "text": "What do you do before you open a closed door on your way out?",
+      "options": [
+        "Knock and wait for an answer",
+        "Touch it with the back of your hand",
+        "Look through the keyhole",
+        "Open it a little to see"
+      ],
+      "correct": [1],
+      "why": "The back of your hand feels heat quickly. A hot door means there may be fire behind it."
+    },
+    {
+      "row": 5,
+      "type": "single",
+      "text": "The door feels hot. What do you do?",
+      "options": [
+        "Keep it closed and use another route",
+        "Open it slowly",
+        "Wait next to it until it cools down",
+        "Pour water on it and open it"
+      ],
+      "correct": [0],
+      "why": "A hot door means there may be fire behind it. Keep it closed and use another way out."
+    },
+    {
+      "row": 6,
+      "type": "single",
+      "text": "Why do you close doors behind you when you leave?",
+      "options": [
+        "To keep the building warm",
+        "To slow the spread of smoke and fire",
+        "So that nobody follows you",
+        "To stop the alarm"
+      ],
+      "correct": [1],
+      "why": "A closed door slows the spread of smoke and fire."
+    },
+    {
+      "row": 7,
+      "type": "single",
+      "text": "Where is the cleanest air in a smoky room?",
+      "options": [
+        "Near the ceiling",
+        "At head height",
+        "Near the floor",
+        "It’s the same everywhere"
+      ],
+      "correct": [],
+      "why": "Smoke and heat rise, so the cleanest air is close to the floor. Stay low."
+    },
+    {
+      "row": 8,
+      "type": "single",
+      "text": "What can you use to cover your nose and mouth?",
+      "options": [
+        "A piece of clothing",
+        "A plastic bag",
+        "A sheet of paper",
+        "Nothing, it never helps"
+      ],
+      "correct": [0],
+      "why": "If you can, hold a piece of clothing over your nose and mouth while you move."
+    },
+    {
+      "row": 9,
+      "type": "trueFalse",
+      "text": "You may use the lift if there is no smoke in it yet.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": [1],
+      "why": "Never use the lift during an evacuation. It can stop or open on a floor with fire."
+    },
+    {
+      "row": 10,
+      "type": "single",
+      "text": "Why is smoke dangerous even when you can’t see the fire?",
+      "options": [
+        "It only smells bad",
+        "It can make you ill and hide the way out",
+        "It makes the floor slippery",
+        "It is dangerous only at night"
+      ],
+      "correct": [1],
+      "why": "Smoke makes it hard to breathe and to see, also far from the fire."
+    },
+    {
+      "row": 11,
+      "type": "single",
+      "text": "What helps you keep your direction when you can’t see well?",
+      "options": [
+        "One hand on the wall",
+        "Counting to one hundred",
+        "Following the light of your phone",
+        "Walking in the middle of the corridor"
+      ],
+      "correct": [0],
+      "why": "One hand on the wall helps you hold your direction."
+    },
+    {
+      "row": 12,
+      "type": "multiple",
+      "text": "Which of these do you do when you move through smoke?",
+      "options": [
+        "Stay low",
+        "Cover your nose and mouth",
+        "Stop to take your bag",
+        "Check doors before you open them"
+      ],
+      "correct": [0, 1, 3],
+      "why": "Stay low, cover your nose and mouth and check doors. Leave your things behind."
+    },
+    {
+      "row": 13,
+      "type": "single",
+      "text": "A colleague wants to go back into the smoke for a laptop. What do you say?",
+      "options": [
+        "“Be quick.”",
+        "“Leave it. We go out now.”",
+        "“I’ll come with you.”",
+        "“Hold your breath.”"
+      ],
+      "correct": [1],
+      "why": "Nothing in the building is worth going back for. Leave together and tell the warden."
+    },
+    {
+      "row": 14,
+      "type": "single",
+      "text": "What do you do if your clothes catch fire?",
+      "options": [
+        "Run to the exit",
+        "Stop, drop and roll",
+        "Take the lift down",
+        "Open a window"
+      ],
+      "correct": [1],
+      "why": "Rolling on the ground puts out the flames. Running makes them bigger.",
+      "about": "first-aid"
+    },
+    {
+      "row": 15,
+      "type": "single",
+      "text": "Smoke is thicker in one of two exit routes. Which one do you take?",
+      "options": [
+        "The shorter one",
+        "The one with less smoke",
+        "The one most people take",
+        "The one you came in by"
+      ],
+      "correct": [1],
+      "why": "Take the route with less smoke, even when it is longer."
+    },
+    {
+      "row": 16,
+      "type": "trueFalse",
+      "text": "Opening more doors helps to clear the smoke.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": [1],
+      "why": "Open doors let smoke and fire spread. Close them behind you."
+    },
+    {
+      "row": 17,
+      "type": "single",
+      "text": "You leave a smoky room and you are the last one. What do you do with the door?",
+      "options": [
+        "Leave it open for the fire service",
+        "Close it, but don’t lock it",
+        "Lock it",
+        "Block it with a chair"
+      ],
+      "correct": [1],
+      "why": "A closed door slows the smoke. The fire service must still be able to open it."
+    },
+    {
+      "row": 18,
+      "type": "single",
+      "text": "You can’t get out because of the smoke. What do you do in a room with a window?",
+      "options": [
+        "Close the door, seal the gaps and signal for help",
+        "Keep the door open to hear people",
+        "Hide under the desk",
+        "Go back into the corridor every few minutes"
+      ],
+      "correct": [0],
+      "why": "A closed door with sealed gaps keeps smoke out. Signal at the window and call for help."
+    },
+    {
+      "row": 19,
+      "type": "order",
+      "text": "Put the steps in order.",
+      "options": [
+        "Get down low",
+        "Feel the door with the back of your hand",
+        "Go through if the door is cool",
+        "Close the door behind you"
+      ],
+      "correct": [0, 1, 2, 3],
+      "why": "Stay low, check the door, go through and close it behind you."
+    },
+    {
+      "row": 20,
+      "type": "single",
+      "text": "Who do you tell that a route is full of smoke?",
+      "options": [
+        "Nobody, they will see it",
+        "The floor warden or the fire service",
+        "Only your own team, later",
+        "The reception by email"
+      ],
+      "correct": [1],
+      "why": "The warden and the fire service need to know which routes are blocked."
+    },
+    {
+      "row": 21,
+      "type": "single",
+      "text": "You smell smoke, but the alarm is silent. What do you do?",
+      "options": [
+        "Wait for the alarm",
+        "Raise the alarm and leave",
+        "Look for the fire",
+        "Open the windows"
+      ],
+      "correct": [1],
+      "why": "Do not wait. Raise the alarm so that everyone can leave."
+    },
+    {
+      "row": 22,
+      "type": "single",
+      "text": "How do you move when a group leaves through light smoke?",
+      "options": [
+        "Low, calm and close together",
+        "As fast as possible",
+        "One by one, with long gaps",
+        "Holding the lift doors for each other"
+      ],
+      "correct": [0],
+      "why": "Stay low and calm and keep together, so nobody gets lost."
+    }
+  ]
+}

@@ -39,8 +39,9 @@ export type StudentStatus = {
 
 const scopeOf = (course?: Course) => course?.topics ?? topics;
 
+/** A lesson the instructor added later does not count: the topic test is open without it. */
 export const isRead = (progress: StudentProgress, topic: Topic) =>
-  topic.lessons.every(({ id }) => progress.lessons[id]?.readAt !== undefined);
+  topic.lessons.every(({ id, addedAt }) => addedAt !== undefined || progress.lessons[id]?.readAt !== undefined);
 
 export const hasStarted = (progress: StudentProgress, course?: Course) =>
   scopeOf(course).some(({ lessons }) => lessons.some(({ id }) => progress.lessons[id]?.readAt !== undefined));

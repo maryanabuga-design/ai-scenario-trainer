@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { QuizAnswersView } from "@/components/QuizView/QuizView";
-import { findLesson, lessons } from "@/lib/content";
+import { findLesson, lessonIds } from "@/lib/content";
 
 type Props = PageProps<"/lessons/[lessonId]/quiz/answers">;
 
-export const generateStaticParams = () => lessons.map(({ id }) => ({ lessonId: id }));
+export const generateStaticParams = () => lessonIds.map((lessonId) => ({ lessonId }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  return { title: `Your answers: ${findLesson((await params).lessonId)?.title}` };
+  return { title: `Your answers: ${findLesson((await params).lessonId)?.title ?? "New lesson"}` };
 }
 
 export default async function QuizAnswersPage({ params }: Props) {
   const { lessonId } = await params;
-  if (!findLesson(lessonId)) notFound();
+  if (!lessonIds.includes(lessonId)) notFound();
   return <QuizAnswersView lessonId={lessonId} />;
 }

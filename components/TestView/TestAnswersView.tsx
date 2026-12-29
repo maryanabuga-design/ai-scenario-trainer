@@ -4,12 +4,10 @@ import { AnswerReview } from "@/components/AnswerReview/AnswerReview";
 import { ButtonLink } from "@/components/Button/Button";
 import { LearnScreen } from "@/components/LearnScreen/LearnScreen";
 import { questionsOf } from "@/lib/assessment";
-import { finalExam } from "@/lib/content";
+import { examTopicOf } from "@/lib/content";
 import { testResultHref, topicHref } from "@/lib/routes";
 import { NoTestResult } from "./TestResultView";
 import { useAssessment } from "./useAssessment";
-
-const examTopics = new Map(finalExam.questions.map(({ id, topicId }) => [id, topicId]));
 
 /** Every question of the last finished attempt with its explanation. */
 export function TestAnswersView({ testId }: { testId: string }) {
@@ -33,7 +31,7 @@ export function TestAnswersView({ testId }: { testId: string }) {
         items={questionsOf(test, attempt).map((question, index) => ({
           question,
           label: `Question ${index + 1}`,
-          read: { href: `${topicHref(test.topic?.id ?? examTopics.get(question.id) ?? "")}#lessons`, label: "Read the lessons" },
+          read: { href: `${topicHref((test.topic ?? examTopicOf(question.id))?.id ?? "")}#lessons`, label: "Read the lessons" },
         }))}
         answers={attempt.answers}
       />

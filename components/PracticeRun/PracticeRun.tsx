@@ -12,6 +12,10 @@ import { nextQuestion } from "@/lib/practice";
 import type { Practice } from "@/lib/progress";
 import { isCorrect } from "@/lib/scoring";
 
+/** What the student reads after the answer: a choice in a scenario can have its own feedback. */
+const feedbackOf = ({ options, why }: Question, answer: string[]) =>
+  (answer.length === 1 && options.find(({ id }) => id === answer[0])?.feedback) || why;
+
 /**
  * Questions one by one, each with its explanation right after the answer: a quiz or a scenario.
  * Every checked answer is saved, so the student can leave and come back to the same question.
@@ -117,7 +121,7 @@ export function PracticeRun({
           <Image src={`/images/badge-${right ? "" : "not-"}passed.png`} alt="" width={56} height={56} className="rounded-option" />
         }
       >
-        <p className="text-body text-text-body">{question.why}</p>
+        <p className="text-body text-text-body">{feedbackOf(question, answer)}</p>
         <div className="mt-2 flex flex-col">
           {last ? (
             <ButtonLink href={resultHref} replace wide>

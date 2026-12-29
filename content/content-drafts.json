@@ -1,0 +1,105 @@
+[
+  {
+    "id": "draft-1",
+    "row": 7,
+    "place": {
+      "kind": "quiz",
+      "id": "moving-through-smoke"
+    },
+    "question": {
+      "id": "draft-1",
+      "type": "single",
+      "text": "Where is the cleanest air in a smoky room?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Near the ceiling"
+        },
+        {
+          "id": "b",
+          "text": "At head height"
+        },
+        {
+          "id": "c",
+          "text": "Near the floor"
+        },
+        {
+          "id": "d",
+          "text": "It’s the same everywhere"
+        }
+      ],
+      "correct": [],
+      "why": "Smoke and heat rise, so the cleanest air is close to the floor. Stay low."
+    }
+  },
+  {
+    "id": "draft-2",
+    "row": 14,
+    "about": "first-aid",
+    "place": {
+      "kind": "quiz",
+      "id": "moving-through-smoke"
+    },
+    "question": {
+      "id": "draft-2",
+      "type": "single",
+      "text": "What do you do if your clothes catch fire?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Run to the exit"
+        },
+        {
+          "id": "b",
+          "text": "Stop, drop and roll"
+        },
+        {
+          "id": "c",
+          "text": "Take the lift down"
+        },
+        {
+          "id": "d",
+          "text": "Open a window"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "why": "Rolling on the ground puts out the flames. Running makes them bigger."
+    }
+  },
+  {
+    "id": "draft-3",
+    "place": {
+      "kind": "quiz",
+      "id": "checking-the-route"
+    },
+    "question": {
+      "id": "draft-3",
+      "type": "single",
+      "text": "A box stands in front of the emergency exit. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leave it, there are other exits"
+        },
+        {
+          "id": "b",
+          "text": "Move it if it is safe, and report it"
+        },
+        {
+          "id": "c",
+          "text": "Put a note on it"
+        },
+        {
+          "id": "d",
+          "text": "Wait for the next inspection"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "why": "An exit must be clear at all times. Move the box if you can do it safely, and report it so it does not happen again."
+    }
+  }
+]
