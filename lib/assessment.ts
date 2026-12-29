@@ -1,4 +1,4 @@
-import { allTopics, courses, finalExam, lessons, scenarios, topics, type Course, type Question, type Topic } from "@/lib/content";
+import { allTopics, contentStep, courses, examQuestionsAt, examTopicOf, finalExam, lessons, scenarios, testQuestionsAt, topics, type Course, type Question, type Topic } from "@/lib/content";
 import {
   endOf,
   finalExamStatus,
@@ -67,9 +67,9 @@ export const topicAssessment = (course: Course, topic: Topic): Assessment => ({
   },
 });
 
-/** The questions of one attempt: the number can change later. */
-export const questionsOf = ({ topic, questions }: Assessment, { score, rules }: Attempt) =>
-  topic ? topic.test.slice(0, score?.total ?? rules?.questions ?? questions.length) : questions;
+/** The questions of one attempt, as they were when it started: their number, texts and answers can change later. */
+export const questionsOf = ({ topic, questions }: Assessment, { contentStep: step = 0, score, rules }: Attempt): Question[] =>
+  topic ? testQuestionsAt(topic.id, step).slice(0, score?.total ?? rules?.questions ?? questions.length) : examQuestionsAt(step);
 
 const assessments = [
   ...allTopics.flatMap(({ course, topics: all }) => all.map((topic) => topicAssessment(course, topic))),
@@ -115,7 +115,8 @@ export function withRecord(progress: StudentProgress, id: string, record: TestRe
 export function startAttempt(progress: StudentProgress, test: Assessment, now: number) {
   if (statusOf(progress, test, now).state !== "open") return progress;
   const record = recordOf(progress, test.id);
-  return withRecord(progress, test.id, { ...record, attempts: [...record.attempts, { startedAt: now, answers: {}, rules: { minutes: test.minutes, questions: test.questions.length, passMark: test.passMark } }] });
+  const step = contentStep();
+  return withRecord(progress, test.id, { ...record, attempts: [...record.attempts, { startedAt: now, answers: {}, rules: { minutes: test.minutes, questions: test.questions.length, passMark: test.passMark }, ...(step > 0 && { contentStep: step }) }] });
 }
 
 function changeRunning(progress: StudentProgress, test: Assessment, now: number, change: (attempt: Attempt) => Attempt) {
@@ -185,11 +186,11 @@ export const hasUnfinishedAttempt = (progress: StudentProgress) =>
   });
 
 /** The courses under the pass mark in the final exam, the weakest first, each with its weakest topic. */
-export function coursesToRevise(answers: Record<string, string[]>) {
+export function coursesToRevise(answers: Record<string, string[]>, asked: Question[] = finalExam.questions) {
   return courses
     .map((course) => {
       const perTopic = course.topics.map((topic) => {
-        const questions = finalExam.questions.filter(({ topicId }) => topicId === topic.id);
+        const questions = asked.filter(({ id }) => examTopicOf(id) === topic);
         const wrong = questions.filter((question) => !isCorrect(question, answers[question.id] ?? [])).length;
         return { topic, wrong, total: questions.length };
       });

@@ -1,5 +1,5 @@
 import { questionsOf, type Assessment } from "@/lib/assessment";
-import { courses, finalExam, findTopic, type Lesson, type Question } from "@/lib/content";
+import { courses, examTopicOf, type Lesson, type Question } from "@/lib/content";
 import type { Attempt, Practice, StudentProgress } from "@/lib/progress";
 import { practiceScore } from "@/lib/readiness";
 import { isCorrect, type Score } from "@/lib/scoring";
@@ -14,11 +14,6 @@ function draw(text: string) {
 
 /** Some questions are harder for everybody, the rest depends on the student. */
 const difficulty = (student: string, questionId: string) => draw(student + questionId) + draw(questionId) / 2;
-
-const examTopics = new Map(finalExam.questions.map(({ id, topicId }) => [id, topicId]));
-
-/** The topic of a question in the final exam. */
-export const examTopicOf = (questionId: string) => findTopic(examTopics.get(questionId) ?? "");
 
 function wrongAnswer({ id, type, options, correct }: Question, seed: number) {
   if (type === "order") return [correct[1], correct[0], ...correct.slice(2)];
@@ -57,8 +52,10 @@ function mistakesOf(studentId: string, progress: StudentProgress, questions: Que
 export function firstQuizMistakes(studentId: string, { quiz }: Lesson, practice: Practice | undefined) {
   const { firstScore, doneAt, last } = practice ?? {};
   if (!firstScore) return null;
-  if (last && last.at === doneAt) return quiz.filter((question) => !isCorrect(question, last.answers[question.id] ?? []));
+  // questions that were added later are not in the try
+  if (last && last.at === doneAt) return quiz.filter((question) => last.answers[question.id] && !isCorrect(question, last.answers[question.id]));
   return quiz
+    .filter(({ addedAt }) => addedAt === undefined)
     .toSorted((a, b) => difficulty(studentId, a.id) - difficulty(studentId, b.id))
     .slice(0, firstScore.total - firstScore.correct);
 }

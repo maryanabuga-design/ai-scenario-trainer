@@ -1,15 +1,14 @@
-import { BookOpen } from "lucide-react";
 import type { Metadata } from "next";
-import { EmptyState } from "@/components/EmptyState/EmptyState";
-import { PageHeader } from "@/components/PageHeader/PageHeader";
+import { Suspense } from "react";
+import { ContentView } from "@/components/ContentView/ContentView";
 
 export const metadata: Metadata = { title: "Content" };
 
 export default function ContentPage() {
+  // what is open is in the address after "?", known only in the browser
   return (
-    <>
-      <PageHeader title="Content" description="The lessons, practice and exam questions your students get." />
-      <EmptyState icon={BookOpen}>Lessons, scenarios and questions will be here.</EmptyState>
-    </>
+    <Suspense>
+      <ContentView />
+    </Suspense>
   );
 }

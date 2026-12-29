@@ -15,13 +15,13 @@ const pictures: Record<string, string> = {
 };
 
 /** Decorative: the topic name is always next to it. Without an illustration: an icon on the course colour. */
-export function TopicPicture({ topicId, course, eager = false }: { topicId: string; course: CourseId; eager?: boolean }) {
+export function TopicPicture({ topicId, course, eager = false, small = false }: { topicId: string; course: CourseId; eager?: boolean; /** 44px, in a list to choose from. */ small?: boolean }) {
   const picture = pictures[topicId];
   const Icon = course === "height" ? HardHat : FlaskConical;
   return (
     <div
       aria-hidden
-      className={`relative flex h-37.5 items-center justify-center overflow-hidden rounded-option ${courseLooks[course]}`}
+      className={`relative flex shrink-0 items-center justify-center overflow-hidden ${small ? "size-11 rounded-control" : "h-37.5 rounded-option"} ${courseLooks[course]}`}
     >
       {picture ? (
         <Image
@@ -29,11 +29,11 @@ export function TopicPicture({ topicId, course, eager = false }: { topicId: stri
           alt=""
           fill
           loading={eager ? "eager" : "lazy"}
-          sizes="430px"
+          sizes={small ? "88px" : "430px"}
           className="object-cover"
         />
       ) : (
-        <Icon size={48} strokeWidth={1.25} />
+        <Icon size={small ? 20 : 48} strokeWidth={1.25} />
       )}
     </div>
   );

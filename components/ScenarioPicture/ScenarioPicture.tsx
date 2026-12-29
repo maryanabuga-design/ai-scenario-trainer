@@ -35,6 +35,8 @@ const sizes = {
   list: { box: "size-16 rounded-option", icon: 28, width: "128px" },
   briefing: { box: "h-50 rounded-card-lg", icon: 56, width: "430px" },
   step: { box: "h-55 rounded-card-lg", icon: 56, width: "430px" },
+  /** Next to a step in the editor. */
+  thumb: { box: "h-20 rounded-control", icon: 28, width: "160px" },
 };
 
 /** Decorative: the text next to it tells the situation. */
@@ -42,16 +44,16 @@ export function ScenarioPicture({
   scenarioId,
   course,
   size,
-  step,
+  stepId,
 }: {
   scenarioId: string;
   course: CourseId;
   size: keyof typeof sizes;
-  /** Counted from 0. */
-  step?: number;
+  /** The id of its question: the instructor can move the steps. */
+  stepId?: string;
 }) {
   const picture =
-    (step !== undefined && stepPictures[scenarioId]?.[step]) ||
+    (stepId !== undefined && stepPictures[scenarioId]?.[Number(stepId.split("-s").at(-1)) - 1]) ||
     (size === "briefing" && briefingPictures[scenarioId]) ||
     pictures[scenarioId];
   const { box, icon, width } = sizes[size];

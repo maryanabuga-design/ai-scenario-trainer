@@ -10,6 +10,8 @@ export type Attempt = {
   answers?: Record<string, string[]>;
   /** The rules when it started: a change does not reach an attempt that is running. */
   rules?: { minutes: number; questions: number; passMark: number };
+  /** How many changes of questions there were when it started: a later one does not reach it. */
+  contentStep?: number;
 };
 
 /** `id` is a topic for "lessons" and a lesson for "quiz". */
@@ -37,7 +39,7 @@ export type Practice = {
   doneAt?: number;
   answers?: Record<string, string[]>;
   answeredAt?: number;
-  last?: { answers: Record<string, string[]>; at: number };
+  last?: { answers: Record<string, string[]>; at: number; score?: Score };
 };
 
 export type StudentProgress = {
@@ -121,7 +123,8 @@ function testStatus(progress: StudentProgress, { attempts, extra }: TestRecord, 
 }
 
 export function topicTestStatus(progress: StudentProgress, topic: Topic, now: number): TestStatus {
-  const lessonsRead = topic.lessons.every((lesson) => progress.lessons[lesson.id]?.readAt !== undefined);
+  // a lesson the instructor added later does not close a test that is open
+  const lessonsRead = topic.lessons.every(({ id, addedAt }) => addedAt !== undefined || progress.lessons[id]?.readAt !== undefined);
   return testStatus(progress, progress.tests[topic.id] ?? { attempts: [] }, TOPIC_TEST, lessonsRead, now);
 }
 

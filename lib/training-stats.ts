@@ -103,7 +103,7 @@ export function lessonStats(students: GroupStudent[], lesson: Lesson) {
   const tries = students.flatMap((student) => {
     const practice = student.progress.lessons[lesson.id]?.quiz;
     const mistakes = firstQuizMistakes(student.id, lesson, practice);
-    return mistakes && practice?.firstScore ? [{ student, score: practice.firstScore, mistakes }] : [];
+    return mistakes && practice?.firstScore ? [{ student, score: practice.firstScore, mistakes, answers: practice.last?.answers }] : [];
   });
   return {
     total: students.length,
@@ -111,13 +111,15 @@ export function lessonStats(students: GroupStudent[], lesson: Lesson) {
     tried: tries.length,
     passed: tries.filter(({ score }) => isPass(score)).length,
     score: meanOf(tries.map(({ score }) => score)),
-    /** Hardest first. */
+    /** Hardest first, and the ones nobody has answered at the end. */
     questions: lesson.quiz
       .map((question, index) => {
-        const right = tries.filter(({ mistakes }) => !mistakes.includes(question)).length;
-        return { question, number: index + 1, right, percent: tries.length ? Math.round((right / tries.length) * 100) : null };
+        // a question that was added later is only in some of the tries
+        const asked = tries.filter(({ answers }) => question.addedAt === undefined || answers?.[question.id]);
+        const right = asked.filter(({ mistakes }) => !mistakes.includes(question)).length;
+        return { question, number: index + 1, right, asked: asked.length, percent: asked.length ? Math.round((right / asked.length) * 100) : null };
       })
-      .sort((a, b) => (a.percent ?? 0) - (b.percent ?? 0)),
+      .sort((a, b) => (a.percent ?? 101) - (b.percent ?? 101)),
     notPassed: tries
       .filter(({ score }) => !isPass(score))
       .map(({ student, score, mistakes }) => ({ student, score, missed: mistakes.map((question) => lesson.quiz.indexOf(question) + 1).sort((a, b) => a - b) }))

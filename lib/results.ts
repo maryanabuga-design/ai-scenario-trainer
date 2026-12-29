@@ -1,6 +1,6 @@
 import { bestScore, FINAL_ID, questionsOf, recordOf, statusOf, type Assessment } from "@/lib/assessment";
-import { answersOf, examTopicOf } from "@/lib/attempt-answers";
-import { courses, topics, type Question } from "@/lib/content";
+import { answersOf } from "@/lib/attempt-answers";
+import { courses, examTopicOf, findQuestion, topics, type Question } from "@/lib/content";
 import type { GroupStudent } from "@/lib/group-students";
 import { isTopicPassed, type Attempt, type TestStatus } from "@/lib/progress";
 import { isCorrect, isPass, percent } from "@/lib/scoring";
@@ -69,34 +69,35 @@ const ENOUGH_MISTAKES = 3;
 /** From this share on, the mistakes are "the same answer". */
 const SAME_ANSWER = 0.75;
 
-function questionResult(question: Question, list: Taken[], passMark: number): QuestionResult {
+function questionResult(test: Assessment, question: Question, list: Taken[]): QuestionResult {
   const { type, options, correct } = question;
+  // the instructor can change a question later: an answer is right or wrong for the version it was given to
+  const versions = new Map(list.map((item) => [item, questionsOf(test, item.attempt).find(({ id }) => id === question.id) ?? question]));
   const share = (count: number) => Math.round((count / list.length) * 100);
-  const answers = list.map(({ student, answers: given }) => ({ student, answer: given[question.id] ?? [] }));
-  const wrong = answers.filter(({ answer }) => !isCorrect(question, answer));
-  const ids = options.map(({ id }) => id);
+  const answers = list.map((item) => ({ student: item.student, answer: item.answers[question.id] ?? [], asked: versions.get(item)! }));
+  const wrong = answers.filter(({ answer, asked }) => !isCorrect(asked, answer));
 
-  const choice = (answer: string[]) => {
+  const choice = (answer: string[], asked: Question) => {
     if (answer.length === 0) return "No answer";
     if (type === "order") return "Another order";
-    const letters = ids.flatMap((id, index) => (answer.includes(id) ? [letterOf(index)] : []));
+    const letters = asked.options.flatMap(({ id }, index) => (answer.includes(id) ? [letterOf(index)] : []));
     return `Chose ${letters.length > 1 ? `${letters.slice(0, -1).join(", ")} and ${letters.at(-1)}` : letters[0]}`;
   };
-  const describe = (answer: string[]) => {
+  const describe = (answer: string[], asked: Question) => {
     const textOf = (id?: string) => {
-      const text = options.find((option) => option.id === id)?.text ?? "";
+      const text = asked.options.find((option) => option.id === id)?.text ?? "";
       return text.startsWith("“") ? text : `“${text}”`;
     };
     if (answer.length === 0) return "No answer";
     if (type === "order") return "The steps in another order";
-    const extra = answer.find((id) => !correct.includes(id));
-    return extra ? textOf(extra) : `Left out ${textOf(correct.find((id) => !answer.includes(id)))}`;
+    const extra = answer.find((id) => !asked.correct.includes(id));
+    return extra ? textOf(extra) : `Left out ${textOf(asked.correct.find((id) => !answer.includes(id)))}`;
   };
 
-  const same = new Map<string, { answer: string[]; count: number }>();
-  for (const { answer } of wrong) {
+  const same = new Map<string, { answer: string[]; asked: Question; count: number }>();
+  for (const { answer, asked } of wrong) {
     const key = type === "order" && answer.length ? "order" : answer.toSorted().join(" ");
-    same.set(key, { answer, count: (same.get(key)?.count ?? 0) + 1 });
+    same.set(key, { answer, asked, count: (same.get(key)?.count ?? 0) + 1 });
   }
   const [common] = [...same.values()].sort((a, b) => b.count - a.count);
   const right = list.length - wrong.length;
@@ -118,26 +119,28 @@ function questionResult(question: Question, list: Taken[], passMark: number): Qu
             correct: correct.includes(id),
             percent: share(answers.filter(({ answer }) => answer.includes(id)).length),
           })),
-    common: common ? { text: describe(common.answer), percent: share(common.count) } : null,
+    common: common ? { text: describe(common.answer, common.asked), percent: share(common.count) } : null,
     hint:
-      wrong.length < ENOUGH_MISTAKES || share(right) >= passMark
+      wrong.length < ENOUGH_MISTAKES || share(right) >= test.passMark
         ? null
         : !canCheck || common.answer.length === 0
           ? "gap"
           : common.count / wrong.length >= SAME_ANSWER
             ? "wording"
             : "spread",
-    wrong: wrong.map(({ student, answer }) => ({ student, chose: choice(answer) })),
+    wrong: wrong.map(({ student, answer, asked }) => ({ student, chose: choice(answer, asked) })),
   };
 }
 
 /** Every question somebody had, most correct first. */
 export function questionResults(test: Assessment, taken: Taken[]) {
-  const all = test.topic?.test ?? test.questions;
-  return all
-    .flatMap((question) => {
-      const list = taken.filter(({ attempt }) => questionsOf(test, attempt).includes(question));
-      return list.length ? [questionResult(question, list, test.passMark)] : [];
+  const asked = taken.map((item) => ({ item, ids: new Set(questionsOf(test, item.attempt).map(({ id }) => id)) }));
+  const all = new Set([...(test.topic?.test ?? test.questions).map(({ id }) => id), ...asked.flatMap(({ ids }) => [...ids])]);
+  return [...all]
+    .flatMap((id) => {
+      const list = asked.filter(({ ids }) => ids.has(id)).map(({ item }) => item);
+      const question = findQuestion(id)?.question;
+      return question && list.length ? [questionResult(test, question, list)] : [];
     })
     .sort((a, b) => b.percent - a.percent);
 }

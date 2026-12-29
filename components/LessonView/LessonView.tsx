@@ -1,5 +1,6 @@
 "use client";
 
+import { notFound } from "next/navigation";
 import { LearnScreen } from "@/components/LearnScreen/LearnScreen";
 import { PracticeButton } from "@/components/PracticeButton/PracticeButton";
 import { useStudent } from "@/components/StudentGate/StudentGate";
@@ -13,7 +14,7 @@ export function LessonView({ lessonId }: { lessonId: string }) {
   const topic = topicOfLesson(lessonId);
   const number = topic?.lessons.findIndex(({ id }) => id === lessonId) ?? -1;
   const lesson = topic?.lessons[number];
-  if (!topic || !lesson) return null;
+  if (!topic || !lesson) notFound();
   const quiz = progress.lessons[lesson.id]?.quiz;
   const done = quiz?.firstScore !== undefined;
   return (

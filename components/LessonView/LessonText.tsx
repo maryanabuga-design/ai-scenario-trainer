@@ -3,25 +3,18 @@ import Image from "next/image";
 import { Fragment } from "react";
 import { IconTile } from "@/components/IconTile/IconTile";
 import type { Lesson } from "@/lib/content";
-
-/** The lessons that have an illustration in the design. It stands after the first section. */
-const pictures: Record<string, { file: string; alt: string }> = {
-  "moving-through-smoke": { file: "lesson-moving-through-smoke", alt: "A person crouches below the smoke and moves along the wall to the exit" },
-  "before-the-water-rises": { file: "lesson-flood-lobby", alt: "Two people wait in a lobby as water comes in, next to the stairs and a lift" },
-  "moving-to-higher-ground": { file: "lesson-flood-lobby", alt: "Two people wait in a lobby as water comes in, next to the stairs and a lift" },
-  "safe-distance-from-panels": { file: "electrical-frayed-cable", alt: "" },
-};
+import { coverOf } from "@/lib/covers";
 
 /** A lesson as the student reads it. The instructor sees the same as a preview. */
 export function LessonText({ lesson }: { lesson: Lesson }) {
-  const picture = pictures[lesson.id];
+  const picture = coverOf(lesson);
   return (
     <>
       <h1 className="mt-4.5 text-title-1">{lesson.title}</h1>
-      <p className="mt-2 text-body text-text-secondary">{lesson.summary}</p>
+      {lesson.summary && <p className="mt-2 text-body text-text-secondary">{lesson.summary}</p>}
       <div className="mt-3.5 flex flex-wrap gap-2 border-b border-border pb-5.5">
         <Fact icon={Clock}>{`${lesson.minutes} min read`}</Fact>
-        <Fact icon={CircleQuestionMark}>{`Ends with a quiz · ${lesson.quiz.length} questions`}</Fact>
+        <Fact icon={CircleQuestionMark}>{`Ends with a quiz${lesson.quiz.length ? ` · ${lesson.quiz.length} ${lesson.quiz.length === 1 ? "question" : "questions"}` : ""}`}</Fact>
       </div>
       <article className="mt-5.5 flex flex-col gap-3.5 text-body-lg text-text-body">
         <p>{lesson.intro}</p>

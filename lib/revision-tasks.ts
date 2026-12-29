@@ -1,6 +1,6 @@
-import { answersOf, examTopicOf } from "@/lib/attempt-answers";
+import { answersOf } from "@/lib/attempt-answers";
 import { questionsOf, recordOf, type Assessment } from "@/lib/assessment";
-import { allTopics, courses, findLesson, findScenario, findTopic, type Topic } from "@/lib/content";
+import { allTopics, courses, examTopicOf, findLesson, findScenario, findTopic, type Topic } from "@/lib/content";
 import type { RevisionTask, StudentProgress } from "@/lib/progress";
 import { isCorrect, percent } from "@/lib/scoring";
 

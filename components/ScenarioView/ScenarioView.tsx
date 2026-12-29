@@ -2,6 +2,7 @@
 
 import { BookOpen, Check, ChevronRight, ClipboardCheck, Clock, Flag, RotateCcw, Signpost, User, type LucideIcon } from "lucide-react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { AnswerReview } from "@/components/AnswerReview/AnswerReview";
 import { ButtonLink } from "@/components/Button/Button";
 import { EmptyState } from "@/components/EmptyState/EmptyState";
@@ -13,23 +14,22 @@ import { PracticeRun } from "@/components/PracticeRun/PracticeRun";
 import { ResultScreen, ScoreCard } from "@/components/ResultScreen/ResultScreen";
 import { ScenarioPicture } from "@/components/ScenarioPicture/ScenarioPicture";
 import { useStudent } from "@/components/StudentGate/StudentGate";
-import { allTopics, findLesson, type Course, type Scenario, type Topic } from "@/lib/content";
+import { allTopics, findLesson, findScenario, topicOfScenario, type Course, type Scenario, type Topic } from "@/lib/content";
 import { demoNow } from "@/lib/demo-date";
-import { answerQuestion, isRetake } from "@/lib/practice";
+import { answerQuestion, isRetake, latestScore, triedQuestions } from "@/lib/practice";
 import { topicTestStatus, type StudentProgress } from "@/lib/progress";
 import { restartScenario, updateProgress } from "@/lib/progress-store";
 import { lessonHref, scenarioAnswersHref, scenarioHref, scenarioPlayHref, scenarioResultHref, testHref, topicHref } from "@/lib/routes";
-import { scoreAnswers, type Score } from "@/lib/scoring";
+import type { Score } from "@/lib/scoring";
 import { isLow, nextTopic, questionsOf } from "@/lib/topic-step";
 import { TOPIC_TEST } from "@/lib/training-rules";
 
-const all = allTopics.flatMap(({ course, topics }) =>
-  topics.flatMap((topic) => topic.scenarios.map((scenario) => ({ course, topic, scenario }))),
-);
-
 function useScenario(scenarioId: string) {
   const { id: studentId, progress } = useStudent();
-  const { course, topic, scenario } = all.find((item) => item.scenario.id === scenarioId) ?? all[0];
+  const topic = topicOfScenario(scenarioId);
+  const scenario = findScenario(scenarioId);
+  const course = allTopics.find(({ topics }) => topics.some((item) => item === topic))?.course;
+  if (!course || !topic || !scenario) notFound();
   return { studentId, progress, course, topic, scenario, practice: progress.scenarios[scenarioId] };
 }
 
@@ -61,7 +61,7 @@ export function ScenarioBriefingView({ scenarioId }: { scenarioId: string }) {
       <ul className="mt-5 flex flex-col gap-3.5 rounded-card-lg border border-border bg-surface p-4">
         <Fact icon={User} name="Your role" value={scenario.role} />
         <Fact icon={Flag} name="Your goal" value={scenario.goal} />
-        <Fact icon={Clock} name="Length" value={`${scenario.stepCount} steps · about ${scenario.minutes} min`} />
+        <Fact icon={Clock} name="Length" value={`${scenario.stepCount} ${scenario.stepCount === 1 ? "step" : "steps"} · about ${scenario.minutes} min`} />
       </ul>
       <h2 className="mt-5 text-caption text-text-subtle">Based on these lessons</h2>
       <ul className="mt-2 flex flex-col gap-2">
@@ -127,7 +127,7 @@ export function ScenarioPlayView({ scenarioId }: { scenarioId: string }) {
       resultHref={scenarioResultHref(scenarioId)}
       intro={(index) => (
         <div className="mt-4 flex flex-col gap-4">
-          <ScenarioPicture scenarioId={scenarioId} course={course.id} size="step" step={index} />
+          <ScenarioPicture scenarioId={scenarioId} course={course.id} size="step" stepId={questions[index].id} />
           <p id="situation" className="text-body-lg text-text-body empty:hidden">
             {scenario.steps[index].situation}
           </p>
@@ -205,7 +205,7 @@ function nextAfter(progress: StudentProgress, course: Course, topic: Topic): Aft
 export function ScenarioResultView({ scenarioId }: { scenarioId: string }) {
   const { progress, course, topic, scenario, practice } = useScenario(scenarioId);
   if (!practice?.last) return <NoResult scenarioId={scenarioId} />;
-  const score = scoreAnswers(questionsOf(scenario), practice.last.answers);
+  const score = latestScore(practice, questionsOf(scenario))!;
   const low = isLow(score);
   const next: After = isRetake(practice)
     ? {
@@ -267,7 +267,7 @@ export function ScenarioAnswersView({ scenarioId }: { scenarioId: string }) {
   const { progress, course, topic, scenario, practice } = useScenario(scenarioId);
   const last = practice?.last;
   if (!last) return <NoResult scenarioId={scenarioId} />;
-  const score = scoreAnswers(questionsOf(scenario), last.answers);
+  const score = latestScore(practice, questionsOf(scenario))!;
   const next = course.topics
     .flatMap(({ scenarios }) => scenarios)
     .find(({ id }) => id !== scenarioId && !progress.scenarios[id]?.firstScore);
@@ -289,7 +289,7 @@ export function ScenarioAnswersView({ scenarioId }: { scenarioId: string }) {
         {topic.title} · {scenario.title} · {score.correct} of {score.total} correct
       </p>
       <AnswerReview
-        items={scenario.steps.map((step, index) => ({
+        items={triedQuestions(scenario.steps, last, ({ question }) => question.id).map((step, index) => ({
           question: step.question,
           label: `Step ${index + 1}`,
           title: stepTitle(step),

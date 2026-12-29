@@ -46,7 +46,7 @@ export function TrainingPageView() {
           type="button"
           onClick={() => {
             clearTrainingChanges();
-            edit.say({ title: "The training is as it was at the start", detail: "The deadline, rules, topics and lessons are back." });
+            edit.say({ title: "The training is as it was at the start", detail: "The deadline, rules, topics and everything in Content are back." });
           }}
           className="min-h-11 self-start text-body-sm font-medium text-text-muted underline underline-offset-4"
         >

@@ -1,16 +1,16 @@
 import { CircleAlert, Lightbulb, Mail, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { Avatar } from "@/components/Avatar/Avatar";
-import { Button } from "@/components/Button/Button";
+import { Button, ButtonLink } from "@/components/Button/Button";
 import { IconTile } from "@/components/IconTile/IconTile";
 import { StudentRow } from "@/components/InstructorTraining/parts";
 import { PanelButton, SidePanel } from "@/components/SidePanel/SidePanel";
 import { StatusChip } from "@/components/StatusChip/StatusChip";
 import { recordOf, type Assessment } from "@/lib/assessment";
-import { examTopicOf } from "@/lib/attempt-answers";
-import { topics } from "@/lib/content";
+import { examTopicOf, topics } from "@/lib/content";
 import { dayName, deadlineDay, formatDay, timeLeft } from "@/lib/dates";
 import type { GroupStudent } from "@/lib/group-students";
+import { contentPageHref } from "@/lib/instructor-routes";
 import type { TestStatus } from "@/lib/progress";
 import type { OptionResult, QuestionResult, Taken } from "@/lib/results";
 import { topicResults } from "@/lib/revision-tasks";
@@ -134,14 +134,17 @@ export function QuestionPanel({
               ))}
             </ul>
           </section>
-          {result.wrong.length > 0 && (
-            <Foot>
+          <Foot>
+            <ButtonLink href={contentPageHref({ question: result.question.id })} variant="secondary" size="desktop">
+              Open in Content
+            </ButtonLink>
+            {result.wrong.length > 0 && (
               <Button size="desktop" wide onClick={() => onRemind(topicTitle)}>
                 <Mail aria-hidden size={16} strokeWidth={1.75} />
                 {result.wrong.length === 1 ? `Remind ${result.wrong[0].student.firstName}` : `Remind these ${result.wrong.length}`}
               </Button>
-            </Foot>
-          )}
+            )}
+          </Foot>
         </>
       )}
     </SidePanel>
