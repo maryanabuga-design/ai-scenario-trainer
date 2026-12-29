@@ -11,10 +11,11 @@ import { StatusChip } from "@/components/StatusChip/StatusChip";
 import { cell, ProfileCard, SmallTable } from "@/components/StudentProfile/parts";
 import { Switch } from "@/components/Switch/Switch";
 import { Toast } from "@/components/Toast/Toast";
+import { FINAL_ID } from "@/lib/assessment";
 import { courses, type Course } from "@/lib/content";
 import { deadlineDay, timeLeft } from "@/lib/dates";
 import type { GroupStudent } from "@/lib/group-students";
-import { trainingCourseHref } from "@/lib/instructor-routes";
+import { resultsHref, trainingCourseHref } from "@/lib/instructor-routes";
 import { changeTraining, clearTrainingChanges, hasChanges, useTrainingChanges, type AutoReminder } from "@/lib/training-changes";
 import { CERTIFICATE_MONTHS, FINAL_EXAM, HOURS_BETWEEN_ATTEMPTS, TOPIC_TEST } from "@/lib/training-rules";
 import { courseStats, examStats, remindersThisWeek } from "@/lib/training-stats";
@@ -140,7 +141,7 @@ function ExamCard({ group, now }: { group: GroupStudent[]; now: number }) {
           </div>
         ))}
       </dl>
-      <Link href="/instructor/results" className="-mb-2 flex min-h-11 items-center gap-1.5 self-start text-body-sm font-medium underline underline-offset-4">
+      <Link href={resultsHref(FINAL_ID)} className="-mb-2 flex min-h-11 items-center gap-1.5 self-start text-body-sm font-medium underline underline-offset-4">
         See final exam results
         <ChevronRight aria-hidden size={14} strokeWidth={1.75} />
       </Link>

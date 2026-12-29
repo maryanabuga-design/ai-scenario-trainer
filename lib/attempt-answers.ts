@@ -20,11 +20,13 @@ const examTopics = new Map(finalExam.questions.map(({ id, topicId }) => [id, top
 /** The topic of a question in the final exam. */
 export const examTopicOf = (questionId: string) => findTopic(examTopics.get(questionId) ?? "");
 
-function wrongAnswer({ type, options, correct }: Question, seed: number) {
+function wrongAnswer({ id, type, options, correct }: Question, seed: number) {
   if (type === "order") return [correct[1], correct[0], ...correct.slice(2)];
-  if (type === "multiple" && correct.length > 1) return correct.slice(1);
+  if (type === "multiple" && correct.length > 1) return correct.filter((_, index) => index !== seed % correct.length);
   const others = options.filter(({ id }) => !correct.includes(id));
-  return [others[seed % others.length].id];
+  // one of the wrong answers is the usual mistake, for some questions more than for others
+  const usual = draw(id);
+  return [others[(seed % 100 < 40 + usual / 2 ? usual : seed) % others.length].id];
 }
 
 /** Some questions are harder for everybody. Most mistakes are in the weakest course of the student, but never a whole topic wrong when it can be avoided. */
@@ -71,6 +73,6 @@ export function answersOf(studentId: string, progress: StudentProgress, test: As
   const questions = questionsOf(test, attempt);
   const mistakes = mistakesOf(studentId, progress, questions, attempt.score);
   return Object.fromEntries(
-    questions.map((question) => [question.id, mistakes.has(question.id) ? wrongAnswer(question, hash(studentId + question.id)) : question.correct]),
+    questions.map((question) => [question.id, mistakes.has(question.id) ? wrongAnswer(question, draw(studentId + question.id)) : question.correct]),
   );
 }

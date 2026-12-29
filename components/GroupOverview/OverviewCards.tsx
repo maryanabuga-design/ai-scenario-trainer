@@ -1,6 +1,6 @@
 import { Activity as ActivityIcon, ArrowRight, Award, ChartNoAxesColumn, Check, ChevronRight, Route, Users, X, type LucideIcon } from "lucide-react";
 import Link from "next/link";
-import { trainingCourseHref } from "@/lib/instructor-routes";
+import { resultsHref, trainingCourseHref } from "@/lib/instructor-routes";
 import type { ReactNode } from "react";
 import { Avatar } from "@/components/Avatar/Avatar";
 import { ButtonLink } from "@/components/Button/Button";
@@ -101,7 +101,7 @@ export function WeakestCard({ weakest, course }: { weakest: NonNullable<GroupOve
           <p className="text-caption text-text-muted">{`Most mistakes: ${lesson.title}, ${lesson.mistakes} of ${lesson.tried} students.`}</p>
         )}
       </div>
-      <ButtonLink href="/instructor/results" variant="secondary" size="desktop" wide>
+      <ButtonLink href={resultsHref(topic.id)} variant="secondary" size="desktop" wide>
         See results
       </ButtonLink>
     </Card>

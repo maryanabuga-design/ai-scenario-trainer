@@ -1,11 +1,12 @@
-import { answersOf, firstQuizMistakes } from "@/lib/attempt-answers";
-import { questionsOf, topicAssessment } from "@/lib/assessment";
+import { firstQuizMistakes } from "@/lib/attempt-answers";
+import { bestScore, recordOf, topicAssessment } from "@/lib/assessment";
 import { allTopics, type Course, type Lesson, type Topic } from "@/lib/content";
 import { daysBetween } from "@/lib/dates";
 import type { GroupStudent } from "@/lib/group-students";
 import { finalExamStatus, isTopicPassed, topicTestStatus } from "@/lib/progress";
 import { practiceScore } from "@/lib/readiness";
-import { isCorrect, isPass, percent, type Score } from "@/lib/scoring";
+import { isPass, percent, type Score } from "@/lib/scoring";
+import { questionResults, testResults } from "@/lib/results";
 import { hasStarted, INACTIVE_DAYS, isRead, passedIn, statusOf } from "@/lib/student-status";
 import type { AutoReminder } from "@/lib/training-changes";
 import { trainingDeadline } from "@/lib/training-rules";
@@ -33,7 +34,7 @@ export function courseStats(students: GroupStudent[], course: Course, now: numbe
       topic,
       read: students.filter(({ progress }) => isRead(progress, topic)).length,
       passed: students.filter(({ progress }) => isTopicPassed(progress, topic)).length,
-      score: meanOf(students.flatMap(({ progress }) => progress.tests[topic.id]?.attempts.findLast(({ score }) => score)?.score ?? [])),
+      score: meanOf(students.flatMap(({ progress }) => bestScore(recordOf(progress, topic.id)) ?? [])),
     })),
   };
 }
@@ -47,23 +48,11 @@ export function examStats(students: GroupStudent[], now: number) {
 
 const HARDEST = 3;
 
-/** The questions most students got wrong in their last finished attempt at a topic test. */
-export function hardestQuestions(students: GroupStudent[], topic: Topic) {
+/** The questions most students got wrong in a topic test. */
+export function hardestQuestions(students: GroupStudent[], topic: Topic, now: number) {
   const test = topicAssessment(courseOf(topic.id), topic);
-  const wrong = new Map<string, { text: string; wrong: number; answered: number }>();
-  for (const { id, progress } of students) {
-    const attempt = progress.tests[topic.id]?.attempts.findLast(({ score }) => score);
-    const answers = attempt && answersOf(id, progress, test, attempt);
-    if (!answers) continue;
-    for (const question of questionsOf(test, attempt)) {
-      const entry = wrong.get(question.id) ?? { text: question.text, wrong: 0, answered: 0 };
-      entry.answered += 1;
-      if (!isCorrect(question, answers[question.id] ?? [])) entry.wrong += 1;
-      wrong.set(question.id, entry);
-    }
-  }
-  return [...wrong]
-    .map(([id, entry]) => ({ id, text: entry.text, percent: Math.round((entry.wrong / entry.answered) * 100) }))
+  return questionResults(test, testResults(students, test, now).taken)
+    .map(({ question, percent: right }) => ({ id: question.id, text: question.text, percent: 100 - right }))
     .filter((question) => question.percent > 0)
     .sort((a, b) => b.percent - a.percent)
     .slice(0, HARDEST);
@@ -92,7 +81,7 @@ export function topicStats(students: GroupStudent[], topic: Topic, now: number) 
       return { scenario, done: tries.length, score: meanOf(tries) };
     }),
     test: { passed: count("passed"), open: count("open", "inProgress", "waiting", "revision"), locked: count("locked"), noAttempts: count("noAttempts") },
-    hardest: hardestQuestions(students, topic),
+    hardest: hardestQuestions(students, topic, now),
     help,
   };
 }
