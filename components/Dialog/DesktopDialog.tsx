@@ -1,9 +1,11 @@
 "use client";
 
-import { X, type LucideIcon } from "lucide-react";
+import { ArrowLeft, X, type LucideIcon } from "lucide-react";
 import { useId, type ReactNode } from "react";
 import { IconTile } from "@/components/IconTile/IconTile";
 import { Modal } from "@/components/Modal/Modal";
+
+const squareButton = "flex size-11 shrink-0 items-center justify-center rounded-control border border-border hover:bg-surface-muted";
 
 const widths = { small: "max-w-[480px]", large: "max-w-[620px]" };
 
@@ -17,6 +19,7 @@ export function DesktopDialog({
   title,
   text,
   closeButton = false,
+  back,
   children,
   actions,
 }: {
@@ -29,6 +32,8 @@ export function DesktopDialog({
   title: string;
   text: ReactNode;
   closeButton?: boolean;
+  /** For the second step of a dialog. */
+  back?: { label: string; onClick: () => void };
   children?: ReactNode;
   actions: ReactNode;
 }) {
@@ -42,6 +47,11 @@ export function DesktopDialog({
     >
       <div className="flex flex-col gap-6 p-8">
         <div className="flex items-start gap-4">
+          {back && (
+            <button type="button" aria-label={back.label} onClick={back.onClick} className={squareButton}>
+              <ArrowLeft aria-hidden size={18} strokeWidth={1.75} />
+            </button>
+          )}
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">
             {icon && (
               <span className="mb-2">
@@ -59,7 +69,7 @@ export function DesktopDialog({
               type="button"
               aria-label="Close"
               onClick={onClose}
-              className="flex size-11 shrink-0 items-center justify-center rounded-control border border-border hover:bg-surface-muted"
+              className={squareButton}
             >
               <X aria-hidden size={18} strokeWidth={1.75} />
             </button>

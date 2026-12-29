@@ -6,7 +6,7 @@ import { StatusChip } from "@/components/StatusChip/StatusChip";
 import type { Course } from "@/lib/content";
 import { nameFromEmail } from "@/lib/group";
 import { mostUrgentFirst, type StudentStatus } from "@/lib/student-status";
-import { problemLook, standingLook } from "./looks";
+import { listLook, standingLook } from "./looks";
 
 export type Filter = "all" | "attention" | "onTrack" | "finished" | "notStarted" | "notJoined";
 
@@ -113,7 +113,7 @@ export function StudentsCard({
       <ul aria-label={filterLabels[filter]} className="-mx-2 mt-1 max-h-[520px] overflow-y-auto px-2">
         {shown.map((status) => {
           const { student, reason, summary } = status;
-          const { level, label, icon } = filter === "attention" ? problemLook(status) : standingLook(status);
+          const { level, label, icon } = filter === "attention" ? listLook(status) : standingLook(status);
           return (
             <li key={student.id} className="border-t border-border first:border-t-0">
               <button
@@ -126,7 +126,7 @@ export function StudentsCard({
                   <span className="flex items-center justify-between gap-2">
                     <span className="truncate text-body font-semibold group-hover:underline">{student.name}</span>
                     <StatusChip level={level} icon={icon}>
-                      {filter === "attention" && status.problem === "noAttempts" ? summary : label}
+                      {label}
                     </StatusChip>
                   </span>
                   <span className="text-caption text-text-muted">{(filter === "attention" && reason) || summary}</span>

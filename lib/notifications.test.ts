@@ -27,6 +27,17 @@ it("tells about a test that is not passed, and nothing before the training start
   ]);
 });
 
+it("adds what the instructor sent, with its own icon for a message to many", () => {
+  const list = notificationsOf(emptyProgress, [
+    { title: "Your training: 2 weeks left", text: "Next step: First aid, lesson 2.", at: 1 },
+    { title: "Let’s plan your next steps", text: "Reply with a time.", at: 2, toMany: true },
+  ]);
+  expect(list).toMatchObject([
+    { kind: "message", title: "Let’s plan your next steps", text: "Reply with a time. From Iryna Koval, your instructor." },
+    { kind: "reminder", title: "Your training: 2 weeks left" },
+  ]);
+});
+
 it("tells about the last attempt and one more from the instructor", () => {
   const score = { correct: 43, total: 60 };
   const attempts = [1, 2, 3].map((at) => ({ startedAt: at * 10, finishedAt: at * 10 + 1, score }));

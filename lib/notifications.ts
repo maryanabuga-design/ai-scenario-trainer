@@ -11,7 +11,7 @@ import { ATTEMPTS, FINAL_EXAM, PASS_MARK, TOPIC_TEST } from "@/lib/training-rule
 
 export type Notification = {
   id: string;
-  kind: "test" | "training" | "extra" | "reminder";
+  kind: "test" | "training" | "extra" | "reminder" | "message";
   title: string;
   text: string;
   at: number;
@@ -49,9 +49,9 @@ function attemptNews(id: string, title: string, record: TestRecord): Notificatio
 
 /** What happened in the training, newest first. Calculated from the progress, so it always agrees with it, plus the reminders. */
 export function notificationsOf(progress: StudentProgress, reminders: Reminder[] = []): Notification[] {
-  const list = reminders.map(({ title, text, at }): Notification => ({
+  const list = reminders.map(({ title, text, at, toMany }): Notification => ({
     id: `reminder-${at}`,
-    kind: "reminder",
+    kind: toMany ? "message" : "reminder",
     title,
     text: `${text} From ${accounts.instructor.name}, your instructor.`,
     at,

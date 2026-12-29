@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowLeftRight, Plus } from "lucide-react";
+import { ArrowLeftRight, MessageCircle, Plus } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/Button/Button";
 import { useInstructor } from "@/components/InstructorGate/InstructorGate";
+import { MessageStudentsDialog } from "@/components/MessageStudents/MessageStudentsDialog";
 import { AddStudentsDialog } from "@/components/NewGroup/AddStudentsDialog";
 import { PageHeader } from "@/components/PageHeader/PageHeader";
 import { SidePanel } from "@/components/SidePanel/SidePanel";
@@ -20,6 +21,7 @@ import { inviteStudents, sendInvitesAgain, useGroup } from "@/lib/group";
 import { groupOverview } from "@/lib/group-overview";
 import { demoStudent, groupStudents, preparedStudents } from "@/lib/group-students";
 import { hasProgress, useProgress } from "@/lib/progress-store";
+import { messageStudents } from "@/lib/reminders";
 import { percent } from "@/lib/scoring";
 import { hasStarted, mostUrgentFirst, statusOf, usedAttempts } from "@/lib/student-status";
 import { PASS_MARK } from "@/lib/training-rules";
@@ -56,6 +58,7 @@ export function GroupOverviewView() {
   const [filter, setFilter] = useState<Filter>("attention");
   const [openId, setOpenId] = useState<string | null>(null);
   const [inviting, setInviting] = useState(false);
+  const [writing, setWriting] = useState(false);
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const hideToast = useCallback(() => setToast(null), []);
   const closed = useClosedUpdates();
@@ -67,6 +70,7 @@ export function GroupOverviewView() {
       clearTimeout(timer);
       setOpenId(null);
       setInviting(false);
+      setWriting(false);
       setToast(null);
     };
   }, []);
@@ -106,10 +110,16 @@ export function GroupOverviewView() {
         title="Overview"
         description={course ? `How your group is doing in ${course.title}.` : "See how your group is doing and who needs your help."}
         actions={
-          <Button size="desktop" onClick={() => setInviting(true)}>
-            <Plus aria-hidden size={18} strokeWidth={1.75} />
-            Invite students
-          </Button>
+          <>
+            <Button variant="secondary" size="desktop" onClick={() => setWriting(true)}>
+              <MessageCircle aria-hidden size={18} strokeWidth={1.75} />
+              Message students
+            </Button>
+            <Button size="desktop" onClick={() => setInviting(true)}>
+              <Plus aria-hidden size={18} strokeWidth={1.75} />
+              Invite students
+            </Button>
+          </>
         }
       />
       <CourseTabs course={course} onChoose={choose} />
@@ -140,6 +150,25 @@ export function GroupOverviewView() {
           setCourse(undefined);
           setFilter("attention");
           setOpenId(news.studentId);
+        }}
+      />
+      <MessageStudentsDialog
+        open={writing}
+        onClose={() => setWriting(false)}
+        statuses={statuses}
+        course={course}
+        onSend={(to, subject, text) => {
+          const inApp = to.filter(({ joinedAt }) => joinedAt !== undefined);
+          messageStudents(
+            inApp.map((student) => student.id),
+            subject,
+            text,
+          );
+          setWriting(false);
+          setToast({
+            title: `Message sent to ${students(to.length)}`,
+            detail: inApp.length ? "It arrives in the app and by email." : "It arrives by email.",
+          });
         }}
       />
       <AddStudentsDialog

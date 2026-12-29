@@ -1,8 +1,8 @@
 import { demoNow } from "@/lib/demo-date";
 import { isRecord, storedValue } from "@/lib/stored-value";
 
-/** A reminder from the instructor. The student gets it in the notifications, not in Messages. */
-export type Reminder = { title: string; text: string; at: number };
+/** From the instructor. The student gets it in the notifications, not in Messages. `toMany`: written to several students at once. */
+export type Reminder = { title: string; text: string; at: number; toMany?: boolean };
 
 const isReminder = (value: unknown): value is Reminder =>
   isRecord(value) && typeof value.title === "string" && typeof value.text === "string" && typeof value.at === "number";
@@ -26,9 +26,17 @@ export function useReminders(studentId: string) {
   return saved === "loading" ? none : saved;
 }
 
-export function sendReminder(studentId: string, { title, text }: Omit<Reminder, "at">) {
+function send(studentId: string, reminder: Reminder) {
   const store = storeOf(studentId);
-  store.write([...store.read(), { title, text, at: demoNow() }]);
+  store.write([...store.read(), reminder]);
+}
+
+export const sendReminder = (studentId: string, { title, text }: { title: string; text: string }) => send(studentId, { title, text, at: demoNow() });
+
+/** The same text for several students, for example the whole group. */
+export function messageStudents(studentIds: string[], title: string, text: string) {
+  const at = demoNow();
+  for (const id of studentIds) send(id, { title, text, at, toMany: true });
 }
 
 export const clearReminders = (studentId: string) => storeOf(studentId).clear();
