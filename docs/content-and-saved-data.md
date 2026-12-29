@@ -21,7 +21,7 @@ The first sign-in of the demo student writes the prepared progress; later sign-i
 
 ## The group of the instructor
 
-`content/group-students.json` describes 25 prepared students in short: how far they are in every topic, the practice score to aim for, and when they were last active. `lib/group-students.ts` turns this into the same kind of progress the student app saves. The 26th student is the demo student, with the progress saved in this browser. `lib/student-status.ts` decides who needs attention and `lib/group-overview.ts` counts the numbers of Overview, so the cards, the lists and the panel always agree.
+`content/group-students.json` describes 25 prepared students in short: how far they are in every topic, the practice score to aim for, the topic tests they failed (`failedTests`: the right answers of each earlier try), and when they were last active. `lib/group-students.ts` turns this into the same kind of progress the student app saves. The 26th student is the demo student, with the progress saved in this browser. `lib/student-status.ts` decides who needs attention and `lib/group-overview.ts` counts the numbers of Overview, so the cards, the lists and the panel always agree. `lib/results.ts` does the same for Results: every student counts once, with the best finished attempt.
 
 ## Changes in the training
 
