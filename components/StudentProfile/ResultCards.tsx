@@ -10,21 +10,21 @@ import { studentAnswersHref } from "@/lib/instructor-routes";
 import { finalExamStatus, topicTestStatus, type Attempt, type StudentProgress, type TestRecord } from "@/lib/progress";
 import { isPass, percent, type Score } from "@/lib/scoring";
 import { canGiveExtra } from "@/lib/student-status";
-import { ATTEMPTS, PASS_MARK } from "@/lib/training-rules";
+import { FINAL_EXAM, PASS_MARK, TOPIC_TEST } from "@/lib/training-rules";
 import { cell, NotPassed, ProfileCard, ResultRow, SmallTable } from "./parts";
 
 const NOTHING = "–";
 const EXAM_TEXT = "One exam for the whole training, on all 4 courses.";
 
-const usedText = ({ attempts, extra }: TestRecord) => `${Math.min(attempts.length, ATTEMPTS)} of ${ATTEMPTS}${extra ? " + 1 extra" : ""}`;
+const usedText = ({ attempts, extra }: TestRecord, allowed: number) => `${Math.min(attempts.length, allowed)} of ${allowed}${extra ? " + 1 extra" : ""}`;
 
 function ScoreTip({ score }: { score: Score }) {
-  return <Tooltip text={`Best score in this test. Pass mark is ${PASS_MARK}%.`}>{`${percent(score)}%`}</Tooltip>;
+  return <Tooltip text={`Best score in this test. Pass mark is ${score.passMark ?? TOPIC_TEST.passMark}%.`}>{`${percent(score)}%`}</Tooltip>;
 }
 
 function PassedChip() {
   return (
-    <Tooltip text={`Passed: scored ${PASS_MARK}% or more. This test is done.`}>
+    <Tooltip text={`Passed: scored the pass mark or more. This test is done.`}>
       <StatusChip level="done">Passed</StatusChip>
     </Tooltip>
   );
@@ -47,8 +47,8 @@ export function ExamCard({ student, now }: { student: GroupStudent; now: number 
         title="Final exam"
         text={
           state === "locked"
-            ? `${EXAM_TEXT} It opens when every topic test in all 4 courses is passed, and has its own ${ATTEMPTS} attempts. Passing it gives the certificate.`
-            : `${EXAM_TEXT} It is open now, with its own ${ATTEMPTS} attempts. Passing it gives the certificate.`
+            ? `${EXAM_TEXT} It opens when every topic test in all 4 courses is passed, and has its own ${FINAL_EXAM.attempts} attempts. Passing it gives the certificate.`
+            : `${EXAM_TEXT} It is open now, with its own ${FINAL_EXAM.attempts} attempts. Passing it gives the certificate.`
         }
       >
         <div>
@@ -61,10 +61,10 @@ export function ExamCard({ student, now }: { student: GroupStudent; now: number 
   const facts = [
     { label: "Result", value: state === "passed" ? "Passed" : "Not passed" },
     { label: "Best score", value: best ? `${percent(best)}%` : NOTHING },
-    { label: "Attempts used", value: usedText(exam) },
+    { label: "Attempts used", value: usedText(exam, FINAL_EXAM.attempts) },
   ];
   return (
-    <ProfileCard icon={Award} title="Final exam" text={`${EXAM_TEXT} It has its own ${ATTEMPTS} attempts. Click a row to see the answers.`}>
+    <ProfileCard icon={Award} title="Final exam" text={`${EXAM_TEXT} It has its own ${FINAL_EXAM.attempts} attempts. Click a row to see the answers.`}>
       <dl className="grid grid-cols-3 gap-3 rounded-option bg-track px-4 py-3">
         {facts.map(({ label, value }) => (
           <div key={label} className="flex flex-col gap-0.5">
@@ -78,13 +78,13 @@ export function ExamCard({ student, now }: { student: GroupStudent; now: number 
           <ResultRow
             key={index}
             href={attempt.score && studentAnswersHref(student.id, FINAL_ID, index + 1)}
-            title={index < ATTEMPTS ? `Attempt ${index + 1}` : "Extra attempt"}
+            title={index < FINAL_EXAM.attempts ? `Attempt ${index + 1}` : "Extra attempt"}
             middle={dayName(attempt.finishedAt ?? attempt.startedAt, now)}
             score={attempt.score ? `${percent(attempt.score)}%` : NOTHING}
             chip={<AttemptChip attempt={attempt} />}
           />
         ))}
-        {canGiveExtra(exam) && state === "noAttempts" && (
+        {canGiveExtra({ id: FINAL_ID, record: exam }) && state === "noAttempts" && (
           <ResultRow
             title="Extra attempt"
             middle={NOTHING}
@@ -96,7 +96,7 @@ export function ExamCard({ student, now }: { student: GroupStudent; now: number 
             }
           />
         )}
-        {exam.extra && exam.attempts.length === ATTEMPTS && (
+        {exam.extra && exam.attempts.length === FINAL_EXAM.attempts && (
           <ResultRow
             title="Extra attempt"
             middle={exam.extra.dueAt === undefined ? NOTHING : `Take by ${formatDay(exam.extra.dueAt)}`}
@@ -112,7 +112,7 @@ export function ExamCard({ student, now }: { student: GroupStudent; now: number 
 export function TestsCard({ student, course, now }: { student: GroupStudent; course: Course; now: number }) {
   const { progress } = student;
   return (
-    <ProfileCard icon={GraduationCap} title="Topic tests" text={`Topic tests in this course. Each test has its own ${ATTEMPTS} attempts. Click a row to see the answers.`}>
+    <ProfileCard icon={GraduationCap} title="Topic tests" text={`Topic tests in this course. Each test has its own ${TOPIC_TEST.attempts} attempts. Click a row to see the answers.`}>
       <SmallTable label={`Topic tests, ${course.title}`} heads={["Topic", "Attempts used", "Best score", "Result"]} widths={["w-[34%]", "", "w-[16%]", "w-[30%]"]} right={[2, 3]}>
         {course.topics.map((topic) => {
           const record = progress.tests[topic.id] ?? { attempts: [] };
@@ -124,7 +124,7 @@ export function TestsCard({ student, course, now }: { student: GroupStudent; cou
               key={topic.id}
               href={last < 0 ? undefined : studentAnswersHref(student.id, topic.id, last + 1)}
               title={topic.title}
-              middle={usedText(record)}
+              middle={usedText(record, TOPIC_TEST.attempts)}
               score={best ? <ScoreTip score={best} /> : NOTHING}
               chip={status.state === "passed" ? <PassedChip /> : <TestChip status={status} now={now} />}
             />

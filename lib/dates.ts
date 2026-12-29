@@ -1,4 +1,4 @@
-import { DEADLINE } from "@/lib/training-rules";
+import { trainingDeadline } from "@/lib/training-rules";
 
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
@@ -17,9 +17,8 @@ const formatTime = (time: number) =>
 /** "31 Dec, 18:00" */
 export const formatDayTime = (time: number) => `${formatDay(time)}, ${formatTime(time)}`;
 
-export const deadlineTimestamp = new Date(DEADLINE).getTime();
-export const deadlineDay = formatDay(deadlineTimestamp);
-export const deadlineTime = formatDayTime(deadlineTimestamp);
+export const deadlineDay = () => formatDay(trainingDeadline());
+export const deadlineTime = () => formatDayTime(trainingDeadline());
 
 /** "Today", "Yesterday", "Tomorrow" or "6 Nov". */
 export function dayName(time: number, now: number) {
@@ -54,13 +53,13 @@ export const daysBetween = (from: number, to: number) => Math.round((midnight(to
 
 /** "14 days", or "Today" on the last day and "Overdue" later. */
 export function daysToDeadline(now: number) {
-  const days = daysBetween(now, deadlineTimestamp);
+  const days = daysBetween(now, trainingDeadline());
   return days > 0 ? count(days, "day") : days === 0 ? "Today" : "Overdue";
 }
 
 /** "in 14 days", or nothing on the last day and later. */
 export function daysLeft(now: number) {
-  return daysBetween(now, deadlineTimestamp) > 0 ? `in ${daysToDeadline(now)}` : null;
+  return daysBetween(now, trainingDeadline()) > 0 ? `in ${daysToDeadline(now)}` : null;
 }
 
 /** "today", "yesterday" or "5 days ago", inside a sentence. */
@@ -78,8 +77,8 @@ export function formatDuration(minutes: number) {
 
 /** Time left until the deadline: "2 weeks left". */
 export function timeLeft(now: number) {
-  const days = Math.floor((deadlineTimestamp - now) / DAY);
-  if (now > deadlineTimestamp) return "Overdue";
+  const days = Math.floor((trainingDeadline() - now) / DAY);
+  if (now > trainingDeadline()) return "Overdue";
   if (days >= 14) return `${count(Math.floor(days / 7), "week")} left`;
   return days < 1 ? "Less than a day left" : `${count(days, "day")} left`;
 }

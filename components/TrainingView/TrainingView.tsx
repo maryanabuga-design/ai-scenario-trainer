@@ -13,7 +13,7 @@ import { demoNow } from "@/lib/demo-date";
 import { certificate, topicsPassed } from "@/lib/progress";
 import { certificateHref } from "@/lib/routes";
 import { isCourseStarted } from "@/lib/tasks";
-import { ATTEMPTS, CERTIFICATE_MONTHS, FINAL_EXAM, HOURS_BETWEEN_ATTEMPTS, PASS_MARK, TOPIC_TEST } from "@/lib/training-rules";
+import { CERTIFICATE_MONTHS, FINAL_EXAM, HOURS_BETWEEN_ATTEMPTS, PASS_MARK, TOPIC_TEST } from "@/lib/training-rules";
 
 /** What the training consists of and how to pass it. */
 export function TrainingView() {
@@ -23,14 +23,14 @@ export function TrainingView() {
     <>
       <DarkHeader
         back={{ href: "/exams", label: "Back to exams" }}
-        date={`Finish by ${deadlineTime}`}
+        date={`Finish by ${deadlineTime()}`}
         title={TRAINING_TITLE}
         text={`Assigned by your instructor · ${accounts.instructor.group}`}
       />
       <main className="flex flex-1 flex-col px-4 pt-6 pb-8">
         <h2 className="text-heading">What’s in it</h2>
         <p className="mt-1 text-body-sm text-text-secondary">
-          {courses.length} courses, {topics.length} topics, about {formatDuration(trainingMinutes)} with tests. Take the courses in any
+          {courses.length} courses, {topics.length} topics, about {formatDuration(trainingMinutes())} with tests. Take the courses in any
           order.
         </p>
         <ul className="mt-3 divide-y divide-border rounded-card-lg border border-border bg-surface px-4">
@@ -57,7 +57,7 @@ export function TrainingView() {
           <Point
             icon={CircleQuestionMark}
             title="A topic test after each topic"
-            text={`${TOPIC_TEST.questions} questions · ${TOPIC_TEST.minutes} min · ${PASS_MARK}%. Opens after the topic’s lessons.`}
+            text={`${TOPIC_TEST.questions} questions · ${TOPIC_TEST.minutes} min · ${TOPIC_TEST.passMark}%. Opens after the topic’s lessons.`}
           />
           <Point
             icon={Target}
@@ -66,8 +66,8 @@ export function TrainingView() {
           />
           <Point
             icon={RotateCcw}
-            title={`${ATTEMPTS} attempts for each`}
-            text={`${HOURS_BETWEEN_ATTEMPTS} hours apart. After ${ATTEMPTS}, your instructor decides.`}
+            title={TOPIC_TEST.attempts === FINAL_EXAM.attempts ? `${TOPIC_TEST.attempts} attempts for each` : `${TOPIC_TEST.attempts} attempts for a test, ${FINAL_EXAM.attempts} for the exam`}
+            text={`${HOURS_BETWEEN_ATTEMPTS} hours apart. After the last one, your instructor decides.`}
           />
         </ul>
         <h2 className="mt-7 mb-3 text-heading">What you earn</h2>

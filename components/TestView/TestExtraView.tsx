@@ -14,7 +14,6 @@ import { latestScore } from "@/lib/practice";
 import { revisionDone, type RevisionTask, type StudentProgress } from "@/lib/progress";
 import { lessonHref, scenarioHref, testRunHref } from "@/lib/routes";
 import { questionsOf } from "@/lib/topic-step";
-import { PASS_MARK } from "@/lib/training-rules";
 import { SkipWait } from "./SkipWait";
 import { StartTest } from "./StartTest";
 import { useAssessment } from "./useAssessment";
@@ -66,7 +65,7 @@ export function TestExtraView({ testId }: { testId: string }) {
       </LearnScreen>
     );
   }
-  if (!extra || !openExtra(record) || status.state === "passed") {
+  if (!extra || !openExtra(record, test.id) || status.state === "passed") {
     return (
       <LearnScreen back={back}>
         <h1 className="mt-4.5 mb-5 text-title-1">One more attempt</h1>
@@ -168,7 +167,7 @@ export function TestExtraView({ testId }: { testId: string }) {
           <Note
             icon={Calendar}
             title={`Open now${extra.dueAt === undefined ? "" : ` · due ${formatDayTime(extra.dueAt)}`}`}
-            text={`1 attempt · ${test.questions.length} questions · ${test.minutes} min · pass mark ${PASS_MARK}%`}
+            text={`1 attempt · ${test.questions.length} questions · ${test.minutes} min · pass mark ${test.passMark}%`}
           />
         )}
       </div>

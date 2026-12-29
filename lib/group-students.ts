@@ -1,11 +1,11 @@
 import accounts from "@/content/accounts.json";
 import data from "@/content/group-students.json";
-import { courses, topics, type Topic } from "@/lib/content";
+import { allTopics, findScenario, type Topic } from "@/lib/content";
 import { applyExtras, type ExtraAttempts } from "@/lib/extra-attempts";
 import type { Invite } from "@/lib/group";
 import { emptyProgress, type Practice, type StudentProgress, type TestRecord } from "@/lib/progress";
 import type { Score } from "@/lib/scoring";
-import { FINAL_EXAM, PASS_MARK, TOPIC_TEST } from "@/lib/training-rules";
+import { FINAL_EXAM, firstRules, PASS_MARK } from "@/lib/training-rules";
 
 /** A student as the instructor sees them. Without `joinedAt` they were only invited. */
 export type GroupStudent = {
@@ -83,10 +83,10 @@ function buildProgress({ topics: letters = "", score = 0, practice = {}, scenari
     return { correct, total };
   };
 
-  courses.forEach((course, courseIndex) => {
+  allTopics.forEach(({ course, topics: all }, courseIndex) => {
     const courseLetters = letters.split(" ")[courseIndex];
     const target = practice[course.id] ?? score;
-    course.topics.forEach((topic, topicIndex) => {
+    all.forEach((topic, topicIndex) => {
       const letter = courseLetters[topicIndex];
       for (const lesson of topic.lessons.slice(0, lessonsRead(topic, letter))) {
         const quiz = tryOf(target, lesson.id, topic, lesson.quizLength);
@@ -97,8 +97,8 @@ function buildProgress({ topics: letters = "", score = 0, practice = {}, scenari
         const result = tryOf(target, scenario.id, topic, scenario.stepCount);
         steps.push((at) => (progress.scenarios[scenario.id] = { firstScore: result, doneAt: at }));
       }
-      const pass = (PASS_MARK / 100) * TOPIC_TEST.questions;
-      const correct = Math.min(TOPIC_TEST.questions, pass + ((student.id.length + topicIndex + courseIndex) % 4));
+      const pass = (PASS_MARK / 100) * firstRules.topicQuestions;
+      const correct = Math.min(firstRules.topicQuestions, pass + ((student.id.length + topicIndex + courseIndex) % 4));
       steps.push((at) => (progress.tests[topic.id] = passedTest(at, correct)));
     });
   });
@@ -106,7 +106,7 @@ function buildProgress({ topics: letters = "", score = 0, practice = {}, scenari
   const end = daysBefore(now, student.practisedDaysAgo ?? 0);
   steps.forEach((step, index) => step(joinedAt + ((end - joinedAt) * (index + 1)) / steps.length));
   for (const [id, { correct, daysAgo }] of Object.entries(scenarios)) {
-    const total = topics.flatMap((topic) => topic.scenarios).find((scenario) => scenario.id === id)?.stepCount ?? 0;
+    const total = findScenario(id)?.stepCount ?? 0;
     const practised: Practice = { firstScore: { correct, total }, doneAt: daysBefore(now, daysAgo, 14) };
     progress.scenarios[id] = practised;
   }
@@ -118,7 +118,7 @@ function buildProgress({ topics: letters = "", score = 0, practice = {}, scenari
 }
 
 const passedTest = (finishedAt: number, correct: number): TestRecord => ({
-  attempts: [{ startedAt: finishedAt - 12 * MINUTE, finishedAt, score: { correct, total: TOPIC_TEST.questions } }],
+  attempts: [{ startedAt: finishedAt - 12 * MINUTE, finishedAt, score: { correct, total: firstRules.topicQuestions } }],
 });
 
 /** The last thing a student did, as far as the progress tells. */

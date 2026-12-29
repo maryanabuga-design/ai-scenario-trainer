@@ -15,7 +15,7 @@ import { finalExamStatus, topicsPassed, topicTestStatus, type StudentProgress } 
 import { certificateHref, testAnswersHref, testExtraHref, testHref, topicHref } from "@/lib/routes";
 import { isPass, percent } from "@/lib/scoring";
 import { nextTopic } from "@/lib/topic-step";
-import { ATTEMPTS, HOURS_BETWEEN_ATTEMPTS, PASS_MARK } from "@/lib/training-rules";
+import { HOURS_BETWEEN_ATTEMPTS, PASS_MARK } from "@/lib/training-rules";
 import { SkipWait } from "./SkipWait";
 import { useAssessment } from "./useAssessment";
 
@@ -23,7 +23,7 @@ export function TestResultView({ testId }: { testId: string }) {
   const { progress, test, now, record, status, subtitle } = useAssessment(testId);
   const finished = record.attempts.filter(({ score }) => score);
   const attempt = finished.at(-1);
-  const extra = openExtra(record);
+  const extra = openExtra(record, test.id);
   if (status.state !== "noAttempts" && !attempt) return <NoTestResult testId={test.id} name={test.name} />;
 
   const score = attempt?.score;
@@ -84,23 +84,23 @@ export function TestResultView({ testId }: { testId: string }) {
           </p>
           <p className="flex flex-col text-right text-caption">
             <span className="font-semibold">
-              {Math.min(record.attempts.length, ATTEMPTS)} of {ATTEMPTS} attempts used
+              {Math.min(record.attempts.length, test.attempts)} of {test.attempts} attempts used
             </span>
-            <span className="text-text-subtle">Pass mark {PASS_MARK}%</span>
+            <span className="text-text-subtle">Pass mark {test.passMark}%</span>
           </p>
         </div>
       ) : (
         score && (
           <ScoreCard
             value={`${percent(score)}%`}
-            label={`${score.correct} of ${score.total} correct · pass mark ${PASS_MARK}%`}
+            label={`${score.correct} of ${score.total} correct · pass mark ${score.passMark ?? PASS_MARK}%`}
             score={score}
           />
         )
       )}
       {passed && !test.topic && (
         <p className="text-body text-text-secondary">
-          Passed on attempt {record.attempts.length} of {Math.max(ATTEMPTS, record.attempts.length)}. Your certificate is ready.
+          Passed on attempt {record.attempts.length} of {Math.max(test.attempts, record.attempts.length)}. Your certificate is ready.
         </p>
       )}
       {after && <p className="text-body text-text-secondary">{after.summary}</p>}

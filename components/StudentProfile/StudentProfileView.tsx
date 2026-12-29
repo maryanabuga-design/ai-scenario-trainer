@@ -17,14 +17,14 @@ import { Toast, type ToastMessage } from "@/components/Toast/Toast";
 import groups from "@/content/groups.json";
 import { bestScore } from "@/lib/assessment";
 import { courses, topics, type Course, type CourseId } from "@/lib/content";
-import { dayName, daysBetween, deadlineDay, deadlineTimestamp, formatDay, timeLeft } from "@/lib/dates";
+import { dayName, daysBetween, deadlineDay, formatDay, timeLeft } from "@/lib/dates";
 import { cancelExtraAttempt, giveExtraAttempt } from "@/lib/extra-attempts";
 import type { GroupStudent } from "@/lib/group-students";
 import { studentsHref } from "@/lib/instructor-routes";
 import { finalExamStatus } from "@/lib/progress";
 import { percent } from "@/lib/scoring";
 import { canGiveExtra, currentCourse, passedIn, statusOf, usedAttempts, type StudentStatus } from "@/lib/student-status";
-import { PASS_MARK } from "@/lib/training-rules";
+import { PASS_MARK, trainingDeadline } from "@/lib/training-rules";
 import { ActivityCard } from "./ActivityCard";
 import { AllowedCard, PermissionBanner } from "./ExtraAttemptCard";
 import { BackLink, BigFact, cardLook } from "./parts";
@@ -69,7 +69,7 @@ function Profile({ student, now }: { student: GroupStudent; now: number }) {
 
   const status = statusOf(student, now);
   const used = usedAttempts(progress, now);
-  const toDecide = used && canGiveExtra(used.record) ? used : undefined;
+  const toDecide = used && canGiveExtra(used) ? used : undefined;
   const { extra } = status;
   const course = chosen ?? chosenBefore ?? currentCourse(progress);
 
@@ -153,7 +153,7 @@ function ProfileHeader({ status, now, onRemind, onMessage }: { status: StudentSt
   const best = bestScore(progress.exam);
   const exam = examFact(student, now);
   const dueAt = extra?.extra.dueAt;
-  const moved = dueAt !== undefined && daysBetween(deadlineTimestamp, dueAt) > 0;
+  const moved = dueAt !== undefined && daysBetween(trainingDeadline(), dueAt) > 0;
   const days = lastActiveAt === undefined ? 0 : daysBetween(lastActiveAt, now);
   return (
     <header className={cardLook}>
@@ -190,7 +190,7 @@ function ProfileHeader({ status, now, onRemind, onMessage }: { status: StudentSt
           value={exam.value}
           text={best ? `${progress.exam.attempts.length > 1 ? `Best of ${progress.exam.attempts.length}` : `${percent(best) >= PASS_MARK ? "Passed" : "1 attempt"}`} · pass mark ${PASS_MARK}%` : exam.text}
         />
-        <BigFact label="Deadline" value={dueAt !== undefined && moved ? formatDay(dueAt) : deadlineDay} text={moved ? `Extended from ${deadlineDay}` : timeLeft(now)} />
+        <BigFact label="Deadline" value={dueAt !== undefined && moved ? formatDay(dueAt) : deadlineDay()} text={moved ? `Extended from ${deadlineDay()}` : timeLeft(now)} />
         <BigFact
           label="Last active"
           value={lastActiveAt === undefined ? "Never" : days > 1 ? `${days} days ago` : dayName(lastActiveAt, now)}

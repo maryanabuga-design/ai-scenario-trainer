@@ -95,7 +95,7 @@ export function GroupOverviewView() {
       <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] items-start gap-6">
         <div className="flex flex-col gap-6">
           <StudentsCard course={course} filter={filter} onFilter={setFilter} studentsOf={studentsOf} onOpen={panel.setOpenId} />
-          {course && <TopicsCard overview={overview} />}
+          {course && <TopicsCard overview={overview} course={course} />}
         </div>
         <div className="flex flex-col gap-6">
           <JoinedCard joined={joined} total={total} />
@@ -147,7 +147,7 @@ export function GroupOverviewView() {
 function findUpdate(group: GroupStudent[], now: number, closed: string[]) {
   for (const { student, problem } of mostUrgentFirst(group.map((item) => statusOf(item, now)))) {
     const used = problem === "noAttempts" && usedAttempts(student.progress, now);
-    if (!used || !canGiveExtra(used.record)) continue;
+    if (!used || !canGiveExtra(used)) continue;
     const updateId = `${student.id}-${used.id}-${used.record.attempts.length}`;
     if (closed.includes(updateId)) continue;
     const best = bestScore(used.record);

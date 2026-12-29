@@ -1,4 +1,4 @@
-import { courses, finalExam, lessons, scenarios, topics, type Course, type Question, type Topic } from "@/lib/content";
+import { allTopics, courses, finalExam, lessons, scenarios, topics, type Course, type Question, type Topic } from "@/lib/content";
 import {
   endOf,
   finalExamStatus,
@@ -11,7 +11,7 @@ import {
 } from "@/lib/progress";
 import { certificateHref, testExtraHref, testHref, testResultHref, testRunHref } from "@/lib/routes";
 import { isCorrect, isPass, percent, scoreAnswers, type Score } from "@/lib/scoring";
-import { ATTEMPTS, FINAL_EXAM, TOPIC_TEST } from "@/lib/training-rules";
+import { FINAL_EXAM, PASS_MARK, TOPIC_TEST } from "@/lib/training-rules";
 
 export const TRAINING_TITLE = "Workplace safety training";
 export const FINAL_ID = "final";
@@ -26,8 +26,11 @@ export type Assessment = {
   /** "First aid" */
   title: string;
   name: "topic test" | "final exam";
-  questions: Question[];
-  minutes: number;
+  /** They follow the rules, which can change. */
+  readonly questions: Question[];
+  readonly minutes: number;
+  readonly attempts: number;
+  readonly passMark: number;
 };
 
 const finalAssessment: Assessment = {
@@ -35,7 +38,13 @@ const finalAssessment: Assessment = {
   title: finalExam.title,
   name: "final exam",
   questions: finalExam.questions,
-  minutes: FINAL_EXAM.minutes,
+  passMark: FINAL_EXAM.passMark,
+  get minutes() {
+    return FINAL_EXAM.minutes;
+  },
+  get attempts() {
+    return FINAL_EXAM.attempts;
+  },
 };
 
 export const topicAssessment = (course: Course, topic: Topic): Assessment => ({
@@ -44,12 +53,26 @@ export const topicAssessment = (course: Course, topic: Topic): Assessment => ({
   course,
   title: topic.title,
   name: "topic test",
-  questions: topic.test,
-  minutes: TOPIC_TEST.minutes,
+  get questions() {
+    return topic.test.slice(0, TOPIC_TEST.questions);
+  },
+  get minutes() {
+    return TOPIC_TEST.minutes;
+  },
+  get attempts() {
+    return TOPIC_TEST.attempts;
+  },
+  get passMark() {
+    return TOPIC_TEST.passMark;
+  },
 });
 
+/** The questions of one attempt: the number can change later. */
+export const questionsOf = ({ topic, questions }: Assessment, { score, rules }: Attempt) =>
+  topic ? topic.test.slice(0, score?.total ?? rules?.questions ?? questions.length) : questions;
+
 const assessments = [
-  ...courses.flatMap((course) => course.topics.map((topic) => topicAssessment(course, topic))),
+  ...allTopics.flatMap(({ course, topics: all }) => all.map((topic) => topicAssessment(course, topic))),
   finalAssessment,
 ];
 
@@ -65,7 +88,10 @@ export const statusOf = (progress: StudentProgress, { topic }: Assessment, now: 
   topic ? topicTestStatus(progress, topic, now) : finalExamStatus(progress, now);
 
 /** The instructor gave one more attempt and it is not used yet. */
-export const openExtra = ({ attempts, extra }: TestRecord) => (attempts.length === ATTEMPTS ? extra : undefined);
+export const openExtra = ({ attempts, extra }: TestRecord, id: string) => (attempts.length === attemptsFor(id) ? extra : undefined);
+
+/** How many attempts a test has, without the extra one. */
+export const attemptsFor = (id: string) => (id === FINAL_ID ? FINAL_EXAM : TOPIC_TEST).attempts;
 
 /** The attempt with the most right answers. */
 export function bestScore({ attempts }: TestRecord): Score | undefined {
@@ -78,7 +104,7 @@ export function entryHref(progress: StudentProgress, test: Assessment, now: numb
   if (state === "inProgress") return testRunHref(test.id);
   if (state === "passed") return test.topic ? testResultHref(test.id) : certificateHref;
   if (state === "noAttempts") return testResultHref(test.id);
-  return openExtra(recordOf(progress, test.id)) ? testExtraHref(test.id) : testHref(test.id);
+  return openExtra(recordOf(progress, test.id), test.id) ? testExtraHref(test.id) : testHref(test.id);
 }
 
 export function withRecord(progress: StudentProgress, id: string, record: TestRecord): StudentProgress {
@@ -89,7 +115,7 @@ export function withRecord(progress: StudentProgress, id: string, record: TestRe
 export function startAttempt(progress: StudentProgress, test: Assessment, now: number) {
   if (statusOf(progress, test, now).state !== "open") return progress;
   const record = recordOf(progress, test.id);
-  return withRecord(progress, test.id, { ...record, attempts: [...record.attempts, { startedAt: now, answers: {} }] });
+  return withRecord(progress, test.id, { ...record, attempts: [...record.attempts, { startedAt: now, answers: {}, rules: { minutes: test.minutes, questions: test.questions.length, passMark: test.passMark } }] });
 }
 
 function changeRunning(progress: StudentProgress, test: Assessment, now: number, change: (attempt: Attempt) => Attempt) {
@@ -110,7 +136,10 @@ export function saveAnswer(progress: StudentProgress, test: Assessment, question
 const scored = (attempt: Attempt, test: Assessment, finishedAt: number): Attempt => ({
   ...attempt,
   finishedAt,
-  score: scoreAnswers(test.questions, attempt.answers ?? {}),
+  score: {
+    ...scoreAnswers(questionsOf(test, attempt), attempt.answers ?? {}),
+    ...(attempt.rules && attempt.rules.passMark !== PASS_MARK && { passMark: attempt.rules.passMark }),
+  },
 });
 
 export const submitAttempt = (progress: StudentProgress, test: Assessment, now: number) =>
@@ -125,7 +154,7 @@ export function skipWait(progress: StudentProgress, test: Assessment, now: numbe
   const status = statusOf(progress, test, now);
   if (status.state !== "waiting") return progress;
   const record = recordOf(progress, test.id);
-  const extra = openExtra(record);
+  const extra = openExtra(record, test.id);
   if (extra) return withRecord(progress, test.id, { ...record, extra: { ...extra, opensAt: now } });
   const wait = status.opensAt - now;
   return withRecord(progress, test.id, {
@@ -173,7 +202,7 @@ export function coursesToRevise(answers: Record<string, string[]>) {
 }
 
 /** Lessons with quizzes, scenarios and all tests. */
-export const trainingMinutes =
+export const trainingMinutes = () =>
   [...lessons, ...scenarios].reduce((sum, { minutes }) => sum + minutes, 0) +
   topics.length * TOPIC_TEST.minutes +
   FINAL_EXAM.minutes;

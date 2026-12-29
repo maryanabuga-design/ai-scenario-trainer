@@ -1,13 +1,14 @@
 import accounts from "@/content/accounts.json";
-import { bestScore, FINAL_ID } from "@/lib/assessment";
+import { attemptsFor, bestScore, FINAL_ID } from "@/lib/assessment";
 import { courses, topics } from "@/lib/content";
 import { deadlineDay, formatDay } from "@/lib/dates";
 import type { StudentProgress, TestRecord } from "@/lib/progress";
 import type { Reminder } from "@/lib/reminders";
 import { certificateHref, testExtraHref, testHref, testResultHref } from "@/lib/routes";
 import { isPass, percent } from "@/lib/scoring";
+import type { TrainingNews } from "@/lib/training-changes";
 import { storedValue } from "@/lib/stored-value";
-import { ATTEMPTS, FINAL_EXAM, PASS_MARK, TOPIC_TEST } from "@/lib/training-rules";
+import { FINAL_EXAM, PASS_MARK, TOPIC_TEST } from "@/lib/training-rules";
 
 export type Notification = {
   id: string;
@@ -22,7 +23,7 @@ export type Notification = {
 function attemptNews(id: string, title: string, record: TestRecord): Notification[] {
   const { attempts, extra } = record;
   const list: Notification[] = [];
-  attempts.slice(ATTEMPTS - 1).forEach(({ startedAt, finishedAt, score }) => {
+  attempts.slice(attemptsFor(id) - 1).forEach(({ startedAt, finishedAt, score }) => {
     if (finishedAt === undefined || (score && isPass(score))) return;
     const best = bestScore(record);
     list.push({
@@ -47,8 +48,8 @@ function attemptNews(id: string, title: string, record: TestRecord): Notificatio
   return list;
 }
 
-/** What happened in the training, newest first. Calculated from the progress, so it always agrees with it, plus the reminders. */
-export function notificationsOf(progress: StudentProgress, reminders: Reminder[] = []): Notification[] {
+/** What happened in the training, newest first. Calculated from the progress, so it always agrees with it, plus the reminders and the changes in the training. */
+export function notificationsOf(progress: StudentProgress, reminders: Reminder[] = [], news: TrainingNews[] = []): Notification[] {
   const list = reminders.map(({ title, text, at, toMany }): Notification => ({
     id: `reminder-${at}`,
     kind: toMany ? "message" : "reminder",
@@ -57,13 +58,17 @@ export function notificationsOf(progress: StudentProgress, reminders: Reminder[]
     at,
     href: "/",
   }));
-  if (progress.joinedAt !== undefined) {
+  const { joinedAt } = progress;
+  if (joinedAt !== undefined) {
+    for (const { title, text, at } of news.filter((item) => item.at >= joinedAt)) {
+      list.push({ id: `news-${at}`, kind: "training", title, text, at, href: "/exams/training" });
+    }
     list.push({
       id: "started",
       kind: "training",
       title: "Your training has started",
-      text: `${courses.length} courses, one final exam. Finish by ${deadlineDay}.`,
-      at: progress.joinedAt,
+      text: `${courses.length} courses, one final exam. Finish by ${deadlineDay()}.`,
+      at: joinedAt,
       href: "/",
     });
   }
@@ -97,7 +102,7 @@ export function notificationsOf(progress: StudentProgress, reminders: Reminder[]
       for (const [index, { startedAt, finishedAt, score }] of record.attempts.entries()) {
         if (finishedAt === undefined || !score) continue;
         const passed = isPass(score);
-        if (!passed && index >= ATTEMPTS - 1) continue;
+        if (!passed && index >= TOPIC_TEST.attempts - 1) continue;
         const done = passedAt.filter((time) => time <= finishedAt).length;
         list.push({
           id: `result-${topic.id}-${startedAt}`,
@@ -105,7 +110,7 @@ export function notificationsOf(progress: StudentProgress, reminders: Reminder[]
           title: passed ? "Topic test passed" : "Topic test not passed",
           text: `${topic.title}: ${percent(score)}%. ${
             !passed
-              ? `You need ${PASS_MARK}%.`
+              ? `You need ${score.passMark ?? PASS_MARK}%.`
               : finishedAt === examOpenedAt
                 ? `All ${topics.length} topic tests done. The final exam is open.`
                 : `${done} of ${course.topics.length} topic tests done.`
@@ -121,7 +126,7 @@ export function notificationsOf(progress: StudentProgress, reminders: Reminder[]
   for (const [index, { startedAt, finishedAt, score }] of progress.exam.attempts.entries()) {
     if (finishedAt === undefined || !score) continue;
     const passed = isPass(score);
-    if (!passed && index >= ATTEMPTS - 1) continue;
+    if (!passed && index >= FINAL_EXAM.attempts - 1) continue;
     list.push({
       id: `result-final-${startedAt}`,
       kind: "test",

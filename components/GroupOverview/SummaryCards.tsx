@@ -32,7 +32,7 @@ export function SummaryCards({ overview, course, now }: { overview: GroupOvervie
         <NumberCard label="On track" value={`${onTrack} of ${total}`} text="Students" />
       )}
       <NumberCard label="Need attention" value={`${attention}`} text={course ? "In this course" : "Students"} />
-      <NumberCard label="Time left" value={daysToDeadline(now)} text={`Finish by ${deadlineDay}`} />
+      <NumberCard label="Time left" value={daysToDeadline(now)} text={`Finish by ${deadlineDay()}`} />
     </ul>
   );
 }

@@ -1,5 +1,6 @@
 import { Activity as ActivityIcon, ArrowRight, Award, ChartNoAxesColumn, Check, ChevronRight, Route, Users, X, type LucideIcon } from "lucide-react";
 import Link from "next/link";
+import { trainingCourseHref } from "@/lib/instructor-routes";
 import type { ReactNode } from "react";
 import { Avatar } from "@/components/Avatar/Avatar";
 import { ButtonLink } from "@/components/Button/Button";
@@ -152,11 +153,11 @@ export function ActivityCard({ activity, course, now }: { activity: Activity[]; 
   );
 }
 
-export function TopicsCard({ overview }: { overview: GroupOverview }) {
+export function TopicsCard({ overview, course }: { overview: GroupOverview; course: Course }) {
   const { total, topics } = overview;
   return (
-    <Card icon={Route} title="Topics in this course" aside={<CardLink href="/instructor/training">Open course</CardLink>}>
-      <p className="-mt-1 text-caption text-text-muted">{`Students who passed each topic test. Same deadline: ${deadlineDay}.`}</p>
+    <Card icon={Route} title="Topics in this course" aside={<CardLink href={trainingCourseHref(course.id)}>Open course</CardLink>}>
+      <p className="-mt-1 text-caption text-text-muted">{`Students who passed each topic test. Same deadline: ${deadlineDay()}.`}</p>
       <ol className="-my-2">
         {topics.map(({ topic, passed, read }, index) => (
           <li key={topic.id} className="flex items-center gap-4 border-t border-border py-3 first:border-t-0">

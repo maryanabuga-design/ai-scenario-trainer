@@ -6,12 +6,11 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/Button/Button";
 import { Dialog } from "@/components/Dialog/Dialog";
 import { firstAnswer, QuestionHint, QuestionInput, questionText } from "@/components/Question/Question";
-import { leaveAttempt, saveAnswer, submitAttempt, TRAINING_TITLE, type Assessment } from "@/lib/assessment";
+import { leaveAttempt, questionsOf, saveAnswer, submitAttempt, TRAINING_TITLE, type Assessment } from "@/lib/assessment";
 import { demoNow } from "@/lib/demo-date";
 import type { Attempt, StudentProgress } from "@/lib/progress";
 import { updateProgress } from "@/lib/progress-store";
 import { testHref, testResultHref } from "@/lib/routes";
-import { ATTEMPTS } from "@/lib/training-rules";
 import { useAssessment } from "./useAssessment";
 
 export function TestRunView({ testId }: { testId: string }) {
@@ -100,7 +99,8 @@ function Run({
   endsAt: number;
   onChange: (change: Change) => void;
 }) {
-  const { questions, name, topic } = test;
+  const { name, topic } = test;
+  const questions = questionsOf(test, attempt);
   const answers = attempt.answers ?? {};
   // after a reload the student goes on with the first question without an answer
   const [index, setIndex] = useState(() => Math.max(0, questions.findIndex(({ id }) => !answers[id])));
@@ -110,7 +110,7 @@ function Run({
   const question = questions[index];
   const last = index === questions.length - 1;
   const missing = questions.flatMap(({ id }, position) => (answers[id] ? [] : [position + 1]));
-  const attemptsLeft = Math.max(0, ATTEMPTS - number);
+  const attemptsLeft = Math.max(0, test.attempts - number);
   const shortName = topic ? "topic test" : "exam";
 
   useEffect(() => () => setDialog(null), []);

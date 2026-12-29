@@ -88,7 +88,14 @@ Used for the course chip, its progress bars and its score charts, and only for t
 Everything that covers all courses (the final exam, the training as a whole) is black and grey, never a course colour.
 
 ### Pastel bars (stacked distributions)
-For bars that split students by status (for example a topic test): Passed #A8C6B4, Open not passed #E6C7AF, Not open yet #E3E3E8, No attempts left: stripes #B9776C on #F6E8E6. The legend uses the same swatches.
+For bars that split students by status (for example a topic test). The legend uses the same swatches.
+
+| Token | Value | Use |
+|---|---|---|
+| `--bar-passed` | #A8C6B4 | Passed |
+| `--bar-open` | #E6C7AF | Open, not passed yet |
+| `--bar-locked` | #E3E3E8 | Not open yet |
+| `--bar-stripe` / `--bar-stripe-bg` | #B9776C / #F6E8E6 | No attempts left: diagonal stripes |
 
 ### Toast
 | Token | Value | Use |
@@ -169,6 +176,9 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes. Each
 - **Table (instructor):** a white card, radius 20, with 12px bold column titles and a thin line between the rows. A click on a row opens it, and its name is the link for the keyboard. Below: "Showing 1–10 of 26" and grey Previous and Next. Column titles that sort have an arrow when they are in use.
 - **Message above a table:** a card in the "On track" card colours (grey when there is nothing left to do) with a 48px icon tile, an 18px title, one sentence and an underlined action.
 - **Question to the instructor:** a card in the permission card colours with a key icon, a small line in capitals ("Needs your permission"), an 18px question, and a black and a white button.
+- **Option card (instructor):** a white card, radius 14, with a 40px icon tile, a 15px name, a 13px explanation and a round radio on the right. The chosen one has a black border and a black tile. The fields of the chosen option are below in a grey box, radius 14.
+- **Section editor (instructor):** a list of cards, radius 14. The open one has a black border and its fields; "Move up", "Move down" and "Delete" are text buttons in its top line. A closed one is a 56px row with its number, heading and a chevron.
+- **Breadcrumb (instructor):** 14px, from "Training" with a back arrow to the current page, which is grey and not a link.
 - **Select in a row (instructor):** the label is on the left, and the explanation of the chosen option inside the field.
 - **Tooltip (instructor):** black, 12px, radius 8, above the text on hover. Only for extra help: the page has to make sense without it.
 - **Checkbox:** 24px, radius 8, border 1.5px `--border-control`; ticked it is black with a white check. The whole row is the touch area.

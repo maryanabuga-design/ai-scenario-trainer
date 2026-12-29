@@ -66,9 +66,36 @@ export const scenarios = topics.flatMap((topic) => topic.scenarios);
 export const finalExam = exam as { title: string; questions: (Question & { topicId: string })[] };
 
 export const findCourse = (id: string) => courses.find((course) => course.id === id);
-export const findTopic = (id: string) => topics.find((topic) => topic.id === id);
-export const findLesson = (id: string) => lessons.find((lesson) => lesson.id === id);
-export const findScenario = (id: string) => scenarios.find((scenario) => scenario.id === id);
+/** All topics of a course, also what the instructor took out: the saved progress has them. */
+export const allTopics = courses.map((course) => ({ course, topics: [...course.topics] }));
+const everyTopic = [...topics];
+const firstLessons = lessons.map((lesson) => ({ lesson, first: { ...lesson } }));
+const everyScenario = [...scenarios];
+
+export const findTopic = (id: string) => everyTopic.find((topic) => topic.id === id);
+export const findLesson = (id: string) => firstLessons.find(({ lesson }) => lesson.id === id)?.lesson;
+export const topicOfLesson = (id: string) => everyTopic.find((topic) => topic.lessons.some((lesson) => lesson.id === id));
+export const findScenario = (id: string) => everyScenario.find((scenario) => scenario.id === id);
+
+/** What the instructor can change in a lesson. */
+export type LessonEdit = Pick<Lesson, "title" | "minutes" | "intro" | "sections" | "remember">;
+
+const replace = <T>(list: T[], next: T[]) => list.splice(0, list.length, ...next);
+
+/**
+ * Only for `lib/training-changes.ts`. The lists above change in place, so the whole app shows the new training.
+ * `order`: the topics of a course that changed, in their order. A topic that is not in it is taken out.
+ */
+export function applyContent(order: Partial<Record<CourseId, string[]>>, edits: Record<string, LessonEdit>) {
+  for (const { course, topics: all } of allTopics) {
+    const ids = order[course.id];
+    replace(course.topics, ids ? ids.flatMap((id) => all.find((topic) => topic.id === id) ?? []) : all);
+  }
+  for (const { lesson, first } of firstLessons) Object.assign(lesson, first, edits[lesson.id]);
+  replace(topics, courses.flatMap((course) => course.topics));
+  replace(lessons, topics.flatMap((topic) => topic.lessons));
+  replace(scenarios, topics.flatMap((topic) => topic.scenarios));
+}
 
 /** What is still to be written, per topic. */
 export function contentGaps(topic: Topic) {

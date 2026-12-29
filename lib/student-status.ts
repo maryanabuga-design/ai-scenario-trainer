@@ -1,14 +1,14 @@
-import { bestScore, FINAL_ID, openExtra } from "@/lib/assessment";
+import { attemptsFor, bestScore, FINAL_ID, openExtra } from "@/lib/assessment";
 import { courses, topics, type Course, type Topic } from "@/lib/content";
 import { daysAgo, daysBetween, formatDay, timeLeft } from "@/lib/dates";
 import type { GroupStudent } from "@/lib/group-students";
 import { finalExamStatus, isTopicPassed, topicTestStatus, type ExtraAttempt, type StudentProgress, type TestRecord } from "@/lib/progress";
 import { practiceScore, readiness } from "@/lib/readiness";
 import { percent } from "@/lib/scoring";
-import { ATTEMPTS, PASS_MARK } from "@/lib/training-rules";
+import { PASS_MARK } from "@/lib/training-rules";
 
 /** Without opening the app for this many days, a student is not active. */
-const INACTIVE_DAYS = 7;
+export const INACTIVE_DAYS = 7;
 /** A practice score under this needs help. */
 const LOW_SCORE = 60;
 /** Falling behind: less than half of the topic tests passed, and fewer lessons than this in the last 7 days. */
@@ -78,20 +78,20 @@ export function usedAttempts(progress: StudentProgress, now: number, course?: Co
 
 /** One more attempt that waits for the student, in the final exam first. */
 export function extraOf(progress: StudentProgress, course?: Course): OpenExtra | undefined {
-  const exam = course ? undefined : openExtra(progress.exam);
+  const exam = course ? undefined : openExtra(progress.exam, FINAL_ID);
   if (exam) return { id: FINAL_ID, title: "Final exam", extra: exam };
   for (const { id, title } of scopeOf(course)) {
-    const extra = progress.tests[id] && openExtra(progress.tests[id]);
+    const extra = progress.tests[id] && openExtra(progress.tests[id], id);
     if (extra) return { id, title: `${title} test`, extra };
   }
 }
 
 /** Each test can have one extra attempt. */
-export const canGiveExtra = ({ attempts, extra }: TestRecord) => attempts.length === ATTEMPTS && !extra;
+export const canGiveExtra = ({ id, record: { attempts, extra } }: { id: string; record: TestRecord }) => attempts.length === attemptsFor(id) && !extra;
 
-function attemptsText(title: string, record: TestRecord) {
+function attemptsText({ id, title, record }: { id: string; title: string; record: TestRecord }) {
   const best = bestScore(record);
-  return `${title}: ${record.attempts.length} of ${Math.max(ATTEMPTS, record.attempts.length)} attempts used${best ? `, best ${percent(best)}%` : ""}.`;
+  return `${title}: ${record.attempts.length} of ${Math.max(attemptsFor(id), record.attempts.length)} attempts used${best ? `, best ${percent(best)}%` : ""}.`;
 }
 
 function findProblem({ progress, lastActiveAt = 0 }: GroupStudent, now: number, course?: Course): { problem: Problem; behind: boolean } | null {
@@ -115,7 +115,7 @@ function reasonOf(problem: Problem, behind: boolean, student: GroupStudent, now:
     case "noAttempts": {
       const used = usedAttempts(progress, now, course);
       const weakest = weakestCourse(progress);
-      return `${used ? attemptsText(used.title, used.record) : ""}${!course && weakest ? ` Weakest in ${weakest.title}.` : ""}`;
+      return `${used ? attemptsText(used) : ""}${!course && weakest ? ` Weakest in ${weakest.title}.` : ""}`;
     }
     case "behind": {
       if (course) {

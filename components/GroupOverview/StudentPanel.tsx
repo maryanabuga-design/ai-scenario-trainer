@@ -87,7 +87,7 @@ export function StudentPanel({
   // a reminder says what the next step is: without attempts, or with the certificate, there is none
   const canRemind = joined && problem !== "noAttempts" && !certified;
   const used = usedAttempts(student.progress, now, course);
-  const canReview = used !== undefined && canGiveExtra(used.record);
+  const canReview = used !== undefined && canGiveExtra(used);
   const sentToday = daysBetween(student.invitedAt ?? 0, now) <= 0;
   return (
     <>
@@ -158,7 +158,7 @@ function explain({ student, standing, problem, reason, summary, extra }: Student
   if (standing === "notJoined") return `Invited ${daysAgo(invitedAt, now)}. The link in the email works for 7 days.`;
   if (problem === "noAttempts") {
     const used = usedAttempts(progress, now, course);
-    return `${reason} ${used && canGiveExtra(used.record) ? "Only you can allow one more attempt." : "The extra attempt is used too."}`;
+    return `${reason} ${used && canGiveExtra(used) ? "Only you can allow one more attempt." : "The extra attempt is used too."}`;
   }
   if (problem === "behind") return course ? reason : `${reason} ${weekText(progress, now)}`;
   if (problem) return reason;
@@ -326,7 +326,7 @@ export function MessageView({ titleId, status, course, now, onClose, onBack, fro
   const where = (course ?? currentCourse(progress)).title;
   const ideas = {
     "Check in on progress": `Hi ${firstName}, how is ${where} going? You have ${left} – tell me if you need help.`,
-    "Remind about the deadline": `Hi ${firstName}! The training closes on ${deadlineDay}. You’ve passed ${passedIn(progress)} of ${topics.length} topic tests so far. Next step: ${nextStep(progress, now, course)}. If something is hard, write to me and we’ll sort it out.`,
+    "Remind about the deadline": `Hi ${firstName}! The training closes on ${deadlineDay()}. You’ve passed ${passedIn(progress)} of ${topics.length} topic tests so far. Next step: ${nextStep(progress, now, course)}. If something is hard, write to me and we’ll sort it out.`,
     "Offer help": `Hi ${firstName}, is anything in the training unclear? Write to me and we’ll go through it together.`,
   };
   const [text, setText] = useState(fromReminder ? ideas["Remind about the deadline"] : "");

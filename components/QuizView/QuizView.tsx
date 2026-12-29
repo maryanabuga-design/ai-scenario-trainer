@@ -10,7 +10,7 @@ import { LearnScreen } from "@/components/LearnScreen/LearnScreen";
 import { PracticeRun } from "@/components/PracticeRun/PracticeRun";
 import { ResultScreen, ScoreCard } from "@/components/ResultScreen/ResultScreen";
 import { useStudent } from "@/components/StudentGate/StudentGate";
-import { topics } from "@/lib/content";
+import { topicOfLesson, topics } from "@/lib/content";
 import { demoNow } from "@/lib/demo-date";
 import { answerQuestion, isRetake } from "@/lib/practice";
 import { updateProgress } from "@/lib/progress-store";
@@ -20,7 +20,7 @@ import { topicStep } from "@/lib/topic-step";
 
 function useLesson(lessonId: string) {
   const { id: studentId, progress } = useStudent();
-  const topic = topics.find(({ lessons }) => lessons.some(({ id }) => id === lessonId)) ?? topics[0];
+  const topic = topicOfLesson(lessonId) ?? topics[0];
   const index = topic.lessons.findIndex(({ id }) => id === lessonId);
   return { studentId, progress, topic, index, lesson: topic.lessons[index], record: progress.lessons[lessonId] };
 }

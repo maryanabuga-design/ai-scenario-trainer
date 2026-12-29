@@ -1,9 +1,9 @@
 "use client";
 
 import { Check, ChevronDown } from "lucide-react";
-import { useId, useState, type KeyboardEvent, type Ref } from "react";
+import { useEffect, useId, useState, type KeyboardEvent, type Ref } from "react";
 
-export type SelectOption<Value extends string> = { value: Value; label: string; text: string; count?: number };
+export type SelectOption<Value extends string> = { value: Value; label: string; text?: string; count?: number };
 
 /** A list to choose from with a line of explanation and a number per option. The focus stays on the button. */
 export function Select<Value extends string>({
@@ -29,6 +29,11 @@ export function Select<Value extends string>({
   const [active, setActive] = useState(0);
   const chosen = options.findIndex((option) => option.value === value);
   const shown = options[chosen];
+
+  // a long list scrolls with the keyboard
+  useEffect(() => {
+    if (open) document.getElementById(`${id}-${active}`)?.scrollIntoView({ block: "nearest" });
+  }, [id, open, active]);
 
   function show() {
     setActive(Math.max(0, chosen));
@@ -88,7 +93,7 @@ export function Select<Value extends string>({
           id={`${id}-list`}
           role="listbox"
           aria-labelledby={`${id}-label`}
-          className={`absolute inset-x-0 top-full z-10 mt-2 flex-col gap-0.5 rounded-option border border-border bg-surface p-1.5 shadow-dialog ${open ? "flex" : "hidden"}`}
+          className={`absolute inset-x-0 top-full z-10 mt-2 max-h-72 flex-col gap-0.5 overflow-y-auto rounded-option border border-border bg-surface p-1.5 shadow-dialog ${open ? "flex" : "hidden"}`}
         >
           {options.map((option, index) => (
             <li
@@ -104,7 +109,7 @@ export function Select<Value extends string>({
             >
               <span className="flex flex-1 flex-col gap-px">
                 <span className={`text-body ${index === chosen ? "font-semibold" : "font-medium"}`}>{option.label}</span>
-                <span className="text-micro font-normal text-text-muted">{option.text}</span>
+                {option.text && <span className="text-micro font-normal text-text-muted">{option.text}</span>}
               </span>
               {option.count !== undefined && <span className="text-caption text-text-secondary">{option.count}</span>}
               <span className="w-[18px]">{index === chosen && <Check aria-hidden size={18} strokeWidth={1.75} />}</span>
