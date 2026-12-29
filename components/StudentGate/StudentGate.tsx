@@ -5,15 +5,16 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { HomeSkeleton } from "@/components/HomeSkeleton/HomeSkeleton";
 import { Splash } from "@/components/Splash/Splash";
 import { closeEndedAttempts, hasUnfinishedAttempt } from "@/lib/assessment";
-import { useAuth, useStudentName, type StudentName } from "@/lib/auth";
+import { useAuth, useStudentName } from "@/lib/auth";
 import { demoNow } from "@/lib/demo-date";
 import { hasLaunched, markLaunched } from "@/lib/launch";
+import type { PersonName } from "@/lib/names";
 import type { StudentProgress } from "@/lib/progress";
 import { updateProgress, useProgress } from "@/lib/progress-store";
 
 const SPLASH_MS = 1200;
 
-type SignedInStudent = { id: string; name: StudentName; progress: StudentProgress };
+type SignedInStudent = { id: string; name: PersonName; progress: StudentProgress };
 
 const StudentContext = createContext<SignedInStudent | null>(null);
 

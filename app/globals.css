@@ -24,8 +24,10 @@
   --track-on-dark: rgba(255, 255, 255, 0.24);
   --border-on-dark: rgba(255, 255, 255, 0.2);
   --fill-on-dark: rgba(255, 255, 255, 0.06);
+  --chip-on-dark: rgba(255, 255, 255, 0.12);
   --scrim: rgba(17, 17, 17, 0.16);
   --scrim-dialog: rgba(17, 17, 17, 0.32);
+  --scrim-desktop: rgba(17, 17, 17, 0.44);
   --focus-ring: #111111;
 
   /* Status */
@@ -127,8 +129,10 @@
   --color-track-on-dark: var(--track-on-dark);
   --color-border-on-dark: var(--border-on-dark);
   --color-fill-on-dark: var(--fill-on-dark);
+  --color-chip-on-dark: var(--chip-on-dark);
   --color-scrim: var(--scrim);
   --color-scrim-dialog: var(--scrim-dialog);
+  --color-scrim-desktop: var(--scrim-desktop);
   --color-status-blocking-bg: var(--status-blocking-bg);
   --color-status-blocking-text: var(--status-blocking-text);
   --color-status-blocking-border: var(--status-blocking-border);
@@ -246,6 +250,8 @@
   --shadow-*: initial;
   --shadow-sheet: 0 -8px 30px rgba(17, 17, 17, 0.08);
   --shadow-dialog: 0 16px 40px rgba(17, 17, 17, 0.12);
+  --shadow-dialog-desktop: 0 24px 64px rgba(17, 17, 17, 0.18);
+  --shadow-menu: 0 12px 32px rgba(17, 17, 17, 0.12);
   --shadow-toast: 0 8px 24px rgba(17, 17, 17, 0.1);
 
   --container-phone: 430px;

@@ -22,10 +22,12 @@ npm run dev
 | http://localhost:3000/invite/expired | an invite link that no longer works |
 | http://localhost:3000/moved | the student was moved to a new team |
 | http://localhost:3000/instructor | the instructor app, designed for a 1440px wide screen |
+| http://localhost:3000/instructor/invite | the first visit of an instructor, with an empty group |
+| http://localhost:3000/instructor/invite/expired | an instructor invite link that no longer works |
 | http://localhost:3000/screens | the base components, for design review |
 | http://localhost:3000/build.json | the commit the app was built from |
 
-To sign in as the student, use `maryana@example.com` and the code `482913` (both are shown on the screen). This student already has some progress.
+To sign in as the student, use `maryana@example.com` and the code `482913` (both are shown on the screen). This student already has some progress. The instructor signs in at `/instructor` with `iryna.koval@example.com` and the same code.
 
 To try it on a phone, connect the phone to the same Wi-Fi and open the "Network" address that `npm run dev` prints.
 
@@ -59,17 +61,19 @@ Ready:
 - Exams: the path to the certificate, topic tests and the final exam with a timer, results, review, the certificate and one more attempt from the instructor (Stage 3, group 5).
 - Progress: the final exam readiness, the score per topic and what to practise next (Stage 3, group 6).
 - Profile: details with a photo, awards with earlier certificates, notification settings, help, log out (Stage 3, group 7).
+- Instructor sign-in, invite and the first students: add them by email, send an invite again, change an email, remove (Stage 4, group 1).
 - Design tokens and the base components.
 - The student bottom navigation and the instructor sidebar.
 - The content model with 4 courses, 14 topics, 50 lessons and 16 scenarios (`content/`, `lib/content.ts`).
 - The rules for tests, attempts, the final exam and the certificate, and progress saved per account (`lib/progress.ts`, `lib/progress-store.ts`).
 
 Known limits:
-- The instructor pages are placeholders: they come in Stage 4.
+- Most instructor pages are placeholders: they come in the next groups of Stage 4. To see the finished screens, open the instructor invite.
+- Students invited by a new instructor stay "Invited": nobody can join in the demo.
 - Notification settings are saved, but nothing is sent. "Contact your instructor" opens the email app with an example address.
 - Privacy policy and Terms of use are left out until their texts exist.
 - Earlier certificates in Awards are examples.
-- The student sign-in is simulated: one demo email, one code, no email is sent. The instructor app has no sign-in yet.
+- Both sign-ins are simulated: one demo email each, one code, no email is sent.
 - After "Open my training" on the moved screen the student sees the same training: the new team has none of its own.
 - Because the demo date never changes, the 24 hours between two attempts do not pass by themselves. "Demo: skip the 24-hour wait" on the waiting screen of a test opens the next attempt.
 - "Reset demo progress" in Profile puts the progress back to the start of the demo. The name, the photo, the settings and the messages stay. It only changes data in this browser.
