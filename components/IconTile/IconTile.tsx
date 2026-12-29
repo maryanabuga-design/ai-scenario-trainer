@@ -2,6 +2,8 @@ import type { LucideIcon } from "lucide-react";
 
 const tones = {
   neutral: "bg-surface-muted text-text",
+  /** On the page background. */
+  white: "bg-surface text-text",
   lesson: "bg-type-lesson-bg text-type-lesson-icon",
   scenario: "bg-type-scenario-bg text-type-scenario-icon",
   blocking: "bg-status-blocking-bg text-status-blocking-text",
@@ -16,6 +18,7 @@ const sizes = {
   36: { tile: "size-9 rounded-nav", icon: 18 },
   40: { tile: "size-10 rounded-control", icon: 20 },
   44: { tile: "size-11 rounded-control", icon: 20 },
+  48: { tile: "size-12 rounded-control", icon: 20 },
   64: { tile: "size-16 rounded-card", icon: 28 },
 };
 

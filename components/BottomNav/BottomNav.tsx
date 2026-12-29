@@ -21,7 +21,7 @@ export function BottomNav() {
       className="sticky bottom-0 z-10 grid grid-cols-5 border-t border-border bg-surface px-1 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))]"
     >
       {items.map(({ href, label, Icon }) => {
-        const active = isActive(pathname, href, "/");
+        const active = isActive(pathname, href, "/") || (href === "/" && isActive(pathname, "/tasks", "/"));
         return (
           <Link
             key={href}
