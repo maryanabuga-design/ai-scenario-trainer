@@ -1,4 +1,4 @@
-import { Check, CircleAlert, Clock } from "lucide-react";
+import { Check, CircleAlert, Clock, type LucideIcon } from "lucide-react";
 
 const levels = {
   blocking: { look: "border-status-blocking-border bg-status-blocking-bg text-status-blocking-text", Icon: CircleAlert },
@@ -11,8 +11,10 @@ const levels = {
 
 export type StatusLevel = keyof typeof levels;
 
-export function StatusChip({ level, children }: { level: StatusLevel; children: string }) {
-  const { look, Icon } = levels[level];
+/** `icon` takes the place of the usual icon of the level. */
+export function StatusChip({ level, icon, children }: { level: StatusLevel; icon?: LucideIcon; children: string }) {
+  const { look, Icon: LevelIcon } = levels[level];
+  const Icon = icon ?? LevelIcon;
   return (
     <span className={`inline-flex items-center gap-1 rounded-chip border px-2 py-0.5 text-micro whitespace-nowrap ${look}`}>
       <Icon aria-hidden size={12} strokeWidth={2} />

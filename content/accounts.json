@@ -17,5 +17,10 @@
     "name": "Iryna Koval",
     "email": "iryna.koval@example.com",
     "group": "Fire safety team"
+  },
+  "invitedInstructor": {
+    "id": "iryna-koval-invited",
+    "invitedBy": "Hanna Lee",
+    "organisation": "Safety Training Centre"
   }
 }

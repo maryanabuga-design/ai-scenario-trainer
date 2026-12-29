@@ -1,9 +1,11 @@
 import { expect, test } from "@playwright/test";
 import { accessibilityProblems } from "./axe";
+import { instructorSignedIn } from "./instructor";
 
 const sections = ["Students", "Training", "Results", "Content", "Messages", "Updates", "Overview"];
 
 test("the sidebar opens every section and marks it", async ({ page }) => {
+  await instructorSignedIn(page);
   await page.goto("/instructor");
   const nav = page.getByRole("navigation", { name: "Main" });
   for (const label of sections) {

@@ -40,8 +40,10 @@ The design source is the Design canvas "Scenario Trainer" (2026-12 redesign). Th
 | `--track-on-dark` | rgba(255,255,255,0.24) | progress bar track on black |
 | `--border-on-dark` | rgba(255,255,255,0.2) | border of a button on black |
 | `--fill-on-dark` | rgba(255,255,255,0.06) | fill of a button on black |
+| `--chip-on-dark` | rgba(255,255,255,0.12) | fill of a chip on black |
 | `--scrim` | rgba(17,17,17,0.16) | behind sheets |
 | `--scrim-dialog` | rgba(17,17,17,0.32) | behind dialogs |
+| `--scrim-desktop` | rgba(17,17,17,0.44) | behind dialogs of the instructor |
 | `--focus-ring` | #111111 | 2px ring, 2px away from the focused control; text and code fields: 1.5px, on the border |
 
 ### Status (four levels, plus "On track")
@@ -116,7 +118,7 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes. Each
 
 ## 5. Shape and elevation
 - Radii: chips 6, small tiles 8, sidebar and navigation items 10, buttons and inputs 12, option cards 14, cards 16 (student) or 20 (instructor), sheets 24 (top corners), dialogs 24, avatars 50%.
-- Cards: `--surface`, 1px `--border`, no shadow. Only layers above the page have a soft shadow: sheets `0 -8px 30px rgba(17,17,17,0.08)`, dialogs `0 16px 40px rgba(17,17,17,0.12)`, toasts `0 8px 24px rgba(17,17,17,0.10)`.
+- Cards: `--surface`, 1px `--border`, no shadow. Only layers above the page have a soft shadow: sheets `0 -8px 30px rgba(17,17,17,0.08)`, dialogs `0 16px 40px rgba(17,17,17,0.12)`, instructor dialogs `0 24px 64px rgba(17,17,17,0.18)`, menus `0 12px 32px rgba(17,17,17,0.12)`, toasts `0 8px 24px rgba(17,17,17,0.10)`.
 - Icons: Lucide outline, stroke 1.5, 18–20px; icon tiles 32/36/40/44px with radius 10–12.
 
 ## 6. Components
@@ -158,6 +160,11 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes. Each
 - **Option card (student):** white, radius 14, 1px `--border`; selected 1.5px black border; after Check the right/wrong answer colours with an icon and a label ("Your answer", "Correct answer").
 - **Bottom sheet:** white, radius 24 on top, a 36×4 handle (answer feedback has a 56px badge next to the title instead), over `--scrim`; used for answer feedback, hints and "Continue or start over". A sheet never opens another sheet.
 - **Dialog:** for leaving or finishing a test or exam; it states what happens to the attempt.
+- **Instructor dialog:** white, radius 24, padding 32, 480, 560 or 620px wide, over `--scrim-desktop`: a `title-2` title, text, and the buttons at the bottom right above a thin line.
+- **Actions menu:** opened by a 44px button with three dots; white, 220px wide, radius 14, with rows of 44px: an 18px icon and a 14/500 label. An action that removes something is last, below a line, in `--answer-wrong-text`. The row it belongs to is `--page` while the menu is open.
+- **Start card (instructor Overview):** black, radius 24, padding 36, two columns: a 13px line, a title in `display`, text in `--text-on-dark-muted`, chips on `--chip-on-dark` (radius 8, 13/500) and a white 48px button; on the right a picture of each course, 112px high, radius 14.
+- **Emails to invite:** a list with a thin border, radius 12, rows of 48px with a 28px letter circle and a button to remove the email. It scrolls after five rows; the end of a longer list fades to white.
+- **Instructor sign-in:** a picture on the left (44% of the width) with the logo on it, and a 420px column on the right with the title in `display`.
 - **Toast:** a short confirmation, black with white text and a check icon or a small picture, closes by itself. Student: above the bottom navigation, radius 14. Instructor: bottom left of the content area, radius 16, with a Dismiss button.
 - **Bottom navigation (student):** Home, Materials, Scenarios, Exams, Progress. Profile opens from the avatar on Home. Learning, test and exam screens hide it.
 - **Course switcher (instructor):** a segmented control on Overview, Students, Results and Content: the four courses plus "Final exam · all courses" where it applies. The active item: white, text #34507A, ring `0 0 0 1px #C9D6E8`.

@@ -1,10 +1,11 @@
 "use client";
 
-import { Bell, BookOpen, ChartNoAxesColumn, LayoutDashboard, MessageCircle, Route, Users } from "lucide-react";
+import { Bell, BookOpen, ChartNoAxesColumn, LayoutDashboard, LogOut, MessageCircle, Route, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Avatar } from "@/components/Avatar/Avatar";
 import { Logo } from "@/components/Logo/Logo";
+import { logOutInstructor } from "@/lib/instructor-auth";
 import { isActive } from "@/lib/navigation";
 
 const HOME = "/instructor";
@@ -47,12 +48,20 @@ export function InstructorSidebar({ name, group }: { name: string; group: string
           );
         })}
       </nav>
-      <div className="mt-auto flex min-h-14 items-center gap-3 px-3 py-2">
-        <Avatar name={name} size={36} tone="dark" />
-        <span className="flex flex-col">
+      <div className="mt-auto flex min-h-14 items-center gap-3 py-2 pl-3">
+        <Avatar name={name} size={36} tone="muted" />
+        <span className="flex min-w-0 flex-1 flex-col wrap-anywhere">
           <span className="text-body-sm font-semibold">{name}</span>
           <span className="text-micro font-normal text-text-subtle">Instructor</span>
         </span>
+        <button
+          type="button"
+          aria-label="Log out"
+          onClick={logOutInstructor}
+          className="flex size-11 shrink-0 items-center justify-center rounded-nav text-text-subtle hover:bg-surface-muted"
+        >
+          <LogOut aria-hidden size={18} strokeWidth={1.5} />
+        </button>
       </div>
     </aside>
   );
