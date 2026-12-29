@@ -15,13 +15,13 @@ Every stage is a pull request that the owner reviews; nothing is merged into `ma
 1. [x] Tokens and Tailwind theme from `DESIGN.md`; Inter as the only font.
 2. [x] Base components: buttons, back button, cards, status and course chips, icon tiles, progress bar, step strip, option card, bottom sheet, dialog, toast, avatar. They are shown on `/screens`.
 3. [x] Student bottom navigation (Home, Materials, Scenarios, Exams, Progress) and the instructor sidebar, with placeholder pages.
-4. [x] Content model and data: 4 courses, 14 topics, lessons with quizzes, scenarios, topic tests, the final exam; progress per account in the browser. The texts that are still to be written are listed in `docs/content-gaps.md`.
+4. [x] Content model and data: 4 courses, 14 topics, lessons with quizzes, scenarios, topic tests, the final exam; progress per account in the browser. The approved texts were added later and nothing is missing: see `docs/content-gaps.md`.
 5. [x] Remove what the new scope leaves out: Ask AI, uploads and Create training, the old content import, the old evacuation-only content and their tests.
 
 After this stage the pages are placeholders: the screens come in Stages 3 and 4. Do not merge it into `main` before the student app is ready, because `main` is published.
 
 ## Stage 3 — Student app
-One pull request per group into `feat/stage-2-foundation`, in this order: 1, 2, 6, 7, then 3, 4 and 5, which need the missing content.
+One pull request per group into `feat/stage-2-foundation`, in this order: 1, 2, 3, 4, 5, 6, 7.
 
 Decisions:
 - The demo always takes place on 17 Dec 2026 (`lib/demo-date.ts`), so "2 weeks left" stays true.

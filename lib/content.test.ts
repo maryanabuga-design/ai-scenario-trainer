@@ -42,17 +42,32 @@ describe("the training", () => {
     for (const scenario of scenarios) expect(ids).toEqual(expect.arrayContaining(scenario.lessonIds));
   });
 
-  it("never has more questions or steps than planned", () => {
-    for (const lesson of lessons) expect(lesson.quiz.length).toBeLessThanOrEqual(lesson.quizLength);
-    for (const scenario of scenarios) expect(scenario.steps.length).toBeLessThanOrEqual(scenario.stepCount ?? 0);
-    for (const topic of topics) expect(topic.test.length).toBeLessThanOrEqual(TOPIC_TEST.questions);
-    expect(finalExam.questions.length).toBeLessThanOrEqual(FINAL_EXAM.questions);
+  it("has every question and step", () => {
+    for (const lesson of lessons) expect(lesson.quiz, lesson.id).toHaveLength(lesson.quizLength);
+    for (const scenario of scenarios) expect(scenario.steps, scenario.id).toHaveLength(scenario.stepCount);
+    for (const topic of topics) expect(topic.test, topic.id).toHaveLength(TOPIC_TEST.questions);
+    expect(finalExam.questions).toHaveLength(FINAL_EXAM.questions);
   });
 
-  it("has a title for every lesson that has a text", () => {
-    for (const lesson of lessons.filter(({ sections }) => sections.length > 0)) {
-      expect([lesson.title, lesson.intro, lesson.summary]).not.toContain(null);
-      expect(lesson.remember.length).toBeGreaterThan(0);
+  it("has every text", () => {
+    for (const { id, summary } of [...courses, ...topics]) expect(summary, id).toBeTruthy();
+    for (const { id, title, minutes, summary, intro, sections, remember } of lessons) {
+      for (const value of [title, minutes, summary, intro, remember.length]) expect(value, id).toBeTruthy();
+      expect(sections.length, id).toBeGreaterThanOrEqual(2);
+    }
+    for (const { id, title, minutes, briefing, role, goal, lessonIds } of scenarios) {
+      for (const value of [title, minutes, briefing, role, goal, lessonIds.length]) expect(value, id).toBeTruthy();
+    }
+  });
+
+  it("has no Markdown left from the source files", () => {
+    expect(JSON.stringify([courses, finalExam])).not.toMatch(/\*|✓|\bWhy:/);
+  });
+
+  it("does not give the answer away by its place", () => {
+    const places = questions.filter(({ type }) => type === "single").map((question) => question.correct[0]);
+    for (const place of ["a", "b", "c"]) {
+      expect(places.filter((id) => id === place).length / places.length).toBeLessThan(0.4);
     }
   });
 });
@@ -69,7 +84,10 @@ describe.each(questions.map((question) => [question.id, question] as const))("qu
 
   it("has right answers that fit its type", () => {
     expect(ids).toEqual(expect.arrayContaining(question.correct));
-    if (question.type === "order") expect([...question.correct].sort()).toEqual([...ids].sort());
+    if (question.type === "order") {
+      expect([...question.correct].sort()).toEqual([...ids].sort());
+      expect(question.correct).not.toEqual(ids);
+    }
     else if (question.type === "multiple") expect(question.correct.length).toBeGreaterThan(1);
     else expect(question.correct).toHaveLength(1);
   });

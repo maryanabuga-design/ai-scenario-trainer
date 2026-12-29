@@ -25,12 +25,12 @@ describe("courseTasks", () => {
     expect(rest).toEqual([]);
   });
 
-  it("starts with the first lesson, or with the topic when the lesson has no title yet", () => {
+  it("starts with the first lesson", () => {
     expect(isCourseStarted(emptyProgress, course("fire"))).toBe(false);
     expect(tasks(emptyProgress)).toMatchObject([
       { headline: "Your first lesson: Responding to an alarm", detail: "Evacuation · 2 min read · ends with a short quiz" },
     ]);
-    expect(tasks(emptyProgress, "height")[0].headline).toBe("Your first topic: Ladders and step stools");
+    expect(tasks(emptyProgress, "height")[0].headline).toBe("Your first lesson: Choosing and checking a ladder");
   });
 
   it("puts a running test first and leaves out a test that waits 24 hours", () => {

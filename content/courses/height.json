@@ -1,169 +1,3484 @@
 {
   "id": "height",
   "title": "Working at height",
-  "summary": null,
+  "summary": "Use ladders and step stools safely, check platforms and scaffolds before you go up, and know how fall protection keeps you safe.",
   "topics": [
     {
       "id": "ladders",
       "title": "Ladders and step stools",
-      "summary": null,
+      "summary": "Pick the right ladder, check it, set it up and climb it safely.",
       "lessons": [
         {
           "id": "ladders-lesson-1",
-          "title": null,
-          "minutes": null,
-          "summary": null,
-          "intro": null,
-          "sections": [],
-          "remember": [],
+          "title": "Choosing and checking a ladder",
+          "minutes": 2,
+          "summary": "When a ladder is the right tool and how to check it before use.",
+          "intro": "Falls from ladders are one of the most common serious accidents at work. Many start before anyone climbs, with the wrong ladder or a damaged one.",
+          "sections": [
+            {
+              "heading": "Is a ladder right for this?",
+              "text": "Use a ladder only for short, light jobs. For longer work or heavy tools, ask for a platform."
+            },
+            {
+              "heading": "Pick the right height",
+              "text": "The ladder must let you reach the work without standing on the top steps or stretching."
+            },
+            {
+              "heading": "Check it first",
+              "text": "Look for bent or cracked stiles, loose or missing rungs, worn feet and damaged locks."
+            },
+            {
+              "heading": "Damaged? Don’t use it",
+              "text": "Mark it “Do not use” and report it. Never repair a ladder yourself."
+            }
+          ],
+          "remember": [
+            "Ladders are for short, light jobs.",
+            "Check it every time before you climb.",
+            "A damaged ladder goes out of use."
+          ],
           "quizLength": 5,
-          "quiz": []
+          "quiz": [
+            {
+              "id": "ladders-lesson-1-q1",
+              "type": "single",
+              "text": "When is a ladder the right choice?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "For a full day of painting a ceiling"
+                },
+                {
+                  "id": "b",
+                  "text": "For any job at height"
+                },
+                {
+                  "id": "c",
+                  "text": "For a short, light job"
+                },
+                {
+                  "id": "d",
+                  "text": "For carrying heavy boxes up"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "Ladders suit short, light work. Longer or heavier work needs a platform."
+            },
+            {
+              "id": "ladders-lesson-1-q2",
+              "type": "multiple",
+              "text": "Which of these means a ladder must not be used?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A cracked stile"
+                },
+                {
+                  "id": "b",
+                  "text": "Worn or missing feet"
+                },
+                {
+                  "id": "c",
+                  "text": "A loose rung"
+                },
+                {
+                  "id": "d",
+                  "text": "A sticker with the maximum load"
+                }
+              ],
+              "correct": [
+                "a",
+                "b",
+                "c"
+              ],
+              "why": "Any damage can make the ladder give way."
+            },
+            {
+              "id": "ladders-lesson-1-q3",
+              "type": "trueFalse",
+              "text": "You should check a ladder only once a month.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "Check it every time before you climb."
+            },
+            {
+              "id": "ladders-lesson-1-q4",
+              "type": "single",
+              "text": "The ladder is a little too short to reach the work. What do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Put the ladder on a box"
+                },
+                {
+                  "id": "b",
+                  "text": "Get a taller ladder or a platform"
+                },
+                {
+                  "id": "c",
+                  "text": "Stand on the top step"
+                },
+                {
+                  "id": "d",
+                  "text": "Stretch as far as you can"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "The right height lets you work without the top steps or overreaching."
+            },
+            {
+              "id": "ladders-lesson-1-q5",
+              "type": "single",
+              "text": "You find a damaged ladder. What do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Use it carefully one last time"
+                },
+                {
+                  "id": "b",
+                  "text": "Put it back in the store"
+                },
+                {
+                  "id": "c",
+                  "text": "Mark it “Do not use” and report it"
+                },
+                {
+                  "id": "d",
+                  "text": "Fix it with tape"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "A damaged ladder goes out of use until it is repaired or replaced."
+            }
+          ]
         },
         {
           "id": "ladders-lesson-2",
-          "title": null,
-          "minutes": null,
-          "summary": null,
-          "intro": null,
-          "sections": [],
-          "remember": [],
+          "title": "Setting up a ladder",
+          "minutes": 2,
+          "summary": "How to place a ladder so it stays stable.",
+          "intro": "A ladder is only as safe as the ground and the angle you give it.",
+          "sections": [
+            {
+              "heading": "Firm, level ground",
+              "text": "Place the feet on a flat, dry surface. Never on boxes, bricks or a slippery floor."
+            },
+            {
+              "heading": "The right angle",
+              "text": "For a leaning ladder use the 1 in 4 rule: 1 step out from the wall for every 4 steps up."
+            },
+            {
+              "heading": "Lock it open",
+              "text": "Open a stepladder fully and make sure the locks or spreaders are in place."
+            },
+            {
+              "heading": "Secure the area",
+              "text": "Keep it away from doors and walkways, or lock the door and put up a sign."
+            }
+          ],
+          "remember": [
+            "Firm, level, dry ground.",
+            "1 out for every 4 up.",
+            "Stepladders fully open and locked."
+          ],
           "quizLength": 5,
-          "quiz": []
+          "quiz": [
+            {
+              "id": "ladders-lesson-2-q1",
+              "type": "single",
+              "text": "Where should the feet of a ladder stand?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "On a table"
+                },
+                {
+                  "id": "b",
+                  "text": "On a wet floor if you are careful"
+                },
+                {
+                  "id": "c",
+                  "text": "On firm, level, dry ground"
+                },
+                {
+                  "id": "d",
+                  "text": "On a pallet to gain height"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "A stable base stops the ladder slipping or tipping."
+            },
+            {
+              "id": "ladders-lesson-2-q2",
+              "type": "single",
+              "text": "What is the 1 in 4 rule for a leaning ladder?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "1 person holds it for every 4 climbing"
+                },
+                {
+                  "id": "b",
+                  "text": "Climb for no more than 4 minutes"
+                },
+                {
+                  "id": "c",
+                  "text": "1 step out from the wall for every 4 steps up"
+                },
+                {
+                  "id": "d",
+                  "text": "4 rungs must stay above your head"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "This angle keeps the ladder stable."
+            },
+            {
+              "id": "ladders-lesson-2-q3",
+              "type": "trueFalse",
+              "text": "A stepladder can be used folded and leaned against a wall.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "A stepladder is only stable fully open with its locks in place."
+            },
+            {
+              "id": "ladders-lesson-2-q4",
+              "type": "single",
+              "text": "You need to use a ladder in front of a door. What do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Nothing, people will see you"
+                },
+                {
+                  "id": "b",
+                  "text": "Lock the door or put up a sign and keep the area clear"
+                },
+                {
+                  "id": "c",
+                  "text": "Ask people to use the door slowly"
+                },
+                {
+                  "id": "d",
+                  "text": "Work quickly"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "A door opening into the ladder can knock you off."
+            },
+            {
+              "id": "ladders-lesson-2-q5",
+              "type": "order",
+              "text": "Put the setup steps in order.",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Choose firm, level ground"
+                },
+                {
+                  "id": "b",
+                  "text": "Secure the area"
+                },
+                {
+                  "id": "c",
+                  "text": "Check the ladder"
+                },
+                {
+                  "id": "d",
+                  "text": "Set the angle or open it fully"
+                }
+              ],
+              "correct": [
+                "c",
+                "a",
+                "d",
+                "b"
+              ],
+              "why": "A safe ladder in a safe place, before anyone climbs."
+            }
+          ]
         },
         {
           "id": "ladders-lesson-3",
-          "title": null,
-          "minutes": null,
-          "summary": null,
-          "intro": null,
-          "sections": [],
-          "remember": [],
+          "title": "Climbing and working on a ladder",
+          "minutes": 2,
+          "summary": "How to climb and work without losing your balance.",
+          "intro": "Most ladder falls happen when people overreach or carry too much while climbing.",
+          "sections": [
+            {
+              "heading": "Three points of contact",
+              "text": "Keep two hands and a foot, or two feet and a hand, on the ladder at all times."
+            },
+            {
+              "heading": "Face the ladder",
+              "text": "Climb up and down facing it, one step at a time."
+            },
+            {
+              "heading": "Don’t overreach",
+              "text": "Keep your belt buckle between the stiles. If you can’t reach, climb down and move the ladder."
+            },
+            {
+              "heading": "Carry little",
+              "text": "Use a tool belt and keep both hands free for climbing."
+            }
+          ],
+          "remember": [
+            "Three points of contact.",
+            "Belt buckle between the stiles.",
+            "Climb down and move the ladder instead of stretching."
+          ],
           "quizLength": 5,
-          "quiz": []
+          "quiz": [
+            {
+              "id": "ladders-lesson-3-q1",
+              "type": "single",
+              "text": "What does “three points of contact” mean?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Three rungs between your feet"
+                },
+                {
+                  "id": "b",
+                  "text": "Two hands and a foot, or two feet and a hand, on the ladder"
+                },
+                {
+                  "id": "c",
+                  "text": "Three people hold the ladder"
+                },
+                {
+                  "id": "d",
+                  "text": "Three tools in your belt"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "Three points keep you balanced while you climb."
+            },
+            {
+              "id": "ladders-lesson-3-q2",
+              "type": "single",
+              "text": "How should you climb down a ladder?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Facing away from it"
+                },
+                {
+                  "id": "b",
+                  "text": "Jumping from the last steps"
+                },
+                {
+                  "id": "c",
+                  "text": "Sliding down the stiles"
+                },
+                {
+                  "id": "d",
+                  "text": "Facing it, one step at a time"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Facing the ladder keeps your weight over it."
+            },
+            {
+              "id": "ladders-lesson-3-q3",
+              "type": "single",
+              "text": "Your belt buckle is outside the stiles while you reach. What does it mean?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "You need a longer arm"
+                },
+                {
+                  "id": "b",
+                  "text": "The ladder is too tall"
+                },
+                {
+                  "id": "c",
+                  "text": "You are overreaching – climb down and move the ladder"
+                },
+                {
+                  "id": "d",
+                  "text": "You are in the right position"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "Leaning out pulls the ladder sideways."
+            },
+            {
+              "id": "ladders-lesson-3-q4",
+              "type": "single",
+              "text": "How should you carry tools up a ladder?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Throw them up first"
+                },
+                {
+                  "id": "b",
+                  "text": "In a tool belt, keeping both hands free"
+                },
+                {
+                  "id": "c",
+                  "text": "In one hand"
+                },
+                {
+                  "id": "d",
+                  "text": "Under your arm"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "You need your hands for three points of contact."
+            },
+            {
+              "id": "ladders-lesson-3-q5",
+              "type": "trueFalse",
+              "text": "It is fine to lean a little to the side to save time moving the ladder.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "Most ladder falls happen when people overreach."
+            }
+          ]
         }
       ],
       "scenarios": [
         {
           "id": "ladders-scenario",
-          "title": null,
-          "minutes": null,
-          "briefing": null,
-          "role": null,
-          "goal": null,
-          "lessonIds": [],
-          "stepCount": null,
-          "steps": []
+          "title": "The quick job on a wobbly ladder",
+          "minutes": 3,
+          "briefing": "Your manager asks you to hang a sign above the reception desk “quickly, before the visitors arrive”. The only stepladder nearby wobbles.",
+          "role": "Office worker",
+          "goal": "Hang a sign safely",
+          "lessonIds": [
+            "ladders-lesson-1",
+            "ladders-lesson-2",
+            "ladders-lesson-3"
+          ],
+          "stepCount": 5,
+          "steps": [
+            {
+              "situation": "You check the stepladder. One foot is missing its rubber cap and it rocks.",
+              "question": {
+                "id": "ladders-scenario-s1",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Don’t use it: mark it “Do not use”, report it and find another ladder"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Put a folded paper under the foot"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Use it carefully, it’s quick"
+                  }
+                ],
+                "correct": [
+                  "a"
+                ],
+                "why": "A damaged ladder goes out of use."
+              }
+            },
+            {
+              "situation": "A colleague suggests standing on a swivel chair instead.",
+              "question": {
+                "id": "ladders-scenario-s2",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Only if someone holds it"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Good idea"
+                  },
+                  {
+                    "id": "c",
+                    "text": "No – chairs are not for climbing; get a proper ladder"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "Swivel chairs roll and spin."
+              }
+            },
+            {
+              "situation": "You get a checked stepladder.",
+              "question": {
+                "id": "ladders-scenario-s3",
+                "type": "single",
+                "text": "Where do you set it up?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Half open against the wall"
+                  },
+                  {
+                    "id": "b",
+                    "text": "On the reception rug"
+                  },
+                  {
+                    "id": "c",
+                    "text": "On the firm, level floor, fully open and locked, away from the door – or with the door watched"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "A stable base and a clear area."
+              }
+            },
+            {
+              "situation": "You climb up with the sign and the drill.",
+              "question": {
+                "id": "ladders-scenario-s4",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Carry both in your hands"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Hold the drill in your mouth"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Climb with hands free and have the sign passed up"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "Three points of contact."
+              }
+            },
+            {
+              "situation": "The sign’s last hook is just out of reach.",
+              "question": {
+                "id": "ladders-scenario-s5",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Step onto the top step"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Lean out"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Climb down and move the ladder"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "Keep your belt buckle between the stiles."
+              }
+            }
+          ]
         }
       ],
-      "test": []
+      "test": [
+        {
+          "id": "ladders-test-q1",
+          "type": "single",
+          "text": "A job will take most of the day at ceiling height. What should you use?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A platform or tower"
+            },
+            {
+              "id": "b",
+              "text": "A leaning ladder"
+            },
+            {
+              "id": "c",
+              "text": "A stepladder"
+            },
+            {
+              "id": "d",
+              "text": "A chair"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Ladders are for short, light jobs. Longer work needs a platform."
+        },
+        {
+          "id": "ladders-test-q2",
+          "type": "single",
+          "text": "Which check comes before every climb?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Looking over the stiles, rungs, feet and locks"
+            },
+            {
+              "id": "b",
+              "text": "Counting the rungs"
+            },
+            {
+              "id": "c",
+              "text": "Checking the weather forecast"
+            },
+            {
+              "id": "d",
+              "text": "Weighing your tools"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Damage can appear at any time, so check every time."
+        },
+        {
+          "id": "ladders-test-q3",
+          "type": "trueFalse",
+          "text": "A ladder with one slightly bent stile is fine for a quick job.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "Any damage can make it fail. Take it out of use."
+        },
+        {
+          "id": "ladders-test-q4",
+          "type": "single",
+          "text": "What happens to a damaged ladder?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It goes back to the store"
+            },
+            {
+              "id": "b",
+              "text": "It is used with extra care"
+            },
+            {
+              "id": "c",
+              "text": "It is marked, reported and kept out of use until it is repaired or replaced"
+            },
+            {
+              "id": "d",
+              "text": "The person who found it repairs it"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Never repair a ladder yourself."
+        },
+        {
+          "id": "ladders-test-q5",
+          "type": "single",
+          "text": "What height of ladder should you choose?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The shortest one available"
+            },
+            {
+              "id": "b",
+              "text": "Any height, as long as it is new"
+            },
+            {
+              "id": "c",
+              "text": "The tallest one available"
+            },
+            {
+              "id": "d",
+              "text": "One that lets you reach without the top steps or stretching"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Standing too high or stretching leads to falls."
+        },
+        {
+          "id": "ladders-test-q6",
+          "type": "single",
+          "text": "Which surface is safe for the feet of a ladder?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Firm, level, dry ground"
+            },
+            {
+              "id": "b",
+              "text": "A freshly mopped floor"
+            },
+            {
+              "id": "c",
+              "text": "A desk"
+            },
+            {
+              "id": "d",
+              "text": "A pile of bricks"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "An unstable or slippery base makes the ladder slide or tip."
+        },
+        {
+          "id": "ladders-test-q7",
+          "type": "single",
+          "text": "A leaning ladder reaches 4 metres up the wall. How far from the wall should its feet be?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1 metre"
+            },
+            {
+              "id": "b",
+              "text": "2 metres"
+            },
+            {
+              "id": "c",
+              "text": "4 metres"
+            },
+            {
+              "id": "d",
+              "text": "Right against the wall"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "1 out for every 4 up."
+        },
+        {
+          "id": "ladders-test-q8",
+          "type": "single",
+          "text": "What must be in place before you climb a stepladder?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is fully open with the locks or spreaders in place"
+            },
+            {
+              "id": "b",
+              "text": "It is leaning against a wall"
+            },
+            {
+              "id": "c",
+              "text": "It is half open"
+            },
+            {
+              "id": "d",
+              "text": "Someone is sitting on the bottom step"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "A stepladder is stable only when fully open and locked."
+        },
+        {
+          "id": "ladders-test-q9",
+          "type": "multiple",
+          "text": "You must set up a ladder in a corridor. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Put up a sign"
+            },
+            {
+              "id": "b",
+              "text": "Keep people from walking under or into it"
+            },
+            {
+              "id": "c",
+              "text": "Lock or watch any door that opens towards it"
+            },
+            {
+              "id": "d",
+              "text": "Work fast and hope nobody comes"
+            }
+          ],
+          "correct": [
+            "a",
+            "b",
+            "c"
+          ],
+          "why": "People or doors hitting the ladder can knock you off."
+        },
+        {
+          "id": "ladders-test-q10",
+          "type": "trueFalse",
+          "text": "You can put a ladder on a table to reach higher.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "Never raise a ladder on furniture, boxes or bricks."
+        },
+        {
+          "id": "ladders-test-q11",
+          "type": "single",
+          "text": "How many points of contact should you keep while climbing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Three"
+            },
+            {
+              "id": "b",
+              "text": "Four"
+            },
+            {
+              "id": "c",
+              "text": "Two"
+            },
+            {
+              "id": "d",
+              "text": "One"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Two hands and a foot, or two feet and a hand."
+        },
+        {
+          "id": "ladders-test-q12",
+          "type": "single",
+          "text": "How do you carry a paint tin up a ladder safely?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Between your teeth"
+            },
+            {
+              "id": "b",
+              "text": "In one hand"
+            },
+            {
+              "id": "c",
+              "text": "Under your arm"
+            },
+            {
+              "id": "d",
+              "text": "Pass it up afterwards, or use a hook or tool belt, so both hands stay free"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "You need both hands to climb."
+        },
+        {
+          "id": "ladders-test-q13",
+          "type": "single",
+          "text": "Which tells you that you are overreaching?",
+          "options": [
+            {
+              "id": "a",
+              "text": "You are near the top"
+            },
+            {
+              "id": "b",
+              "text": "The ladder is new"
+            },
+            {
+              "id": "c",
+              "text": "You feel tired"
+            },
+            {
+              "id": "d",
+              "text": "Your belt buckle is outside the stiles"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Keep your belt buckle between the stiles."
+        },
+        {
+          "id": "ladders-test-q14",
+          "type": "single",
+          "text": "You can’t reach the last corner of the wall. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Shuffle the ladder while standing on it"
+            },
+            {
+              "id": "b",
+              "text": "Lean a bit further"
+            },
+            {
+              "id": "c",
+              "text": "Stand on one foot"
+            },
+            {
+              "id": "d",
+              "text": "Climb down and move the ladder"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Moving the ladder takes a minute; a fall can take months to recover from."
+        },
+        {
+          "id": "ladders-test-q15",
+          "type": "single",
+          "text": "How do you climb down?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Two steps at a time"
+            },
+            {
+              "id": "b",
+              "text": "Facing outwards"
+            },
+            {
+              "id": "c",
+              "text": "Jumping the last steps"
+            },
+            {
+              "id": "d",
+              "text": "Facing the ladder, one step at a time"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "This keeps your weight over the ladder."
+        },
+        {
+          "id": "ladders-test-q16",
+          "type": "trueFalse",
+          "text": "Standing on the very top step of a stepladder is fine for a short moment.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "The top steps are not for standing. Use a taller ladder."
+        },
+        {
+          "id": "ladders-test-q17",
+          "type": "single",
+          "text": "Which footwear is best for climbing a ladder?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Flip-flops"
+            },
+            {
+              "id": "b",
+              "text": "Bare feet"
+            },
+            {
+              "id": "c",
+              "text": "Slippers"
+            },
+            {
+              "id": "d",
+              "text": "Closed shoes with a good grip"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Good grip stops your feet slipping on the rungs."
+        },
+        {
+          "id": "ladders-test-q18",
+          "type": "order",
+          "text": "Put these in order.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Work without overreaching"
+            },
+            {
+              "id": "b",
+              "text": "Climb with three points of contact"
+            },
+            {
+              "id": "c",
+              "text": "Check the ladder"
+            },
+            {
+              "id": "d",
+              "text": "Set it up on firm ground"
+            }
+          ],
+          "correct": [
+            "c",
+            "d",
+            "b",
+            "a"
+          ],
+          "why": "Each step depends on the one before."
+        },
+        {
+          "id": "ladders-test-q19",
+          "type": "single",
+          "text": "A colleague offers to hold the ladder while you lean out further. What do you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, that makes it safe"
+            },
+            {
+              "id": "b",
+              "text": "No, I’ll climb down and move it"
+            },
+            {
+              "id": "c",
+              "text": "Yes, if they hold it tightly"
+            },
+            {
+              "id": "d",
+              "text": "Yes, but only for a second"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "Holding the ladder does not make overreaching safe."
+        },
+        {
+          "id": "ladders-test-q20",
+          "type": "single",
+          "text": "When does a ladder go out of use?",
+          "options": [
+            {
+              "id": "a",
+              "text": "When it is more than five years old"
+            },
+            {
+              "id": "b",
+              "text": "Only after an accident"
+            },
+            {
+              "id": "c",
+              "text": "As soon as damage is found"
+            },
+            {
+              "id": "d",
+              "text": "When it gets dirty"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Mark it “Do not use” and report it straight away."
+        }
+      ]
     },
     {
       "id": "platforms",
       "title": "Platforms and scaffolds",
-      "summary": null,
+      "summary": "Check a platform before you use it and work safely on it.",
       "lessons": [
         {
           "id": "platforms-lesson-1",
-          "title": null,
-          "minutes": null,
-          "summary": null,
-          "intro": null,
-          "sections": [],
-          "remember": [],
+          "title": "Checking before you go up",
+          "minutes": 2,
+          "summary": "What to look for before you step onto a platform or scaffold.",
+          "intro": "A platform or scaffold must be complete and checked before anyone uses it. A missing part can turn a safe platform into a fall risk.",
+          "sections": [
+            {
+              "heading": "Look for the tag",
+              "text": "A scaffold needs a current inspection tag. No tag or a red tag means do not use it."
+            },
+            {
+              "heading": "Guardrails and toe boards",
+              "text": "Check that guardrails are on every open side and toe boards stop tools falling."
+            },
+            {
+              "heading": "A full deck",
+              "text": "Boards or platforms must cover the whole working area, with no gaps or loose boards."
+            },
+            {
+              "heading": "Safe access",
+              "text": "Use the built-in ladder or stairs. Never climb the frame."
+            }
+          ],
+          "remember": [
+            "No tag, no use.",
+            "Guardrails on every open side.",
+            "Never climb the frame."
+          ],
           "quizLength": 5,
-          "quiz": []
+          "quiz": [
+            {
+              "id": "platforms-lesson-1-q1",
+              "type": "single",
+              "text": "A scaffold has no inspection tag. What do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Check it yourself and go up"
+                },
+                {
+                  "id": "b",
+                  "text": "Ask a colleague to go first"
+                },
+                {
+                  "id": "c",
+                  "text": "Use it carefully"
+                },
+                {
+                  "id": "d",
+                  "text": "Don’t use it and report it"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "No tag, no use. A scaffold must be inspected before anyone works on it."
+            },
+            {
+              "id": "platforms-lesson-1-q2",
+              "type": "single",
+              "text": "What do toe boards do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Mark the way up"
+                },
+                {
+                  "id": "b",
+                  "text": "Hold the scaffold to the wall"
+                },
+                {
+                  "id": "c",
+                  "text": "Protect your toes from cold"
+                },
+                {
+                  "id": "d",
+                  "text": "Stop tools and materials falling off the edge"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Falling objects can hurt people below."
+            },
+            {
+              "id": "platforms-lesson-1-q3",
+              "type": "multiple",
+              "text": "Which must you see before you use a platform?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A company logo"
+                },
+                {
+                  "id": "b",
+                  "text": "A full deck with no gaps"
+                },
+                {
+                  "id": "c",
+                  "text": "A current inspection tag"
+                },
+                {
+                  "id": "d",
+                  "text": "Guardrails on every open side"
+                }
+              ],
+              "correct": [
+                "b",
+                "c",
+                "d"
+              ],
+              "why": "All three are needed for the platform to be safe."
+            },
+            {
+              "id": "platforms-lesson-1-q4",
+              "type": "single",
+              "text": "How do you get onto a scaffold?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Use the built-in ladder or stairs"
+                },
+                {
+                  "id": "b",
+                  "text": "Use a rope"
+                },
+                {
+                  "id": "c",
+                  "text": "Climb the frame"
+                },
+                {
+                  "id": "d",
+                  "text": "Jump from a window"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "The frame is not a ladder and climbing it can make you fall or move parts."
+            },
+            {
+              "id": "platforms-lesson-1-q5",
+              "type": "trueFalse",
+              "text": "A red tag on a scaffold means it is ready to use.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "A red tag, or no tag, means do not use it."
+            }
+          ]
         },
         {
           "id": "platforms-lesson-2",
-          "title": null,
-          "minutes": null,
-          "summary": null,
-          "intro": null,
-          "sections": [],
-          "remember": [],
+          "title": "Working on a platform",
+          "minutes": 2,
+          "summary": "How to work safely once you are up.",
+          "intro": "A checked platform stays safe only if it is used the way it was built.",
+          "sections": [
+            {
+              "heading": "Don’t overload it",
+              "text": "Keep to the load marked on the platform, and don’t stack heavy materials on it."
+            },
+            {
+              "heading": "Stay inside the guardrails",
+              "text": "Don’t lean over, sit on or stand on the guardrails."
+            },
+            {
+              "heading": "Don’t add height",
+              "text": "Never use boxes, buckets or a ladder on a platform to reach higher."
+            },
+            {
+              "heading": "Leave it as you found it",
+              "text": "Don’t remove guardrails, boards or ties. Report anything that is missing or damaged."
+            }
+          ],
+          "remember": [
+            "Keep to the marked load.",
+            "Stay inside the guardrails.",
+            "Never add a ladder on top."
+          ],
           "quizLength": 5,
-          "quiz": []
+          "quiz": [
+            {
+              "id": "platforms-lesson-2-q1",
+              "type": "single",
+              "text": "Where do you find how much weight a platform can hold?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Ask the person next to you"
+                },
+                {
+                  "id": "b",
+                  "text": "You guess from its size"
+                },
+                {
+                  "id": "c",
+                  "text": "There is no limit"
+                },
+                {
+                  "id": "d",
+                  "text": "On the load marking on the platform"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Keep to the marked load so it doesn’t collapse."
+            },
+            {
+              "id": "platforms-lesson-2-q2",
+              "type": "single",
+              "text": "You can’t quite reach the ceiling from the platform. What do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Stand on the guardrail"
+                },
+                {
+                  "id": "b",
+                  "text": "Put a stepladder on the platform"
+                },
+                {
+                  "id": "c",
+                  "text": "Climb down and ask for a higher platform"
+                },
+                {
+                  "id": "d",
+                  "text": "Stand on a bucket"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "Adding height on a platform takes you above the guardrails."
+            },
+            {
+              "id": "platforms-lesson-2-q3",
+              "type": "trueFalse",
+              "text": "You may sit on the guardrail to rest.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "Stay inside the guardrails. Sitting on them puts you over the edge."
+            },
+            {
+              "id": "platforms-lesson-2-q4",
+              "type": "single",
+              "text": "A guardrail is in your way. What do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Remove it and put it back later"
+                },
+                {
+                  "id": "b",
+                  "text": "Climb over it"
+                },
+                {
+                  "id": "c",
+                  "text": "Remove it while you work"
+                },
+                {
+                  "id": "d",
+                  "text": "Leave it and ask the person in charge to adjust the platform"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Only competent people change a scaffold. Never remove guardrails yourself."
+            },
+            {
+              "id": "platforms-lesson-2-q5",
+              "type": "single",
+              "text": "You notice a loose board. What do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Step over it"
+                },
+                {
+                  "id": "b",
+                  "text": "Hammer it down yourself"
+                },
+                {
+                  "id": "c",
+                  "text": "Stop work, keep off it and report it"
+                },
+                {
+                  "id": "d",
+                  "text": "Put a box on it"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "A loose board can tip and cause a fall."
+            }
+          ]
         },
         {
           "id": "platforms-lesson-3",
-          "title": null,
-          "minutes": null,
-          "summary": null,
-          "intro": null,
-          "sections": [],
-          "remember": [],
+          "title": "Mobile towers",
+          "minutes": 2,
+          "summary": "How to use a mobile tower without it rolling or tipping.",
+          "intro": "Mobile towers move on wheels. That makes them useful, and also the reason they need extra care.",
+          "sections": [
+            {
+              "heading": "Lock the wheels",
+              "text": "Lock every wheel before anyone climbs."
+            },
+            {
+              "heading": "Use the stabilisers",
+              "text": "Fit outriggers or stabilisers when the instructions say so."
+            },
+            {
+              "heading": "Nobody on it when it moves",
+              "text": "Everyone climbs down before the tower is moved."
+            },
+            {
+              "heading": "Check the ground",
+              "text": "Move it only over firm, level ground, and look up for cables and lights."
+            }
+          ],
+          "remember": [
+            "Wheels locked before climbing.",
+            "Nobody on the tower when it moves.",
+            "Look up and down before moving it."
+          ],
           "quizLength": 5,
-          "quiz": []
+          "quiz": [
+            {
+              "id": "platforms-lesson-3-q1",
+              "type": "single",
+              "text": "What must you do before climbing a mobile tower?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Check the weather"
+                },
+                {
+                  "id": "b",
+                  "text": "Lock all the wheels"
+                },
+                {
+                  "id": "c",
+                  "text": "Unlock one wheel to adjust it later"
+                },
+                {
+                  "id": "d",
+                  "text": "Remove the stabilisers"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "Unlocked wheels let the tower roll."
+            },
+            {
+              "id": "platforms-lesson-3-q2",
+              "type": "trueFalse",
+              "text": "A colleague can stay on the tower while you push it a short distance.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "Nobody stays on the tower while it is moved."
+            },
+            {
+              "id": "platforms-lesson-3-q3",
+              "type": "single",
+              "text": "What are stabilisers or outriggers for?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Decoration"
+                },
+                {
+                  "id": "b",
+                  "text": "Making it easier to move"
+                },
+                {
+                  "id": "c",
+                  "text": "Stopping the tower tipping over"
+                },
+                {
+                  "id": "d",
+                  "text": "Hanging tools"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "They widen the base so the tower stays upright."
+            },
+            {
+              "id": "platforms-lesson-3-q4",
+              "type": "multiple",
+              "text": "Before moving a tower, what do you check?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "The colour of the tower"
+                },
+                {
+                  "id": "b",
+                  "text": "Overhead cables and lights"
+                },
+                {
+                  "id": "c",
+                  "text": "That the ground is firm and level"
+                },
+                {
+                  "id": "d",
+                  "text": "That nobody is on it"
+                }
+              ],
+              "correct": [
+                "b",
+                "c",
+                "d"
+              ],
+              "why": "Holes, slopes and overhead objects can tip or hit the tower."
+            },
+            {
+              "id": "platforms-lesson-3-q5",
+              "type": "order",
+              "text": "Put the steps in order to move a tower.",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Move it over firm ground"
+                },
+                {
+                  "id": "b",
+                  "text": "Unlock the wheels"
+                },
+                {
+                  "id": "c",
+                  "text": "Lock the wheels again"
+                },
+                {
+                  "id": "d",
+                  "text": "Everyone climbs down"
+                }
+              ],
+              "correct": [
+                "d",
+                "b",
+                "a",
+                "c"
+              ],
+              "why": "Nobody on it while it moves, and wheels locked before anyone climbs."
+            }
+          ]
         }
       ],
       "scenarios": [
         {
           "id": "platforms-scenario",
-          "title": null,
-          "minutes": null,
-          "briefing": null,
-          "role": null,
-          "goal": null,
-          "lessonIds": [],
-          "stepCount": null,
-          "steps": []
+          "title": "The tower missing a guardrail",
+          "minutes": 4,
+          "briefing": "You need to replace ceiling tiles in the warehouse. A mobile tower has been left for you.",
+          "role": "Maintenance worker",
+          "goal": "Work on the ceiling from a safe platform",
+          "lessonIds": [
+            "platforms-lesson-1",
+            "platforms-lesson-2",
+            "platforms-lesson-3"
+          ],
+          "stepCount": 5,
+          "steps": [
+            {
+              "situation": "You look at the tower. Its tag is green and dated this week, but one guardrail is missing.",
+              "question": {
+                "id": "platforms-scenario-s1",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Use it and stay away from that side"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Tie a rope across"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Don’t use it; report the missing guardrail"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "Every open side needs a guardrail."
+              }
+            },
+            {
+              "situation": "The guardrail is fitted by the person in charge.",
+              "question": {
+                "id": "platforms-scenario-s2",
+                "type": "single",
+                "text": "Before climbing, what do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Climb straight up"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Lock all four wheels and fit the stabilisers"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Lock one wheel"
+                  }
+                ],
+                "correct": [
+                  "b"
+                ],
+                "why": "Unlocked wheels let the tower roll."
+              }
+            },
+            {
+              "situation": null,
+              "question": {
+                "id": "platforms-scenario-s3",
+                "type": "single",
+                "text": "How do you get up?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Use the built-in ladder inside the tower"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Climb the outside frame"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Use a separate stepladder"
+                  }
+                ],
+                "correct": [
+                  "a"
+                ],
+                "why": "The frame is not a ladder."
+              }
+            },
+            {
+              "situation": "You need to move to the next section of ceiling. Your colleague says, “Stay up, I’ll push.”",
+              "question": {
+                "id": "platforms-scenario-s4",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Push it from the top with a pole"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Climb down first, then move the tower"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Stay and hold on"
+                  }
+                ],
+                "correct": [
+                  "b"
+                ],
+                "why": "Nobody stays on a tower while it moves."
+              }
+            },
+            {
+              "situation": "A ceiling tile is just too high to reach.",
+              "question": {
+                "id": "platforms-scenario-s5",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Stand on a bucket on the platform"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Stand on the guardrail"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Climb down and ask for a higher platform"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "Never add height on a platform."
+              }
+            }
+          ]
         }
       ],
-      "test": []
+      "test": [
+        {
+          "id": "platforms-test-q1",
+          "type": "single",
+          "text": "What does a current inspection tag on a scaffold tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is being taken down"
+            },
+            {
+              "id": "b",
+              "text": "It has been checked and is safe to use"
+            },
+            {
+              "id": "c",
+              "text": "It belongs to another company"
+            },
+            {
+              "id": "d",
+              "text": "Who built it"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "No tag, no use."
+        },
+        {
+          "id": "platforms-test-q2",
+          "type": "trueFalse",
+          "text": "If a scaffold looks complete, you can use it without a tag.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "Only an inspection shows it is safe. Look for a current tag."
+        },
+        {
+          "id": "platforms-test-q3",
+          "type": "single",
+          "text": "Why are guardrails needed on every open side?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To stop people falling off the edge"
+            },
+            {
+              "id": "b",
+              "text": "To mark the way up"
+            },
+            {
+              "id": "c",
+              "text": "To make the scaffold stronger"
+            },
+            {
+              "id": "d",
+              "text": "To hang tools on"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "An open side without a guardrail is a fall risk."
+        },
+        {
+          "id": "platforms-test-q4",
+          "type": "single",
+          "text": "What are toe boards for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Stopping tools and materials falling on people below"
+            },
+            {
+              "id": "b",
+              "text": "Measuring the height"
+            },
+            {
+              "id": "c",
+              "text": "Holding the boards together"
+            },
+            {
+              "id": "d",
+              "text": "Resting your feet"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Falling objects are a danger to everyone below."
+        },
+        {
+          "id": "platforms-test-q5",
+          "type": "single",
+          "text": "You see a gap between the boards of a platform. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Work around it"
+            },
+            {
+              "id": "b",
+              "text": "Keep off it and report it"
+            },
+            {
+              "id": "c",
+              "text": "Cover it with cardboard"
+            },
+            {
+              "id": "d",
+              "text": "Step over it"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "The deck must cover the whole working area with no gaps."
+        },
+        {
+          "id": "platforms-test-q6",
+          "type": "single",
+          "text": "How do you get up onto a scaffold?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Use the built-in ladder or stairs"
+            },
+            {
+              "id": "b",
+              "text": "Use a rope"
+            },
+            {
+              "id": "c",
+              "text": "Climb the outside of the frame"
+            },
+            {
+              "id": "d",
+              "text": "Climb from a vehicle"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Climbing the frame can make you fall or loosen parts."
+        },
+        {
+          "id": "platforms-test-q7",
+          "type": "single",
+          "text": "Where is the safe working load shown?",
+          "options": [
+            {
+              "id": "a",
+              "text": "On the floor below"
+            },
+            {
+              "id": "b",
+              "text": "Nowhere"
+            },
+            {
+              "id": "c",
+              "text": "On the marking or tag on the platform"
+            },
+            {
+              "id": "d",
+              "text": "In your contract"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Check it and keep to it."
+        },
+        {
+          "id": "platforms-test-q8",
+          "type": "multiple",
+          "text": "Which of these overload a platform?",
+          "options": [
+            {
+              "id": "a",
+              "text": "More people than it is marked for"
+            },
+            {
+              "id": "b",
+              "text": "A small hand tool"
+            },
+            {
+              "id": "c",
+              "text": "Stacking heavy materials on it"
+            }
+          ],
+          "correct": [
+            "a",
+            "c"
+          ],
+          "why": "Too much weight can make it collapse."
+        },
+        {
+          "id": "platforms-test-q9",
+          "type": "single",
+          "text": "You need to reach higher than the platform allows. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Stand on the guardrail"
+            },
+            {
+              "id": "b",
+              "text": "Climb down and ask for the right equipment"
+            },
+            {
+              "id": "c",
+              "text": "Stand on a bucket"
+            },
+            {
+              "id": "d",
+              "text": "Put a ladder on the platform"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "Adding height on a platform takes you above the guardrails."
+        },
+        {
+          "id": "platforms-test-q10",
+          "type": "trueFalse",
+          "text": "You may remove a guardrail for a moment to pass materials up.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "Only competent people change a scaffold. Ask them."
+        },
+        {
+          "id": "platforms-test-q11",
+          "type": "single",
+          "text": "A tie that holds the scaffold to the building is missing. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Stop work and report it"
+            },
+            {
+              "id": "b",
+              "text": "Nothing, there are other ties"
+            },
+            {
+              "id": "c",
+              "text": "Carry on but stay on the other side"
+            },
+            {
+              "id": "d",
+              "text": "Tie it with rope"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Ties keep the scaffold from moving or falling."
+        },
+        {
+          "id": "platforms-test-q12",
+          "type": "single",
+          "text": "Where should you stay while working on a platform?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Leaning over the edge"
+            },
+            {
+              "id": "b",
+              "text": "On the ladder"
+            },
+            {
+              "id": "c",
+              "text": "Sitting on the guardrail"
+            },
+            {
+              "id": "d",
+              "text": "Inside the guardrails"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "The guardrails protect you only if you stay inside them."
+        },
+        {
+          "id": "platforms-test-q13",
+          "type": "single",
+          "text": "What must happen before anyone climbs a mobile tower?",
+          "options": [
+            {
+              "id": "a",
+              "text": "All wheels are locked"
+            },
+            {
+              "id": "b",
+              "text": "Stabilisers are removed"
+            },
+            {
+              "id": "c",
+              "text": "It is pushed into place with someone on it"
+            },
+            {
+              "id": "d",
+              "text": "One wheel is left free"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Unlocked wheels let it roll."
+        },
+        {
+          "id": "platforms-test-q14",
+          "type": "single",
+          "text": "Who may stay on a mobile tower while it is moved?",
+          "options": [
+            {
+              "id": "a",
+              "text": "One person, to steady it"
+            },
+            {
+              "id": "b",
+              "text": "Nobody"
+            },
+            {
+              "id": "c",
+              "text": "The lightest person"
+            },
+            {
+              "id": "d",
+              "text": "The supervisor"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "A moving tower can tip or stop suddenly."
+        },
+        {
+          "id": "platforms-test-q15",
+          "type": "single",
+          "text": "What do outriggers or stabilisers do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Help it roll faster"
+            },
+            {
+              "id": "b",
+              "text": "Hold tools"
+            },
+            {
+              "id": "c",
+              "text": "Make the tower taller"
+            },
+            {
+              "id": "d",
+              "text": "Widen the base so it doesn’t tip"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "A wider base keeps the tower upright."
+        },
+        {
+          "id": "platforms-test-q16",
+          "type": "multiple",
+          "text": "Before moving a tower, what do you look for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Doorways and people in the way"
+            },
+            {
+              "id": "b",
+              "text": "Overhead cables and lights"
+            },
+            {
+              "id": "c",
+              "text": "The tower’s colour"
+            },
+            {
+              "id": "d",
+              "text": "Slopes, holes or soft ground"
+            }
+          ],
+          "correct": [
+            "a",
+            "b",
+            "d"
+          ],
+          "why": "All of these can make the tower tip or hit something."
+        },
+        {
+          "id": "platforms-test-q17",
+          "type": "trueFalse",
+          "text": "A mobile tower can be used on a slope if you lock the wheels.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "Towers need firm, level ground."
+        },
+        {
+          "id": "platforms-test-q18",
+          "type": "order",
+          "text": "Put the steps in order before you work on a scaffold.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Climb the built-in ladder"
+            },
+            {
+              "id": "b",
+              "text": "Check the tag"
+            },
+            {
+              "id": "c",
+              "text": "Work inside the guardrails"
+            },
+            {
+              "id": "d",
+              "text": "Check guardrails, toe boards and deck"
+            }
+          ],
+          "correct": [
+            "b",
+            "d",
+            "a",
+            "c"
+          ],
+          "why": "Check first, then use it as it was built."
+        },
+        {
+          "id": "platforms-test-q19",
+          "type": "single",
+          "text": "You finish your work. A board you moved is not back in place. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Throw it down"
+            },
+            {
+              "id": "b",
+              "text": "Put it back as it was, or report it if you can’t"
+            },
+            {
+              "id": "c",
+              "text": "Leave it for tomorrow"
+            },
+            {
+              "id": "d",
+              "text": "Take it home"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "Leave the platform as you found it so the next person is safe."
+        },
+        {
+          "id": "platforms-test-q20",
+          "type": "single",
+          "text": "Which item is NOT part of a safe platform?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A full deck"
+            },
+            {
+              "id": "b",
+              "text": "A stepladder on top"
+            },
+            {
+              "id": "c",
+              "text": "Toe boards"
+            },
+            {
+              "id": "d",
+              "text": "Guardrails"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "Never use a ladder on a platform."
+        }
+      ]
     },
     {
       "id": "fall-protection",
       "title": "Fall protection",
-      "summary": null,
+      "summary": "Know the order of protection, use a harness correctly and know what to do after a fall.",
       "lessons": [
         {
           "id": "fall-protection-lesson-1",
-          "title": null,
-          "minutes": null,
-          "summary": null,
-          "intro": null,
-          "sections": [],
-          "remember": [],
+          "title": "Avoid, prevent, protect",
+          "minutes": 2,
+          "summary": "The order in which risks of falling are dealt with.",
+          "intro": "The safest fall is the one that cannot happen. Protection follows a clear order.",
+          "sections": [
+            {
+              "heading": "Avoid",
+              "text": "Do the work from the ground if you can, for example with long-handled tools."
+            },
+            {
+              "heading": "Prevent",
+              "text": "If you must work at height, use something that stops a fall happening: a platform with guardrails or a barrier at the edge."
+            },
+            {
+              "heading": "Protect",
+              "text": "Only when a fall can’t be prevented, use equipment that limits the fall, such as a harness or a safety net."
+            },
+            {
+              "heading": "Edges and openings",
+              "text": "Treat open edges, skylights and holes in the floor as fall risks. Keep them covered or fenced."
+            }
+          ],
+          "remember": [
+            "Avoid, then prevent, then protect.",
+            "Guardrails before harnesses.",
+            "Covers and barriers on every opening."
+          ],
           "quizLength": 5,
-          "quiz": []
+          "quiz": [
+            {
+              "id": "fall-protection-lesson-1-q1",
+              "type": "single",
+              "text": "What is the first choice when you plan work at height?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Avoid working at height, for example with long-handled tools"
+                },
+                {
+                  "id": "b",
+                  "text": "Use a safety net"
+                },
+                {
+                  "id": "c",
+                  "text": "Use a ladder"
+                },
+                {
+                  "id": "d",
+                  "text": "Use a harness"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "The safest fall is the one that can’t happen."
+            },
+            {
+              "id": "fall-protection-lesson-1-q2",
+              "type": "single",
+              "text": "Which of these prevents a fall from happening?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A harness"
+                },
+                {
+                  "id": "b",
+                  "text": "A safety net"
+                },
+                {
+                  "id": "c",
+                  "text": "A guardrail at the edge"
+                },
+                {
+                  "id": "d",
+                  "text": "A first aid kit"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "Guardrails stop you reaching the edge. Harnesses and nets only limit a fall."
+            },
+            {
+              "id": "fall-protection-lesson-1-q3",
+              "type": "order",
+              "text": "Put the order of protection right.",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Prevent"
+                },
+                {
+                  "id": "b",
+                  "text": "Protect"
+                },
+                {
+                  "id": "c",
+                  "text": "Avoid"
+                }
+              ],
+              "correct": [
+                "c",
+                "a",
+                "b"
+              ],
+              "why": "Avoid the work at height, then prevent falls, and only then limit them."
+            },
+            {
+              "id": "fall-protection-lesson-1-q4",
+              "type": "single",
+              "text": "You see an open hatch in a floor. What do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Put a chair next to it"
+                },
+                {
+                  "id": "b",
+                  "text": "Step around it"
+                },
+                {
+                  "id": "c",
+                  "text": "Leave it for the person who opened it"
+                },
+                {
+                  "id": "d",
+                  "text": "Cover or fence it and report it"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Openings are fall risks and must be covered or fenced."
+            },
+            {
+              "id": "fall-protection-lesson-1-q5",
+              "type": "trueFalse",
+              "text": "A skylight is safe to stand on if it looks strong.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "Skylights can break under a person. Treat them as openings."
+            }
+          ]
         },
         {
           "id": "fall-protection-lesson-2",
-          "title": null,
-          "minutes": null,
-          "summary": null,
-          "intro": null,
-          "sections": [],
-          "remember": [],
+          "title": "Using a harness",
+          "minutes": 2,
+          "summary": "How to check, wear and attach a harness.",
+          "intro": "A harness protects you only if it is in good condition, fits well and is attached to the right point.",
+          "sections": [
+            {
+              "heading": "Trained users only",
+              "text": "Use a harness only if you have been trained to use it."
+            },
+            {
+              "heading": "Check it every time",
+              "text": "Look for cuts, frayed webbing, damaged stitching and buckles that don’t close."
+            },
+            {
+              "heading": "Fit it snugly",
+              "text": "Tighten the straps so the harness can’t slip, but you can still move."
+            },
+            {
+              "heading": "Attach to an approved point",
+              "text": "Clip on only to an anchor point marked for fall protection, not to pipes, rails or ladders."
+            }
+          ],
+          "remember": [
+            "Trained users only.",
+            "Check it before every use.",
+            "Approved anchor points only."
+          ],
           "quizLength": 5,
-          "quiz": []
+          "quiz": [
+            {
+              "id": "fall-protection-lesson-2-q1",
+              "type": "single",
+              "text": "Who may use a fall-protection harness?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Anyone working at height"
+                },
+                {
+                  "id": "b",
+                  "text": "Only people trained to use it"
+                },
+                {
+                  "id": "c",
+                  "text": "Only managers"
+                },
+                {
+                  "id": "d",
+                  "text": "Visitors"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "A harness used wrongly may not stop a fall."
+            },
+            {
+              "id": "fall-protection-lesson-2-q2",
+              "type": "multiple",
+              "text": "Which of these means a harness must not be used?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A buckle that won’t close"
+                },
+                {
+                  "id": "b",
+                  "text": "Damaged stitching"
+                },
+                {
+                  "id": "c",
+                  "text": "A name label inside"
+                },
+                {
+                  "id": "d",
+                  "text": "Frayed webbing"
+                }
+              ],
+              "correct": [
+                "a",
+                "b",
+                "d"
+              ],
+              "why": "Any damage can make the harness fail."
+            },
+            {
+              "id": "fall-protection-lesson-2-q3",
+              "type": "single",
+              "text": "How tight should a harness be?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "It doesn’t matter"
+                },
+                {
+                  "id": "b",
+                  "text": "Loose, for comfort"
+                },
+                {
+                  "id": "c",
+                  "text": "Snug, so it can’t slip but you can still move"
+                },
+                {
+                  "id": "d",
+                  "text": "As tight as possible"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "A loose harness can let you slip out in a fall."
+            },
+            {
+              "id": "fall-protection-lesson-2-q4",
+              "type": "single",
+              "text": "Where may you clip on your lanyard?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "To a ladder rung"
+                },
+                {
+                  "id": "b",
+                  "text": "To a water pipe"
+                },
+                {
+                  "id": "c",
+                  "text": "To an anchor point marked for fall protection"
+                },
+                {
+                  "id": "d",
+                  "text": "To a guardrail of any kind"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "Only approved anchor points are made to hold a fall."
+            },
+            {
+              "id": "fall-protection-lesson-2-q5",
+              "type": "trueFalse",
+              "text": "You need to check a harness only when it is new.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "Check it before every use."
+            }
+          ]
         },
         {
           "id": "fall-protection-lesson-3",
-          "title": null,
-          "minutes": null,
-          "summary": null,
-          "intro": null,
-          "sections": [],
-          "remember": [],
+          "title": "If someone falls",
+          "minutes": 2,
+          "summary": "What to do when someone falls or is left hanging in a harness.",
+          "intro": "A fall can cause hidden injuries. A person hanging in a harness needs help quickly, because hanging still for a long time can make them faint.",
+          "sections": [
+            {
+              "heading": "Call for help",
+              "text": "Call the emergency number and your site’s rescue team straight away."
+            },
+            {
+              "heading": "Don’t move a fallen person",
+              "text": "Unless they are in danger where they lie, keep them still until help arrives."
+            },
+            {
+              "heading": "Someone hanging in a harness",
+              "text": "Follow the site rescue plan. Talk to them and ask them to move their legs while help comes."
+            },
+            {
+              "heading": "Never go up untrained",
+              "text": "Don’t climb to reach them unless you are trained and equipped for rescue."
+            }
+          ],
+          "remember": [
+            "Call for help at once.",
+            "Don’t move a person who fell.",
+            "A rescue plan before any harness work."
+          ],
           "quizLength": 5,
-          "quiz": []
+          "quiz": [
+            {
+              "id": "fall-protection-lesson-3-q1",
+              "type": "single",
+              "text": "A colleague falls from a ladder and is lying still. What do you do first?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Move them to a chair"
+                },
+                {
+                  "id": "b",
+                  "text": "Call for help"
+                },
+                {
+                  "id": "c",
+                  "text": "Help them stand up"
+                },
+                {
+                  "id": "d",
+                  "text": "Give them water"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "Call the emergency number and the site rescue team straight away."
+            },
+            {
+              "id": "fall-protection-lesson-3-q2",
+              "type": "single",
+              "text": "Why should you not move a person who has fallen?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "It is against the rules"
+                },
+                {
+                  "id": "b",
+                  "text": "It wastes time"
+                },
+                {
+                  "id": "c",
+                  "text": "They will feel embarrassed"
+                },
+                {
+                  "id": "d",
+                  "text": "They may have hidden injuries, such as to the spine"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Moving them can make an injury worse. Move them only if they are in danger."
+            },
+            {
+              "id": "fall-protection-lesson-3-q3",
+              "type": "single",
+              "text": "A colleague is hanging in their harness after a fall. Why is it urgent?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "They may lose their tools"
+                },
+                {
+                  "id": "b",
+                  "text": "The harness will break"
+                },
+                {
+                  "id": "c",
+                  "text": "It isn’t urgent"
+                },
+                {
+                  "id": "d",
+                  "text": "Hanging still for a long time can make them faint"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Rescue must be quick, following the site rescue plan."
+            },
+            {
+              "id": "fall-protection-lesson-3-q4",
+              "type": "trueFalse",
+              "text": "You should climb up to free someone from their harness even if you are not trained.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "An untrained rescuer can fall too. Follow the rescue plan and call help."
+            },
+            {
+              "id": "fall-protection-lesson-3-q5",
+              "type": "single",
+              "text": "While help comes, what can you ask a person hanging in a harness to do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Move their legs"
+                },
+                {
+                  "id": "b",
+                  "text": "Take the harness off"
+                },
+                {
+                  "id": "c",
+                  "text": "Swing to reach the wall"
+                },
+                {
+                  "id": "d",
+                  "text": "Keep completely still"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "Moving the legs helps the blood keep flowing."
+            }
+          ]
         }
       ],
       "scenarios": [
         {
           "id": "fall-protection-scenario",
-          "title": null,
-          "minutes": null,
-          "briefing": null,
-          "role": null,
-          "goal": null,
-          "lessonIds": [],
-          "stepCount": null,
-          "steps": []
+          "title": "Working near an open edge",
+          "minutes": 4,
+          "briefing": "You need to check an air-conditioning unit on a flat roof. Part of the roof edge has no guardrail, and there is a skylight near the unit.",
+          "role": "Technician",
+          "goal": "Service a roof unit without risk of falling",
+          "lessonIds": [
+            "fall-protection-lesson-1",
+            "fall-protection-lesson-2",
+            "fall-protection-lesson-3"
+          ],
+          "stepCount": 5,
+          "steps": [
+            {
+              "situation": null,
+              "question": {
+                "id": "fall-protection-scenario-s1",
+                "type": "single",
+                "text": "Before going up, what is the first question?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "How fast you can finish"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Can the work be done without going on the roof?"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Which harness to take"
+                  }
+                ],
+                "correct": [
+                  "b"
+                ],
+                "why": "Avoid working at height first."
+              }
+            },
+            {
+              "situation": "The unit must be checked on the roof. The edge near it has no guardrail.",
+              "question": {
+                "id": "fall-protection-scenario-s2",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Ask for a temporary barrier or guardrail first"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Use a harness tied to the unit"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Work carefully away from the edge"
+                  }
+                ],
+                "correct": [
+                  "a"
+                ],
+                "why": "Prevent the fall before you protect against it."
+              }
+            },
+            {
+              "situation": "There is a skylight on your route.",
+              "question": {
+                "id": "fall-protection-scenario-s3",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Step on the frame only"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Keep off it and walk around – make sure it is covered or fenced"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Walk across it, it looks strong"
+                  }
+                ],
+                "correct": [
+                  "b"
+                ],
+                "why": "Skylights can break under a person."
+              }
+            },
+            {
+              "situation": "For one task you must use a harness. You are trained.",
+              "question": {
+                "id": "fall-protection-scenario-s4",
+                "type": "single",
+                "text": "Where do you clip on?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "The skylight frame"
+                  },
+                  {
+                    "id": "b",
+                    "text": "The roof anchor point marked for fall protection"
+                  },
+                  {
+                    "id": "c",
+                    "text": "The unit’s pipe"
+                  }
+                ],
+                "correct": [
+                  "b"
+                ],
+                "why": "Only approved anchors hold a fall."
+              }
+            },
+            {
+              "situation": "Your colleague slips and is hanging in their harness at the edge.",
+              "question": {
+                "id": "fall-protection-scenario-s5",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Climb down to them"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Call for help, start the rescue plan, talk to them and ask them to move their legs"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Cut the lanyard"
+                  }
+                ],
+                "correct": [
+                  "b"
+                ],
+                "why": "Rescue must be quick and done by trained people."
+              }
+            }
+          ]
         }
       ],
-      "test": []
+      "test": [
+        {
+          "id": "fall-protection-test-q1",
+          "type": "single",
+          "text": "What is the safest way to deal with a risk of falling?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Work faster"
+            },
+            {
+              "id": "b",
+              "text": "Wear a harness"
+            },
+            {
+              "id": "c",
+              "text": "Avoid working at height altogether"
+            },
+            {
+              "id": "d",
+              "text": "Put a mat on the floor"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "If nobody goes up, nobody can fall."
+        },
+        {
+          "id": "fall-protection-test-q2",
+          "type": "single",
+          "text": "You need to clean high windows. Which option avoids working at height?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A long-handled cleaning pole from the ground"
+            },
+            {
+              "id": "b",
+              "text": "Standing on the window sill"
+            },
+            {
+              "id": "c",
+              "text": "A chair on a table"
+            },
+            {
+              "id": "d",
+              "text": "A tall ladder"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Doing the work from the ground avoids the risk."
+        },
+        {
+          "id": "fall-protection-test-q3",
+          "type": "single",
+          "text": "Which of these PREVENTS a fall?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A first aid kit"
+            },
+            {
+              "id": "b",
+              "text": "A guardrail along the edge"
+            },
+            {
+              "id": "c",
+              "text": "A safety net"
+            },
+            {
+              "id": "d",
+              "text": "A harness and lanyard"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "Guardrails stop you reaching the edge."
+        },
+        {
+          "id": "fall-protection-test-q4",
+          "type": "single",
+          "text": "When is a harness the right choice?",
+          "options": [
+            {
+              "id": "a",
+              "text": "When a fall can’t be avoided or prevented in another way"
+            },
+            {
+              "id": "b",
+              "text": "Always, before anything else"
+            },
+            {
+              "id": "c",
+              "text": "When it is raining"
+            },
+            {
+              "id": "d",
+              "text": "Only for managers"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Harnesses limit a fall; guardrails and platforms stop it happening."
+        },
+        {
+          "id": "fall-protection-test-q5",
+          "type": "trueFalse",
+          "text": "A hole in the floor is safe if everyone knows it is there.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "Openings must be covered or fenced."
+        },
+        {
+          "id": "fall-protection-test-q6",
+          "type": "single",
+          "text": "A cover over a floor opening has been moved. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Put it back if it is safe, keep people away and report it"
+            },
+            {
+              "id": "b",
+              "text": "Walk around it"
+            },
+            {
+              "id": "c",
+              "text": "Put a chair over the hole"
+            },
+            {
+              "id": "d",
+              "text": "Leave it for the person who moved it"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "An open hole is a fall risk for everyone."
+        },
+        {
+          "id": "fall-protection-test-q7",
+          "type": "single",
+          "text": "Who may use a fall-protection harness?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Anyone over 18"
+            },
+            {
+              "id": "b",
+              "text": "Anyone who finds one"
+            },
+            {
+              "id": "c",
+              "text": "People trained to use it"
+            },
+            {
+              "id": "d",
+              "text": "Visitors"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "A harness used wrongly may not protect you."
+        },
+        {
+          "id": "fall-protection-test-q8",
+          "type": "single",
+          "text": "When do you check a harness?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Before every use"
+            },
+            {
+              "id": "b",
+              "text": "After a fall only"
+            },
+            {
+              "id": "c",
+              "text": "Once a year"
+            },
+            {
+              "id": "d",
+              "text": "Only when it is new"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Damage can happen at any time."
+        },
+        {
+          "id": "fall-protection-test-q9",
+          "type": "multiple",
+          "text": "Which of these are harness faults?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A buckle that won’t lock"
+            },
+            {
+              "id": "b",
+              "text": "Cuts in the webbing"
+            },
+            {
+              "id": "c",
+              "text": "A printed size label"
+            },
+            {
+              "id": "d",
+              "text": "Broken stitching"
+            }
+          ],
+          "correct": [
+            "a",
+            "b",
+            "d"
+          ],
+          "why": "Any of these can make it fail in a fall."
+        },
+        {
+          "id": "fall-protection-test-q10",
+          "type": "single",
+          "text": "How should a harness fit?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Loose and comfortable"
+            },
+            {
+              "id": "b",
+              "text": "Over a thick coat, unfastened"
+            },
+            {
+              "id": "c",
+              "text": "So tight you can’t breathe easily"
+            },
+            {
+              "id": "d",
+              "text": "Snug, so it can’t slip, but you can still move"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "A loose harness can let you slip out."
+        },
+        {
+          "id": "fall-protection-test-q11",
+          "type": "single",
+          "text": "Which is an approved place to clip on?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The ladder you are standing on"
+            },
+            {
+              "id": "b",
+              "text": "An anchor point marked for fall protection"
+            },
+            {
+              "id": "c",
+              "text": "A cable tray"
+            },
+            {
+              "id": "d",
+              "text": "A water pipe"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "Only approved anchors are made to hold a falling person."
+        },
+        {
+          "id": "fall-protection-test-q12",
+          "type": "trueFalse",
+          "text": "A harness is used only when there is a rescue plan.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "true"
+          ],
+          "why": "Someone who falls in a harness must be reached quickly."
+        },
+        {
+          "id": "fall-protection-test-q13",
+          "type": "single",
+          "text": "A colleague falls from a platform onto the floor. What do you do first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Call for help"
+            },
+            {
+              "id": "b",
+              "text": "Give them a drink"
+            },
+            {
+              "id": "c",
+              "text": "Help them up"
+            },
+            {
+              "id": "d",
+              "text": "Finish your task"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Call the emergency number and the site rescue team straight away."
+        },
+        {
+          "id": "fall-protection-test-q14",
+          "type": "single",
+          "text": "When may you move a person who has fallen?",
+          "options": [
+            {
+              "id": "a",
+              "text": "When they ask to stand up"
+            },
+            {
+              "id": "b",
+              "text": "Always, to make them comfortable"
+            },
+            {
+              "id": "c",
+              "text": "After five minutes"
+            },
+            {
+              "id": "d",
+              "text": "Only if they are in danger where they lie"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "They may have spine or other hidden injuries."
+        },
+        {
+          "id": "fall-protection-test-q15",
+          "type": "single",
+          "text": "Why is a person hanging in a harness an emergency?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Hanging still for a long time can make them faint"
+            },
+            {
+              "id": "b",
+              "text": "It isn’t an emergency"
+            },
+            {
+              "id": "c",
+              "text": "The harness might break"
+            },
+            {
+              "id": "d",
+              "text": "They may drop their phone"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "They need rescue quickly, following the plan."
+        },
+        {
+          "id": "fall-protection-test-q16",
+          "type": "trueFalse",
+          "text": "Anyone nearby should climb up to free a person hanging in a harness.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "Only trained and equipped rescuers go up."
+        },
+        {
+          "id": "fall-protection-test-q17",
+          "type": "multiple",
+          "text": "What can you do while rescuers are on the way to a person hanging in a harness?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ask them to move their legs"
+            },
+            {
+              "id": "b",
+              "text": "Tell them to unclip themselves"
+            },
+            {
+              "id": "c",
+              "text": "Talk to them and keep them calm"
+            }
+          ],
+          "correct": [
+            "a",
+            "c"
+          ],
+          "why": "Moving the legs helps the blood keep flowing; unclipping could make them fall."
+        },
+        {
+          "id": "fall-protection-test-q18",
+          "type": "order",
+          "text": "Put the order of protection right.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Prevent falls"
+            },
+            {
+              "id": "b",
+              "text": "Avoid the work at height"
+            },
+            {
+              "id": "c",
+              "text": "Limit the fall"
+            }
+          ],
+          "correct": [
+            "b",
+            "a",
+            "c"
+          ],
+          "why": "Each level is used only when the one before is not possible."
+        },
+        {
+          "id": "fall-protection-test-q19",
+          "type": "multiple",
+          "text": "Which of these is a fall risk?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A handrail on the stairs"
+            },
+            {
+              "id": "b",
+              "text": "An open floor hatch"
+            },
+            {
+              "id": "c",
+              "text": "A skylight in a roof"
+            },
+            {
+              "id": "d",
+              "text": "An open edge without a guardrail"
+            }
+          ],
+          "correct": [
+            "b",
+            "c",
+            "d"
+          ],
+          "why": "Skylights, open edges and openings can all lead to a fall."
+        },
+        {
+          "id": "fall-protection-test-q20",
+          "type": "single",
+          "text": "After a fall, what happens to the harness that stopped it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is taken out of use and checked or replaced"
+            },
+            {
+              "id": "b",
+              "text": "It is used again after a wash"
+            },
+            {
+              "id": "c",
+              "text": "Nothing"
+            },
+            {
+              "id": "d",
+              "text": "It is given to a colleague"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "A harness that held a fall may be damaged inside."
+        }
+      ]
     }
   ]
 }

@@ -66,4 +66,3 @@ Known limits:
 - Buttons and tasks that lead to lessons, scenarios and tests open the matching tab, which is still a placeholder.
 - The instructor does not answer messages: the instructor side comes in Stage 4.
 - The demo date is always 17 December 2026.
-- Most of the learning content is still to be written: see `docs/content-gaps.md`.
