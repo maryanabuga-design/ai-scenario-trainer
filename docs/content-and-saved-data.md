@@ -12,6 +12,7 @@
 | `notifications-seen.<account id>` | when the notifications were last open |
 | `reminders.<account id>` | the reminders the instructor sent to the student, and the messages written to several students (`toMany`) |
 | `extra-attempts` | the extra attempts the instructor gave to the prepared students, by student and test; the demo student has them in the progress |
+| `training-changes` | what the instructor changed in the training: the deadline, rules, topics, lesson texts, the automatic reminders, and the news about it for the students |
 | `closed-updates` | the updates the instructor closed or opened, so they do not pop up again |
 | `instructor-auth` | the same as `auth`, for the instructor |
 | `group.<instructor id>` | the students the instructor invited or invited again, and if the welcome message was closed |
@@ -21,6 +22,10 @@ The first sign-in of the demo student writes the prepared progress; later sign-i
 ## The group of the instructor
 
 `content/group-students.json` describes 25 prepared students in short: how far they are in every topic, the practice score to aim for, and when they were last active. `lib/group-students.ts` turns this into the same kind of progress the student app saves. The 26th student is the demo student, with the progress saved in this browser. `lib/student-status.ts` decides who needs attention and `lib/group-overview.ts` counts the numbers of Overview, so the cards, the lists and the panel always agree.
+
+## Changes in the training
+
+The files in `content/` never change. `lib/training-changes.ts` keeps what the instructor changed and puts it on top of them when the app starts and after every change, in every open tab: the rules and the deadline in `lib/training-rules.ts`, the topics and lessons in `lib/content.ts`. Read `TOPIC_TEST`, `FINAL_EXAM`, `courses`, `topics` and the deadline when a screen is drawn, and never keep a copy in a constant of a module. `allTopics`, `findTopic` and `findLesson` also know the topics that were taken out, because saved progress has them. A test attempt keeps the `rules` it started with, and a score keeps its `passMark` when it was not 80%.
 
 ## Progress
 
