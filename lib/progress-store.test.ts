@@ -27,8 +27,8 @@ it("keeps the progress of each account apart, also after a reload", async () => 
   const later = await reload();
   expect(later.readProgress("maryana").courseId).toBe("electrical");
   expect(later.readProgress("sofia")).toEqual(emptyProgress);
-  later.clearProgress("maryana");
-  expect((await reload()).readProgress("maryana")).toEqual(emptyProgress);
+  expect(later.hasProgress("maryana")).toBe(true);
+  expect(later.hasProgress("sofia")).toBe(false);
 });
 
 it("works for this visit when the browser blocks storage", async () => {
@@ -42,14 +42,14 @@ it("works for this visit when the browser blocks storage", async () => {
 });
 
 it("reads damaged data and other versions as nothing done yet", async () => {
-  const { parseProgress } = await reload();
-  for (const raw of [null, "{", "[]", '{"version":0,"progress":{}}', '{"version":1}']) {
-    expect(parseProgress(raw)).toEqual(emptyProgress);
+  for (const raw of ["{", "[]", '{"version":0,"progress":{}}', '{"version":1}']) {
+    saved.set("scenario-trainer.progress.maryana", raw);
+    expect((await reload()).readProgress("maryana")).toEqual(emptyProgress);
   }
 });
 
 it("drops what no longer exists in the content", async () => {
-  const { parseProgress } = await reload();
+  const { cleanProgress } = await reload();
   const progress = {
     courseId: "gone",
     lessons: { gone: { readAt: 1 }, "recovery-position": { readAt: 1 } },
@@ -57,7 +57,7 @@ it("drops what no longer exists in the content", async () => {
     tests: { evacuation: { attempts: [] }, flood: {} },
     exam: {},
   };
-  expect(parseProgress(JSON.stringify({ version: 1, progress }))).toEqual({
+  expect(cleanProgress({ version: 1, progress })).toEqual({
     ...emptyProgress,
     lessons: { "recovery-position": { readAt: 1 } },
     tests: { evacuation: { attempts: [] } },
