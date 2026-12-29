@@ -61,7 +61,7 @@ Decisions:
 One pull request per group into `feat/stage-2-foundation`.
 
 Decisions:
-- The invite link opens a new instructor whose group is empty, and starts again every time it is accepted. Signing in with the code opens the instructor whose group is already learning; that group comes with the next groups of screens. The student and the instructor sign in separately.
+- The invite link opens a new instructor whose group is empty, and starts again every time it is accepted. Signing in with the code opens the instructor whose group is already learning; The student and the instructor sign in separately.
 - Nobody can join a new group in the demo, so its students stay "Invited".
 - The design has an older Overview behind the welcome message; the app shows the newer one. The invite by one shared link is left out of the welcome text, because the newer screens invite by email only.
 - "Invites sent" says that an invite can be sent again "from this list", because the menu is on Overview. Change it to "from Students" when that screen is ready.
@@ -69,8 +69,17 @@ Decisions:
 - An email with a typo stays in the field with a message. An email that is already in the group, or in another group (`content/other-group-emails.json`), is not added.
 - "Demo: add 24 example students" is not in the design: it is for the demo only. "Log out" is a small button next to the name until the account menu is built (group 9).
 
+- Every number on Overview is calculated from the progress of 26 students (`content/group-students.json`), so a few differ from the design pictures: the readiness, the weakest topic and how many students read a topic or played every scenario.
+- A student needs attention with no attempts left, when falling behind (less than half of the topic tests passed and fewer than 3 lessons in 7 days), with a practice score under 60%, after 7 days without the app, or with no lesson opened (`lib/student-status.ts`). A certificate, or a finished course, clears it.
+- The demo student in the group has the progress of the student app in this browser. A reminder shows up in the student's notifications and a message in the student's messages.
+- "Invite students" uses the same dialog as "Add students", with a list instead of the email chips in the design.
+- The message field starts empty and the ideas above it fill it in, so nobody sends a text they did not choose. In the design it is already filled in.
+- The texts use the name of the student instead of "he" or "she", and "On a phone" instead of "On her phone".
+- "Message students" comes with group 3. "Give one more attempt", "Review extra attempt" and "Open full profile" come with group 4, "Open in Messages" with group 8. "Open Students", "Open course", "See results" and "View all" lead to placeholder pages until then.
+- The training and course progress rows are not links yet: Students with a filter comes with group 4.
+
 1. [x] Sign-in and the first students (empty state, invites). Screenshots: `docs/screens/stage-4-first-students/`.
-2. Overview with the course switcher, student panel, reminders, live update.
+2. [x] Overview with the course switcher, student panel, reminders, live update. Screenshots: `docs/screens/stage-4-overview/`.
 3. Message students.
 4. Students, student profile, extra attempt.
 5. Training: courses, final exam, rules, edit.
