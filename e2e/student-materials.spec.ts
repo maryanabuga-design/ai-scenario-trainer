@@ -124,5 +124,5 @@ test("a passed topic leads to the next one and an unknown address is not found",
   await page.goto("/lessons/flood-warnings-and-alerts/quiz/result");
   await expect(page.getByRole("heading", { name: "No result yet" })).toBeVisible();
   await page.goto("/topics/nothing");
-  await expect(page.getByText("This page could not be found.")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "We can’t find this page" })).toBeVisible();
 });
