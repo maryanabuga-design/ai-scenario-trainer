@@ -1,5 +1,7 @@
 import type { Course } from "@/lib/content";
+import { answeredCount } from "@/lib/practice";
 import { topicTestStatus, type StudentProgress } from "@/lib/progress";
+import { lessonHref, quizHref, scenarioHref, topicHref, topicTestHref } from "@/lib/routes";
 import { TOPIC_TEST } from "@/lib/training-rules";
 
 export type TaskKind = "test" | "scenario" | "lessons" | "topic";
@@ -8,7 +10,7 @@ export type TaskKind = "test" | "scenario" | "lessons" | "topic";
 export type Task = {
   id: string;
   kind: TaskKind;
-  /** Left in the middle: a running test or an unfinished scenario. */
+  /** Left in the middle: a running test, an unfinished scenario or quiz. */
   inProgress: boolean;
   /** In "Your tasks". */
   title: string;
@@ -21,14 +23,6 @@ export type Task = {
   /** How much of it is done. A test has none. */
   percent?: number;
   href: string;
-};
-
-/** The tab that will open the task's own screen when it is built (docs/build-plan.md). */
-const hrefs: Record<TaskKind, string> = {
-  test: "/exams",
-  scenario: "/scenarios",
-  lessons: "/materials",
-  topic: "/materials",
 };
 
 const lessonCount = (count: number) => `${count} ${count === 1 ? "lesson" : "lessons"}`;
@@ -44,12 +38,12 @@ export function isCourseStarted(progress: StudentProgress, course: Course) {
 }
 
 /**
- * What to do in a course, most urgent first: a running test, unfinished scenarios, open topic tests, lessons
- * that are started, and the first topic that is not. Scenarios nobody started are practice, not tasks.
+ * What to do in a course, most urgent first: a running test, unfinished scenarios and quizzes, open topic tests,
+ * lessons that are started, and the first topic that is not. Scenarios nobody started are practice, not tasks.
  */
 export function courseTasks(progress: StudentProgress, course: Course, now: number): Task[] {
   const running: Task[] = [];
-  const scenarios: Task[] = [];
+  const unfinished: Task[] = [];
   const tests: Task[] = [];
   const lessons: Task[] = [];
   let nextTopic: Task | undefined;
@@ -58,7 +52,7 @@ export function courseTasks(progress: StudentProgress, course: Course, now: numb
   for (const topic of course.topics) {
     const { id, title } = topic;
     const status = topicTestStatus(progress, topic, now);
-    const test = { id: `test-${id}`, kind: "test" as const, title, short: `${title} topic test`, href: hrefs.test };
+    const test = { id: `test-${id}`, kind: "test" as const, title, short: `${title} topic test`, href: topicTestHref() };
     if (status.state === "inProgress") {
       running.push({
         ...test,
@@ -82,7 +76,7 @@ export function courseTasks(progress: StudentProgress, course: Course, now: numb
       const answered = Object.keys(progress.scenarios[scenario.id]?.answers ?? {}).length;
       if (!answered) continue;
       const step = Math.min(answered + 1, scenario.stepCount);
-      scenarios.push({
+      unfinished.push({
         id: `scenario-${scenario.id}`,
         kind: "scenario",
         inProgress: true,
@@ -92,16 +86,31 @@ export function courseTasks(progress: StudentProgress, course: Course, now: numb
         headline: `Finish the scenario: ${scenario.title}`,
         detail: `You stopped at step ${step} of ${scenario.stepCount}`,
         percent: (step / scenario.stepCount) * 100,
-        href: hrefs.scenario,
+        href: scenarioHref(),
       });
     }
 
     const total = topic.lessons.length;
     const read = topic.lessons.filter((lesson) => progress.lessons[lesson.id]?.readAt !== undefined).length;
-    const next = topic.lessons.find((lesson) => progress.lessons[lesson.id]?.readAt === undefined);
-    if (status.state !== "locked" || !next) continue;
-    if (read > 0) {
-      const number = topic.lessons.indexOf(next) + 1;
+    const next = topic.lessons.find((lesson) => !progress.lessons[lesson.id]?.quiz?.firstScore);
+    if (status.state === "passed" || !next) continue;
+    const number = topic.lessons.indexOf(next) + 1;
+    if (progress.lessons[next.id]?.readAt !== undefined) {
+      const answered = answeredCount(next.quiz, progress.lessons[next.id].quiz);
+      const where = `question ${answered + 1} of ${next.quiz.length}`;
+      (answered > 0 ? unfinished : lessons).push({
+        id: `quiz-${next.id}`,
+        kind: "lessons",
+        inProgress: answered > 0,
+        title: next.title,
+        action: `Finish the quiz · Q${where.slice(1)}`,
+        short: `${next.title} quiz`,
+        headline: `Finish the quiz: ${next.title}`,
+        detail: answered > 0 ? `You stopped at ${where}` : `${next.quiz.length} questions to finish the lesson`,
+        percent: (answered / next.quiz.length) * 100,
+        href: quizHref(next.id),
+      });
+    } else if (read > 0) {
       lessons.push({
         id: `lessons-${id}`,
         kind: "lessons",
@@ -112,7 +121,7 @@ export function courseTasks(progress: StudentProgress, course: Course, now: numb
         headline: `Lesson ${number} of ${total}: ${next.title}`,
         detail: `${title} · ${next.minutes} min`,
         percent: (read / total) * 100,
-        href: hrefs.lessons,
+        href: lessonHref(next.id),
       });
     } else if (!nextTopic) {
       nextTopic = {
@@ -127,10 +136,10 @@ export function courseTasks(progress: StudentProgress, course: Course, now: numb
           ? `${lessonCount(total)} · each ends with a short quiz`
           : `${title} · ${next.minutes} min read · ends with a short quiz`,
         percent: 0,
-        href: hrefs.topic,
+        href: started ? topicHref(id) : lessonHref(next.id),
       };
     }
   }
 
-  return [...running, ...scenarios, ...tests, ...lessons, ...(nextTopic ? [nextTopic] : [])];
+  return [...running, ...unfinished, ...tests, ...lessons, ...(nextTopic ? [nextTopic] : [])];
 }

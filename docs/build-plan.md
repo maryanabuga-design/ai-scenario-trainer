@@ -32,11 +32,15 @@ Decisions:
 - The Home and notification variants for the extra attempt come with group 5.
 - The "Deadline moved" notification comes with Stage 4, because the instructor moves the deadline.
 - The next task, "Your tasks" and the notifications are calculated from the progress (`lib/tasks.ts`, `lib/notifications.ts`). Scenarios nobody started are practice and not listed as tasks.
+- A lesson is read when its quiz is opened and done when the quiz is finished. The first try counts in the progress; a retake is practice.
+- The next step of a topic (`lib/topic-step.ts`) suggests a scenario before the first try at the test. A scenario with less than 60% right steps is "worth another try".
+- Every topic that is passed lists its scenarios under "Practise again".
+- The search in Materials looks through topic and lesson names in all courses.
 - `/profile` is a placeholder with Log out until group 7.
 
 1. [x] Launch, loading and sign-in (invite link, code, errors, moved to a new group). Screenshots: `docs/screens/stage-3-sign-in/`.
 2. [x] Home, course switching, Your tasks, messages and notifications. Screenshots: `docs/screens/stage-3-home/`.
-3. Materials: course, topic in every state, lesson, quiz and quiz result.
+3. [x] Materials: course, topic in every state, lesson, quiz and quiz result. Screenshots: `docs/screens/stage-3-materials/`.
 4. Scenarios: list, briefing, steps with feedback, result, review, continue or start over.
 5. Exams: path to the certificate, topic test, final exam, results, certificate, extra attempt.
 6. Progress.

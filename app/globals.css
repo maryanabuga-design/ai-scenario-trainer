@@ -192,6 +192,10 @@
   --text-display: 32px;
   --text-display--line-height: 1.15;
   --text-display--font-weight: 600;
+  --text-score: 40px;
+  --text-score--line-height: 1.1;
+  --text-score--font-weight: 600;
+  --text-score--letter-spacing: -1px;
   --text-title-1: 28px;
   --text-title-1--line-height: 1.2;
   --text-title-1--font-weight: 600;

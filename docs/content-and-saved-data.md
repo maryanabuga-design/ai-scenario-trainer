@@ -17,6 +17,7 @@ The first sign-in of the demo student writes the prepared progress; later sign-i
 Progress is saved in the browser (`localStorage`), one value per account: `scenario-trainer.progress.<account id>`. `lib/progress-store.ts` cleans it, `lib/progress.ts` holds the rules.
 
 - **Ids:** lessons, scenarios and topics are saved by id. Keep the id when a text changes. Progress for an id that no longer exists is dropped when it is read.
+- **Quizzes and scenarios:** `firstScore` is the first finished try, `answers` the try that is not finished, `last` the answers of the last finished try, for the result and the review.
 - **Shape:** when the saved shape changes, raise `VERSION` in `lib/progress-store.ts`. Data of another version reads as "nothing done yet".
 - **Damaged data** also reads as "nothing done yet", so the app opens instead of failing.
 - **Blocked storage:** the app works for the visit, and nothing is kept after it.

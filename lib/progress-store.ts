@@ -1,4 +1,5 @@
 import { findCourse, findLesson, findScenario, findTopic } from "@/lib/content";
+import { startOver } from "@/lib/practice";
 import { emptyProgress, type StudentProgress } from "@/lib/progress";
 import { isRecord, storedValue } from "@/lib/stored-value";
 
@@ -48,6 +49,22 @@ export function writeProgress(accountId: string, progress: StudentProgress) {
 
 export function updateProgress(accountId: string, change: (progress: StudentProgress) => StudentProgress) {
   writeProgress(accountId, change(readProgress(accountId)));
+}
+
+/** Clears the unfinished try of a quiz. */
+export function restartQuiz(accountId: string, lessonId: string) {
+  updateProgress(accountId, (progress) => {
+    const lesson = progress.lessons[lessonId];
+    return { ...progress, lessons: { ...progress.lessons, [lessonId]: { ...lesson, quiz: startOver(lesson?.quiz ?? {}) } } };
+  });
+}
+
+/** Clears the unfinished run of a scenario. */
+export function restartScenario(accountId: string, scenarioId: string) {
+  updateProgress(accountId, (progress) => ({
+    ...progress,
+    scenarios: { ...progress.scenarios, [scenarioId]: startOver(progress.scenarios[scenarioId] ?? {}) },
+  }));
 }
 
 /** The progress of an account. "loading" until the browser has been read. */

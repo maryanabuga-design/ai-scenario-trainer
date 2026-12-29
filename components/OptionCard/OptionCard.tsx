@@ -49,8 +49,19 @@ export function OptionCard({
 }
 
 /** The same option after Check: an icon and a label say what it was, not only the colour. */
-export function OptionResultCard({ result, letter, text }: { result: OptionResult; letter?: string; text: string }) {
-  const { card, note, noteLook } = results[result];
+export function OptionResultCard({
+  result,
+  letter,
+  text,
+  note = results[result].note,
+}: {
+  result: OptionResult;
+  letter?: string;
+  text: string;
+  /** Instead of the usual label. */
+  note?: string | null;
+}) {
+  const { card, noteLook } = results[result];
   return (
     <div className={`${layout} ${card}`}>
       <span
@@ -60,7 +71,7 @@ export function OptionResultCard({ result, letter, text }: { result: OptionResul
             right: "bg-answer-right text-text-on-dark",
             wrong: "bg-answer-wrong text-text-on-dark",
             missed: "border-[1.5px] border-answer-right text-answer-right",
-            other: "bg-surface-muted",
+            other: letter ? "bg-surface-muted" : "border-[1.5px] border-border-input",
           }[result]
         }`}
       >

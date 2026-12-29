@@ -100,6 +100,7 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes. Each
 | Style | Size / line height | Weight | Use |
 |---|---|---|---|
 | `display` | 32 / 1.15 | 600 | large numbers |
+| `score` | 40 / 1.1 | 600 | the score on a result screen |
 | `title-1` | 28 / 1.2 | 600 | screen titles, student and instructor |
 | `title-2` | 22 / 1.35 | 600 | questions |
 | `title-3` | 20 / 1.3 | 600 | sheet and dialog titles |
@@ -123,6 +124,9 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes. Each
 - **Text link:** black, underlined on hover; used for "View all", "Open Students".
 - **Back button:** a 44px square, radius 12, white with `--border`, arrow icon.
 - **Status chip:** 12/16 500, padding 2px 8px, radius 6, with a 12px icon (alert, check, clock) and the status colours above. In a row with a title the chip is aligned to the right edge.
+- **Topic path:** three 28px circles joined by 2px lines: done black with a check, now a black ring with a dot, next a grey ring; 12/500 labels below.
+- **Learning screens:** a 44px back button, the title 15/600 in the middle or a 13px line on the right, and a white bar with the main button at the bottom. Results have a 180px badge, a `title-1` heading and a card with the score.
+- **Order card:** the option card with a drag handle and a number; drag it by the handle, or tap it and then its new place.
 - **Course chip:** 26px high, radius 8, the course chip colours, 13/600.
 - **Course switcher (student):** on Materials, Scenarios, Exams and Progress the course chip is a button: 36px high, radius 10, the course chip colours, 14/600, with a chevron. It opens the "Choose a course" sheet.
 - **Current course card (student Home):** radius 24 on the course chip background, padding 16; a 72px picture (radius 16), "Your course" in the course chip text colour, the course name 20/600, "N of M topics", a white "Change" button (36px, radius 12) top right, and a 6px progress bar on a white track with the % to its right. "Change" opens the "Choose a course" sheet.
@@ -136,7 +140,7 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes. Each
 - **Message bubble:** radius 18 with a 6px corner on the sender's side, at most 300px wide. The instructor: white with a border, left. The student: black, right. The time is below in 12px.
 - **Note:** `--track` background, radius 16, a white icon tile, a 15/600 title and a 13px line.
 - **Option card (student):** white, radius 14, 1px `--border`; selected 1.5px black border; after Check the right/wrong answer colours with an icon and a label ("Your answer", "Correct answer").
-- **Bottom sheet:** white, radius 24 on top, a 36×4 handle, over `--scrim`; used for answer feedback, hints and "Continue or start over". A sheet never opens another sheet.
+- **Bottom sheet:** white, radius 24 on top, a 36×4 handle (answer feedback has a 56px badge next to the title instead), over `--scrim`; used for answer feedback, hints and "Continue or start over". A sheet never opens another sheet.
 - **Dialog:** for leaving or finishing a test or exam; it states what happens to the attempt.
 - **Toast:** a short confirmation, black with white text and a check icon or a small picture, closes by itself. Student: above the bottom navigation, radius 14. Instructor: bottom left of the content area, radius 16, with a Dismiss button.
 - **Bottom navigation (student):** Home, Materials, Scenarios, Exams, Progress. Profile opens from the avatar on Home. Learning, test and exam screens hide it.

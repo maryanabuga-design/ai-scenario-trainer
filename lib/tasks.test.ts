@@ -34,7 +34,7 @@ describe("courseTasks", () => {
   });
 
   it("puts a running test first and leaves out a test that waits 24 hours", () => {
-    const lessons = Object.fromEntries((findTopic("evacuation")?.lessons ?? []).map(({ id }) => [id, { readAt: 1 }]));
+    const lessons = Object.fromEntries((findTopic("evacuation")?.lessons ?? []).map(({ id }) => [id, { readAt: 1, quiz: { firstScore: { correct: 5, total: 5 }, doneAt: 1 } }]));
     const running = { ...emptyProgress, lessons, tests: { evacuation: { attempts: [{ startedAt: now - 60_000 }] } } };
     expect(tasks(running)[0]).toMatchObject({ id: "test-evacuation", inProgress: true });
     const failed = { startedAt: now - 60_000, finishedAt: now, score: { correct: 1, total: 20 } };
