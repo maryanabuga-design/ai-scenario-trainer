@@ -13,10 +13,13 @@ export function FieldError({ id, children }: { id: string; children: string }) {
 export function TextField({
   label,
   error,
+  hint,
   ...props
-}: { label: string; error?: string | null } & Omit<ComponentProps<"input">, "id" | "className">) {
+}: { label: string; error?: string | null; hint?: string } & Omit<ComponentProps<"input">, "id" | "className">) {
   const id = useId();
   const errorId = `${id}-error`;
+  const hintId = `${id}-hint`;
+  const describedBy = [error && errorId, hint && hintId].filter(Boolean).join(" ");
   return (
     <div className="flex flex-col gap-1.5">
       <label htmlFor={id} className="text-body-sm font-medium">
@@ -25,11 +28,16 @@ export function TextField({
       <input
         id={id}
         aria-invalid={error ? true : undefined}
-        aria-describedby={error ? errorId : undefined}
+        aria-describedby={describedBy || undefined}
         className={`h-13 w-full rounded-control bg-surface px-3.5 text-body-lg focus-visible:outline-[1.5px] ${error ? "border-[1.5px] border-answer-wrong focus-visible:outline-offset-0" : "border border-border-input focus-visible:-outline-offset-1"}`}
         {...props}
       />
       {error && <FieldError id={errorId}>{error}</FieldError>}
+      {hint && (
+        <p id={hintId} className="text-caption text-text-muted">
+          {hint}
+        </p>
+      )}
     </div>
   );
 }

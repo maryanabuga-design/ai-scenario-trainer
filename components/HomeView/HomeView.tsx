@@ -18,6 +18,7 @@ import { deadlineTimestamp, formatDay } from "@/lib/dates";
 import { demoNow } from "@/lib/demo-date";
 import { useConversation } from "@/lib/messages";
 import { notificationsOf, useNotificationsSeenAt } from "@/lib/notifications";
+import { useProfile } from "@/lib/profile";
 import { finalExamStatus, topicsPassed, type StudentProgress, type TestStatus } from "@/lib/progress";
 import { percent } from "@/lib/scoring";
 import { courseTasks, isCourseStarted, type Task } from "@/lib/tasks";
@@ -26,6 +27,7 @@ import { FINAL_EXAM } from "@/lib/training-rules";
 export function HomeView() {
   const { id, name, progress } = useStudent();
   const { unread } = useConversation(id);
+  const { photo } = useProfile(id);
   const seenAt = useNotificationsSeenAt(id);
   const news = seenAt === "loading" ? 0 : notificationsOf(progress).filter(({ at }) => at > seenAt).length;
   const changeCourse = useCourseSwitch();
@@ -38,7 +40,7 @@ export function HomeView() {
       <header className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <Link href="/profile" aria-label="Your profile" className="rounded-full">
-            <Avatar name={name.firstName} size={44} tone="grey" />
+            <Avatar name={name.firstName} photo={photo} size={44} tone="grey" />
           </Link>
           <p className="truncate text-body-lg font-medium">Hi, {name.firstName}</p>
         </div>

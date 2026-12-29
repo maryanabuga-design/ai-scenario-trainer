@@ -129,7 +129,7 @@ test("Profile puts the demo progress back to the start", async ({ page }) => {
   await expect(dialog).toBeHidden();
   await page.getByRole("button", { name: /Reset demo progress/ }).click();
   await dialog.getByRole("button", { name: "Reset progress" }).click();
-  await expect(page.getByText("Done. Your progress is back to the start of the demo.")).toBeVisible();
+  await expect(page.getByText("Demo progress reset")).toBeVisible();
   await page.goto("/exams");
   await expect(page.getByText("3 of 14 topic tests passed · then one final exam")).toBeVisible();
   await expect(page.getByRole("button", { name: /Fire safety/ })).toBeVisible();

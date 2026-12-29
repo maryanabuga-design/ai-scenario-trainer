@@ -4,8 +4,12 @@ const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
-/** "31 Dec" */
-export const formatDay = (time: number) => new Date(time).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+/** "31 Dec". Some browsers write "Sept", the other months have three letters. */
+export const formatDay = (time: number) =>
+  new Date(time).toLocaleDateString("en-GB", { day: "numeric", month: "short" }).replace("Sept", "Sep");
+
+/** "31 Dec 2026" */
+export const formatDayYear = (time: number) => `${formatDay(time)} ${new Date(time).getFullYear()}`;
 
 const formatTime = (time: number) =>
   new Date(time).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
