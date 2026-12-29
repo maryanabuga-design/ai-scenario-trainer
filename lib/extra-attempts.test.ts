@@ -39,9 +39,9 @@ describe("answers of the prepared attempts", () => {
 
 describe("one more attempt", () => {
   it("is possible once, when all attempts are used", () => {
-    expect(canGiveExtra(usedAttempts(dario.progress, now)!.record)).toBe(true);
-    expect(canGiveExtra({ ...dario.progress.exam, extra })).toBe(false);
-    expect(canGiveExtra({ attempts: dario.progress.exam.attempts.slice(1) })).toBe(false);
+    expect(canGiveExtra(usedAttempts(dario.progress, now)!)).toBe(true);
+    expect(canGiveExtra({ id: FINAL_ID, record: { ...dario.progress.exam, extra } })).toBe(false);
+    expect(canGiveExtra({ id: FINAL_ID, record: { attempts: dario.progress.exam.attempts.slice(1) } })).toBe(false);
   });
 
   it("takes the student out of Needs attention, and cancelling brings the student back", () => {
@@ -62,7 +62,7 @@ describe("one more attempt", () => {
     const { attempts } = dario.progress.exam;
     const used = { ...dario.progress, exam: { attempts: [...attempts, attempts[0]], extra } };
     expect(extraOf(used)).toBeUndefined();
-    expect(canGiveExtra(used.exam)).toBe(false);
+    expect(canGiveExtra({ id: FINAL_ID, record: used.exam })).toBe(false);
   });
 
   it("is in the activity of the student, first", () => {
