@@ -11,6 +11,8 @@ export type Draft = {
   question: Question;
   /** Its row, when it comes from a file: only these questions are checked. */
   row?: number;
+  /** When the file was checked. */
+  checkedAt?: number;
   /** The topic the file gives for it. */
   about?: string;
 };

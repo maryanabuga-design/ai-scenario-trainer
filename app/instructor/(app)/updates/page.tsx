@@ -1,15 +1,14 @@
-import { Bell } from "lucide-react";
 import type { Metadata } from "next";
-import { EmptyState } from "@/components/EmptyState/EmptyState";
-import { PageHeader } from "@/components/PageHeader/PageHeader";
+import { Suspense } from "react";
+import { UpdatesView } from "@/components/UpdatesView/UpdatesView";
 
 export const metadata: Metadata = { title: "Updates" };
 
 export default function UpdatesPage() {
+  // the tab is in the address after "?", known only in the browser
   return (
-    <>
-      <PageHeader title="Updates" />
-      <EmptyState icon={Bell}>News about your group will be here.</EmptyState>
-    </>
+    <Suspense>
+      <UpdatesView />
+    </Suspense>
   );
 }

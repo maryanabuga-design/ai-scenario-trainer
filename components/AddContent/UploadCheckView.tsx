@@ -60,7 +60,7 @@ export function UploadCheckView() {
     // the same question is not kept twice: neither as a draft nor after it was published
     const same = (draft: Draft) => saved.filter(({ question }) => question.text === draft.question.text).map(({ id }) => id);
     publishQuestions(fresh, demoNow(), fresh.flatMap(same));
-    addDrafts(toFix.filter((draft) => same(draft).length === 0).map((draft) => ({ ...draft, id: `${newDraftId()}-${draft.id}` })));
+    addDrafts(toFix.filter((draft) => same(draft).length === 0).map((draft) => ({ ...draft, id: `${newDraftId()}-${draft.id}`, checkedAt: demoNow() })));
     router.push(contentPageHref({ lesson: exampleFile.place.id, done: `${fresh.length}` }));
   }
 

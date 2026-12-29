@@ -28,6 +28,16 @@ export function dayName(time: number, now: number) {
   return days === 1 ? "Yesterday" : formatDay(time);
 }
 
+/** In a list of messages: "09:12" today, "Mon" in the last three days, "12 Dec" before. */
+export function messageDay(time: number, now: number) {
+  const days = daysBetween(time, now);
+  if (days <= 0) return formatTime(time);
+  return days <= 3 ? new Date(time).toLocaleDateString("en-GB", { weekday: "short" }) : formatDay(time);
+}
+
+/** Under a message, below the name of its day: "09:12" today, "Yesterday, 16:20" before. */
+export const messageTime = (time: number, now: number) => (daysBetween(time, now) <= 0 ? formatTime(time) : dayAndTime(time, now));
+
 /** "Yesterday, 16:20" */
 export const dayAndTime = (time: number, now: number) => `${dayName(time, now)}, ${formatTime(time)}`;
 

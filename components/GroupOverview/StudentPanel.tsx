@@ -1,7 +1,8 @@
 "use client";
 
 import { ArrowLeft, Bell, ChevronLeft, ChevronRight, Info, KeyRound, Lock, LockOpen, MessageCircle, RotateCcw, X } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import Link from "next/link";
+import { useEffect, useState, type ReactNode } from "react";
 import { Avatar } from "@/components/Avatar/Avatar";
 import { Button, ButtonLink } from "@/components/Button/Button";
 import { IconTile } from "@/components/IconTile/IconTile";
@@ -11,15 +12,16 @@ import { StatusChip, type StatusLevel } from "@/components/StatusChip/StatusChip
 import accounts from "@/content/accounts.json";
 import { bestScore } from "@/lib/assessment";
 import { topics, type Course } from "@/lib/content";
-import { dayAndTime, dayAndTimeInText, dayName, daysAgo, daysBetween, deadlineDay, formatDay, timeLeft } from "@/lib/dates";
+import { dayAndTime, dayAndTimeInText, dayName, daysAgo, daysBetween, formatDay } from "@/lib/dates";
 import { nameFromEmail } from "@/lib/group";
 import type { GroupStudent } from "@/lib/group-students";
-import { sendToStudent, useConversation } from "@/lib/messages";
+import { messageIdeas } from "@/lib/message-ideas";
+import { markSeenByInstructor, sendToStudent, useConversation } from "@/lib/messages";
 import { finalExamStatus, topicTestStatus, type TestStatus } from "@/lib/progress";
 import { sendReminder, useReminders } from "@/lib/reminders";
 import { percent } from "@/lib/scoring";
 import { canGiveExtra, currentCourse, nextStep, passedIn, reminderFor, usedAttempts, weekText, type StudentStatus } from "@/lib/student-status";
-import { studentHref } from "@/lib/instructor-routes";
+import { conversationHref, studentHref } from "@/lib/instructor-routes";
 import { problemLook } from "./looks";
 
 const tints: Record<StatusLevel, string> = {
@@ -320,18 +322,15 @@ export function ReminderView({ titleId, status, course, now, onClose, onBack, on
 
 export function MessageView({ titleId, status, course, now, onClose, onBack, fromReminder }: PanelProps & { onBack?: () => void; fromReminder: boolean }) {
   const { student } = status;
-  const { id, firstName, name, progress } = student;
+  const { id, firstName, name } = student;
   const { messages } = useConversation(id);
-  const left = timeLeft(now).toLowerCase();
-  const where = (course ?? currentCourse(progress)).title;
-  const ideas = {
-    "Check in on progress": `Hi ${firstName}, how is ${where} going? You have ${left} – tell me if you need help.`,
-    "Remind about the deadline": `Hi ${firstName}! The training closes on ${deadlineDay()}. You’ve passed ${passedIn(progress)} of ${topics.length} topic tests so far. Next step: ${nextStep(progress, now, course)}. If something is hard, write to me and we’ll sort it out.`,
-    "Offer help": `Hi ${firstName}, is anything in the training unclear? Write to me and we’ll go through it together.`,
-  };
+  const count = messages.length;
+  const ideas = messageIdeas(student, now, course);
   const [text, setText] = useState(fromReminder ? ideas["Remind about the deadline"] : "");
   const [sent, setSent] = useState(false);
   const ready = text.trim() !== "";
+
+  useEffect(() => markSeenByInstructor(id), [id, count]);
 
   return (
     <>
@@ -354,7 +353,14 @@ export function MessageView({ titleId, status, course, now, onClose, onBack, fro
             ))}
           </ol>
         </div>
-        {sent && <PanelNote>{`Sent. ${firstName}’s reply will show up here and in Messages.`}</PanelNote>}
+        {sent && (
+          <PanelNote>
+            {`Sent. ${firstName}’s reply will show up here and in Messages. `}
+            <Link href={conversationHref(id)} className="font-medium whitespace-nowrap text-text underline underline-offset-2">
+              Open in Messages
+            </Link>
+          </PanelNote>
+        )}
         {!text && !sent && (
           <ul aria-label="Ideas for a message" className="flex flex-wrap justify-center gap-2">
             {Object.entries(ideas).map(([label, idea]) => (
