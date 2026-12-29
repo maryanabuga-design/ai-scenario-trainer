@@ -363,6 +363,11 @@ button:not(:disabled) {
   }
 }
 
+/* The student app has bars that stay at the top and the bottom: what gets the focus scrolls clear of them. */
+html:has([data-phone-column]) {
+  scroll-padding-block: 5.5rem 10rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
