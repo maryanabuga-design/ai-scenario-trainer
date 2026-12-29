@@ -6,7 +6,9 @@
 | --- | --- |
 | `auth` | who is signed in, or the code that was sent and the tries left |
 | `name.<account id>` | the name from "Check your name" |
-| `progress.<account id>` | lessons, scenarios, tests and the exam |
+| `progress.<account id>` | the chosen course, lessons, scenarios, tests and the exam |
+| `messages.<account id>` | what the student wrote to the instructor, and when the conversation was last open; the earlier messages are in `content/messages.json` |
+| `notifications-seen.<account id>` | when the notifications were last open |
 
 The first sign-in of the demo student writes the prepared progress; later sign-ins keep what is saved. Accepting the invite always starts from the beginning. To reset the demo, clear the site data in the browser.
 

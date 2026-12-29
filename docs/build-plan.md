@@ -30,9 +30,12 @@ Decisions:
 - Links to screens that are not built yet open the matching tab.
 - Privacy policy and Terms of use are left out until their texts exist.
 - The Home and notification variants for the extra attempt come with group 5.
+- The "Deadline moved" notification comes with Stage 4, because the instructor moves the deadline.
+- The next task, "Your tasks" and the notifications are calculated from the progress (`lib/tasks.ts`, `lib/notifications.ts`). Scenarios nobody started are practice and not listed as tasks.
+- `/profile` is a placeholder with Log out until group 7.
 
 1. [x] Launch, loading and sign-in (invite link, code, errors, moved to a new group). Screenshots: `docs/screens/stage-3-sign-in/`.
-2. Home, course switching, Your tasks, messages and notifications.
+2. [x] Home, course switching, Your tasks, messages and notifications. Screenshots: `docs/screens/stage-3-home/`.
 3. Materials: course, topic in every state, lesson, quiz and quiz result.
 4. Scenarios: list, briefing, steps with feedback, result, review, continue or start over.
 5. Exams: path to the certificate, topic test, final exam, results, certificate, extra attempt.
