@@ -17,13 +17,12 @@ export type Question = {
   why: string;
 };
 
-/** `null` and shorter lists mean that the content is not written yet: see docs/content-gaps.md. */
 export type Lesson = {
   id: string;
-  title: string | null;
-  minutes: number | null;
-  summary: string | null;
-  intro: string | null;
+  title: string;
+  minutes: number;
+  summary: string;
+  intro: string;
   sections: { heading: string; text: string }[];
   remember: string[];
   /** How many questions the quiz has when it is complete. */
@@ -33,22 +32,23 @@ export type Lesson = {
 
 export type Scenario = {
   id: string;
-  title: string | null;
-  minutes: number | null;
-  briefing: string | null;
-  role: string | null;
-  goal: string | null;
+  title: string;
+  minutes: number;
+  briefing: string;
+  role: string;
+  goal: string;
   /** The lessons it is based on. */
   lessonIds: string[];
   /** How many steps it has when it is complete. */
-  stepCount: number | null;
-  steps: { situation: string; question: Question }[];
+  stepCount: number;
+  /** A step without a situation goes on from the step before it. */
+  steps: { situation: string | null; question: Question }[];
 };
 
 export type Topic = {
   id: string;
   title: string;
-  summary: string | null;
+  summary: string;
   lessons: Lesson[];
   scenarios: Scenario[];
   test: Question[];
@@ -56,7 +56,7 @@ export type Topic = {
 
 export type CourseId = CourseAccent;
 
-export type Course = { id: CourseId; title: string; summary: string | null; topics: Topic[] };
+export type Course = { id: CourseId; title: string; summary: string; topics: Topic[] };
 
 export const courses = [fire, electrical, height, hazardous] as Course[];
 export const topics = courses.flatMap((course) => course.topics);

@@ -80,7 +80,7 @@ export function courseTasks(progress: StudentProgress, course: Course, now: numb
 
     for (const scenario of topic.scenarios) {
       const answered = Object.keys(progress.scenarios[scenario.id]?.answers ?? {}).length;
-      if (!answered || !scenario.stepCount || !scenario.title) continue;
+      if (!answered) continue;
       const step = Math.min(answered + 1, scenario.stepCount);
       scenarios.push({
         id: `scenario-${scenario.id}`,
@@ -109,13 +109,12 @@ export function courseTasks(progress: StudentProgress, course: Course, now: numb
         title,
         action: `Continue the lessons · ${read} of ${total} read`,
         short: `${title} lessons`,
-        headline: `Lesson ${number} of ${total}${next.title ? `: ${next.title}` : ""}`,
-        detail: next.minutes ? `${title} · ${next.minutes} min` : title,
+        headline: `Lesson ${number} of ${total}: ${next.title}`,
+        detail: `${title} · ${next.minutes} min`,
         percent: (read / total) * 100,
         href: hrefs.lessons,
       });
     } else if (!nextTopic) {
-      const firstLesson = !started && next.title;
       nextTopic = {
         id: `topic-${id}`,
         kind: "topic",
@@ -123,12 +122,10 @@ export function courseTasks(progress: StudentProgress, course: Course, now: numb
         title,
         action: `Start the lessons · ${lessonCount(total)}`,
         short: `Start the next topic: ${title}`,
-        headline: firstLesson
-          ? `Your first lesson: ${firstLesson}`
-          : `${started ? "Start the next topic" : "Your first topic"}: ${title}`,
-        detail: firstLesson
-          ? `${title}${next.minutes ? ` · ${next.minutes} min read` : ""} · ends with a short quiz`
-          : `${lessonCount(total)} · each ends with a short quiz`,
+        headline: started ? `Start the next topic: ${title}` : `Your first lesson: ${next.title}`,
+        detail: started
+          ? `${lessonCount(total)} · each ends with a short quiz`
+          : `${title} · ${next.minutes} min read · ends with a short quiz`,
         percent: 0,
         href: hrefs.topic,
       };

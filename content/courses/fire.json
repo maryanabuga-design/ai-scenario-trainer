@@ -260,6 +260,52 @@
                 "c"
               ],
               "why": "Check the door first, open a cool door slowly so you can shut it again, and close doors behind you to slow fire and smoke."
+            },
+            {
+              "id": "checking-the-route-q4",
+              "type": "single",
+              "text": "A door on your route feels cool. How do you open it?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Quickly, to save time"
+                },
+                {
+                  "id": "b",
+                  "text": "Don’t open it"
+                },
+                {
+                  "id": "c",
+                  "text": "Kick it open"
+                },
+                {
+                  "id": "d",
+                  "text": "Slowly, ready to close it if you see smoke or feel heat"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "A cool door can still have smoke behind it."
+            },
+            {
+              "id": "checking-the-route-q5",
+              "type": "trueFalse",
+              "text": "You should close doors behind you as you leave.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "true"
+              ],
+              "why": "A closed door slows the spread of fire and smoke."
             }
           ]
         },
@@ -542,6 +588,60 @@
                 "a"
               ],
               "why": "An alarm can stop while danger remains. Only the fire service or your floor warden can say it’s safe to go back."
+            },
+            {
+              "id": "assembly-point-and-headcount-q5",
+              "type": "single",
+              "text": "Who do you tell that you are out of the building?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "The person in charge of the headcount"
+                },
+                {
+                  "id": "b",
+                  "text": "The first responder you see, then leave"
+                },
+                {
+                  "id": "c",
+                  "text": "Your family by phone"
+                },
+                {
+                  "id": "d",
+                  "text": "Nobody, they will see you"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "The headcount shows who is safe and who is missing."
+            },
+            {
+              "id": "assembly-point-and-headcount-q6",
+              "type": "single",
+              "text": "Why is the assembly point away from the building’s entrances?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "So responders can get in and out freely"
+                },
+                {
+                  "id": "b",
+                  "text": "It is quieter there"
+                },
+                {
+                  "id": "c",
+                  "text": "So you can’t see the building"
+                },
+                {
+                  "id": "d",
+                  "text": "It is nearer the car park"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "Crowds at the entrances block responders."
             }
           ]
         }
@@ -745,28 +845,264 @@
         {
           "id": "smoke-in-the-corridor",
           "title": "Moving through smoke",
-          "minutes": null,
-          "briefing": null,
-          "role": null,
-          "goal": null,
+          "minutes": 4,
+          "briefing": "You are at your desk on the 2nd floor. The alarm starts and you smell smoke. The nearest exit is at the end of the corridor.",
+          "role": "Office worker",
+          "goal": "Get out through a smoky corridor safely",
           "lessonIds": [
             "moving-through-smoke"
           ],
           "stepCount": 5,
-          "steps": []
+          "steps": [
+            {
+              "situation": "The alarm sounds. A colleague says, “Let me just save this file.”",
+              "question": {
+                "id": "smoke-in-the-corridor-s1",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Tell them to leave it and go now"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Save your own work too"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Wait for them"
+                  }
+                ],
+                "correct": [
+                  "a"
+                ],
+                "why": "Every second counts. Leave at once."
+              }
+            },
+            {
+              "situation": "You reach the corridor door. It is closed.",
+              "question": {
+                "id": "smoke-in-the-corridor-s2",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Feel it with the back of your hand first"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Kick it open"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Open it wide at once"
+                  }
+                ],
+                "correct": [
+                  "a"
+                ],
+                "why": "A hot door can have fire behind it."
+              }
+            },
+            {
+              "situation": "The door is cool. You open it slowly and see grey smoke along the ceiling.",
+              "question": {
+                "id": "smoke-in-the-corridor-s3",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Run upright to the exit"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Stay low and move towards the exit"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Go back and wait at your desk"
+                  }
+                ],
+                "correct": [
+                  "b"
+                ],
+                "why": "The cleanest air is near the floor."
+              }
+            },
+            {
+              "situation": "The smoke gets thicker and you can hardly see.",
+              "question": {
+                "id": "smoke-in-the-corridor-s4",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Keep one hand on the wall and follow it to the exit"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Break a window"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Stop and wait"
+                  }
+                ],
+                "correct": [
+                  "a"
+                ],
+                "why": "The wall guides you when you can’t see."
+              }
+            },
+            {
+              "situation": "You reach the stairwell door and go through.",
+              "question": {
+                "id": "smoke-in-the-corridor-s5",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Leave it open for others"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Wedge it open"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Let it close behind you"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "A closed door slows the spread of smoke."
+              }
+            }
+          ]
         },
         {
           "id": "headcount-at-the-assembly-point",
           "title": "Headcount at the assembly point",
-          "minutes": null,
-          "briefing": null,
-          "role": null,
-          "goal": null,
+          "minutes": 3,
+          "briefing": "You have left the building and reached the assembly point with part of your team.",
+          "role": "Team member",
+          "goal": "Make sure everyone is counted",
           "lessonIds": [
             "assembly-point-and-headcount"
           ],
           "stepCount": 4,
-          "steps": []
+          "steps": [
+            {
+              "situation": "You arrive at the assembly point.",
+              "question": {
+                "id": "headcount-at-the-assembly-point-s1",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Report to the person in charge of the headcount"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Stand near the entrance"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Go to your car to wait"
+                  }
+                ],
+                "correct": [
+                  "a"
+                ],
+                "why": "The headcount shows who is safe."
+              }
+            },
+            {
+              "situation": "You notice Marko isn’t here. You last saw him in meeting room 2.",
+              "question": {
+                "id": "headcount-at-the-assembly-point-s2",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Tell the headcount: “Marko is missing, last seen in meeting room 2”"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Go back in to look"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Call him and wait"
+                  }
+                ],
+                "correct": [
+                  "a"
+                ],
+                "why": "Responders need a name and last known location."
+              }
+            },
+            {
+              "situation": "Some colleagues want to stand by the main door to watch.",
+              "question": {
+                "id": "headcount-at-the-assembly-point-s3",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Ask them to stay at the assembly point, away from the entrances"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Ignore it"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Join them"
+                  }
+                ],
+                "correct": [
+                  "a"
+                ],
+                "why": "Responders need clear access."
+              }
+            },
+            {
+              "situation": "The alarm stops.",
+              "question": {
+                "id": "headcount-at-the-assembly-point-s4",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Send one person to check"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Go back inside"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Wait until it is officially confirmed safe"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "Silence is not confirmation."
+              }
+            }
+          ]
         }
       ],
       "test": [
@@ -1177,6 +1513,109 @@
             "a"
           ],
           "why": "Smoke rises, so the cleanest air is close to the floor. Stay low and keep moving towards the exit."
+        },
+        {
+          "id": "evacuation-test-q17",
+          "type": "single",
+          "text": "Which part of your hand do you use to feel a closed door?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Your fingertips"
+            },
+            {
+              "id": "b",
+              "text": "Your palm"
+            },
+            {
+              "id": "c",
+              "text": "The back of your hand"
+            },
+            {
+              "id": "d",
+              "text": "Your elbow"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "The back of the hand feels heat well, and a burn there won’t stop you gripping a handrail."
+        },
+        {
+          "id": "evacuation-test-q18",
+          "type": "single",
+          "text": "A door on your route is hot. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wait for it to cool"
+            },
+            {
+              "id": "b",
+              "text": "Keep it closed and use another route"
+            },
+            {
+              "id": "c",
+              "text": "Open it slowly"
+            },
+            {
+              "id": "d",
+              "text": "Open it quickly and run through"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "A hot door can have fire behind it."
+        },
+        {
+          "id": "evacuation-test-q19",
+          "type": "trueFalse",
+          "text": "You may leave the assembly point once you have told a colleague you are out.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "Report to the person in charge of the headcount and stay until responders say it is safe."
+        },
+        {
+          "id": "evacuation-test-q20",
+          "type": "order",
+          "text": "Put the evacuation steps in order.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Leave by the nearest safe exit"
+            },
+            {
+              "id": "b",
+              "text": "Stop what you are doing"
+            },
+            {
+              "id": "c",
+              "text": "Go to the assembly point"
+            },
+            {
+              "id": "d",
+              "text": "Report to the headcount"
+            }
+          ],
+          "correct": [
+            "b",
+            "a",
+            "c",
+            "d"
+          ],
+          "why": "Leave at once, then make sure you are counted."
         }
       ]
     },
@@ -1280,6 +1719,63 @@
                 "false"
               ],
               "why": "Stay on the line until you are told to hang up."
+            },
+            {
+              "id": "what-to-say-on-the-phone-q4",
+              "type": "single",
+              "text": "Which number do you call in an emergency?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "The building reception"
+                },
+                {
+                  "id": "b",
+                  "text": "A colleague"
+                },
+                {
+                  "id": "c",
+                  "text": "Your manager’s mobile"
+                },
+                {
+                  "id": "d",
+                  "text": "112 or the local emergency number"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "The emergency number brings the right responders."
+            },
+            {
+              "id": "what-to-say-on-the-phone-q5",
+              "type": "multiple",
+              "text": "Which details does the caller give?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "How many people are injured"
+                },
+                {
+                  "id": "b",
+                  "text": "Where it is"
+                },
+                {
+                  "id": "c",
+                  "text": "What happened"
+                },
+                {
+                  "id": "d",
+                  "text": "Any hazards"
+                }
+              ],
+              "correct": [
+                "a",
+                "b",
+                "c",
+                "d"
+              ],
+              "why": "These details bring the right help to the right place."
             }
           ]
         },
@@ -1378,6 +1874,55 @@
                 "b"
               ],
               "why": "A handover covers what happened, what you found, what you did and when, and any changes since."
+            },
+            {
+              "id": "handing-over-to-responders-q4",
+              "type": "order",
+              "text": "Put the handover in order.",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "What happened"
+                },
+                {
+                  "id": "b",
+                  "text": "What you found"
+                },
+                {
+                  "id": "c",
+                  "text": "What has changed since"
+                },
+                {
+                  "id": "d",
+                  "text": "What you did and when"
+                }
+              ],
+              "correct": [
+                "a",
+                "b",
+                "d",
+                "c"
+              ],
+              "why": "An ordered handover saves responders time."
+            },
+            {
+              "id": "handing-over-to-responders-q5",
+              "type": "trueFalse",
+              "text": "Responders don’t need to know what you have already done.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "What you did and when helps them decide the next step."
             }
           ]
         }
@@ -1386,18 +1931,679 @@
         {
           "id": "making-the-emergency-call",
           "title": "Making the emergency call",
-          "minutes": null,
-          "briefing": null,
-          "role": null,
-          "goal": null,
+          "minutes": 3,
+          "briefing": "A visitor has fallen down the stairs at reception and isn’t moving. Several people are standing around.",
+          "role": "Office worker",
+          "goal": "Get the right help to the right place",
           "lessonIds": [
             "what-to-say-on-the-phone"
           ],
           "stepCount": 5,
-          "steps": []
+          "steps": [
+            {
+              "situation": "People are watching but nobody is calling.",
+              "question": {
+                "id": "making-the-emergency-call-s1",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Wait for the manager"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Shout “Someone call!”"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Point at one person: “You, call 112 and tell me what they say”"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "A named person makes sure the call happens."
+              }
+            },
+            {
+              "situation": "The operator asks where you are.",
+              "question": {
+                "id": "making-the-emergency-call-s2",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "“At the office”"
+                  },
+                  {
+                    "id": "b",
+                    "text": "“Ground floor reception, 15 Park Street, main entrance”"
+                  },
+                  {
+                    "id": "c",
+                    "text": "“Downtown”"
+                  }
+                ],
+                "correct": [
+                  "b"
+                ],
+                "why": "A precise address saves time."
+              }
+            },
+            {
+              "situation": "The operator asks what happened.",
+              "question": {
+                "id": "making-the-emergency-call-s3",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "“I don’t know”"
+                  },
+                  {
+                    "id": "b",
+                    "text": "“A visitor fell down the stairs, one person injured, not moving”"
+                  },
+                  {
+                    "id": "c",
+                    "text": "“Please hurry”"
+                  }
+                ],
+                "correct": [
+                  "b"
+                ],
+                "why": "What happened and how many injured."
+              }
+            },
+            {
+              "situation": "There is a wet floor sign and water on the stairs.",
+              "question": {
+                "id": "making-the-emergency-call-s4",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Mention the hazard: the stairs are wet"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Don’t mention it"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Mop it before they arrive"
+                  }
+                ],
+                "correct": [
+                  "a"
+                ],
+                "why": "Responders need to know about hazards."
+              }
+            },
+            {
+              "situation": "You have given all the details.",
+              "question": {
+                "id": "making-the-emergency-call-s5",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Hang up and wait"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Call again in 5 minutes"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Stay on the line until told to hang up"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "The operator may give instructions."
+              }
+            }
+          ]
         }
       ],
-      "test": []
+      "test": [
+        {
+          "id": "calling-for-help-test-q1",
+          "type": "single",
+          "text": "A colleague collapses and several people gather. What is the best way to get the emergency number called?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ask everyone to call"
+            },
+            {
+              "id": "b",
+              "text": "Point at one person: “You, call 112 and tell me what they said”"
+            },
+            {
+              "id": "c",
+              "text": "Wait for the manager"
+            },
+            {
+              "id": "d",
+              "text": "Shout “Someone call!”"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "A general request makes people assume someone else has called."
+        },
+        {
+          "id": "calling-for-help-test-q2",
+          "type": "single",
+          "text": "Why does a general request for help often fail?",
+          "options": [
+            {
+              "id": "a",
+              "text": "People don’t have phones"
+            },
+            {
+              "id": "b",
+              "text": "Everyone assumes someone else has already called"
+            },
+            {
+              "id": "c",
+              "text": "The emergency line is busy"
+            },
+            {
+              "id": "d",
+              "text": "Nobody knows the number"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "Naming one person makes the task theirs."
+        },
+        {
+          "id": "calling-for-help-test-q3",
+          "type": "single",
+          "text": "Which number do you call?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Your manager"
+            },
+            {
+              "id": "b",
+              "text": "The office reception"
+            },
+            {
+              "id": "c",
+              "text": "112 or the local emergency number"
+            },
+            {
+              "id": "d",
+              "text": "A friend who is a nurse"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "The emergency number sends the right help."
+        },
+        {
+          "id": "calling-for-help-test-q4",
+          "type": "single",
+          "text": "What does the caller say first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The time"
+            },
+            {
+              "id": "b",
+              "text": "Their job title"
+            },
+            {
+              "id": "c",
+              "text": "The weather"
+            },
+            {
+              "id": "d",
+              "text": "Where the emergency is"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Responders need to know where to go, even if the call drops."
+        },
+        {
+          "id": "calling-for-help-test-q5",
+          "type": "multiple",
+          "text": "Which details belong on the call?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Who is to blame"
+            },
+            {
+              "id": "b",
+              "text": "How many people are injured"
+            },
+            {
+              "id": "c",
+              "text": "What happened"
+            },
+            {
+              "id": "d",
+              "text": "Any hazards, such as fire or chemicals"
+            }
+          ],
+          "correct": [
+            "b",
+            "c",
+            "d"
+          ],
+          "why": "This helps send the right help."
+        },
+        {
+          "id": "calling-for-help-test-q6",
+          "type": "trueFalse",
+          "text": "The caller should hang up as soon as they have given the address.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "Stay on the line until you are told to hang up."
+        },
+        {
+          "id": "calling-for-help-test-q7",
+          "type": "single",
+          "text": "Why stay on the line?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The operator may give instructions or need more details"
+            },
+            {
+              "id": "b",
+              "text": "To record the call"
+            },
+            {
+              "id": "c",
+              "text": "It is polite"
+            },
+            {
+              "id": "d",
+              "text": "To keep the line busy"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "The operator can guide you until help arrives."
+        },
+        {
+          "id": "calling-for-help-test-q8",
+          "type": "single",
+          "text": "Which location description is most useful?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“3rd floor, room 312, east wing, entrance from Park Street”"
+            },
+            {
+              "id": "b",
+              "text": "“Our building”"
+            },
+            {
+              "id": "c",
+              "text": "“Upstairs”"
+            },
+            {
+              "id": "d",
+              "text": "“In the office”"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Precise details save responders time."
+        },
+        {
+          "id": "calling-for-help-test-q9",
+          "type": "single",
+          "text": "What should you mention if there is a gas smell?",
+          "options": [
+            {
+              "id": "a",
+              "text": "That there is a hazard: a smell of gas"
+            },
+            {
+              "id": "b",
+              "text": "Only the number of people"
+            },
+            {
+              "id": "c",
+              "text": "Nothing, it may be nothing"
+            },
+            {
+              "id": "d",
+              "text": "Only the floor"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Hazards change how responders arrive and protect themselves."
+        },
+        {
+          "id": "calling-for-help-test-q10",
+          "type": "single",
+          "text": "Who should meet the responders at the entrance?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Everyone"
+            },
+            {
+              "id": "b",
+              "text": "The injured person"
+            },
+            {
+              "id": "c",
+              "text": "Nobody"
+            },
+            {
+              "id": "d",
+              "text": "A colleague sent to guide them in"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Guiding them saves time in a large building."
+        },
+        {
+          "id": "calling-for-help-test-q11",
+          "type": "single",
+          "text": "What is a handover?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Giving responders your phone"
+            },
+            {
+              "id": "b",
+              "text": "Handing the injured person a drink"
+            },
+            {
+              "id": "c",
+              "text": "Filling in a form"
+            },
+            {
+              "id": "d",
+              "text": "Briefly telling responders what happened and what has been done"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "It lets responders take over without losing time."
+        },
+        {
+          "id": "calling-for-help-test-q12",
+          "type": "single",
+          "text": "Which part of a handover comes first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "What has changed"
+            },
+            {
+              "id": "b",
+              "text": "What happened"
+            },
+            {
+              "id": "c",
+              "text": "What you did"
+            },
+            {
+              "id": "d",
+              "text": "Your name"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "What happened gives responders the context for everything else."
+        },
+        {
+          "id": "calling-for-help-test-q13",
+          "type": "order",
+          "text": "Put the handover in order.",
+          "options": [
+            {
+              "id": "a",
+              "text": "What you did and when"
+            },
+            {
+              "id": "b",
+              "text": "What happened"
+            },
+            {
+              "id": "c",
+              "text": "Changes since"
+            },
+            {
+              "id": "d",
+              "text": "What you found"
+            }
+          ],
+          "correct": [
+            "b",
+            "d",
+            "a",
+            "c"
+          ],
+          "why": "An ordered handover is quick and complete."
+        },
+        {
+          "id": "calling-for-help-test-q14",
+          "type": "single",
+          "text": "Why do you say WHEN you did something?",
+          "options": [
+            {
+              "id": "a",
+              "text": "For the report only"
+            },
+            {
+              "id": "b",
+              "text": "It doesn’t matter"
+            },
+            {
+              "id": "c",
+              "text": "It sounds professional"
+            },
+            {
+              "id": "d",
+              "text": "Responders need to know how long ago treatment started"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Timing changes what they do next."
+        },
+        {
+          "id": "calling-for-help-test-q15",
+          "type": "single",
+          "text": "A person is missing after an evacuation. What do you tell responders?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Their job title only"
+            },
+            {
+              "id": "b",
+              "text": "That you will look for them"
+            },
+            {
+              "id": "c",
+              "text": "Their name and where they were last seen"
+            },
+            {
+              "id": "d",
+              "text": "Nothing"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "This lets responders search the right place."
+        },
+        {
+          "id": "calling-for-help-test-q16",
+          "type": "trueFalse",
+          "text": "You should go back inside to look for a missing colleague before responders arrive.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "Never re-enter. Report the name and last known location."
+        },
+        {
+          "id": "calling-for-help-test-q17",
+          "type": "single",
+          "text": "What does “changes since” mean in a handover?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The weather"
+            },
+            {
+              "id": "b",
+              "text": "Changes to the office layout"
+            },
+            {
+              "id": "c",
+              "text": "Changes to your shift"
+            },
+            {
+              "id": "d",
+              "text": "How the person’s condition has changed since you found them"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Getting better or worse helps responders judge the situation."
+        },
+        {
+          "id": "calling-for-help-test-q18",
+          "type": "single",
+          "text": "Which detail does NOT belong in a handover?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Who you think caused it"
+            },
+            {
+              "id": "b",
+              "text": "Anyone missing"
+            },
+            {
+              "id": "c",
+              "text": "What you did"
+            },
+            {
+              "id": "d",
+              "text": "What happened"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Keep to facts that help responders act."
+        },
+        {
+          "id": "calling-for-help-test-q19",
+          "type": "single",
+          "text": "Your colleague has called and is on the phone. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Leave"
+            },
+            {
+              "id": "b",
+              "text": "Take the phone from them"
+            },
+            {
+              "id": "c",
+              "text": "Call as well"
+            },
+            {
+              "id": "d",
+              "text": "Keep helping and pass on any instructions they relay"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "One call is enough; work together."
+        },
+        {
+          "id": "calling-for-help-test-q20",
+          "type": "single",
+          "text": "Which is the best summary of the call?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Name, address, phone number"
+            },
+            {
+              "id": "b",
+              "text": "What happened, then hang up"
+            },
+            {
+              "id": "c",
+              "text": "Where, what happened, how many injured, any hazards – and stay on the line"
+            },
+            {
+              "id": "d",
+              "text": "Where, then hang up"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "These details bring the right help to the right place."
+        }
+      ]
     },
     {
       "id": "first-aid",
@@ -1507,6 +2713,52 @@
                 "c"
               ],
               "why": "Deal with life-threatening problems first: not breathing and severe bleeding."
+            },
+            {
+              "id": "checking-breathing-q4",
+              "type": "single",
+              "text": "How do you check whether a person responds?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Lift their arm and drop it"
+                },
+                {
+                  "id": "b",
+                  "text": "Pour water on their face"
+                },
+                {
+                  "id": "c",
+                  "text": "Speak to them and gently tap their shoulders"
+                },
+                {
+                  "id": "d",
+                  "text": "Shake them hard"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "A gentle check is enough and won’t cause harm."
+            },
+            {
+              "id": "checking-breathing-q5",
+              "type": "trueFalse",
+              "text": "You should check breathing for at least a full minute.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "Take up to 10 seconds, so help isn’t delayed."
             }
           ]
         },
@@ -1555,6 +2807,106 @@
                 "c"
               ],
               "why": "If the person is breathing normally, place them in the recovery position, keep the airway open and monitor breathing."
+            },
+            {
+              "id": "recovery-position-q2",
+              "type": "single",
+              "text": "Who goes in the recovery position?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A person who isn’t breathing"
+                },
+                {
+                  "id": "b",
+                  "text": "A person who doesn’t respond but is breathing normally"
+                },
+                {
+                  "id": "c",
+                  "text": "A person with a broken leg"
+                },
+                {
+                  "id": "d",
+                  "text": "Anyone who feels unwell"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "It keeps the airway open for someone who is breathing."
+            },
+            {
+              "id": "recovery-position-q3",
+              "type": "single",
+              "text": "What does the recovery position do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Keeps the airway open"
+                },
+                {
+                  "id": "b",
+                  "text": "Cools the body"
+                },
+                {
+                  "id": "c",
+                  "text": "Stops bleeding"
+                },
+                {
+                  "id": "d",
+                  "text": "Helps them wake up faster"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "An open airway lets them keep breathing."
+            },
+            {
+              "id": "recovery-position-q4",
+              "type": "single",
+              "text": "After putting someone in the recovery position, what do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Give them a drink"
+                },
+                {
+                  "id": "b",
+                  "text": "Sit them up"
+                },
+                {
+                  "id": "c",
+                  "text": "Keep checking their breathing until help arrives"
+                },
+                {
+                  "id": "d",
+                  "text": "Leave them to rest"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "Breathing can change. Be ready to start compressions."
+            },
+            {
+              "id": "recovery-position-q5",
+              "type": "trueFalse",
+              "text": "If the person in the recovery position stops breathing normally, you start chest compressions.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "true"
+              ],
+              "why": "Not breathing normally means compressions straight away."
             }
           ]
         },
@@ -1780,6 +3132,87 @@
                 "c"
               ],
               "why": "Press hard and fast in the centre of the chest, about 100 to 120 times per minute."
+            },
+            {
+              "id": "starting-chest-compressions-q3",
+              "type": "single",
+              "text": "Where do you press for chest compressions?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "On the neck"
+                },
+                {
+                  "id": "b",
+                  "text": "On the stomach"
+                },
+                {
+                  "id": "c",
+                  "text": "In the centre of the chest"
+                },
+                {
+                  "id": "d",
+                  "text": "On the left side of the chest"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "The centre of the chest is over the heart."
+            },
+            {
+              "id": "starting-chest-compressions-q4",
+              "type": "single",
+              "text": "How should you press?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Hard and fast"
+                },
+                {
+                  "id": "b",
+                  "text": "Once every 10 seconds"
+                },
+                {
+                  "id": "c",
+                  "text": "Only when they breathe out"
+                },
+                {
+                  "id": "d",
+                  "text": "Gently and slowly"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "Hard, fast compressions keep blood moving."
+            },
+            {
+              "id": "starting-chest-compressions-q5",
+              "type": "single",
+              "text": "An AED arrives. What do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Stop compressions until help arrives"
+                },
+                {
+                  "id": "b",
+                  "text": "Switch it on and follow its prompts"
+                },
+                {
+                  "id": "c",
+                  "text": "Wait for a doctor"
+                },
+                {
+                  "id": "d",
+                  "text": "Read the full manual first"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "The AED tells you what to do step by step."
             }
           ]
         }
@@ -1789,15 +3222,172 @@
           "id": "a-colleague-collapses",
           "title": "A colleague collapses",
           "minutes": 4,
-          "briefing": null,
-          "role": null,
-          "goal": null,
+          "briefing": "In the meeting room, your colleague Olena suddenly collapses to the floor.",
+          "role": "Colleague nearby",
+          "goal": "Keep them alive until help arrives",
           "lessonIds": [
             "checking-breathing",
             "starting-chest-compressions"
           ],
           "stepCount": 6,
-          "steps": []
+          "steps": [
+            {
+              "situation": "Olena is on the floor. A chair has fallen next to her.",
+              "question": {
+                "id": "a-colleague-collapses-s1",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Shake her hard"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Run to get help"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Check the area is safe and move the chair away"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "Make the scene safe first."
+              }
+            },
+            {
+              "situation": "She doesn’t move.",
+              "question": {
+                "id": "a-colleague-collapses-s2",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Speak to her and gently tap her shoulders"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Lift her up"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Pour water on her face"
+                  }
+                ],
+                "correct": [
+                  "a"
+                ],
+                "why": "Check for a response."
+              }
+            },
+            {
+              "situation": "No response.",
+              "question": {
+                "id": "a-colleague-collapses-s3",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Put her in the recovery position"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Check her breathing for up to 10 seconds"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Wait a minute"
+                  }
+                ],
+                "correct": [
+                  "b"
+                ],
+                "why": "Breathing decides the next step."
+              }
+            },
+            {
+              "situation": "She isn’t breathing normally.",
+              "question": {
+                "id": "a-colleague-collapses-s4",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Get someone to call 112 and bring the AED, and start chest compressions"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Put her in the recovery position"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Give her water"
+                  }
+                ],
+                "correct": [
+                  "a"
+                ],
+                "why": "Not breathing normally means compressions now."
+              }
+            },
+            {
+              "situation": null,
+              "question": {
+                "id": "a-colleague-collapses-s5",
+                "type": "single",
+                "text": "How do you give compressions?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Gently, once every few seconds"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Hard and fast in the centre of the chest, about 100–120 a minute"
+                  },
+                  {
+                    "id": "c",
+                    "text": "On the stomach"
+                  }
+                ],
+                "correct": [
+                  "b"
+                ],
+                "why": "This keeps blood flowing to the brain."
+              }
+            },
+            {
+              "situation": "The AED arrives.",
+              "question": {
+                "id": "a-colleague-collapses-s6",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Read the manual first"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Wait for responders"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Switch it on and follow its prompts"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "The AED guides you step by step."
+              }
+            }
+          ]
         }
       ],
       "test": [
@@ -1854,6 +3444,471 @@
             "b"
           ],
           "why": "Do not remove the soaked cloth; add more layers on top and keep the pressure on."
+        },
+        {
+          "id": "first-aid-test-q3",
+          "type": "single",
+          "text": "What do you check before you go to help an injured person?",
+          "options": [
+            {
+              "id": "a",
+              "text": "That the scene is safe for you"
+            },
+            {
+              "id": "b",
+              "text": "Their name"
+            },
+            {
+              "id": "c",
+              "text": "Whether they have insurance"
+            },
+            {
+              "id": "d",
+              "text": "Their age"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Don’t become a second casualty."
+        },
+        {
+          "id": "first-aid-test-q4",
+          "type": "order",
+          "text": "Put the first checks in order.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Check breathing"
+            },
+            {
+              "id": "b",
+              "text": "Scene is safe"
+            },
+            {
+              "id": "c",
+              "text": "Check for a response"
+            }
+          ],
+          "correct": [
+            "b",
+            "c",
+            "a"
+          ],
+          "why": "Safety, then response, then breathing."
+        },
+        {
+          "id": "first-aid-test-q5",
+          "type": "single",
+          "text": "How long do you take to check breathing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "5 minutes"
+            },
+            {
+              "id": "b",
+              "text": "Up to 10 seconds"
+            },
+            {
+              "id": "c",
+              "text": "1 minute"
+            },
+            {
+              "id": "d",
+              "text": "1 second"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "Long enough to be sure, short enough not to delay help."
+        },
+        {
+          "id": "first-aid-test-q6",
+          "type": "multiple",
+          "text": "Which problems threaten life and come first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A sprained ankle"
+            },
+            {
+              "id": "b",
+              "text": "A small cut"
+            },
+            {
+              "id": "c",
+              "text": "Not breathing"
+            },
+            {
+              "id": "d",
+              "text": "Severe bleeding"
+            }
+          ],
+          "correct": [
+            "c",
+            "d"
+          ],
+          "why": "These can kill within minutes."
+        },
+        {
+          "id": "first-aid-test-q7",
+          "type": "single",
+          "text": "A person doesn’t respond but breathes normally. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sit them up"
+            },
+            {
+              "id": "b",
+              "text": "Put them in the recovery position and keep checking their breathing"
+            },
+            {
+              "id": "c",
+              "text": "Leave them"
+            },
+            {
+              "id": "d",
+              "text": "Start chest compressions"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "The recovery position keeps the airway open."
+        },
+        {
+          "id": "first-aid-test-q8",
+          "type": "trueFalse",
+          "text": "Once someone is in the recovery position, you no longer need to watch them.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "Keep checking their breathing until help arrives."
+        },
+        {
+          "id": "first-aid-test-q9",
+          "type": "single",
+          "text": "A person isn’t breathing normally. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wait 5 minutes"
+            },
+            {
+              "id": "b",
+              "text": "Recovery position"
+            },
+            {
+              "id": "c",
+              "text": "Give them water"
+            },
+            {
+              "id": "d",
+              "text": "Call the emergency number and start chest compressions"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Compressions keep blood flowing to the brain."
+        },
+        {
+          "id": "first-aid-test-q10",
+          "type": "single",
+          "text": "How fast are chest compressions?",
+          "options": [
+            {
+              "id": "a",
+              "text": "About 100 to 120 per minute"
+            },
+            {
+              "id": "b",
+              "text": "About 30 per minute"
+            },
+            {
+              "id": "c",
+              "text": "About 200 per minute"
+            },
+            {
+              "id": "d",
+              "text": "About 60 per minute"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "That rate keeps blood moving."
+        },
+        {
+          "id": "first-aid-test-q11",
+          "type": "single",
+          "text": "What is an AED?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A phone app"
+            },
+            {
+              "id": "b",
+              "text": "A device that can restart the heart and tells you what to do"
+            },
+            {
+              "id": "c",
+              "text": "A breathing mask"
+            },
+            {
+              "id": "d",
+              "text": "A type of bandage"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "Switch it on and follow its prompts."
+        },
+        {
+          "id": "first-aid-test-q12",
+          "type": "trueFalse",
+          "text": "You need training to switch on an AED and follow its prompts.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "AEDs give clear spoken instructions for anyone to follow."
+        },
+        {
+          "id": "first-aid-test-q13",
+          "type": "single",
+          "text": "What is the first step for severe bleeding?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wash the wound"
+            },
+            {
+              "id": "b",
+              "text": "Press firmly and directly on the wound with a clean cloth"
+            },
+            {
+              "id": "c",
+              "text": "Raise the arm and wait"
+            },
+            {
+              "id": "d",
+              "text": "Apply ice"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "Direct pressure slows the bleeding."
+        },
+        {
+          "id": "first-aid-test-q14",
+          "type": "single",
+          "text": "The cloth soaks through. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Stop pressing"
+            },
+            {
+              "id": "b",
+              "text": "Replace it with a dry one"
+            },
+            {
+              "id": "c",
+              "text": "Add more layers on top and keep pressing"
+            },
+            {
+              "id": "d",
+              "text": "Take it off and look"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Removing it disturbs clotting."
+        },
+        {
+          "id": "first-aid-test-q15",
+          "type": "single",
+          "text": "While you control bleeding, how should the person be?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Walking around"
+            },
+            {
+              "id": "b",
+              "text": "Lying down and kept warm"
+            },
+            {
+              "id": "c",
+              "text": "Sitting in the cold"
+            },
+            {
+              "id": "d",
+              "text": "Standing"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "Lying down and warmth reduce shock."
+        },
+        {
+          "id": "first-aid-test-q16",
+          "type": "single",
+          "text": "How long should a burn be cooled?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Until it is numb with ice"
+            },
+            {
+              "id": "b",
+              "text": "It shouldn’t be cooled"
+            },
+            {
+              "id": "c",
+              "text": "1 minute"
+            },
+            {
+              "id": "d",
+              "text": "10 to 20 minutes under cool running water"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Cooling stops the burn getting deeper."
+        },
+        {
+          "id": "first-aid-test-q17",
+          "type": "multiple",
+          "text": "Which should never go on a burn?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Toothpaste"
+            },
+            {
+              "id": "b",
+              "text": "Ice"
+            },
+            {
+              "id": "c",
+              "text": "Cool running water"
+            },
+            {
+              "id": "d",
+              "text": "Butter or oil"
+            }
+          ],
+          "correct": [
+            "a",
+            "b",
+            "d"
+          ],
+          "why": "These can damage the skin or hold the heat in."
+        },
+        {
+          "id": "first-aid-test-q18",
+          "type": "single",
+          "text": "How do you cover a cooled burn?",
+          "options": [
+            {
+              "id": "a",
+              "text": "With cotton wool"
+            },
+            {
+              "id": "b",
+              "text": "Not at all"
+            },
+            {
+              "id": "c",
+              "text": "Loosely, with a clean, non-fluffy dressing"
+            },
+            {
+              "id": "d",
+              "text": "Tightly with tape"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Fluffy material sticks; a tight cover hurts."
+        },
+        {
+          "id": "first-aid-test-q19",
+          "type": "multiple",
+          "text": "Which burns need medical help?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A tiny burn that has fully cooled and doesn’t hurt"
+            },
+            {
+              "id": "b",
+              "text": "When you are not sure"
+            },
+            {
+              "id": "c",
+              "text": "Burns on the face or hands"
+            },
+            {
+              "id": "d",
+              "text": "Large or deep burns"
+            }
+          ],
+          "correct": [
+            "b",
+            "c",
+            "d"
+          ],
+          "why": "These burns can be serious or affect how the body heals."
+        },
+        {
+          "id": "first-aid-test-q20",
+          "type": "trueFalse",
+          "text": "You should burst blisters so a burn can breathe.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "Blisters protect the skin underneath."
         }
       ]
     },
@@ -1942,6 +3997,81 @@
                 "b"
               ],
               "why": "Start from the official instructions, then gather and support people, and move before the water arrives."
+            },
+            {
+              "id": "flood-warnings-and-alerts-q3",
+              "type": "multiple",
+              "text": "Which of these are ways official flood warnings reach you?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Mobile alerts"
+                },
+                {
+                  "id": "b",
+                  "text": "Local radio"
+                },
+                {
+                  "id": "c",
+                  "text": "Sirens"
+                },
+                {
+                  "id": "d",
+                  "text": "Rumours from neighbours"
+                }
+              ],
+              "correct": [
+                "a",
+                "b",
+                "c"
+              ],
+              "why": "Rely on official channels."
+            },
+            {
+              "id": "flood-warnings-and-alerts-q4",
+              "type": "trueFalse",
+              "text": "You should wait until you see water before acting on a warning.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "Water can rise faster than people expect."
+            },
+            {
+              "id": "flood-warnings-and-alerts-q5",
+              "type": "single",
+              "text": "Which places are at higher flood risk?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Far from any water"
+                },
+                {
+                  "id": "b",
+                  "text": "Near a river, in low-lying areas or by drainage channels"
+                },
+                {
+                  "id": "c",
+                  "text": "On upper floors"
+                },
+                {
+                  "id": "d",
+                  "text": "On a hilltop"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "Know your risk before a warning comes."
             }
           ]
         },
@@ -2003,6 +4133,106 @@
                 "b"
               ],
               "why": "If it’s dry and safe, unplug equipment and move it to a higher shelf or floor."
+            },
+            {
+              "id": "before-the-water-rises-q2",
+              "type": "single",
+              "text": "What does a flood alert mean?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "The flood is over"
+                },
+                {
+                  "id": "b",
+                  "text": "Act now"
+                },
+                {
+                  "id": "c",
+                  "text": "Be ready"
+                },
+                {
+                  "id": "d",
+                  "text": "Nothing"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "Alert: be ready. Warning: act now."
+            },
+            {
+              "id": "before-the-water-rises-q3",
+              "type": "single",
+              "text": "What does a flood warning mean?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Go outside to look"
+                },
+                {
+                  "id": "b",
+                  "text": "Be ready"
+                },
+                {
+                  "id": "c",
+                  "text": "Ignore it"
+                },
+                {
+                  "id": "d",
+                  "text": "Act now"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "A warning means flooding is expected."
+            },
+            {
+              "id": "before-the-water-rises-q4",
+              "type": "single",
+              "text": "Why keep your phone charged?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "It isn’t important"
+                },
+                {
+                  "id": "b",
+                  "text": "For updates and to call for help"
+                },
+                {
+                  "id": "c",
+                  "text": "To play games"
+                },
+                {
+                  "id": "d",
+                  "text": "To light the room"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "You may need it for a long time."
+            },
+            {
+              "id": "before-the-water-rises-q5",
+              "type": "trueFalse",
+              "text": "You should know who your warden is and which stairs lead up.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "true"
+              ],
+              "why": "Planning your way up saves time."
             }
           ]
         },
@@ -2142,6 +4372,33 @@
                 "c"
               ],
               "why": "Warn people first, then take only what you need. Go up by the stairs, and tell the warden who is with you so nobody is missed."
+            },
+            {
+              "id": "moving-to-higher-ground-q5",
+              "type": "single",
+              "text": "Once you are upstairs, what do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Tell the warden who is with you"
+                },
+                {
+                  "id": "b",
+                  "text": "Leave by a window"
+                },
+                {
+                  "id": "c",
+                  "text": "Call your family first"
+                },
+                {
+                  "id": "d",
+                  "text": "Go back down to check the water"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "So nobody is missed."
             }
           ]
         },
@@ -2248,6 +4505,60 @@
                 "false"
               ],
               "why": "Moving water about 30 cm deep can float a car, and the real depth cannot be judged by looking."
+            },
+            {
+              "id": "stay-out-of-floodwater-q4",
+              "type": "single",
+              "text": "About how deep can water be before it can float a car?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "1 metre"
+                },
+                {
+                  "id": "b",
+                  "text": "About 30 cm"
+                },
+                {
+                  "id": "c",
+                  "text": "5 cm"
+                },
+                {
+                  "id": "d",
+                  "text": "2 metres"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "Even shallow moving water is powerful."
+            },
+            {
+              "id": "stay-out-of-floodwater-q5",
+              "type": "single",
+              "text": "You touched floodwater. What do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Drink water"
+                },
+                {
+                  "id": "b",
+                  "text": "Wash well"
+                },
+                {
+                  "id": "c",
+                  "text": "Dry it with a towel only"
+                },
+                {
+                  "id": "d",
+                  "text": "Nothing if it looked clear"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "Floodwater can carry sewage, chemicals and bacteria."
             }
           ]
         },
@@ -2273,7 +4584,108 @@
             "Have the electrics checked before you switch anything on."
           ],
           "quizLength": 4,
-          "quiz": []
+          "quiz": [
+            {
+              "id": "water-and-electricity-in-a-flood-q1",
+              "type": "single",
+              "text": "A cable has fallen into a flooded corridor. What do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Switch off the lights"
+                },
+                {
+                  "id": "b",
+                  "text": "Step over it quickly"
+                },
+                {
+                  "id": "c",
+                  "text": "Stay away from it"
+                },
+                {
+                  "id": "d",
+                  "text": "Move it with a broom"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "Water carries electricity from the cable."
+            },
+            {
+              "id": "water-and-electricity-in-a-flood-q2",
+              "type": "trueFalse",
+              "text": "You may switch on the lights in a wet building to see better.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "Leave the power alone until the electrics are checked."
+            },
+            {
+              "id": "water-and-electricity-in-a-flood-q3",
+              "type": "single",
+              "text": "When may electrical equipment in a flooded building be used again?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "When it looks dry"
+                },
+                {
+                  "id": "b",
+                  "text": "After one day"
+                },
+                {
+                  "id": "c",
+                  "text": "After the electrics have been checked"
+                },
+                {
+                  "id": "d",
+                  "text": "Straight away"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "Hidden water can cause a shock or fire."
+            },
+            {
+              "id": "water-and-electricity-in-a-flood-q4",
+              "type": "single",
+              "text": "What should you do with wet electrical equipment?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Dry it and use it"
+                },
+                {
+                  "id": "b",
+                  "text": "Unplug it with wet hands"
+                },
+                {
+                  "id": "c",
+                  "text": "Not touch it"
+                },
+                {
+                  "id": "d",
+                  "text": "Put it on a heater"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "It may still be live."
+            }
+          ]
         },
         {
           "id": "helping-others-safely",
@@ -2324,6 +4736,108 @@
                 "b"
               ],
               "why": "Naming one person avoids everyone assuming that someone else has already called."
+            },
+            {
+              "id": "helping-others-safely-q2",
+              "type": "single",
+              "text": "Someone is in fast-moving water. What do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Wait without calling"
+                },
+                {
+                  "id": "b",
+                  "text": "Jump in to help"
+                },
+                {
+                  "id": "c",
+                  "text": "Reach with a long object or throw something that floats"
+                },
+                {
+                  "id": "d",
+                  "text": "Wade in holding a rope"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "Help from a safe position; never go in."
+            },
+            {
+              "id": "helping-others-safely-q3",
+              "type": "multiple",
+              "text": "What do you say when you call 112?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "The location"
+                },
+                {
+                  "id": "b",
+                  "text": "Who needs urgent help"
+                },
+                {
+                  "id": "c",
+                  "text": "How many people"
+                },
+                {
+                  "id": "d",
+                  "text": "Your opinion of the weather"
+                }
+              ],
+              "correct": [
+                "a",
+                "b",
+                "c"
+              ],
+              "why": "These details let responders plan the rescue."
+            },
+            {
+              "id": "helping-others-safely-q4",
+              "type": "trueFalse",
+              "text": "Shouting “Someone call 112!” is the best way to get a call made.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "Ask one named person, so nobody assumes someone else called."
+            },
+            {
+              "id": "helping-others-safely-q5",
+              "type": "single",
+              "text": "Which object is good to throw to someone in water?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A metal pole"
+                },
+                {
+                  "id": "b",
+                  "text": "A brick"
+                },
+                {
+                  "id": "c",
+                  "text": "A life ring or anything that floats"
+                },
+                {
+                  "id": "d",
+                  "text": "A phone"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "Something that floats keeps them above water."
             }
           ]
         },
@@ -2408,6 +4922,87 @@
                 "c"
               ],
               "why": "Water and electrics need checking, damage records help later, and fast pumping can damage walls and floors."
+            },
+            {
+              "id": "after-the-flood-q3",
+              "type": "single",
+              "text": "Is tap water safe after a flood?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Not until it is officially announced as safe"
+                },
+                {
+                  "id": "b",
+                  "text": "Yes, if it looks clear"
+                },
+                {
+                  "id": "c",
+                  "text": "Yes, after boiling once"
+                },
+                {
+                  "id": "d",
+                  "text": "Yes, always"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "Supplies can be contaminated."
+            },
+            {
+              "id": "after-the-flood-q4",
+              "type": "single",
+              "text": "What do you do before cleaning flood damage?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Switch the power on"
+                },
+                {
+                  "id": "b",
+                  "text": "Throw everything away"
+                },
+                {
+                  "id": "c",
+                  "text": "Take photos"
+                },
+                {
+                  "id": "d",
+                  "text": "Nothing"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "Photos record the damage."
+            },
+            {
+              "id": "after-the-flood-q5",
+              "type": "single",
+              "text": "What do you wear to clean up after a flood?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A raincoat only"
+                },
+                {
+                  "id": "b",
+                  "text": "Nothing special"
+                },
+                {
+                  "id": "c",
+                  "text": "Gloves and boots"
+                },
+                {
+                  "id": "d",
+                  "text": "Sandals"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "Surfaces that touched floodwater may be contaminated."
             }
           ]
         }
@@ -2416,13 +5011,148 @@
         {
           "id": "water-rising-outside-the-office",
           "title": "Water rising outside the office",
-          "minutes": null,
-          "briefing": null,
-          "role": null,
-          "goal": null,
-          "lessonIds": [],
+          "minutes": 4,
+          "briefing": "After heavy rain, a flood warning is issued. You work on the ground floor near the river.",
+          "role": "Office worker",
+          "goal": "Get yourself and colleagues above the water",
+          "lessonIds": [
+            "flood-warnings-and-alerts",
+            "before-the-water-rises",
+            "moving-to-higher-ground"
+          ],
           "stepCount": 5,
-          "steps": []
+          "steps": [
+            {
+              "situation": "Your phone shows an official flood warning. The floor is dry.",
+              "question": {
+                "id": "water-rising-outside-the-office-s1",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Go outside to look at the river"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Unplug equipment, move documents up and check your way upstairs"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Wait to see the water"
+                  }
+                ],
+                "correct": [
+                  "b"
+                ],
+                "why": "A warning means act now."
+              }
+            },
+            {
+              "situation": "Water starts coming in under the door.",
+              "question": {
+                "id": "water-rising-outside-the-office-s2",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Go up to a higher floor"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Go outside to check the depth"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Stay and block the door"
+                  }
+                ],
+                "correct": [
+                  "a"
+                ],
+                "why": "Go up, not out."
+              }
+            },
+            {
+              "situation": "A colleague heads for the lift.",
+              "question": {
+                "id": "water-rising-outside-the-office-s3",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Join them"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Let them go"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Tell them to take the stairs"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "Power can fail and trap you in the lift."
+              }
+            },
+            {
+              "situation": null,
+              "question": {
+                "id": "water-rising-outside-the-office-s4",
+                "type": "single",
+                "text": "What do you take?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Laptop and files"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Phone, keys and medication only"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Everything you can carry"
+                  }
+                ],
+                "correct": [
+                  "b"
+                ],
+                "why": "Move quickly and keep your hands free."
+              }
+            },
+            {
+              "situation": "You are upstairs with three colleagues.",
+              "question": {
+                "id": "water-rising-outside-the-office-s5",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Leave by a window"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Go back down for your bag"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Tell the warden who is with you"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "So nobody is missed."
+              }
+            }
+          ]
         }
       ],
       "test": [
@@ -2479,6 +5209,473 @@
             "a"
           ],
           "why": "A longer dry route is safer than a shorter one through floodwater."
+        },
+        {
+          "id": "flood-test-q3",
+          "type": "single",
+          "text": "What does an official flood warning mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Flooding is expected – act now"
+            },
+            {
+              "id": "b",
+              "text": "The flood is over"
+            },
+            {
+              "id": "c",
+              "text": "Flooding might happen next year"
+            },
+            {
+              "id": "d",
+              "text": "Nothing"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Treat it as real and act on it."
+        },
+        {
+          "id": "flood-test-q4",
+          "type": "single",
+          "text": "Flood alert or flood warning: which means “be ready”?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Both"
+            },
+            {
+              "id": "b",
+              "text": "Neither"
+            },
+            {
+              "id": "c",
+              "text": "Flood alert"
+            },
+            {
+              "id": "d",
+              "text": "Flood warning"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Alert: be ready. Warning: act now."
+        },
+        {
+          "id": "flood-test-q5",
+          "type": "trueFalse",
+          "text": "You should wait until you see water before acting.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "Water can rise faster than you expect."
+        },
+        {
+          "id": "flood-test-q6",
+          "type": "single",
+          "text": "A warning is issued and the floor is still dry. What can you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Turn on all the lights"
+            },
+            {
+              "id": "b",
+              "text": "Go outside to look at the river"
+            },
+            {
+              "id": "c",
+              "text": "Unplug equipment and move it and documents higher"
+            },
+            {
+              "id": "d",
+              "text": "Nothing yet"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Use the time while it is still dry and safe."
+        },
+        {
+          "id": "flood-test-q7",
+          "type": "single",
+          "text": "Water starts coming into the building. Where do you go?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Up to a higher floor"
+            },
+            {
+              "id": "b",
+              "text": "Down to the basement"
+            },
+            {
+              "id": "c",
+              "text": "Outside to check"
+            },
+            {
+              "id": "d",
+              "text": "To your car"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Go up, not out."
+        },
+        {
+          "id": "flood-test-q8",
+          "type": "single",
+          "text": "What do you take upstairs?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Your phone, keys and medication – nothing else"
+            },
+            {
+              "id": "b",
+              "text": "Your bag and coat"
+            },
+            {
+              "id": "c",
+              "text": "Your laptop and files"
+            },
+            {
+              "id": "d",
+              "text": "All the equipment"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Only what you need, so you move quickly."
+        },
+        {
+          "id": "flood-test-q9",
+          "type": "single",
+          "text": "Why not use the lift in a flood?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Power can fail and trap you between floors"
+            },
+            {
+              "id": "b",
+              "text": "It is for goods only"
+            },
+            {
+              "id": "c",
+              "text": "It is too slow"
+            },
+            {
+              "id": "d",
+              "text": "It is not allowed in any emergency"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Always take the stairs."
+        },
+        {
+          "id": "flood-test-q10",
+          "type": "single",
+          "text": "About how deep can moving water be to knock an adult off their feet?",
+          "options": [
+            {
+              "id": "a",
+              "text": "2 cm"
+            },
+            {
+              "id": "b",
+              "text": "About 15 cm"
+            },
+            {
+              "id": "c",
+              "text": "1 metre"
+            },
+            {
+              "id": "d",
+              "text": "50 cm"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "Shallow moving water is still powerful."
+        },
+        {
+          "id": "flood-test-q11",
+          "type": "multiple",
+          "text": "What can floodwater hide?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing, it is see-through"
+            },
+            {
+              "id": "b",
+              "text": "Open drains"
+            },
+            {
+              "id": "c",
+              "text": "Debris"
+            },
+            {
+              "id": "d",
+              "text": "Holes in the ground"
+            }
+          ],
+          "correct": [
+            "b",
+            "c",
+            "d"
+          ],
+          "why": "You can’t see what is under the water."
+        },
+        {
+          "id": "flood-test-q12",
+          "type": "trueFalse",
+          "text": "Clear-looking floodwater is safe to touch.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "It can carry sewage, chemicals and bacteria."
+        },
+        {
+          "id": "flood-test-q13",
+          "type": "single",
+          "text": "A colleague offers to walk ahead to test the depth. What do you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "No – nobody goes into floodwater"
+            },
+            {
+              "id": "b",
+              "text": "Only if it is shallow"
+            },
+            {
+              "id": "c",
+              "text": "Only if they hold a rope"
+            },
+            {
+              "id": "d",
+              "text": "Good idea"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Never send one person ahead to test it."
+        },
+        {
+          "id": "flood-test-q14",
+          "type": "single",
+          "text": "What do you do near a fallen cable in water?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Stay well away from it"
+            },
+            {
+              "id": "b",
+              "text": "Switch it off at the plug"
+            },
+            {
+              "id": "c",
+              "text": "Move it with a stick"
+            },
+            {
+              "id": "d",
+              "text": "Step over it"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "The water around it may be live."
+        },
+        {
+          "id": "flood-test-q15",
+          "type": "single",
+          "text": "Someone is in fast-moving water. How do you help?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Reach with a long object or throw something that floats – and call 112"
+            },
+            {
+              "id": "b",
+              "text": "Wait for them to get out"
+            },
+            {
+              "id": "c",
+              "text": "Wade in"
+            },
+            {
+              "id": "d",
+              "text": "Swim to them"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Help from a safe position."
+        },
+        {
+          "id": "flood-test-q16",
+          "type": "single",
+          "text": "When can you go back into the building after a flood?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The next morning"
+            },
+            {
+              "id": "b",
+              "text": "When the authorities say it is safe"
+            },
+            {
+              "id": "c",
+              "text": "When the water is gone"
+            },
+            {
+              "id": "d",
+              "text": "When your manager says so"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "Structures may be weakened and water may still be high."
+        },
+        {
+          "id": "flood-test-q17",
+          "type": "trueFalse",
+          "text": "You can drink tap water after a flood if it runs clear.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "Treat it as unsafe until it is officially announced as safe."
+        },
+        {
+          "id": "flood-test-q18",
+          "type": "single",
+          "text": "What do you do before switching on lights in a building that was flooded?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing"
+            },
+            {
+              "id": "b",
+              "text": "Have the electrics checked"
+            },
+            {
+              "id": "c",
+              "text": "Wait one hour"
+            },
+            {
+              "id": "d",
+              "text": "Dry the switch with a towel"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "Water in the wiring can cause shocks or fire."
+        },
+        {
+          "id": "flood-test-q19",
+          "type": "order",
+          "text": "Put the after-flood steps in order.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Clean wearing gloves and boots"
+            },
+            {
+              "id": "b",
+              "text": "Photograph the damage"
+            },
+            {
+              "id": "c",
+              "text": "Return only when told it is safe"
+            },
+            {
+              "id": "d",
+              "text": "Leave the electrics off"
+            }
+          ],
+          "correct": [
+            "c",
+            "d",
+            "b",
+            "a"
+          ],
+          "why": "Safety first, then records, then cleaning."
+        },
+        {
+          "id": "flood-test-q20",
+          "type": "single",
+          "text": "Upstairs and safe, what is your last step?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Tell the warden who is with you"
+            },
+            {
+              "id": "b",
+              "text": "Leave by a window"
+            },
+            {
+              "id": "c",
+              "text": "Turn your phone off"
+            },
+            {
+              "id": "d",
+              "text": "Go back down for your laptop"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "So nobody is missed."
         }
       ]
     }
