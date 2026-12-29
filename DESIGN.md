@@ -44,6 +44,7 @@ The design source is the Design canvas "Scenario Trainer" (2026-12 redesign). Th
 | `--scrim` | rgba(17,17,17,0.16) | behind sheets |
 | `--scrim-dialog` | rgba(17,17,17,0.32) | behind dialogs |
 | `--scrim-desktop` | rgba(17,17,17,0.44) | behind dialogs of the instructor |
+| `--switch-text` / `--switch-ring` | #34507A / #C9D6E8 | text and ring of the chosen course in the instructor course switcher |
 | `--focus-ring` | #111111 | 2px ring, 2px away from the focused control; text and code fields: 1.5px, on the border |
 
 ### Status (four levels, plus "On track")
@@ -118,7 +119,7 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes. Each
 
 ## 5. Shape and elevation
 - Radii: chips 6, small tiles 8, sidebar and navigation items 10, buttons and inputs 12, option cards 14, cards 16 (student) or 20 (instructor), sheets 24 (top corners), dialogs 24, avatars 50%.
-- Cards: `--surface`, 1px `--border`, no shadow. Only layers above the page have a soft shadow: sheets `0 -8px 30px rgba(17,17,17,0.08)`, dialogs `0 16px 40px rgba(17,17,17,0.12)`, instructor dialogs `0 24px 64px rgba(17,17,17,0.18)`, menus `0 12px 32px rgba(17,17,17,0.12)`, toasts `0 8px 24px rgba(17,17,17,0.10)`.
+- Cards: `--surface`, 1px `--border`, no shadow. Only layers above the page have a soft shadow: sheets `0 -8px 30px rgba(17,17,17,0.08)`, dialogs `0 16px 40px rgba(17,17,17,0.12)`, instructor dialogs `0 24px 64px rgba(17,17,17,0.18)`, menus `0 12px 32px rgba(17,17,17,0.12)`, side panels `-12px 0 32px rgba(17,17,17,0.08)`, toasts `0 8px 24px rgba(17,17,17,0.10)`.
 - Icons: Lucide outline, stroke 1.5, 18–20px; icon tiles 32/36/40/44px with radius 10–12.
 
 ## 6. Components
@@ -161,13 +162,17 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes. Each
 - **Bottom sheet:** white, radius 24 on top, a 36×4 handle (answer feedback has a 56px badge next to the title instead), over `--scrim`; used for answer feedback, hints and "Continue or start over". A sheet never opens another sheet.
 - **Dialog:** for leaving or finishing a test or exam; it states what happens to the attempt.
 - **Instructor dialog:** white, radius 24, padding 32, 480, 560 or 620px wide, over `--scrim-desktop`: a `title-2` title, text, and the buttons at the bottom right above a thin line.
+- **Side panel (instructor):** white, 460px wide, on the right over the full height, padding 28, over `--scrim`: 44px square buttons at the top, the actions of a message or a reminder at the bottom above a thin line. It is a dialog; previous and next go through the list it was opened from.
+- **Number card (instructor):** white, radius 20, padding 20: a 13/500 label, the number in `display` and a 13px line; readiness has a bar with the pass mark.
+- **Filter tabs (instructor):** 36px high, radius 10, `--surface-muted` with a count; the chosen one is black.
+- **Update card (instructor):** white, radius 16, 400px wide, at the top right: a 40px status icon tile, a 12px line, a 15/600 title and one action. It stays until it is closed, and each update shows once.
 - **Actions menu:** opened by a 44px button with three dots; white, 220px wide, radius 14, with rows of 44px: an 18px icon and a 14/500 label. An action that removes something is last, below a line, in `--answer-wrong-text`. The row it belongs to is `--page` while the menu is open.
 - **Start card (instructor Overview):** black, radius 24, padding 36, two columns: a 13px line, a title in `display`, text in `--text-on-dark-muted`, chips on `--chip-on-dark` (radius 8, 13/500) and a white 48px button; on the right a picture of each course, 112px high, radius 14.
 - **Emails to invite:** a list with a thin border, radius 12, rows of 48px with a 28px letter circle and a button to remove the email. It scrolls after five rows; the end of a longer list fades to white.
 - **Instructor sign-in:** a picture on the left (44% of the width) with the logo on it, and a 420px column on the right with the title in `display`.
-- **Toast:** a short confirmation, black with white text and a check icon or a small picture, closes by itself. Student: above the bottom navigation, radius 14. Instructor: bottom left of the content area, radius 16, with a Dismiss button.
+- **Toast:** a short confirmation, black with white text and a check icon or a small picture, closes by itself. It can have one action, 40px on `--chip-on-dark`. Student: above the bottom navigation, radius 14. Instructor: bottom left of the content area, radius 16, with a Dismiss button.
 - **Bottom navigation (student):** Home, Materials, Scenarios, Exams, Progress. Profile opens from the avatar on Home. Learning, test and exam screens hide it.
-- **Course switcher (instructor):** a segmented control on Overview, Students, Results and Content: the four courses plus "Final exam · all courses" where it applies. The active item: white, text #34507A, ring `0 0 0 1px #C9D6E8`.
+- **Course switcher (instructor):** a segmented control on Overview, Students, Results and Content: the four courses plus "Final exam · all courses" where it applies. The active item: white, text `--switch-text`, ring `0 0 0 1px` in `--switch-ring`. After a change a toast says what the page shows now.
 - **Sidebar (instructor):** 248px wide, white: the product name, the group button, then Overview, Students, Training, Results, Content, Messages and Updates (the last two with an unread count); the account menu at the bottom. Items are 44px high, radius 10; the active item has `--surface-muted` and 600 weight.
 
 ## 7. States and patterns

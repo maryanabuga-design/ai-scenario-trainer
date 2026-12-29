@@ -3,6 +3,7 @@ import { bestScore, FINAL_ID } from "@/lib/assessment";
 import { courses, topics } from "@/lib/content";
 import { deadlineDay, formatDay } from "@/lib/dates";
 import type { StudentProgress, TestRecord } from "@/lib/progress";
+import type { Reminder } from "@/lib/reminders";
 import { certificateHref, testExtraHref, testHref, testResultHref } from "@/lib/routes";
 import { isPass, percent } from "@/lib/scoring";
 import { storedValue } from "@/lib/stored-value";
@@ -10,7 +11,7 @@ import { ATTEMPTS, FINAL_EXAM, PASS_MARK, TOPIC_TEST } from "@/lib/training-rule
 
 export type Notification = {
   id: string;
-  kind: "test" | "training" | "extra";
+  kind: "test" | "training" | "extra" | "reminder";
   title: string;
   text: string;
   at: number;
@@ -46,9 +47,16 @@ function attemptNews(id: string, title: string, record: TestRecord): Notificatio
   return list;
 }
 
-/** What happened in the training, newest first. Calculated from the progress, so it always agrees with it. */
-export function notificationsOf(progress: StudentProgress): Notification[] {
-  const list: Notification[] = [];
+/** What happened in the training, newest first. Calculated from the progress, so it always agrees with it, plus the reminders. */
+export function notificationsOf(progress: StudentProgress, reminders: Reminder[] = []): Notification[] {
+  const list = reminders.map(({ title, text, at }): Notification => ({
+    id: `reminder-${at}`,
+    kind: "reminder",
+    title,
+    text: `${text} From ${accounts.instructor.name}, your instructor.`,
+    at,
+    href: "/",
+  }));
   if (progress.joinedAt !== undefined) {
     list.push({
       id: "started",

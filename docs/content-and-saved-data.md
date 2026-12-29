@@ -8,12 +8,18 @@
 | `name.<account id>` | the name from "Check your name" or "Edit details" |
 | `profile.<account id>` | the phone, the photo (a small copy, 256 by 256) and the notification settings |
 | `progress.<account id>` | the chosen course, lessons, scenarios, tests and the exam |
-| `messages.<account id>` | what the student wrote to the instructor, and when the conversation was last open; the earlier messages are in `content/messages.json` |
+| `messages.<account id>` | what the student and the instructor wrote to each other, and when the conversation was last open; the earlier messages are in `content/messages.json` |
 | `notifications-seen.<account id>` | when the notifications were last open |
+| `reminders.<account id>` | the reminders the instructor sent to the student |
+| `closed-updates` | the updates the instructor closed or opened, so they do not pop up again |
 | `instructor-auth` | the same as `auth`, for the instructor |
-| `group.<instructor id>` | the students a new instructor invited, and if the welcome message was closed |
+| `group.<instructor id>` | the students the instructor invited or invited again, and if the welcome message was closed |
 
-The first sign-in of the demo student writes the prepared progress; later sign-ins keep what is saved. Accepting the invite always starts from the beginning, for the instructor too. "Reset demo progress" in Profile writes the first progress again (`lib/demo-reset.ts`) and clears `notifications-seen`; the name, the profile and the messages stay. To clear everything, clear the site data in the browser. "Demo: skip the 24-hour wait" moves the saved attempts of that test back in time.
+The first sign-in of the demo student writes the prepared progress; later sign-ins keep what is saved. Accepting the invite always starts from the beginning, for the instructor too. "Reset demo progress" in Profile writes the first progress again (`lib/demo-reset.ts`) and clears `notifications-seen` and `reminders`; the name, the profile and the messages stay. To clear everything, clear the site data in the browser. "Demo: skip the 24-hour wait" moves the saved attempts of that test back in time.
+
+## The group of the instructor
+
+`content/group-students.json` describes 25 prepared students in short: how far they are in every topic, the practice score to aim for, and when they were last active. `lib/group-students.ts` turns this into the same kind of progress the student app saves. The 26th student is the demo student, with the progress saved in this browser. `lib/student-status.ts` decides who needs attention and `lib/group-overview.ts` counts the numbers of Overview, so the cards, the lists and the panel always agree.
 
 ## Progress
 

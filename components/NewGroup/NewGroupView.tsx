@@ -8,7 +8,7 @@ import { useInstructor } from "@/components/InstructorGate/InstructorGate";
 import { PageHeader } from "@/components/PageHeader/PageHeader";
 import { Toast, type ToastMessage } from "@/components/Toast/Toast";
 import groups from "@/content/groups.json";
-import { changeInvite, closeWelcome, inviteStudents, removeInvite, sendInviteAgain, useGroup } from "@/lib/group";
+import { changeInvite, closeWelcome, inviteStudents, removeInvite, sendInvitesAgain, useGroup } from "@/lib/group";
 import { AddStudentsDialog } from "./AddStudentsDialog";
 import { ChangeEmailDialog } from "./ChangeEmailDialog";
 import { GroupCard } from "./GroupCard";
@@ -42,7 +42,7 @@ export function NewGroupView() {
         onAdd={add}
         onChange={(email) => setStep({ name: "change", email })}
         onSendAgain={(email) => {
-          sendInviteAgain(id, email);
+          sendInvitesAgain(id, [email]);
           setToast({ title: "Invite sent again", detail: `${email} gets a new link that works for 7 days.` });
         }}
         onRemove={(email) => setStep({ name: "remove", email })}
@@ -52,6 +52,8 @@ export function NewGroupView() {
       <AddStudentsDialog
         open={step?.name === "add"}
         onClose={close}
+        title="Add students"
+        text={`Each student gets an email with a personal link to join ${groupName}.`}
         instructor={`${name.firstName} ${name.lastName}`}
         group={emails}
         onSend={(added) => {

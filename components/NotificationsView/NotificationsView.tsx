@@ -1,6 +1,6 @@
 "use client";
 
-import { Calendar, ClipboardList, RotateCcw } from "lucide-react";
+import { Bell, Calendar, ClipboardList, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { IconTile } from "@/components/IconTile/IconTile";
@@ -9,12 +9,13 @@ import { useStudent } from "@/components/StudentGate/StudentGate";
 import { timeAgo } from "@/lib/dates";
 import { demoNow } from "@/lib/demo-date";
 import { notificationsOf, readNotificationsSeenAt, writeNotificationsSeenAt, type Notification } from "@/lib/notifications";
+import { useReminders } from "@/lib/reminders";
 
-const icons = { test: ClipboardList, training: Calendar, extra: RotateCcw };
+const icons = { test: ClipboardList, training: Calendar, extra: RotateCcw, reminder: Bell };
 
 export function NotificationsView() {
   const { id, progress } = useStudent();
-  const list = notificationsOf(progress);
+  const list = notificationsOf(progress, useReminders(id));
   // what was new when the page opened stays under "New" until the student leaves it
   const [seenAt, setSeenAt] = useState(() => readNotificationsSeenAt(id));
   const latest = Math.max(demoNow(), list[0]?.at ?? 0);

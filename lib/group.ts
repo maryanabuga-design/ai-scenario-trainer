@@ -48,7 +48,14 @@ export const closeWelcome = (instructorId: string) => update(instructorId, () =>
 export const inviteStudents = (instructorId: string, emails: string[]) =>
   update(instructorId, ({ invites }) => ({ invites: [...invites, ...emails.map((email) => ({ email, sentAt: demoNow() }))] }));
 
-export const sendInviteAgain = (instructorId: string, email: string) => changeInvite(instructorId, email, email);
+/** Also for students who were invited before the demo starts: their new invite is kept here. */
+export const sendInvitesAgain = (instructorId: string, emails: string[]) =>
+  update(instructorId, ({ invites }) => {
+    const sentAt = demoNow();
+    const known = invites.map((invite) => (emails.includes(invite.email) ? { ...invite, sentAt } : invite));
+    const others = emails.filter((email) => !invites.some((invite) => invite.email === email));
+    return { invites: [...known, ...others.map((email) => ({ email, sentAt }))] };
+  });
 
 /** The new address gets its own invite, in the same place of the list. */
 export const changeInvite = (instructorId: string, email: string, newEmail: string) =>

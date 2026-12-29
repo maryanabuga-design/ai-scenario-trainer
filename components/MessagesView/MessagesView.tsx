@@ -9,6 +9,7 @@ import accounts from "@/content/accounts.json";
 import { dayAndTime, dayName } from "@/lib/dates";
 import { demoNow } from "@/lib/demo-date";
 import { markConversationRead, sendToInstructor, useConversation } from "@/lib/messages";
+import { MessageBubble } from "./MessageBubble";
 
 const { name: instructor, group } = accounts.instructor;
 const firstName = instructor.split(" ")[0];
@@ -53,23 +54,9 @@ export function MessagesView() {
         )}
         <div role="log" aria-label={`Messages with ${instructor}`}>
           <ol className="flex flex-col gap-3.5">
-            {messages.map((message, index) => {
-              const mine = message.from === "student";
-              return (
-                <li key={index} className={`flex max-w-[300px] flex-col gap-1 ${mine ? "items-end self-end" : "self-start"}`}>
-                  <p
-                    className={`max-w-full rounded-[18px] px-3.5 py-3 text-body wrap-break-word ${mine ? "rounded-br-chip bg-text text-text-on-dark" : "rounded-bl-chip border border-border bg-surface"}`}
-                  >
-                    <span className="sr-only">{mine ? "You: " : `${firstName}: `}</span>
-                    {message.text}
-                  </p>
-                  <p className="px-1 text-micro font-normal text-text-subtle">
-                    {dayAndTime(message.at, now)}
-                    {mine && " · Sent"}
-                  </p>
-                </li>
-              );
-            })}
+            {messages.map(({ from, text: sent, at }, index) => (
+              <MessageBubble key={index} text={sent} time={dayAndTime(at, now)} from={firstName} mine={from === "student"} />
+            ))}
           </ol>
         </div>
         {!replied && (

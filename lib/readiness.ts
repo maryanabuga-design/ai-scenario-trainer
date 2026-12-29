@@ -1,4 +1,4 @@
-import { courses, type Course, type Topic } from "@/lib/content";
+import { courses, topics, type Course, type Topic } from "@/lib/content";
 import { latestScore } from "@/lib/practice";
 import { isTopicPassed, topicTestStatus, type StudentProgress } from "@/lib/progress";
 import { percent, type Score } from "@/lib/scoring";
@@ -21,9 +21,13 @@ function average(scores: Score[]) {
   return Math.round(scores.reduce((sum, { correct, total }) => sum + (correct / total) * 100, 0) / scores.length);
 }
 
-/** The practice score in all courses from the last 30 days, and how much it changed in a week. */
-export function readiness(progress: StudentProgress, now: number) {
-  const tries = courses.flatMap((course) => course.topics.flatMap((topic) => firstTries(progress, topic)));
+/** The practice score of a topic: the average of the first tries. */
+export const practiceScore = (progress: StudentProgress, scope: Topic[]) =>
+  average(scope.flatMap((topic) => firstTries(progress, topic)).map(({ score }) => score));
+
+/** The practice score in all courses, or in some topics, from the last 30 days, and how much it changed in a week. */
+export function readiness(progress: StudentProgress, now: number, scope: Topic[] = topics) {
+  const tries = scope.flatMap((topic) => firstTries(progress, topic));
   // whole days, so the score does not change during a day by itself
   const today = new Date(now).setHours(0, 0, 0, 0);
   const scoreAt = (end: number, start: number) => average(tries.filter(({ at }) => at >= start && at <= end).map(({ score }) => score));
@@ -38,7 +42,7 @@ export type TopicScore = { topic: Topic; state: "notStarted" | "practise" | "onT
 export function topicScore(progress: StudentProgress, topic: Topic, now: number): TopicScore {
   const status = topicTestStatus(progress, topic, now);
   if (status.state === "passed") return { topic, state: "passed", percent: percent(status.score) };
-  const score = average(firstTries(progress, topic).map((item) => item.score));
+  const score = practiceScore(progress, [topic]);
   if (score === null) return { topic, state: topicFilter(progress, topic) === "notStarted" ? "notStarted" : "practise", percent: 0 };
   return { topic, state: score < PASS_MARK ? "practise" : "onTrack", percent: score };
 }

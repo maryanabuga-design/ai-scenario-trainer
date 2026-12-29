@@ -12,8 +12,13 @@ const places = {
   instructor: "bottom-8 left-[280px] max-w-[520px] min-w-[360px]",
 };
 
-/** `picture` takes the place of the check mark. */
-export type ToastMessage = { title: string; detail?: string; picture?: ReactNode };
+/** `picture` takes the place of the check mark. The message closes after its action. */
+export type ToastMessage = {
+  title: string;
+  detail?: string;
+  picture?: ReactNode;
+  action?: { label: string; onSelect: () => void };
+};
 
 /** Stays on the page while empty, so screen readers announce the message when it appears. */
 export function Toast({
@@ -42,6 +47,18 @@ export function Toast({
             <span className="font-semibold">{message.title}</span>
             {message.detail && <span className="text-caption text-text-on-dark-muted">{message.detail}</span>}
           </p>
+          {message.action && (
+            <button
+              type="button"
+              onClick={() => {
+                message.action?.onSelect();
+                onClose();
+              }}
+              className="relative h-10 shrink-0 rounded-nav bg-chip-on-dark px-3.5 text-body-sm font-medium after:absolute after:-inset-y-0.5 after:inset-x-0 focus-visible:outline-text-on-dark"
+            >
+              {message.action.label}
+            </button>
+          )}
           <button
             type="button"
             aria-label="Dismiss"

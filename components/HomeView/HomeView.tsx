@@ -18,6 +18,7 @@ import { deadlineTimestamp, formatDay } from "@/lib/dates";
 import { demoNow } from "@/lib/demo-date";
 import { useConversation } from "@/lib/messages";
 import { notificationsOf, useNotificationsSeenAt } from "@/lib/notifications";
+import { useReminders } from "@/lib/reminders";
 import { useProfile } from "@/lib/profile";
 import { finalExamStatus, topicsPassed, type StudentProgress, type TestStatus } from "@/lib/progress";
 import { percent } from "@/lib/scoring";
@@ -29,7 +30,8 @@ export function HomeView() {
   const { unread } = useConversation(id);
   const { photo } = useProfile(id);
   const seenAt = useNotificationsSeenAt(id);
-  const news = seenAt === "loading" ? 0 : notificationsOf(progress).filter(({ at }) => at > seenAt).length;
+  const reminders = useReminders(id);
+  const news = seenAt === "loading" ? 0 : notificationsOf(progress, reminders).filter(({ at }) => at > seenAt).length;
   const changeCourse = useCourseSwitch();
 
   const course = courses.find((item) => item.id === progress.courseId) ?? courses[0];
