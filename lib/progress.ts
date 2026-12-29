@@ -16,9 +16,15 @@ export type TestRecord = { attempts: Attempt[]; extra?: ExtraAttempt };
 
 /**
  * `firstScore` is the first try, the one that counts in the progress, and `doneAt` is when it was finished.
- * `answers` is a try that is not finished.
+ * `answers` is a try that is not finished, `answeredAt` its last answer, and `last` the last finished try.
  */
-export type Practice = { firstScore?: Score; doneAt?: number; answers?: Record<string, string[]> };
+export type Practice = {
+  firstScore?: Score;
+  doneAt?: number;
+  answers?: Record<string, string[]>;
+  answeredAt?: number;
+  last?: { answers: Record<string, string[]>; at: number };
+};
 
 export type StudentProgress = {
   /** The chosen course: the whole app shows it. */

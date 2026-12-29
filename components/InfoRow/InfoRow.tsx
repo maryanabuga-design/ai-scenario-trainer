@@ -19,7 +19,7 @@ export function InfoRow({ icon, title, text }: Info) {
 /** The same on a grey background: something good to know. */
 export function Note({ icon: Icon, title, text }: Info) {
   return (
-    <div className="flex items-start gap-3 rounded-card bg-track px-3.5 py-3">
+    <div className="flex items-center gap-3 rounded-card bg-track px-3.5 py-3">
       <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-control bg-surface">
         <Icon size={20} strokeWidth={1.5} />
       </span>

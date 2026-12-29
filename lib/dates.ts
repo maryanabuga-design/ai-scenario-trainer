@@ -13,12 +13,13 @@ const formatTime = (time: number) =>
 const deadline = new Date(DEADLINE).getTime();
 export const deadlineDay = formatDay(deadline);
 
-/** "Today", "Yesterday" or "6 Nov". */
+/** "Today", "Yesterday", "Tomorrow" or "6 Nov". */
 export function dayName(time: number, now: number) {
   const midnight = (value: number) => new Date(value).setHours(0, 0, 0, 0);
   // rounded, because a day is 23 or 25 hours long when the clocks change
   const days = Math.round((midnight(now) - midnight(time)) / DAY);
   if (days === 0) return "Today";
+  if (days === -1) return "Tomorrow";
   return days === 1 ? "Yesterday" : formatDay(time);
 }
 

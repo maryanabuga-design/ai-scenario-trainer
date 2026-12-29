@@ -1,15 +1,14 @@
 import { Signpost } from "lucide-react";
 import type { Metadata } from "next";
-import { CurrentCourseChip } from "@/components/CurrentCourseChip/CurrentCourseChip";
 import { EmptyState } from "@/components/EmptyState/EmptyState";
-import { PageHeader } from "@/components/PageHeader/PageHeader";
+import { TabHeader } from "@/components/TabHeader/TabHeader";
 
 export const metadata: Metadata = { title: "Scenarios" };
 
 export default function ScenariosPage() {
   return (
     <>
-      <PageHeader title="Scenarios" actions={<CurrentCourseChip />} />
+      <TabHeader title="Scenarios" />
       <EmptyState icon={Signpost}>The practice scenarios of your course will be here.</EmptyState>
     </>
   );

@@ -2,17 +2,15 @@
 
 import { ArrowRightLeft, Award, Bell, ChevronRight, ClipboardCheck, MessageCircle, Signpost, type LucideIcon } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
 import { Avatar } from "@/components/Avatar/Avatar";
 import { ButtonLink } from "@/components/Button/Button";
-import { ChooseCourseSheet } from "@/components/ChooseCourseSheet/ChooseCourseSheet";
 import { courseLooks } from "@/components/CourseChip/CourseChip";
 import { CourseImage } from "@/components/CourseImage/CourseImage";
+import { useCourseSwitch } from "@/components/CourseSwitch/CourseSwitch";
 import { IconTile } from "@/components/IconTile/IconTile";
 import { ProgressBar } from "@/components/ProgressBar/ProgressBar";
 import { ProgressRing } from "@/components/ProgressRing/ProgressRing";
 import { useStudent } from "@/components/StudentGate/StudentGate";
-import { Toast, type ToastMessage } from "@/components/Toast/Toast";
 import { UnreadDot } from "@/components/UnreadDot/UnreadDot";
 import { courses, type Course } from "@/lib/content";
 import { deadlineDay, formatDay } from "@/lib/dates";
@@ -20,7 +18,6 @@ import { demoNow } from "@/lib/demo-date";
 import { useConversation } from "@/lib/messages";
 import { notificationsOf, useNotificationsSeenAt } from "@/lib/notifications";
 import { finalExamStatus, topicsPassed, type StudentProgress, type TestStatus } from "@/lib/progress";
-import { updateProgress } from "@/lib/progress-store";
 import { percent } from "@/lib/scoring";
 import { courseTasks, isCourseStarted, type Task } from "@/lib/tasks";
 import { FINAL_EXAM } from "@/lib/training-rules";
@@ -30,26 +27,10 @@ export function HomeView() {
   const { unread } = useConversation(id);
   const seenAt = useNotificationsSeenAt(id);
   const news = seenAt === "loading" ? 0 : notificationsOf(progress).filter(({ at }) => at > seenAt).length;
-  const [choosing, setChoosing] = useState(false);
-  const [toast, setToast] = useState<ToastMessage | null>(null);
-  const closeToast = useCallback(() => setToast(null), []);
-
-  // Next.js keeps the page and its state after leaving it: do not show an old message again
-  useEffect(() => closeToast, [closeToast]);
+  const changeCourse = useCourseSwitch();
 
   const course = courses.find((item) => item.id === progress.courseId) ?? courses[0];
   const tasks = courseTasks(progress, course, demoNow());
-
-  function choose(chosen: Course) {
-    setChoosing(false);
-    if (chosen.id === course.id) return;
-    updateProgress(id, (current) => ({ ...current, courseId: chosen.id }));
-    setToast({
-      title: `Switched to ${chosen.title}`,
-      detail: "Materials, Scenarios, Exams and Progress show it now.",
-      picture: <CourseImage course={chosen.id} size={28} />,
-    });
-  }
 
   return (
     <div className="flex flex-col">
@@ -66,11 +47,9 @@ export function HomeView() {
         </div>
       </header>
       <h1 className="mt-4 text-title-1">What will you practise today?</h1>
-      <CourseCard course={course} progress={progress} onChange={() => setChoosing(true)} />
+      <CourseCard course={course} progress={progress} onChange={changeCourse} />
       <UpNext course={course} tasks={tasks} started={isCourseStarted(progress, course)} />
       <FinalExam course={course} progress={progress} />
-      <ChooseCourseSheet open={choosing} onClose={() => setChoosing(false)} progress={progress} onChoose={choose} />
-      <Toast message={toast} onClose={closeToast} />
     </div>
   );
 }

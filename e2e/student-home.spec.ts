@@ -21,13 +21,13 @@ test("Home shows the next task, and changing the course changes the whole app", 
 
   await page.getByRole("link", { name: "Materials", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Materials" })).toBeVisible();
-  await expect(page.getByText("Electrical safety", { exact: true }).filter({ visible: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Electrical safety/ })).toBeVisible();
   await page.getByRole("link", { name: "Home", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Up next in Electrical safety" })).toBeVisible();
   await expect(page.getByText("Switched to Electrical safety")).toBeHidden();
   await page.getByRole("link", { name: "Materials", exact: true }).click();
   await page.reload();
-  await expect(page.getByText("Electrical safety", { exact: true }).filter({ visible: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Electrical safety/ })).toBeVisible();
 });
 
 test("Your tasks lists what is in progress and what is ready", async ({ page }) => {
