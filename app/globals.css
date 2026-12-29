@@ -11,6 +11,7 @@
   --segment-off: #e3e3e8;
   --border: #ececef;
   --border-strong: #e2e2e7;
+  --border-input: #d4d4da;
   --border-control: #8a8a93;
   --text: #111111;
   --text-hover: #3a3a40;
@@ -109,6 +110,7 @@
   --color-segment-off: var(--segment-off);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
+  --color-border-input: var(--border-input);
   --color-border-control: var(--border-control);
   --color-text: var(--text);
   --color-text-hover: var(--text-hover);
@@ -237,6 +239,69 @@
   --shadow-toast: 0 8px 24px rgba(17, 17, 17, 0.1);
 
   --container-phone: 430px;
+
+  --animate-launch-mark: launch-mark 2.6s ease-in-out both;
+  --animate-launch-name: launch-name 2.6s ease-in-out both;
+  --animate-launch-cover: launch-cover 2.6s linear both;
+  --animate-loading-bar: loading-bar 1.4s ease-in-out infinite;
+
+  /* Splash to Home: the mark turns over like an hourglass, fills the screen and fades */
+  @keyframes launch-mark {
+    0% {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    12%,
+    22% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    42% {
+      opacity: 1;
+      transform: scale(1) rotate(180deg);
+    }
+    62% {
+      opacity: 1;
+      transform: scale(28) rotate(180deg);
+    }
+    70%,
+    100% {
+      opacity: 0;
+      transform: scale(28) rotate(180deg);
+    }
+  }
+  @keyframes launch-name {
+    0%,
+    8% {
+      opacity: 0;
+    }
+    16%,
+    34% {
+      opacity: 1;
+    }
+    42%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes launch-cover {
+    0%,
+    58% {
+      opacity: 1;
+    }
+    68%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes loading-bar {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(225%);
+    }
+  }
 }
 
 body {
@@ -251,15 +316,18 @@ button:not(:disabled) {
   cursor: pointer;
 }
 
-:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
+/* In the base layer, so a component can change its ring. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
 
-/* Dialogs and headings that receive focus from the app are not controls. */
-dialog:focus-visible,
-[tabindex="-1"]:focus-visible {
-  outline: none;
+  /* Dialogs and headings that receive focus from the app are not controls. */
+  dialog:focus-visible,
+  [tabindex="-1"]:focus-visible {
+    outline: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -267,6 +335,7 @@ dialog:focus-visible,
   ::before,
   ::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

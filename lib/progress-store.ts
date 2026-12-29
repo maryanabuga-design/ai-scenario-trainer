@@ -1,41 +1,11 @@
-import { useMemo, useSyncExternalStore } from "react";
 import { findCourse, findLesson, findScenario, findTopic } from "@/lib/content";
 import { emptyProgress, type StudentProgress } from "@/lib/progress";
+import { isRecord, storedValue } from "@/lib/stored-value";
 
 /** Change the number when the saved shape changes: older data is then ignored. */
 const VERSION = 1;
-const keyOf = (accountId: string) => `scenario-trainer.progress.${accountId}`;
 
-const listeners = new Set<() => void>();
-/** What was saved during this visit, so the app also works when the browser blocks storage. */
-const memory = new Map<string, string | null>();
-
-function readRaw(accountId: string) {
-  const key = keyOf(accountId);
-  if (!memory.has(key)) {
-    try {
-      memory.set(key, window.localStorage.getItem(key));
-    } catch {
-      memory.set(key, null);
-    }
-  }
-  return memory.get(key) ?? null;
-}
-
-function writeRaw(accountId: string, raw: string | null) {
-  const key = keyOf(accountId);
-  memory.set(key, raw);
-  try {
-    if (raw === null) window.localStorage.removeItem(key);
-    else window.localStorage.setItem(key, raw);
-  } catch {
-    // Storage is full or blocked: the copy in memory works for this visit.
-  }
-  listeners.forEach((listener) => listener());
-}
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
+type Saved = { version: number; progress: StudentProgress };
 
 /** Keeps the entries whose lesson, scenario or topic still exists. */
 function known<T>(value: unknown, exists: (id: string) => unknown): Record<string, T> {
@@ -43,60 +13,44 @@ function known<T>(value: unknown, exists: (id: string) => unknown): Record<strin
   return Object.fromEntries(Object.entries(value).filter(([id, entry]) => exists(id) && isRecord(entry))) as Record<string, T>;
 }
 
-/** The saved progress. Damaged data or data of another version reads as "nothing done yet". */
-export function parseProgress(raw: string | null): StudentProgress {
-  if (!raw) return emptyProgress;
-  try {
-    const saved: unknown = JSON.parse(raw);
-    if (!isRecord(saved) || saved.version !== VERSION || !isRecord(saved.progress)) return emptyProgress;
-    const { courseId, lessons, scenarios, tests, exam } = saved.progress;
-    const hasAttempts = (entry: unknown) => isRecord(entry) && Array.isArray(entry.attempts);
-    return {
-      courseId: (typeof courseId === "string" && findCourse(courseId)?.id) || emptyProgress.courseId,
-      lessons: known(lessons, findLesson),
-      scenarios: known(scenarios, findScenario),
-      tests: known(tests, (id) => findTopic(id) && isRecord(tests) && hasAttempts(tests[id])),
-      exam: hasAttempts(exam) ? (exam as StudentProgress["exam"]) : emptyProgress.exam,
-    };
-  } catch {
-    return emptyProgress;
-  }
+/** Damaged data or data of another version is "nothing done yet". */
+export function cleanProgress(saved: unknown): StudentProgress {
+  if (!isRecord(saved) || saved.version !== VERSION || !isRecord(saved.progress)) return emptyProgress;
+  const { courseId, lessons, scenarios, tests, exam } = saved.progress;
+  const hasAttempts = (entry: unknown) => isRecord(entry) && Array.isArray(entry.attempts);
+  return {
+    courseId: (typeof courseId === "string" && findCourse(courseId)?.id) || emptyProgress.courseId,
+    lessons: known(lessons, findLesson),
+    scenarios: known(scenarios, findScenario),
+    tests: known(tests, (id) => findTopic(id) && isRecord(tests) && hasAttempts(tests[id])),
+    exam: hasAttempts(exam) ? (exam as StudentProgress["exam"]) : emptyProgress.exam,
+  };
 }
 
-export function readProgress(accountId: string) {
-  return parseProgress(readRaw(accountId));
+const stores = new Map<string, ReturnType<typeof storedValue<Saved>>>();
+
+function storeOf(accountId: string) {
+  let store = stores.get(accountId);
+  if (!store) {
+    store = storedValue<Saved>(`progress.${accountId}`, (saved) => ({ version: VERSION, progress: cleanProgress(saved) }));
+    stores.set(accountId, store);
+  }
+  return store;
+}
+
+export const hasProgress = (accountId: string) => storeOf(accountId).exists();
+export const readProgress = (accountId: string) => storeOf(accountId).read().progress;
+
+export function writeProgress(accountId: string, progress: StudentProgress) {
+  storeOf(accountId).write({ version: VERSION, progress });
 }
 
 export function updateProgress(accountId: string, change: (progress: StudentProgress) => StudentProgress) {
-  writeRaw(accountId, JSON.stringify({ version: VERSION, progress: change(readProgress(accountId)) }));
-}
-
-/** Starts the account from the beginning. */
-export function clearProgress(accountId: string) {
-  writeRaw(accountId, null);
-}
-
-function subscribe(listener: () => void) {
-  // another tab saved something
-  const onStorage = ({ key }: StorageEvent) => {
-    if (key === null) memory.clear();
-    else memory.delete(key);
-    listener();
-  };
-  listeners.add(listener);
-  window.addEventListener("storage", onStorage);
-  return () => {
-    listeners.delete(listener);
-    window.removeEventListener("storage", onStorage);
-  };
+  writeProgress(accountId, change(readProgress(accountId)));
 }
 
 /** The progress of an account. "loading" until the browser has been read. */
 export function useProgress(accountId: string): StudentProgress | "loading" {
-  const raw = useSyncExternalStore<string | null | undefined>(
-    subscribe,
-    () => readRaw(accountId),
-    () => undefined,
-  );
-  return useMemo(() => (raw === undefined ? "loading" : parseProgress(raw)), [raw]);
+  const saved = storeOf(accountId).useValue();
+  return saved === "loading" ? saved : saved.progress;
 }

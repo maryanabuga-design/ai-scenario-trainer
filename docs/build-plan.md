@@ -21,7 +21,17 @@ Every stage is a pull request that the owner reviews; nothing is merged into `ma
 After this stage the pages are placeholders: the screens come in Stages 3 and 4. Do not merge it into `main` before the student app is ready, because `main` is published.
 
 ## Stage 3 — Student app
-1. Launch, loading and sign-in (invite link, code, errors, moved to a new group).
+One pull request per group into `feat/stage-2-foundation`, in this order: 1, 2, 6, 7, then 3, 4 and 5, which need the missing content.
+
+Decisions:
+- The demo always takes place on 17 Dec 2026 (`lib/demo-date.ts`), so "2 weeks left" stays true.
+- The invite opens a student who has done nothing; signing in with the code opens the student with progress (`lib/demo-progress.ts`).
+- Every number on the screens is calculated from that progress, so some differ from the design pictures.
+- Links to screens that are not built yet open the matching tab.
+- Privacy policy and Terms of use are left out until their texts exist.
+- The Home and notification variants for the extra attempt come with group 5.
+
+1. [x] Launch, loading and sign-in (invite link, code, errors, moved to a new group). Screenshots: `docs/screens/stage-3-sign-in/`.
 2. Home, course switching, Your tasks, messages and notifications.
 3. Materials: course, topic in every state, lesson, quiz and quiz result.
 4. Scenarios: list, briefing, steps with feedback, result, review, continue or start over.

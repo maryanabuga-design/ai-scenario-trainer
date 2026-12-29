@@ -16,6 +16,7 @@ const sizes = {
   36: { tile: "size-9 rounded-nav", icon: 18 },
   40: { tile: "size-10 rounded-control", icon: 20 },
   44: { tile: "size-11 rounded-control", icon: 20 },
+  64: { tile: "size-16 rounded-card", icon: 28 },
 };
 
 /** Decorative: the text next to it carries the meaning. Colour only for a status or a content type. */

@@ -1,6 +1,18 @@
 # Content changes and saved data
 
-Progress is saved in the browser (`localStorage`), one value per account: `scenario-trainer.progress.<account id>`. `lib/progress-store.ts` reads and writes it, `lib/progress.ts` holds the rules.
+`lib/stored-value.ts` reads and writes everything the app keeps in the browser. Every key starts with `scenario-trainer.`:
+
+| Key | What it keeps |
+| --- | --- |
+| `auth` | who is signed in, or the code that was sent and the tries left |
+| `name.<account id>` | the name from "Check your name" |
+| `progress.<account id>` | lessons, scenarios, tests and the exam |
+
+The first sign-in of the demo student writes the prepared progress; later sign-ins keep what is saved. Accepting the invite always starts from the beginning. To reset the demo, clear the site data in the browser.
+
+## Progress
+
+Progress is saved in the browser (`localStorage`), one value per account: `scenario-trainer.progress.<account id>`. `lib/progress-store.ts` cleans it, `lib/progress.ts` holds the rules.
 
 - **Ids:** lessons, scenarios and topics are saved by id. Keep the id when a text changes. Progress for an id that no longer exists is dropped when it is read.
 - **Shape:** when the saved shape changes, raise `VERSION` in `lib/progress-store.ts`. Data of another version reads as "nothing done yet".

@@ -1,0 +1,16 @@
+{
+  "current": {
+    "name": "Fire safety team",
+    "instructor": "Iryna Koval",
+    "training": "Workplace safety training",
+    "size": "4 courses",
+    "deadline": "31 Dec"
+  },
+  "movedTo": {
+    "name": "Flood response team",
+    "instructor": "Oleh Marchenko",
+    "training": "Flood readiness",
+    "size": "5 topics",
+    "deadline": "28 Feb"
+  }
+}

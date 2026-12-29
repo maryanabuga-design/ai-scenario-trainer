@@ -27,6 +27,7 @@ The design source is the Design canvas "Scenario Trainer" (2026-12 redesign). Th
 | `--segment-off` | #E3E3E8 | inactive segment of a step strip |
 | `--border` | #ECECEF | card and bar borders |
 | `--border-strong` | #E2E2E7 | chip borders, secondary button border |
+| `--border-input` | #D4D4DA | text field and code box border |
 | `--border-control` | #8A8A93 | outline of an empty control, for example an unanswered question number |
 | `--text` | #111111 | headings, body, primary button fill |
 | `--text-hover` | #3A3A40 | text links and the primary button on hover |
@@ -38,7 +39,7 @@ The design source is the Design canvas "Scenario Trainer" (2026-12 redesign). Th
 | `--text-on-dark-muted` | #C9C9D1 | second line of a toast |
 | `--scrim` | rgba(17,17,17,0.16) | behind sheets |
 | `--scrim-dialog` | rgba(17,17,17,0.32) | behind dialogs |
-| `--focus-ring` | #111111 | 2px ring, 2px away from the focused control |
+| `--focus-ring` | #111111 | 2px ring, 2px away from the focused control; text and code fields: 1.5px, on the border |
 
 ### Status (four levels, plus "On track")
 Used for status chips, status cards and status icons. Chips: background + text + 1px border. Token names: `--status-<level>-bg`, `-text`, `-border`, `-card` and `-card-border`, where the level is `blocking`, `warning`, `neutral`, `done`, `on-track` or `permission`.
@@ -128,6 +129,9 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes. Each
 - **Icon tile:** grey by default (`--surface-muted` with a black icon). Coloured only for status (event rows, summary cards) or content type (lessons, scenarios).
 - **Progress bar:** 6px, radius 6, `--track`; fill black, or the course accent on course screens; the pass mark is a 2px black line.
 - **Step strip:** equal segments 4px high with 4px gaps; done black, current black at 35%, upcoming `--segment-off`.
+- **Text field:** 52px high, radius 12, white, 1px `--border-input`, 16px text, a 14/500 label above. An error has a 1.5px `--answer-wrong` border and a message with an alert icon below the field; the focus ring then goes around the red border.
+- **Code field:** six 56px boxes, radius 12, 22/600 digits; while the field has the focus, only the next box has the 1.5px ring (the last box when the code is full). The field has the focus when the screen opens. It is one input for the keyboard and screen readers.
+- **Note:** `--track` background, radius 16, a white icon tile, a 15/600 title and a 13px line.
 - **Option card (student):** white, radius 14, 1px `--border`; selected 1.5px black border; after Check the right/wrong answer colours with an icon and a label ("Your answer", "Correct answer").
 - **Bottom sheet:** white, radius 24 on top, a 36×4 handle, over `--scrim`; used for answer feedback, hints and "Continue or start over". A sheet never opens another sheet.
 - **Dialog:** for leaving or finishing a test or exam; it states what happens to the attempt.
@@ -137,6 +141,8 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes. Each
 - **Sidebar (instructor):** 248px wide, white: the product name, the group button, then Overview, Students, Training, Results, Content, Messages and Updates (the last two with an unread count); the account menu at the bottom. Items are 44px high, radius 10; the active item has `--surface-muted` and 600 weight.
 
 ## 7. States and patterns
+- **Launch:** opening the app at Home shows the splash. A signed-in student sees the mark turn over and Home appear behind it; a signed-out student goes to Sign in. Other pages show the skeleton while they load. With reduced motion there is no animation.
+- **Demo notes:** a small muted line ("Demo: …") tells what is simulated, for example the sign-in code. It is not part of the design.
 - **Continue:** "Continue" on Home opens the exact step or question where the student stopped, with no question asked. Opening an unfinished scenario or quiz from another place (a list, a topic page, a briefing) shows the "Continue or start over" sheet.
 - **Tasks:** Home shows one "Up next" task; "N more tasks" opens Your tasks, grouped In progress / Ready for you.
 - **Empty states:** a grey icon tile, one sentence, one action.

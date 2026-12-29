@@ -18,9 +18,14 @@ npm run dev
 | Address | What it shows |
 | --- | --- |
 | http://localhost:3000 | the student app: a phone column, about 430px wide on wider screens |
+| http://localhost:3000/invite | the first visit from an invite link, with no progress |
+| http://localhost:3000/invite/expired | an invite link that no longer works |
+| http://localhost:3000/moved | the student was moved to a new team |
 | http://localhost:3000/instructor | the instructor app, designed for a 1440px wide screen |
 | http://localhost:3000/screens | the base components, for design review |
 | http://localhost:3000/build.json | the commit the app was built from |
+
+To sign in as the student, use `maryana@example.com` and the code `482913` (both are shown on the screen). This student already has some progress.
 
 To try it on a phone, connect the phone to the same Wi-Fi and open the "Network" address that `npm run dev` prints.
 
@@ -46,7 +51,8 @@ Scope comes from `docs/mvp-matrix-and-ia.md`; see `CLAUDE.md` for the product mo
 
 ## Status
 
-Ready (Stage 2, foundation):
+Ready:
+- Launch and sign-in of the student app: splash, invite, name check, code, errors, moved to a new team, log out (Stage 3, group 1).
 - Design tokens and the base components.
 - The student bottom navigation and the instructor sidebar.
 - The content model with 4 courses, 14 topics, 50 lessons and 16 scenarios (`content/`, `lib/content.ts`).
@@ -54,5 +60,7 @@ Ready (Stage 2, foundation):
 
 Known limits:
 - The pages behind the navigation are placeholders. The student screens come in Stage 3, the instructor screens in Stage 4.
-- There is no sign-in yet: the student and the instructor app open at their addresses.
+- The student sign-in is simulated: one demo email, one code, no email is sent. The instructor app has no sign-in yet.
+- After "Open my training" on the moved screen the student sees the same training: the new team has none of its own.
+- The demo date is always 17 December 2026.
 - Most of the learning content is still to be written: see `docs/content-gaps.md`.

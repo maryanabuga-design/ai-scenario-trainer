@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { accessibilityProblems } from "./axe";
+import { signedIn } from "./student";
 
 const tabs = [
   { label: "Home", path: "/", title: "What will you practise today?" },
@@ -10,6 +11,7 @@ const tabs = [
 ];
 
 test("the bottom navigation opens every tab and marks it", async ({ page }) => {
+  await signedIn(page);
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Main" });
   for (const { label, path, title } of [...tabs.slice(1), tabs[0]]) {
