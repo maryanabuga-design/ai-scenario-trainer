@@ -1,8 +1,10 @@
 import type { Course } from "@/lib/content";
 import { answeredCount } from "@/lib/practice";
+import { entryHref, findAssessment, FINAL_ID, openExtra, recordOf, statusOf, topicAssessment } from "@/lib/assessment";
+import { formatDay } from "@/lib/dates";
 import { topicTestStatus, type StudentProgress } from "@/lib/progress";
-import { lessonHref, quizHref, scenarioPlayHref, topicHref, topicTestHref } from "@/lib/routes";
-import { TOPIC_TEST } from "@/lib/training-rules";
+import { lessonHref, quizHref, scenarioPlayHref, topicHref } from "@/lib/routes";
+import { FINAL_EXAM, TOPIC_TEST } from "@/lib/training-rules";
 
 export type TaskKind = "test" | "scenario" | "lessons" | "topic";
 
@@ -23,6 +25,10 @@ export type Task = {
   /** How much of it is done. A test has none. */
   percent?: number;
   href: string;
+  /** Not only for the chosen course: the final exam. */
+  allCourses?: boolean;
+  /** Above the headline and on the button, for one more attempt from the instructor. */
+  extra?: { due?: string; button: string };
 };
 
 const lessonCount = (count: number) => `${count} ${count === 1 ? "lesson" : "lessons"}`;
@@ -37,13 +43,61 @@ export function isCourseStarted(progress: StudentProgress, course: Course) {
   );
 }
 
+/** One more attempt from the instructor, for a topic test or the final exam. */
+function extraTask(progress: StudentProgress, testId: string, title: string, now: number): Task | undefined {
+  const test = findAssessment(testId);
+  const extra = openExtra(recordOf(progress, testId));
+  if (!test || !extra) return undefined;
+  const { state } = statusOf(progress, test, now);
+  if (state !== "revision" && state !== "open") return undefined;
+  const open = state === "open";
+  return {
+    id: `extra-${testId}`,
+    kind: "test",
+    inProgress: false,
+    title,
+    action: open ? "Take your extra attempt" : "One more attempt · do your revision tasks",
+    short: `One more attempt: ${title}`,
+    headline: "One more attempt from your instructor",
+    detail: open ? `${title} · open now` : "Do your revision tasks to open it",
+    href: entryHref(progress, test, now),
+    allCourses: !test.topic,
+    extra: {
+      due: extra.dueAt === undefined ? undefined : `Extra attempt due ${formatDay(extra.dueAt)}`,
+      button: open ? "See your extra attempt" : "See revision tasks",
+    },
+  };
+}
+
+/** The final exam belongs to all courses, so it is a task in each of them. */
+function examTask(progress: StudentProgress, now: number): Task | undefined {
+  const exam = findAssessment(FINAL_ID);
+  if (!exam) return undefined;
+  const { state } = statusOf(progress, exam, now);
+  const inProgress = state === "inProgress";
+  if (!inProgress && state !== "open") return undefined;
+  return {
+    id: "exam",
+    kind: "test",
+    inProgress,
+    title: "Final exam",
+    action: inProgress ? "Finish the final exam" : `Take the final exam · ${FINAL_EXAM.questions} questions`,
+    short: "Final exam",
+    headline: inProgress ? "Finish the final exam" : "Take the final exam",
+    detail: inProgress ? "The time is running" : `${FINAL_EXAM.questions} questions · ${FINAL_EXAM.minutes} min`,
+    href: entryHref(progress, exam, now),
+    allCourses: true,
+  };
+}
+
 /**
- * What to do in a course, most urgent first: a running test, unfinished scenarios and quizzes, open topic tests,
+ * What to do in a course, most urgent first: a running test, one more attempt, the final exam, unfinished scenarios and quizzes, open topic tests,
  * lessons that are started, and the first topic that is not. Scenarios nobody started are practice, not tasks.
  */
 export function courseTasks(progress: StudentProgress, course: Course, now: number): Task[] {
   const running: Task[] = [];
   const unfinished: Task[] = [];
+  const extras: Task[] = [];
   const tests: Task[] = [];
   const lessons: Task[] = [];
   let nextTopic: Task | undefined;
@@ -52,7 +106,7 @@ export function courseTasks(progress: StudentProgress, course: Course, now: numb
   for (const topic of course.topics) {
     const { id, title } = topic;
     const status = topicTestStatus(progress, topic, now);
-    const test = { id: `test-${id}`, kind: "test" as const, title, short: `${title} topic test`, href: topicTestHref() };
+    const test = { id: `test-${id}`, kind: "test" as const, title, short: `${title} topic test`, href: entryHref(progress, topicAssessment(course, topic), now) };
     if (status.state === "inProgress") {
       running.push({
         ...test,
@@ -62,7 +116,10 @@ export function courseTasks(progress: StudentProgress, course: Course, now: numb
         detail: "The time is running",
       });
     }
-    if (status.state === "open") {
+    const extra = extraTask(progress, id, title, now);
+    if (extra) {
+      extras.push(extra);
+    } else if (status.state === "open") {
       tests.push({
         ...test,
         inProgress: false,
@@ -141,5 +198,8 @@ export function courseTasks(progress: StudentProgress, course: Course, now: numb
     }
   }
 
-  return [...running, ...unfinished, ...tests, ...lessons, ...(nextTopic ? [nextTopic] : [])];
+  const examExtra = extraTask(progress, FINAL_ID, "Final exam", now);
+  const exam = examExtra ?? examTask(progress, now);
+  if (exam) (exam.inProgress ? running : extras).unshift(exam);
+  return [...running, ...extras, ...unfinished, ...tests, ...lessons, ...(nextTopic ? [nextTopic] : [])];
 }

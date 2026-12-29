@@ -14,7 +14,7 @@ import { topics } from "@/lib/content";
 import { demoNow } from "@/lib/demo-date";
 import { answerQuestion, isRetake } from "@/lib/practice";
 import { updateProgress } from "@/lib/progress-store";
-import { lessonHref, quizAnswersHref, quizResultHref, scenarioHref, scenarioPlayHref, topicHref, topicTestHref } from "@/lib/routes";
+import { lessonHref, quizAnswersHref, quizResultHref, scenarioHref, scenarioPlayHref, topicHref, testHref } from "@/lib/routes";
 import { scoreAnswers } from "@/lib/scoring";
 import { topicStep } from "@/lib/topic-step";
 
@@ -31,11 +31,11 @@ export function QuizView({ lessonId }: { lessonId: string }) {
 
   // the student opens the quiz from the end of the lesson: the lesson is read
   useEffect(() => {
-    updateProgress(studentId, (current) =>
-      current.lessons[lessonId]?.readAt === undefined
-        ? { ...current, lessons: { ...current.lessons, [lessonId]: { ...current.lessons[lessonId], readAt: demoNow() } } }
-        : current,
-    );
+    updateProgress(studentId, (current) => {
+      const saved = current.lessons[lessonId];
+      const time = saved?.readAt === undefined ? { readAt: demoNow() } : { rereadAt: demoNow() };
+      return { ...current, lessons: { ...current.lessons, [lessonId]: { ...saved, ...time } } };
+    });
   }, [studentId, lessonId]);
 
   return (
@@ -98,7 +98,7 @@ export function QuizResultView({ lessonId }: { lessonId: string }) {
             </ButtonLink>
           )}
           {testNext && (
-            <ButtonLink href={topicTestHref()} wide>
+            <ButtonLink href={testHref(topic.id)} wide>
               Go to the topic test
             </ButtonLink>
           )}

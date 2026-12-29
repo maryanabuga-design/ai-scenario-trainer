@@ -14,7 +14,7 @@ import { dayAndTime } from "@/lib/dates";
 import { demoNow } from "@/lib/demo-date";
 import { topicTestStatus, type StudentProgress } from "@/lib/progress";
 import { restartQuiz, restartScenario } from "@/lib/progress-store";
-import { lessonHref, quizHref, scenarioHref, scenarioPlayHref, topicHref, topicTestHref } from "@/lib/routes";
+import { lessonHref, quizHref, scenarioHref, scenarioPlayHref, testExtraHref, testHref, testRunHref, topicHref } from "@/lib/routes";
 import { percent } from "@/lib/scoring";
 import { nextTopic, questionsOf, topicPath, topicStep, type TopicStep } from "@/lib/topic-step";
 import { PASS_MARK, TOPIC_TEST } from "@/lib/training-rules";
@@ -151,7 +151,7 @@ function nextStep(props: NextStepProps): { label?: string; title: string; text: 
         actions: (
           <>
             {play(step.scenario, "Try the scenario again")}
-            <ButtonLink href={topicTestHref()} variant="secondary" wide>
+            <ButtonLink href={testHref(topic.id)} variant="secondary" wide>
               Go to the test anyway
             </ButtonLink>
           </>
@@ -161,14 +161,14 @@ function nextStep(props: NextStepProps): { label?: string; title: string; text: 
       return {
         title: "Ready for the test",
         text: `${TOPIC_TEST.questions} questions, ${TOPIC_TEST.minutes} min. You have ${tries(step.attemptsLeft)}${step.attemptsLeft < 3 ? " left" : ""}. Once you start, the timer can’t be paused.`,
-        actions: link(topicTestHref(), "Start the test"),
+        actions: link(testHref(topic.id), "Start the test"),
       };
     case "testRunning":
       return {
         label: "In progress",
         title: "Your test is running",
         text: "The timer can’t be paused. Go back and finish it.",
-        actions: link(topicTestHref(), "Back to the test"),
+        actions: link(testRunHref(topic.id), "Back to the test"),
       };
     case "waiting": {
       const when = dayAndTime(step.opensAt, demoNow());
@@ -191,7 +191,7 @@ function nextStep(props: NextStepProps): { label?: string; title: string; text: 
         label: "One more try from your instructor",
         title: "Do your revision tasks",
         text: `${step.tasksLeft === 1 ? "1 task" : `${step.tasksLeft} tasks`} left. The test opens when all of them are done.`,
-        actions: link(topicTestHref(), "See revision tasks"),
+        actions: link(testExtraHref(topic.id), "See revision tasks"),
       };
     case "passed": {
       const next = nextTopic(progress, course, topic);
@@ -204,7 +204,7 @@ function nextStep(props: NextStepProps): { label?: string; title: string; text: 
           : `Nice work. You passed every topic in ${course.title}.`,
         actions: next
           ? link(topicHref(next.id), testOpen ? `Go to ${next.title}` : "Go to the next topic")
-          : link(topicTestHref(), "See your path to the certificate"),
+          : link("/exams", "See your path to the certificate"),
       };
     }
   }

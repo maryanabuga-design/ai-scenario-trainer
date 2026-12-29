@@ -21,6 +21,9 @@
   --text-subtle: #6b6b73;
   --text-on-dark: #ffffff;
   --text-on-dark-muted: #c9c9d1;
+  --track-on-dark: rgba(255, 255, 255, 0.24);
+  --border-on-dark: rgba(255, 255, 255, 0.2);
+  --fill-on-dark: rgba(255, 255, 255, 0.06);
   --scrim: rgba(17, 17, 17, 0.16);
   --scrim-dialog: rgba(17, 17, 17, 0.32);
   --focus-ring: #111111;
@@ -121,6 +124,9 @@
   --color-text-on-dark: var(--text-on-dark);
   --color-text-on-dark-muted: var(--text-on-dark-muted);
   --color-focus-ring: var(--focus-ring);
+  --color-track-on-dark: var(--track-on-dark);
+  --color-border-on-dark: var(--border-on-dark);
+  --color-fill-on-dark: var(--fill-on-dark);
   --color-scrim: var(--scrim);
   --color-scrim-dialog: var(--scrim-dialog);
   --color-status-blocking-bg: var(--status-blocking-bg);

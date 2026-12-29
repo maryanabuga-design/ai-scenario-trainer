@@ -3,6 +3,7 @@
   "questions": [
     {
       "id": "final-exam-q1",
+      "topicId": "evacuation",
       "type": "single",
       "text": "The fire alarm starts while you are working. What do you do first?",
       "options": [
@@ -30,6 +31,7 @@
     },
     {
       "id": "final-exam-q2",
+      "topicId": "evacuation",
       "type": "single",
       "text": "You are on a call when the alarm starts. Nobody has announced a test. What do you do?",
       "options": [
@@ -57,6 +59,7 @@
     },
     {
       "id": "final-exam-q3",
+      "topicId": "evacuation",
       "type": "single",
       "text": "On the way out, a colleague heads for the lift. What do you say?",
       "options": [
@@ -84,6 +87,7 @@
     },
     {
       "id": "final-exam-q4",
+      "topicId": "evacuation",
       "type": "single",
       "text": "You reach a closed fire door on the stairs. It feels cool. What do you do?",
       "options": [
@@ -111,6 +115,7 @@
     },
     {
       "id": "final-exam-q5",
+      "topicId": "evacuation",
       "type": "single",
       "text": "Smoke fills the top half of a corridor. How do you move?",
       "options": [
@@ -138,6 +143,7 @@
     },
     {
       "id": "final-exam-q6",
+      "topicId": "evacuation",
       "type": "single",
       "text": "At the assembly point you notice a colleague from your team is missing. What do you do?",
       "options": [
@@ -165,6 +171,7 @@
     },
     {
       "id": "final-exam-q7",
+      "topicId": "evacuation",
       "type": "single",
       "text": "A visitor in your meeting doesn’t know where to go when the alarm sounds. What do you do?",
       "options": [
@@ -192,6 +199,7 @@
     },
     {
       "id": "final-exam-q8",
+      "topicId": "calling-for-help",
       "type": "single",
       "text": "A colleague collapses in the kitchen. Three people are standing around. What is your first instruction?",
       "options": [
@@ -219,6 +227,7 @@
     },
     {
       "id": "final-exam-q9",
+      "topicId": "calling-for-help",
       "type": "single",
       "text": "Responders arrive. Which handover is best?",
       "options": [
@@ -246,6 +255,7 @@
     },
     {
       "id": "final-exam-q10",
+      "topicId": "first-aid",
       "type": "single",
       "text": "A colleague is unresponsive but breathing normally. What do you do while waiting for help?",
       "options": [
@@ -273,6 +283,7 @@
     },
     {
       "id": "final-exam-q11",
+      "topicId": "first-aid",
       "type": "single",
       "text": "A colleague cuts their hand deeply and it bleeds heavily. What do you do first?",
       "options": [
@@ -300,6 +311,7 @@
     },
     {
       "id": "final-exam-q12",
+      "topicId": "first-aid",
       "type": "single",
       "text": "Hot coffee spills on a colleague’s arm. What do you do?",
       "options": [
@@ -327,6 +339,7 @@
     },
     {
       "id": "final-exam-q13",
+      "topicId": "flood",
       "type": "single",
       "text": "A flood warning is issued while you are at work. The ground floor is still dry. What do you do?",
       "options": [
@@ -354,6 +367,7 @@
     },
     {
       "id": "final-exam-q14",
+      "topicId": "flood",
       "type": "single",
       "text": "Water covers the car park, about ankle deep and moving. A colleague wants to walk to their car. What do you say?",
       "options": [
@@ -381,6 +395,7 @@
     },
     {
       "id": "final-exam-q15",
+      "topicId": "flood",
       "type": "single",
       "text": "After a flood, the building is declared safe. What is your first step inside?",
       "options": [
@@ -408,6 +423,7 @@
     },
     {
       "id": "final-exam-q16",
+      "topicId": "electrical-hazards",
       "type": "single",
       "text": "A colleague’s phone charger cable is frayed near the plug. What do you do?",
       "options": [
@@ -435,6 +451,7 @@
     },
     {
       "id": "final-exam-q17",
+      "topicId": "electrical-hazards",
       "type": "single",
       "text": "You smell burning plastic near a power strip under your desk. What do you do?",
       "options": [
@@ -462,6 +479,7 @@
     },
     {
       "id": "final-exam-q18",
+      "topicId": "electrical-hazards",
       "type": "single",
       "text": "A leak is dripping onto a floor socket. A colleague is about to unplug a lamp from it. What do you say?",
       "options": [
@@ -489,6 +507,7 @@
     },
     {
       "id": "final-exam-q19",
+      "topicId": "electrical-hazards",
       "type": "single",
       "text": "You need to clean a sticky printer. What comes first?",
       "options": [
@@ -516,6 +535,7 @@
     },
     {
       "id": "final-exam-q20",
+      "topicId": "panels-and-cables",
       "type": "single",
       "text": "Boxes are stacked in front of an electrical panel in the storeroom. What do you do?",
       "options": [
@@ -543,6 +563,7 @@
     },
     {
       "id": "final-exam-q21",
+      "topicId": "panels-and-cables",
       "type": "single",
       "text": "A switch has a tag saying “Work in progress – do not switch on”. The lights are off and you need them. What do you do?",
       "options": [
@@ -570,6 +591,7 @@
     },
     {
       "id": "final-exam-q22",
+      "topicId": "panels-and-cables",
       "type": "single",
       "text": "Which sign tells you that you must wear gloves?",
       "options": [
@@ -597,6 +619,7 @@
     },
     {
       "id": "final-exam-q23",
+      "topicId": "panels-and-cables",
       "type": "single",
       "text": "Your team wants to plug a heater, a kettle and a microwave into one extension lead. What do you say?",
       "options": [
@@ -624,6 +647,7 @@
     },
     {
       "id": "final-exam-q24",
+      "topicId": "panels-and-cables",
       "type": "single",
       "text": "A cable runs across the corridor to a projector. What is the best fix?",
       "options": [
@@ -651,6 +675,7 @@
     },
     {
       "id": "final-exam-q25",
+      "topicId": "electric-shock",
       "type": "single",
       "text": "A colleague is holding a kettle and shaking from an electric shock. What do you do first?",
       "options": [
@@ -678,6 +703,7 @@
     },
     {
       "id": "final-exam-q26",
+      "topicId": "electric-shock",
       "type": "single",
       "text": "The power is off. Your colleague is conscious and says they feel fine after the shock. What next?",
       "options": [
@@ -705,6 +731,7 @@
     },
     {
       "id": "final-exam-q27",
+      "topicId": "electric-shock",
       "type": "single",
       "text": "After a shock, the person is not breathing normally. What do you do?",
       "options": [
@@ -732,6 +759,7 @@
     },
     {
       "id": "final-exam-q28",
+      "topicId": "electric-shock",
       "type": "single",
       "text": "An electrical burn on a hand. How do you treat it?",
       "options": [
@@ -759,6 +787,7 @@
     },
     {
       "id": "final-exam-q29",
+      "topicId": "electric-shock",
       "type": "single",
       "text": "A power line has come down in the car park after a storm. What do you do?",
       "options": [
@@ -786,6 +815,7 @@
     },
     {
       "id": "final-exam-q30",
+      "topicId": "electric-shock",
       "type": "single",
       "text": "After the person is safe, what happens to the device that caused the shock?",
       "options": [
@@ -813,6 +843,7 @@
     },
     {
       "id": "final-exam-q31",
+      "topicId": "ladders",
       "type": "single",
       "text": "You need to change one light bulb in a 3 m ceiling. What is suitable?",
       "options": [
@@ -840,6 +871,7 @@
     },
     {
       "id": "final-exam-q32",
+      "topicId": "ladders",
       "type": "single",
       "text": "You need to paint a high wall for two days. What do you ask for?",
       "options": [
@@ -867,6 +899,7 @@
     },
     {
       "id": "final-exam-q33",
+      "topicId": "ladders",
       "type": "single",
       "text": "The only ladder in the store has a cracked rung. What do you do?",
       "options": [
@@ -894,6 +927,7 @@
     },
     {
       "id": "final-exam-q34",
+      "topicId": "ladders",
       "type": "single",
       "text": "A leaning ladder reaches 8 metres up a wall. How far from the wall should its feet be?",
       "options": [
@@ -921,6 +955,7 @@
     },
     {
       "id": "final-exam-q35",
+      "topicId": "ladders",
       "type": "single",
       "text": "You set up a stepladder behind a door that opens towards you. What do you do?",
       "options": [
@@ -948,6 +983,7 @@
     },
     {
       "id": "final-exam-q36",
+      "topicId": "ladders",
       "type": "single",
       "text": "You are on a ladder and the last bit of the job is just out of reach. What do you do?",
       "options": [
@@ -975,6 +1011,7 @@
     },
     {
       "id": "final-exam-q37",
+      "topicId": "ladders",
       "type": "single",
       "text": "You need to carry a toolbox up a ladder. How?",
       "options": [
@@ -1002,6 +1039,7 @@
     },
     {
       "id": "final-exam-q38",
+      "topicId": "platforms",
       "type": "single",
       "text": "A scaffold has a red tag. A colleague says, “It’s fine, I used it yesterday.” What do you do?",
       "options": [
@@ -1029,6 +1067,7 @@
     },
     {
       "id": "final-exam-q39",
+      "topicId": "platforms",
       "type": "single",
       "text": "A guardrail on a platform is missing on one side. What do you do?",
       "options": [
@@ -1056,6 +1095,7 @@
     },
     {
       "id": "final-exam-q40",
+      "topicId": "platforms",
       "type": "single",
       "text": "You can’t reach the top of a window from a platform. A colleague hands you a stepladder to put on it. What do you do?",
       "options": [
@@ -1083,6 +1123,7 @@
     },
     {
       "id": "final-exam-q41",
+      "topicId": "platforms",
       "type": "single",
       "text": "A colleague wants to push a mobile tower to the next room while you stay on top. What do you say?",
       "options": [
@@ -1110,6 +1151,7 @@
     },
     {
       "id": "final-exam-q42",
+      "topicId": "fall-protection",
       "type": "single",
       "text": "You need to clean gutters. Which option is best?",
       "options": [
@@ -1137,6 +1179,7 @@
     },
     {
       "id": "final-exam-q43",
+      "topicId": "fall-protection",
       "type": "single",
       "text": "A roof job has an unprotected edge. What is the next choice after avoiding work at height?",
       "options": [
@@ -1164,6 +1207,7 @@
     },
     {
       "id": "final-exam-q44",
+      "topicId": "fall-protection",
       "type": "single",
       "text": "You are trained to use a harness. Where do you clip on?",
       "options": [
@@ -1191,6 +1235,7 @@
     },
     {
       "id": "final-exam-q45",
+      "topicId": "fall-protection",
       "type": "single",
       "text": "A colleague falls from a stepladder and lies on the floor complaining of back pain. What do you do?",
       "options": [
@@ -1218,6 +1263,7 @@
     },
     {
       "id": "final-exam-q46",
+      "topicId": "labels",
       "type": "single",
       "text": "You find a cleaning product with a corrosion pictogram. What do you put on before using it?",
       "options": [
@@ -1245,6 +1291,7 @@
     },
     {
       "id": "final-exam-q47",
+      "topicId": "labels",
       "type": "single",
       "text": "Two products: one says “Danger”, the other “Warning”. Which is more hazardous?",
       "options": [
@@ -1272,6 +1319,7 @@
     },
     {
       "id": "final-exam-q48",
+      "topicId": "labels",
       "type": "single",
       "text": "A colleague got a product in their eye. Where do you look for first-aid advice?",
       "options": [
@@ -1299,6 +1347,7 @@
     },
     {
       "id": "final-exam-q49",
+      "topicId": "labels",
       "type": "single",
       "text": "You need to know which gloves to buy for a new product. Where do you look?",
       "options": [
@@ -1326,6 +1375,7 @@
     },
     {
       "id": "final-exam-q50",
+      "topicId": "storage",
       "type": "single",
       "text": "A colleague pours cleaner into an empty water bottle to take to another floor. What do you say?",
       "options": [
@@ -1353,6 +1403,7 @@
     },
     {
       "id": "final-exam-q51",
+      "topicId": "storage",
       "type": "single",
       "text": "A colleague wants to mix bleach with an acid toilet cleaner for a stronger effect. What do you say?",
       "options": [
@@ -1380,6 +1431,7 @@
     },
     {
       "id": "final-exam-q52",
+      "topicId": "storage",
       "type": "multiple",
       "text": "A store has flammable and corrosive products on the same shelf next to a radiator. What is wrong?",
       "options": [
@@ -1404,6 +1456,7 @@
     },
     {
       "id": "final-exam-q53",
+      "topicId": "storage",
       "type": "single",
       "text": "You dilute a concentrate. Which order is correct?",
       "options": [
@@ -1431,6 +1484,7 @@
     },
     {
       "id": "final-exam-q54",
+      "topicId": "storage",
       "type": "single",
       "text": "You need to move five large bottles of cleaner to another building. How?",
       "options": [
@@ -1458,6 +1512,7 @@
     },
     {
       "id": "final-exam-q55",
+      "topicId": "protective-equipment",
       "type": "single",
       "text": "You notice a small tear in your glove while pouring. What do you do?",
       "options": [
@@ -1485,6 +1540,7 @@
     },
     {
       "id": "final-exam-q56",
+      "topicId": "protective-equipment",
       "type": "single",
       "text": "In what order do you take off your apron, goggles and gloves?",
       "options": [
@@ -1512,6 +1568,7 @@
     },
     {
       "id": "final-exam-q57",
+      "topicId": "spills",
       "type": "single",
       "text": "A one-litre bottle of a known diluted cleaner spills in the storeroom. You are trained. What do you do?",
       "options": [
@@ -1539,6 +1596,7 @@
     },
     {
       "id": "final-exam-q58",
+      "topicId": "spills",
       "type": "single",
       "text": "An unknown liquid is leaking from a drum and there is a strong smell. What do you do?",
       "options": [
@@ -1566,6 +1624,7 @@
     },
     {
       "id": "final-exam-q59",
+      "topicId": "spills",
       "type": "single",
       "text": "A chemical splashes on a colleague’s leg through their trousers. What do you do?",
       "options": [
@@ -1593,6 +1652,7 @@
     },
     {
       "id": "final-exam-q60",
+      "topicId": "spills",
       "type": "single",
       "text": "Responders arrive for a chemical injury. What do you give them?",
       "options": [

@@ -26,3 +26,16 @@ it("tells about a test that is not passed, and nothing before the training start
     { title: "Topic test not passed", text: "Flood: 60%. You need 80%." },
   ]);
 });
+
+it("tells about the last attempt and one more from the instructor", () => {
+  const score = { correct: 43, total: 60 };
+  const attempts = [1, 2, 3].map((at) => ({ startedAt: at * 10, finishedAt: at * 10 + 1, score }));
+  const dueAt = new Date("2026-12-23T18:00:00").getTime();
+  const extra = { tasks: [], givenAt: 50, dueAt };
+  expect(notificationsOf({ ...emptyProgress, exam: { attempts, extra } })).toMatchObject([
+    { title: "One more attempt from your instructor", text: "Final exam: do your revision tasks, then try again by 23 Dec.", href: "/exams/final/extra" },
+    { title: "No attempts left", text: "Final exam: best attempt 72%. Your instructor has been told." },
+    { title: "Final exam not passed" },
+    { title: "Final exam not passed" },
+  ]);
+});

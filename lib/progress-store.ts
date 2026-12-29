@@ -48,7 +48,9 @@ export function writeProgress(accountId: string, progress: StudentProgress) {
 }
 
 export function updateProgress(accountId: string, change: (progress: StudentProgress) => StudentProgress) {
-  writeProgress(accountId, change(readProgress(accountId)));
+  const before = readProgress(accountId);
+  const after = change(before);
+  if (after !== before) writeProgress(accountId, after);
 }
 
 /** Clears the unfinished try of a quiz. */

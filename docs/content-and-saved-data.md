@@ -18,6 +18,7 @@ Progress is saved in the browser (`localStorage`), one value per account: `scena
 
 - **Ids:** lessons, scenarios and topics are saved by id. Keep the id when a text changes. Progress for an id that no longer exists is dropped when it is read.
 - **Quizzes and scenarios:** `firstScore` is the first finished try, `answers` the try that is not finished, `last` the answers of the last finished try, for the result and the review.
+- **Tests:** a running attempt has `answers` and no `finishedAt`; a finished one also has a `score`; one that was left has no `score` and no `answers`. An extra attempt keeps its tasks, `givenAt`, and when it opens and is due.
 - **Shape:** when the saved shape changes, raise `VERSION` in `lib/progress-store.ts`. Data of another version reads as "nothing done yet".
 - **Damaged data** also reads as "nothing done yet", so the app opens instead of failing.
 - **Blocked storage:** the app works for the visit, and nothing is kept after it.

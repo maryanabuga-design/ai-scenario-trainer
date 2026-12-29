@@ -10,6 +10,7 @@ import {
   type Attempt,
   type StudentProgress,
   type TestRecord,
+  revisionDone,
 } from "./progress";
 
 const HOUR = 60 * 60 * 1000;
@@ -61,17 +62,35 @@ describe("topic test", () => {
   it("needs the instructor after 3 attempts", () => {
     const attempts = [fail(start), fail(start), fail(start)];
     const later = start + 72 * HOUR;
-    const task = { kind: "lessons" as const, id: "evacuation" };
+    const tasks = [{ kind: "lessons" as const, id: "evacuation" }];
     expect(status({ attempts }, later)).toEqual({ state: "noAttempts" });
-    expect(status({ attempts, extra: { tasks: [{ ...task, done: false }] } }, later)).toEqual({
+    expect(status({ attempts, extra: { tasks, givenAt: later } }, later)).toEqual({
       state: "revision",
       tasksLeft: 1,
     });
-    const extra = { tasks: [{ ...task, done: true }], opensAt: later };
+    // withTest reads the lessons at `start`
+    const extra = { tasks, givenAt: start, opensAt: later };
     expect(status({ attempts, extra }, later - 1)).toMatchObject({ state: "waiting", opensAt: later });
     expect(status({ attempts, extra }, later)).toEqual({ state: "open", attemptsLeft: 1 });
     expect(status({ attempts: [...attempts, fail(later)], extra }, later + 48 * HOUR)).toEqual({ state: "noAttempts" });
   });
+});
+
+it("counts revision only after the instructor asked for it", () => {
+  const since = start + 100;
+  const score = { correct: 1, total: 6 };
+  const progress: StudentProgress = {
+    ...withTest({ attempts: [] }),
+    scenarios: { "a-colleague-collapses": { firstScore: score, doneAt: start, last: { answers: {}, at: start } } },
+  };
+  const lessons = { kind: "lessons" as const, id: "evacuation" };
+  const scenario = { kind: "scenario" as const, id: "a-colleague-collapses" };
+  expect(revisionDone(progress, lessons, since)).toEqual({ done: 0, total: 4 });
+  expect(revisionDone(progress, scenario, since)).toEqual({ done: 0, total: 1 });
+  progress.lessons["checking-the-route"].rereadAt = since;
+  progress.scenarios["a-colleague-collapses"].last = { answers: {}, at: since };
+  expect(revisionDone(progress, lessons, since)).toEqual({ done: 1, total: 4 });
+  expect(revisionDone(progress, scenario, since)).toEqual({ done: 1, total: 1 });
 });
 
 describe("the whole training", () => {

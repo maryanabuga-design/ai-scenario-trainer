@@ -4,6 +4,7 @@ const tones = {
   neutral: "bg-surface-muted text-text",
   /** On the page background. */
   white: "bg-surface text-text",
+  black: "bg-text text-text-on-dark",
   lesson: "bg-type-lesson-bg text-type-lesson-icon",
   scenario: "bg-type-scenario-bg text-type-scenario-icon",
   blocking: "bg-status-blocking-bg text-status-blocking-text",

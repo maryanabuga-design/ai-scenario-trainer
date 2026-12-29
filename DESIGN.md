@@ -37,6 +37,9 @@ The design source is the Design canvas "Scenario Trainer" (2026-12 redesign). Th
 | `--text-subtle` | #6B6B73 | meta lines, labels, chevrons |
 | `--text-on-dark` | #FFFFFF | text on black: primary button, toast |
 | `--text-on-dark-muted` | #C9C9D1 | second line of a toast |
+| `--track-on-dark` | rgba(255,255,255,0.24) | progress bar track on black |
+| `--border-on-dark` | rgba(255,255,255,0.2) | border of a button on black |
+| `--fill-on-dark` | rgba(255,255,255,0.06) | fill of a button on black |
 | `--scrim` | rgba(17,17,17,0.16) | behind sheets |
 | `--scrim-dialog` | rgba(17,17,17,0.32) | behind dialogs |
 | `--focus-ring` | #111111 | 2px ring, 2px away from the focused control; text and code fields: 1.5px, on the border |
@@ -127,6 +130,13 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes. Each
 - **Topic path:** three 28px circles joined by 2px lines: done black with a check, now a black ring with a dot, next a grey ring; 12/500 labels below.
 - **Learning screens:** a 44px back button, the title 15/600 in the middle or a 13px line on the right, and a white bar with the main button at the bottom. Results have a 180px badge, a `title-1` heading and a card with the score.
 - **Order card:** the option card with a drag handle and a number; drag it by the handle, or tap it and then its new place.
+- **Path card (Exams):** black, radius 20, padding 18: a 13px line, the training 22/600, a white date chip (radius 8, 13/600), a 6px white bar on `--track-on-dark` and a white 44px button.
+- **Path of tests (Exams):** 28px circles joined by a 2px line: passed black with a check, now a black ring with a dot, locked `--segment-off` with a lock. The card next to it is white; the one to do now has a 1.5px black border and a button; a locked one is `--track` with `--text-muted` text.
+- **Dark header:** the top of a test, the exam and the training details: black, a back button with `--border-on-dark`, a white date chip, the title in `title-1`.
+- **Fact tile:** white card, radius 16: a 36px icon tile, a value 18/600 and a 13px label; two in a row.
+- **Test timer:** black, 40px high, radius 12, a clock and 15/600 tabular digits. Screen readers hear when 5 minutes and 1 minute are left.
+- **Question numbers:** 44px squares, radius 10, in one row that scrolls: answered black, current white with a 2px black border, no answer a dashed `--border-control` outline.
+- **Certificate:** a white card with a second thin border inside, only black and grey, 12px small text. When it is printed or saved as PDF, only the certificate is on the page.
 - **Course chip:** 26px high, radius 8, the course chip colours, 13/600.
 - **Course switcher (student):** on Materials, Scenarios, Exams and Progress the course chip is a button: 36px high, radius 10, the course chip colours, 14/600, with a chevron. It opens the "Choose a course" sheet.
 - **Current course card (student Home):** radius 24 on the course chip background, padding 16; a 72px picture (radius 16), "Your course" in the course chip text colour, the course name 20/600, "N of M topics", a white "Change" button (36px, radius 12) top right, and a 6px progress bar on a white track with the % to its right. "Change" opens the "Choose a course" sheet.
@@ -138,7 +148,7 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes. Each
 - **Progress ring:** 56px, 6px line in the course colour on `--track`, 13/600 percent inside. For one task that is partly done; a test has an icon tile instead.
 - **Unread dot:** 7px black with a white edge, on the corner of the Messages and Notifications buttons. The button label says how many are unread.
 - **Message bubble:** radius 18 with a 6px corner on the sender's side, at most 300px wide. The instructor: white with a border, left. The student: black, right. The time is below in 12px.
-- **Note:** `--track` background, radius 16, a white icon tile, a 15/600 title and a 13px line.
+- **Note:** `--track` background, radius 16, a white icon tile, a 15/600 title and a 13px line; a chevron when it opens another screen.
 - **Option card (student):** white, radius 14, 1px `--border`; selected 1.5px black border; after Check the right/wrong answer colours with an icon and a label ("Your answer", "Correct answer").
 - **Bottom sheet:** white, radius 24 on top, a 36×4 handle (answer feedback has a 56px badge next to the title instead), over `--scrim`; used for answer feedback, hints and "Continue or start over". A sheet never opens another sheet.
 - **Dialog:** for leaving or finishing a test or exam; it states what happens to the attempt.
