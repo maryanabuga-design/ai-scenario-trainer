@@ -99,7 +99,7 @@ export function InstructorProfileView() {
             <p className="text-caption text-text-muted">Demo: no emails are sent. Your choices are kept in this browser.</p>
           </ProfileCard>
           <ProfileCard icon={CircleHelp} title="Help and support">
-            <ul className="divide-y divide-border">
+            <ul className="-mb-3 divide-y divide-border">
               <HelpRow icon={MessageCircle} title="Contact support" text="For technical problems with the app" href={mail(supportEmail, "Help with Scenario Trainer")} />
               <HelpRow icon={Send} title="Send feedback" text="Tell us what to improve" href={mail(supportEmail, "Feedback on Scenario Trainer")} />
             </ul>
@@ -117,7 +117,7 @@ const groupRow = "group flex w-full items-center gap-4 rounded-card bg-page p-4 
 function GroupContent({ group: { name, students, training, when, addedOn, picture } }: { group: InstructorGroup }) {
   return (
     <>
-      <Image src={`/images/${picture}.webp`} alt="" width={64} height={64} className="size-16 shrink-0 rounded-control object-cover" />
+      <Image src={`/images/${picture}.webp`} alt="" width={64} height={64} className="size-16 shrink-0 self-start rounded-control object-cover" />
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="text-body-lg font-semibold group-hover:underline">{name}</span>
         <span className="text-caption text-text-muted">{`${studentCount(students)} · ${training} · ${when}`}</span>

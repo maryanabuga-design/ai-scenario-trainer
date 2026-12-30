@@ -222,7 +222,7 @@ function UpdateRow({ update: { keys, kind, label, title, text, detail, at, stude
 
 function Section({ title, quiet = false, children }: { title: string; quiet?: boolean; children: ReactNode }) {
   return (
-    <section aria-label={title} className="rounded-card-lg border border-border bg-surface px-6 pt-5 pb-2">
+    <section aria-label={title} className="rounded-card-lg border border-border bg-surface px-6 pt-6 pb-2">
       <h2 className={quiet ? "text-body font-semibold text-text-muted" : "text-heading"}>{title}</h2>
       <ul>{children}</ul>
     </section>
@@ -265,7 +265,7 @@ function Row({
           {title}
         </h3>
         <p className="text-caption text-text-muted">{text}</p>
-        {detail && <p className="mt-1.5 rounded-control bg-page px-3 py-2.5 text-body-sm whitespace-pre-line text-text-secondary">{detail}</p>}
+        {detail && <p className="mt-1.5 rounded-option bg-page p-4 text-body-sm whitespace-pre-line text-text-secondary">{detail}</p>}
         {below && <div className="mt-2.5 flex flex-wrap gap-2">{below}</div>}
       </div>
       {aside}

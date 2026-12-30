@@ -124,7 +124,7 @@ export function ScenarioDetail({ scenario, topic, group, base, now }: { scenario
       </div>
       <div>
         <h3 className="text-body font-semibold">Steps</h3>
-        <ol>
+        <ol className="-mb-4">
           {scenario.steps.map(({ situation, question }, index) => (
             <li key={question.id} className="flex items-start gap-3 border-t border-border py-3 text-body-sm first:border-t-0">
               <NumberTile round>{index + 1}</NumberTile>

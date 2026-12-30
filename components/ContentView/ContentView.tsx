@@ -161,7 +161,7 @@ export function ContentView() {
       />
       <CourseChoice current={isExam ? FINAL_ID : course.id} />
       {toFix.length > 0 && !detail && (
-        <section aria-label="Questions to fix" className="flex items-center gap-4 rounded-card-lg border border-status-on-track-border bg-status-on-track-card px-5 py-4">
+        <section aria-label="Questions to fix" className="flex items-center gap-4 rounded-card-lg border border-status-on-track-border bg-status-on-track-card p-5">
           <IconTile icon={CircleQuestionMark} tone="on-track" />
           <div className="flex flex-1 flex-col gap-0.5">
             <h2 className="text-body font-semibold">{toFix.length === 1 ? "1 question needs a fix" : `${toFix.length} questions need a fix`}</h2>

@@ -27,7 +27,7 @@ export function GroupCard({
 }) {
   const count = invites.length;
   return (
-    <section aria-labelledby="group" className="flex flex-col gap-3 rounded-card-lg border border-border bg-surface px-7 py-6">
+    <section aria-labelledby="group" className="flex flex-col gap-3 rounded-card-lg border border-border bg-surface p-6">
       <div className="flex items-center justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <h2 id="group" className="text-heading">

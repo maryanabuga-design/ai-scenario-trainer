@@ -163,7 +163,7 @@ export function GiveAttemptDialog({
         </>
       }
     >
-      <dl aria-label={`${firstName}’s results`} className="grid grid-cols-3 gap-3 rounded-card bg-status-on-track-bg px-4 py-3.5">
+      <dl aria-label={`${firstName}’s results`} className="grid grid-cols-3 gap-3 rounded-card bg-status-on-track-bg p-4">
         <Fact
           label={testId === FINAL_ID ? "Final exam" : `${test.title} test`}
           value={best ? `${percent(best)}%` : "No score"}

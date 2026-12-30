@@ -108,7 +108,7 @@ export function StudentPanel({
           {student.name !== student.email && <p className="text-caption text-text-subtle wrap-anywhere">{student.email}</p>}
         </div>
       </div>
-      <div className={`flex flex-col items-start gap-2 rounded-card border px-4 py-3.5 ${tints[level]}`}>
+      <div className={`flex flex-col items-start gap-2 rounded-card border p-4 ${tints[level]}`}>
         <StatusChip level={level} icon={icon}>
           {label}
         </StatusChip>
@@ -275,7 +275,7 @@ function PanelHeader({ titleId, title, text, student, onBack, onClose }: { title
 
 function PanelNote({ children }: { children: ReactNode }) {
   return (
-    <div className="flex items-start gap-2.5 rounded-option bg-track px-3.5 py-3 text-caption text-text-secondary">
+    <div className="flex items-start gap-2.5 rounded-option bg-track p-4 text-caption text-text-secondary">
       <Info aria-hidden size={18} strokeWidth={1.5} className="shrink-0 text-text" />
       <p>{children}</p>
     </div>

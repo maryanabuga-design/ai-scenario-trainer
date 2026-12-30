@@ -85,7 +85,7 @@ export function LessonStatsView({ lessonId }: { lessonId: string }) {
               </button>
             }
           >
-            <ol>
+            <ol className="-mb-3">
               {lesson.sections.map(({ heading, text }, position) => (
                 <li key={position} className="flex items-start gap-3.5 border-t border-border py-3 first:border-t-0">
                   <NumberTile>{position + 1}</NumberTile>
@@ -104,7 +104,7 @@ export function LessonStatsView({ lessonId }: { lessonId: string }) {
           text={notPassed.length ? `${counted(notPassed.length, "student")}. They can retake the quiz, it doesn’t count towards the result.` : tried ? "Everyone who took the quiz passed." : "Nobody has taken the quiz yet."}
         >
           {notPassed.length > 0 && (
-            <ul>
+            <ul className="-mb-3">
               {notPassed.map(({ student, score: result, missed }) => (
                 <StudentRow
                   key={student.id}

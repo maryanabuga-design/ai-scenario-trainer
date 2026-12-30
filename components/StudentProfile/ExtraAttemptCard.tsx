@@ -25,7 +25,7 @@ export function PermissionBanner({
   return (
     <section
       aria-labelledby="permission"
-      className="flex items-start gap-4 rounded-card-lg border border-status-permission-card-border bg-status-permission-card px-6 py-5"
+      className="flex items-start gap-4 rounded-card-lg border border-status-permission-card-border bg-status-permission-card p-5"
     >
       <IconTile icon={KeyRound} tone="permission" />
       <div className="flex flex-1 flex-col gap-3">
@@ -52,7 +52,7 @@ export function PermissionBanner({
 export function AllowedCard({ firstName, extra, onCancel }: { firstName: string; extra: OpenExtra; onCancel: () => void }) {
   const { title, extra: given } = extra;
   return (
-    <section aria-label="Extra attempt" className="flex flex-col gap-2 rounded-card-lg border border-border bg-surface px-5 py-3.5">
+    <section aria-label="Extra attempt" className="flex flex-col gap-2 rounded-card-lg border border-border bg-surface p-5">
       <div className="flex items-center gap-3.5">
         <IconTile icon={LockOpen} tone="done" size={36} />
         <p className="flex-1 text-body-sm">

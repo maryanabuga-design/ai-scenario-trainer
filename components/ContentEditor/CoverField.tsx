@@ -25,7 +25,7 @@ export function CoverField({ lessonId, cover, minutes, onChange }: { lessonId: s
         <p className="text-caption text-text-muted">{`About ${minutes} min to read`}</p>
       </div>
       {open && (
-        <fieldset className="grid grid-cols-4 gap-2.5 rounded-option bg-page p-3">
+        <fieldset className="grid grid-cols-4 gap-2.5 rounded-option bg-page p-4">
           <legend className="sr-only">Choose a cover</legend>
           {choices.map(([file, text]) => {
             const chosen = (shown?.file ?? null) === file;

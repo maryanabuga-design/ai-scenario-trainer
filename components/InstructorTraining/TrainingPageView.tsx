@@ -62,7 +62,7 @@ export function TrainingPageView() {
 function CoursesCard({ group, now }: { group: GroupStudent[]; now: number }) {
   return (
     <ProfileCard icon={BookOpen} title="Courses" text={`${courses.length} courses for this group. Open a course to see its topics, lessons, quizzes and scenarios.`}>
-      <div className="flex items-center gap-3.5 rounded-card border border-status-on-track-card-border bg-status-on-track-card px-4 py-3">
+      <div className="flex items-center gap-3 rounded-card border border-status-on-track-card-border bg-status-on-track-card p-4">
         <IconTile icon={Calendar} tone="on-track" />
         <p className="flex flex-col gap-0.5">
           <span className="text-body font-semibold">One deadline for all courses: {deadlineDay()}</span>
@@ -132,7 +132,7 @@ function ExamCard({ group, now }: { group: GroupStudent[]; now: number }) {
     >
       <dl className="grid grid-cols-3 gap-2.5">
         {tiles.map(({ label, value, text, look }) => (
-          <div key={label} className={`flex flex-col gap-0.5 rounded-option px-4 py-3 ${look}`}>
+          <div key={label} className={`flex flex-col gap-0.5 rounded-option p-4 ${look}`}>
             <dt className="text-caption text-text-secondary">{label}</dt>
             <dd className="flex flex-col gap-0.5">
               <span className="text-title-3">{value}</span>
@@ -166,7 +166,7 @@ function RulesCard() {
     [`${questions} questions`, `${minutes} min`, `${passMark}% to pass`, `${attempts} attempts, ${HOURS_BETWEEN_ATTEMPTS} h apart`].join(" · ");
   return (
     <ProfileCard icon={Target} title="Rules">
-      <ul>
+      <ul className="-mb-3">
         <Rule icon={ClipboardList} title="Topic tests" text={line(TOPIC_TEST)} />
         <Rule icon={BookOpen} title="Final exam" text={line(FINAL_EXAM)} />
         <Rule icon={Award} title="Certificate" text={`One certificate for the whole training · valid for ${CERTIFICATE_MONTHS} months`} />

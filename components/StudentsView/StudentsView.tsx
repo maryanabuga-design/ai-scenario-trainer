@@ -34,7 +34,7 @@ function Banner({ icon, tone, title, text, children }: { icon: LucideIcon; tone:
   return (
     <section
       aria-label={title}
-      className={`flex items-center gap-4 rounded-card-lg border px-6 py-4 ${tone === "blue" ? "border-status-on-track-border bg-status-on-track-card" : "border-border bg-track"}`}
+      className={`flex items-center gap-4 rounded-card-lg border p-5 ${tone === "blue" ? "border-status-on-track-border bg-status-on-track-card" : "border-border bg-track"}`}
     >
       <IconTile icon={icon} tone={tone === "blue" ? "on-track" : "white"} size={48} />
       <div className="flex flex-1 flex-col gap-1">

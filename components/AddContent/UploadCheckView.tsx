@@ -78,7 +78,7 @@ export function UploadCheckView() {
   return (
     <>
       <AddHeader place={exampleFile.place} title="Check your file" text="We checked every question. Add the ready ones now and fix the rest here or in your file." />
-      <section aria-labelledby="files" className="flex flex-col gap-3 rounded-card-lg border border-border bg-surface p-5">
+      <section aria-labelledby="files" className="flex flex-col gap-3 rounded-card-lg border border-border bg-surface p-6">
         <div className="flex items-center justify-between gap-4">
           <h2 id="files" className="text-body font-semibold">
             Files
@@ -88,7 +88,7 @@ export function UploadCheckView() {
             {`Adding to ${placeName(exampleFile.place)}`}
           </p>
         </div>
-        <div className="flex items-center gap-3.5 rounded-option bg-page p-3">
+        <div className="flex items-center gap-3 rounded-option bg-page p-4">
           <IconTile icon={FileText} tone="white" />
           <p className="flex flex-1 flex-col gap-0.5">
             <span className="text-body font-semibold">{exampleFile.name}</span>
@@ -111,8 +111,8 @@ export function UploadCheckView() {
           { icon: Check, tone: "done" as const, title: `${ready.length} ready`, text: fresh.length === ready.length ? "Will be added now" : fresh.length === 0 ? "Already in the quiz" : `${ready.length - fresh.length} already in the quiz` },
           { icon: CircleAlert, tone: "blocking" as const, title: `${toFix.length} ${toFix.length === 1 ? "needs" : "need"} fixing`, text: toFix.length ? "Won’t be added now. They stay as drafts." : "Everything is fixed" },
         ].map(({ icon, tone, title, text }) => (
-          <li key={tone} className="flex items-center gap-3.5 rounded-card-lg border border-border bg-surface p-5">
-            <IconTile icon={icon} tone={tone} />
+          <li key={tone} className="flex items-center gap-4 rounded-card-lg border border-border bg-surface p-5">
+            <IconTile icon={icon} tone={tone} size={48} />
             <p className="flex flex-col">
               <span className="text-title-2">{title}</span>
               <span className="text-caption text-text-muted">{text}</span>
@@ -120,7 +120,7 @@ export function UploadCheckView() {
           </li>
         ))}
       </ul>
-      <section aria-labelledby="questions" className="rounded-card-lg border border-border bg-surface px-5 pt-4 pb-2">
+      <section aria-labelledby="questions" className="rounded-card-lg border border-border bg-surface px-6 pt-6 pb-2">
         <div className="flex items-center justify-between gap-4 pb-1">
           <h2 id="questions" className="text-title-3">
             Questions
