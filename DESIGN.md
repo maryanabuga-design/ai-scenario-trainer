@@ -168,7 +168,8 @@ A tile or a photo at the start of a box has the same space on the left as above 
 - **Progress bar:** 6px, radius 6, `--track`; fill black, or the course accent on course screens; the pass mark is a 2px black line. The main score of a screen has a 10px bar.
 - **Switch:** 48 by 28px, black when it is on and `--border-input` when it is off, with a white 22px knob; the whole row can be tapped, and the choice is saved at once.
 - **Link list (Profile):** a white card, radius 20, with rows divided by a thin line: a 36px icon tile, a 15/500 title, an optional 13px line and a chevron.
-- **Award:** a `--track` square, radius 24, with the badge, a 15/600 title and the date in 13px. A certificate that is not earned yet has a grey badge and a lock.
+- **Topic picture:** 150px high and cropped to fill; radius 14 inside a card on Materials, radius 20 at the top of the topic.
+- **Award:** a `--track` square, radius 24, with the badge, a 15/600 title and the date in 13px. An award with its own picture shows it over the whole square, without the badge. A certificate that is not earned yet has a grey badge and a lock.
 - **Profile photo:** a circle in place of the initials: 44px on Home, 64px on Profile, 88px on "Edit details".
 - **Readiness card (Progress):** white, radius 20: the practice score in `score`, the change this week, a 10px bar with the pass mark and one link to what to do next. It is about all courses, so it is black.
 - **Practice link (Progress):** `--fill-secondary`, radius 14, a 40px white icon tile, a 15/600 title, a 13px line and a chevron.
