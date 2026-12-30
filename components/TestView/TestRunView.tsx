@@ -79,12 +79,6 @@ function Timer({ endsAt }: { endsAt: number }) {
   );
 }
 
-/** "23 and 41", "3, 4 and 5" or "3, 4, 5, 6, 7 and 9 more" */
-function listNumbers(numbers: number[]) {
-  const shown = numbers.length > 6 ? [...numbers.slice(0, 5), `${numbers.length - 5} more`] : numbers;
-  return shown.length === 1 ? `${shown[0]}` : `${shown.slice(0, -1).join(", ")} and ${shown.at(-1)}`;
-}
-
 function Run({
   test,
   attempt,
@@ -104,14 +98,20 @@ function Run({
   const answers = attempt.answers ?? {};
   // after a reload the student goes on with the first question without an answer
   const [index, setIndex] = useState(() => Math.max(0, questions.findIndex(({ id }) => !answers[id])));
-  const [dialog, setDialog] = useState<"leave" | "finish" | null>(null);
+  const [dialog, setDialog] = useState<"leave" | "submit" | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const current = useRef<HTMLButtonElement>(null);
   const question = questions[index];
-  const last = index === questions.length - 1;
-  const missing = questions.flatMap(({ id }, position) => (answers[id] ? [] : [position + 1]));
+  const answered = questions.filter(({ id }) => answers[id]).length;
+  // steps already have an order, so they count as answered when the student goes on
+  const answeredHere = answers[question.id] !== undefined || question.type === "order";
+  const missing = questions.flatMap(({ id }, position) => (answers[id] || position === index ? [] : [position]));
+  /** The next question without an answer; after the last one it starts again from the first. */
+  const next = missing.find((position) => position > index) ?? missing[0];
+  const canSubmit = next === undefined && answeredHere;
   const attemptsLeft = Math.max(0, test.attempts - number);
   const shortName = topic ? "topic test" : "exam";
+  const submitText = topic ? "Submit test" : "Submit exam";
 
   useEffect(() => () => setDialog(null), []);
 
@@ -151,22 +151,22 @@ function Run({
           <p>
             Question {index + 1} of {questions.length}
           </p>
-          <p>{questions.length - missing.length} answered</p>
+          <p>{answered} answered</p>
         </div>
         <nav aria-label="Questions" className="-mx-4 mt-1.5 overflow-x-auto px-4 py-1 [scrollbar-width:none]">
           <ol className="flex w-max gap-1.5">
             {questions.map(({ id }, position) => {
-              const answered = answers[id] !== undefined;
+              const isAnswered = answers[id] !== undefined;
               const isCurrent = position === index;
               return (
                 <li key={id}>
                   <button
                     type="button"
                     ref={isCurrent ? current : undefined}
-                    aria-label={`Question ${position + 1}, ${answered ? "answered" : "not answered"}`}
+                    aria-label={`Question ${position + 1}, ${isAnswered ? "answered" : "not answered"}`}
                     aria-current={isCurrent ? "step" : undefined}
                     onClick={() => go(position)}
-                    className={`flex size-11 items-center justify-center rounded-nav text-caption ${isCurrent ? "border-2 border-text bg-surface font-semibold" : answered ? "bg-text font-medium text-text-on-dark" : "border border-dashed border-border-control bg-surface font-medium text-text-subtle"}`}
+                    className={`flex size-11 items-center justify-center rounded-nav text-caption ${isCurrent ? "border-2 border-text bg-surface font-semibold" : isAnswered ? "bg-text font-medium text-text-on-dark" : "border border-dashed border-border-control bg-surface font-medium text-text-subtle"}`}
                   >
                     {position + 1}
                   </button>
@@ -191,32 +191,36 @@ function Run({
           />
         </div>
       </main>
-      <div className="sticky bottom-0 z-10 flex gap-2 border-t border-border bg-surface px-4 pt-3 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
+      <div className="sticky bottom-0 z-10 flex flex-wrap gap-2 border-t border-border bg-surface px-4 pt-3 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
+        <p role="status" className="w-full text-center text-caption text-text-muted empty:hidden">
+          {next === undefined && !answeredHere && `This is the last question without an answer. Answer it to submit the ${shortName}.`}
+        </p>
         <Button variant="secondary" disabled={index === 0} onClick={() => go(index - 1)}>
           Previous
         </Button>
         <div className="flex flex-1 flex-col">
           <Button
             wide
+            disabled={next === undefined && !answeredHere}
             onClick={() => {
               keepOrder();
-              if (last) setDialog("finish");
-              else go(index + 1);
+              if (canSubmit) setDialog("submit");
+              else go(next);
             }}
           >
-            {last ? `Finish ${shortName}` : "Next"}
+            {canSubmit ? submitText : "Next"}
           </Button>
         </div>
       </div>
       <Dialog
-        open={dialog === "finish"}
+        open={dialog === "submit"}
         onClose={() => setDialog(null)}
         icon={Lock}
-        title={`Finish the ${shortName}?`}
+        title={`Submit the ${shortName}?`}
         actions={
           <>
             <Button wide onClick={() => onChange(submitAttempt)}>
-              Submit {shortName}
+              {submitText}
             </Button>
             <Button variant="secondary" wide onClick={() => setDialog(null)}>
               Back to questions
@@ -226,11 +230,8 @@ function Run({
       >
         <p>
           <strong className="font-semibold text-text">
-            {missing.length === 0
-              ? `All ${questions.length} questions are answered.`
-              : `${missing.length === 1 ? "1 question has" : `${missing.length} questions have`} no answer: ${listNumbers(missing)}.`}
+            All {questions.length} questions are answered.
           </strong>{" "}
-          {missing.length > 0 && (missing.length === 1 ? "It’ll count as wrong. " : "They’ll count as wrong. ")}
           You can’t change answers after you submit.
         </p>
       </Dialog>
@@ -252,7 +253,7 @@ function Run({
       >
         <p>
           If you leave now, this attempt ends and{" "}
-          <strong className="font-semibold text-text">your answers won’t be saved</strong>. It counts as used: you’ll have{" "}
+          <strong className="font-semibold text-text">your answers won’t be saved</strong>. It still counts, so you’ll have{" "}
           {attemptsLeft === 0 ? "no attempts" : attemptsLeft === 1 ? "1 attempt" : `${attemptsLeft} attempts`} left.
         </p>
       </Dialog>

@@ -16,7 +16,6 @@ import { certificateHref, testAnswersHref, testExtraHref, testHref, topicHref } 
 import { isPass, percent } from "@/lib/scoring";
 import { nextTopic } from "@/lib/topic-step";
 import { HOURS_BETWEEN_ATTEMPTS, PASS_MARK } from "@/lib/training-rules";
-import { SkipWait } from "./SkipWait";
 import { useAssessment } from "./useAssessment";
 
 export function TestResultView({ testId }: { testId: string }) {
@@ -71,7 +70,6 @@ export function TestResultView({ testId }: { testId: string }) {
             <ButtonLink href="/exams" variant={review ? "secondary" : "primary"} wide>
               Back to exams
             </ButtonLink>
-            {status.state === "waiting" && <SkipWait test={test} href={testHref(test.id)} />}
           </>
         )
       }

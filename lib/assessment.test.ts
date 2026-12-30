@@ -6,6 +6,8 @@ import {
   findAssessment,
   leaveAttempt,
   saveAnswer,
+  isWaiting,
+  skipAllWaits,
   skipWait,
   startAttempt,
   statusOf,
@@ -63,6 +65,18 @@ describe("an attempt", () => {
     const waiting = { ...ready, tests: { flood: { attempts, extra } } };
     expect(statusOf(waiting, flood, start).state).toBe("waiting");
     expect(statusOf(skipWait(waiting, flood, start), flood, start)).toEqual({ state: "open", attemptsLeft: 1 });
+  });
+
+  it("can skip the wait of every test at once", () => {
+    const left = leaveAttempt(startAttempt(ready, flood, start), flood, start + MINUTE);
+    const now = start + 2 * MINUTE;
+    const both = { ...left, tests: { ...left.tests, evacuation: left.tests.flood } };
+    expect(isWaiting(both, now)).toBe(true);
+    const skipped = skipAllWaits(both, now);
+    expect(isWaiting(skipped, now)).toBe(false);
+    expect(skipped.tests.flood.attempts).toHaveLength(1);
+    expect(skipped.tests.evacuation.attempts).toHaveLength(1);
+    expect(skipAllWaits(skipped, now)).toBe(skipped);
   });
 
   it("sends the answers when the time is over", () => {

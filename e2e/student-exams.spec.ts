@@ -71,17 +71,29 @@ test("a topic test from the start to the review", async ({ page }) => {
       await expect(visible(page, "Question 2 of 20")).toBeVisible();
       await expect(visible(page, "1 answered")).toBeVisible();
     }
-    // question 14 stays without an answer
+    // question 14 is left out at first
     if (index !== 13) await answer(page, question);
-    if (index < 19) await page.getByRole("button", { name: "Next", exact: true }).click();
+    await page.getByRole("button", { name: "Next", exact: true }).click();
   }
-  await page.getByRole("button", { name: "Finish topic test" }).click();
-  await expect(page.getByRole("dialog", { name: "Finish the topic test?" })).toContainText("1 question has no answer: 14.");
+  // after the last question the test goes back to the one without an answer
+  await expect(visible(page, "Question 14 of 20")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Next", exact: true })).toBeDisabled();
+  await expect(page.getByText("This is the last question without an answer. Answer it to submit the topic test.")).toBeVisible();
   expect(await accessibilityProblems(page)).toEqual([]);
-  await page.getByRole("button", { name: "Submit topic test" }).click();
+  // a wrong answer: this question is the one to review
+  const { options, correct } = questions[13];
+  await page.locator("fieldset label").filter({ hasText: options.find(({ id }) => !correct.includes(id))?.text }).first().click();
+  await expect(page.getByRole("button", { name: "Submit test" })).toBeEnabled();
+  // every question has the button now
+  await page.getByRole("button", { name: "Question 3, answered" }).click();
+  await page.getByRole("button", { name: "Submit test" }).click();
+  const submit = page.getByRole("dialog", { name: "Submit the topic test?" });
+  await expect(submit).toContainText("All 20 questions are answered.");
+  expect(await accessibilityProblems(page)).toEqual([]);
+  await submit.getByRole("button", { name: "Submit test" }).click();
 
   await expect(page.getByRole("heading", { name: "Topic test passed" })).toBeVisible();
-  // one without an answer, and the steps were not in the right order
+  // one wrong answer, and the steps were not in the right order
   await expect(visible(page, "90%")).toBeVisible();
   await expect(page.getByText("Next: Flood lessons")).toBeVisible();
   expect(await accessibilityProblems(page)).toEqual([]);
@@ -98,23 +110,33 @@ test("leaving a test uses the attempt", async ({ page }) => {
   await page.getByRole("button", { name: "Start topic test" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Start topic test" }).click();
   await page.getByRole("button", { name: "Leave the topic test" }).click();
-  await expect(page.getByRole("dialog", { name: "Leave the topic test?" })).toContainText("you’ll have 2 attempts left");
+  await expect(page.getByRole("dialog", { name: "Leave the topic test?" })).toContainText(
+    "If you leave now, this attempt ends and your answers won’t be saved. It still counts, so you’ll have 2 attempts left.",
+  );
   await page.getByRole("button", { name: "Leave and end attempt" }).click();
   await expect(page.getByText(/^Next attempt opens tomorrow, .* 2 attempts left$/)).toBeVisible();
 
   // the demo can skip the wait, and the used attempt stays used
   await page.getByRole("link", { name: "See details" }).click();
-  await expect(page.getByRole("button", { name: "Demo: skip the 24-hour wait" })).toBeVisible();
+  await expect(page.getByText(/^Next attempt opens tomorrow, [0-9:]+\.$/)).toBeVisible();
+  await expect(page.getByRole("button", { name: /24-hour wait/ })).toHaveCount(0);
+  await page.goto("/profile");
+  await page.getByRole("button", { name: /Skip the 24-hour wait for tests/ }).click();
+  await expect(page.getByText("Wait skipped")).toBeVisible();
   expect(await accessibilityProblems(page)).toEqual([]);
-  await page.getByRole("button", { name: "Demo: skip the 24-hour wait" }).click();
+  await page.getByRole("button", { name: /Skip the 24-hour wait for tests/ }).click();
+  await expect(page.getByText("Nothing to skip")).toBeVisible();
+  await page.goto("/exams/first-aid");
   await page.getByRole("button", { name: "Start topic test" }).click();
   await expect(page.getByRole("dialog", { name: "Start attempt 2 of 3?" })).toBeVisible();
 });
 
-test("the final exam can skip the wait from its result", async ({ page }) => {
+test("Profile skips the wait of the final exam", async ({ page }) => {
   await signedIn(page, { ...examReady, exam: { attempts: [examAttempt(0, 40)] } });
-  await page.goto("/exams/final/result");
-  await page.getByRole("button", { name: "Demo: skip the 24-hour wait" }).click();
+  await page.goto("/profile");
+  await page.getByRole("button", { name: /Skip the 24-hour wait for tests/ }).click();
+  await expect(page.getByText("Wait skipped")).toBeVisible();
+  await page.goto("/exams/final");
   await page.getByRole("button", { name: "Start final exam" }).click();
   await expect(page.getByRole("dialog", { name: "Start attempt 2 of 3?" })).toBeVisible();
 });
@@ -160,9 +182,10 @@ test("the final exam starts, and passing it gives the certificate", async ({ pag
     await answer(page, question);
     if (index < 59) await page.getByRole("button", { name: "Next", exact: true }).click();
   }
-  await page.getByRole("button", { name: "Finish exam" }).click();
-  await expect(page.getByRole("dialog")).toContainText("All 60 questions are answered.");
   await page.getByRole("button", { name: "Submit exam" }).click();
+  const submit = page.getByRole("dialog", { name: "Submit the exam?" });
+  await expect(submit).toContainText("All 60 questions are answered.");
+  await submit.getByRole("button", { name: "Submit exam" }).click();
   await expect(page.getByRole("heading", { name: "Training complete" })).toBeVisible();
   await page.getByRole("link", { name: "View certificate" }).click();
   await expect(page.getByRole("heading", { name: "Maryana Buga" })).toBeVisible();

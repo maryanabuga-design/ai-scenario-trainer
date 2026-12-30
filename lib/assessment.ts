@@ -168,6 +168,11 @@ export function skipWait(progress: StudentProgress, test: Assessment, now: numbe
   });
 }
 
+export const isWaiting = (progress: StudentProgress, now: number) => assessments.some((test) => statusOf(progress, test, now).state === "waiting");
+
+/** The same for every test and the final exam. */
+export const skipAllWaits = (progress: StudentProgress, now: number) => assessments.reduce((current, test) => skipWait(current, test, now), progress);
+
 /** When the time runs out, the answers so far are sent, also while the app was closed. */
 export function closeEndedAttempts(progress: StudentProgress, now: number) {
   return assessments.reduce((current, test) => {

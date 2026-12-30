@@ -10,7 +10,7 @@ export function LinkList({ children }: { children: ReactNode }) {
 
 type Row = { icon: LucideIcon; title: string; text?: string };
 
-function RowContent({ icon, title, text }: Row) {
+function RowContent({ icon, title, text, instant }: Row & { instant?: boolean }) {
   return (
     <>
       <IconTile icon={icon} size={36} />
@@ -18,7 +18,7 @@ function RowContent({ icon, title, text }: Row) {
         <span className="text-body font-medium">{title}</span>
         {text && <span className="text-caption text-text-subtle">{text}</span>}
       </span>
-      <ChevronRight aria-hidden size={18} strokeWidth={1.5} className="shrink-0 text-text-subtle" />
+      {!instant && <ChevronRight aria-hidden size={18} strokeWidth={1.5} className="shrink-0 text-text-subtle" />}
     </>
   );
 }
@@ -35,12 +35,12 @@ export function LinkRow({ href, ...row }: Row & { href: string }) {
   );
 }
 
-/** A row that opens a dialog. */
-export function ButtonRow({ onClick, ...row }: Row & { onClick: () => void }) {
+/** A row that opens a dialog, or with `instant` does something at once. */
+export function ButtonRow({ onClick, instant = false, ...row }: Row & { onClick: () => void; instant?: boolean }) {
   return (
     <li>
-      <button type="button" aria-haspopup="dialog" onClick={onClick} className={look}>
-        <RowContent {...row} />
+      <button type="button" aria-haspopup={instant ? undefined : "dialog"} onClick={onClick} className={look}>
+        <RowContent {...row} instant={instant} />
       </button>
     </li>
   );
