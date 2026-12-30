@@ -5,7 +5,7 @@ import type { LessonFormState } from "./useLessonForm";
 export function SectionsEditor({ sections: { checked, ...rest } }: { sections: LessonFormState["sections"] }) {
   const { onChange } = rest;
   return (
-    <RowsEditor name="Section" titleOf={({ heading }) => heading || "No heading yet"} {...rest}>
+    <RowsEditor name="Section" titleOf={({ heading }) => heading || "No heading yet"} deleteText={({ heading }) => `${heading.trim() ? `“${heading.trim()}”` : "This section"} and its text will be removed from this lesson.`} {...rest}>
       {(row) => {
         const change = (part: Partial<typeof row>) => onChange((rows) => rows.map((other) => (other.key === row.key ? { ...other, ...part } : other)));
         return (

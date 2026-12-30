@@ -109,8 +109,9 @@ test("students read the edited lesson", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1, name: "Edit lesson" })).toBeVisible();
   expect(await accessibilityProblems(page)).toEqual([]);
   await page.getByLabel("Title").fill("When the alarm starts");
-  await button(page, "Actions for section 1").click();
-  await page.getByRole("menuitem", { name: "Move down" }).click();
+  await button(page, "Reorder section 1").press("Space");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Space");
   await button(page, "Add a section").click();
   await button(page, "Save changes").click();
   await expect(page.getByText("Write a heading.")).toBeVisible();
