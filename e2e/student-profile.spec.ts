@@ -83,6 +83,8 @@ test("Awards opens earlier certificates and the one of this training", async ({ 
   await page.goto("/profile/awards");
   await expect(page.getByRole("link", { name: /^Workplace safety training/ })).toHaveAttribute("href", "/exams");
   expect(await accessibilityProblems(page)).toEqual([]);
+  await expect(page.getByRole("link", { name: "Fire extinguishers" }).getByRole("img", { name: "A red fire extinguisher with a yellow band" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "First aid at work" }).getByRole("img", { name: "A hard hat with a rolled certificate and a gold medal" })).toBeVisible();
   await page.getByRole("link", { name: /^Flood readiness/ }).click();
   await expect(page.getByText("This certificate expired on 28 Nov 2026.")).toBeVisible();
   await expect(page.getByRole("article", { name: "Training certificate" })).toContainText("No. ST-2025-0398");

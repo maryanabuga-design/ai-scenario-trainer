@@ -1,7 +1,7 @@
 {
   "maryana": [
-    { "id": "fire-extinguishers", "title": "Fire extinguishers", "number": "ST-2026-0417", "issuedAt": "2026-12-02T12:00:00" },
-    { "id": "first-aid-at-work", "title": "First aid at work", "number": "ST-2026-0093", "issuedAt": "2026-03-03T12:00:00" },
+    { "id": "fire-extinguishers", "title": "Fire extinguishers", "number": "ST-2026-0417", "issuedAt": "2026-12-02T12:00:00", "image": { "src": "/images/award-fire-extinguisher.webp", "alt": "A red fire extinguisher with a yellow band" } },
+    { "id": "first-aid-at-work", "title": "First aid at work", "number": "ST-2026-0093", "issuedAt": "2026-03-03T12:00:00", "image": { "src": "/images/award-hard-hat-scroll.webp", "alt": "A hard hat with a rolled certificate and a gold medal" } },
     { "id": "fire-warden-duties", "title": "Fire warden duties", "number": "ST-2026-0012", "issuedAt": "2026-01-14T12:00:00" },
     { "id": "flood-readiness", "title": "Flood readiness", "number": "ST-2025-0398", "issuedAt": "2025-11-28T12:00:00" },
     { "id": "electrical-safety", "title": "Electrical safety", "number": "ST-2025-0351", "issuedAt": "2025-10-20T12:00:00" },
