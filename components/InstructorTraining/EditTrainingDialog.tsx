@@ -109,7 +109,7 @@ export function EditTrainingDialog({
           return (
             <label
               key={value}
-              className={`flex min-h-16 cursor-pointer items-center gap-3.5 rounded-option border px-4 py-3 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-text ${chosen ? "border-text" : "border-border hover:bg-page"}`}
+              className={`flex cursor-pointer items-center gap-3 rounded-option border p-3 pr-4 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-text ${chosen ? "border-text" : "border-border hover:bg-page"}`}
             >
               <input
                 type="radio"
@@ -128,7 +128,7 @@ export function EditTrainingDialog({
           );
         })}
       </fieldset>
-      <div className="flex flex-col gap-4 rounded-option bg-page p-4.5">
+      <div className="flex flex-col gap-4 rounded-option bg-page p-4">
         {section === "deadline" && <DeadlineForm {...form} />}
         {section === "topics" && <TopicsForm {...form} courseId={courseId} action={action} onAction={setAction} />}
         {section === "rules" && <RulesForm {...form} />}

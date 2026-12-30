@@ -27,21 +27,21 @@ export function UpdateCard({
   }, []);
 
   return (
-    <div role="status" className="fixed top-6 right-6 z-30 w-[400px]">
+    <div role="status" className="fixed top-6 right-6 z-30 w-[480px]">
       {shown && update && (
         <div className="flex items-start gap-3 rounded-card border border-border bg-surface p-4 shadow-dialog">
           <IconTile icon={CircleAlert} tone="blocking" />
-          <div className="flex min-w-0 flex-1 flex-col items-start gap-0.5">
+          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
             <p className="text-micro font-normal text-text-muted">Students · New update</p>
             <p className="text-body font-semibold">{update.title}</p>
-            <p className="mb-2.5 text-caption text-text-secondary">{update.text}</p>
-            <div className="flex flex-wrap gap-2">
-              <Button size="desktop" onClick={onGive}>
+            <p className="mb-3 text-caption text-text-secondary">{update.text}</p>
+            <div className="flex items-center gap-2">
+              <Button variant="secondary" size="desktop" onClick={onGive}>
                 Give one more attempt
               </Button>
-              <Button variant="secondary" size="desktop" onClick={onOpen}>
+              <button type="button" onClick={onOpen} className="min-h-11 px-2.5 text-body-sm font-medium underline underline-offset-4">
                 Open student
-              </Button>
+              </button>
             </div>
           </div>
           <button

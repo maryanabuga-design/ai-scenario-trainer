@@ -16,7 +16,7 @@ export function SaveNote({ children }: { children: string }) {
 /** The white bar with the buttons under a page that adds questions. */
 export function ActionBar({ note, children }: { note: string; children: ReactNode }) {
   return (
-    <div className="flex items-center gap-3 rounded-card-lg border border-border bg-surface px-5 py-4">
+    <div className="flex items-center gap-3 rounded-card-lg border border-border bg-surface p-5">
       <IconTile icon={Shield} />
       <p className="flex-1 text-body-sm text-text-secondary">{note}</p>
       <div className="flex gap-2">{children}</div>

@@ -24,7 +24,7 @@ export function QuestionCheckView() {
       {first ? (
         <>
           <PageHeader title={needFix(list.length)} description={`Our check found ${list.length === 1 ? "it" : "them"} in ${whereToFix(list)}. Students don’t see ${list.length === 1 ? "it until you fix it" : "them until you fix them"}.`} />
-          <section aria-labelledby="to-fix" className="rounded-card-lg border border-border bg-surface px-6 pt-5 pb-2">
+          <section aria-labelledby="to-fix" className="rounded-card-lg border border-border bg-surface px-6 pt-6 pb-2">
             <h2 id="to-fix" className="text-heading">
               What to fix
             </h2>

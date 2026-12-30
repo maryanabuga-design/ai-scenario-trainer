@@ -19,7 +19,8 @@ export const cardLook = "rounded-card-lg border border-border bg-surface p-6";
 export function ProfileCard({ icon, title, text, aside, children }: { icon: LucideIcon; title: string; text?: string; aside?: ReactNode; children: ReactNode }) {
   const id = useId();
   return (
-    <section aria-labelledby={id} className={`${cardLook} flex flex-col gap-3`}>
+    // the last row of a table has its own space below
+    <section aria-labelledby={id} className={`${cardLook} flex flex-col gap-3 [&>table:last-child]:-mb-4`}>
       <div className="flex items-center gap-3">
         <IconTile icon={icon} size={36} />
         <h2 id={id} className="text-title-3">

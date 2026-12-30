@@ -124,7 +124,7 @@ export function UploadFileView() {
           </a>
         </section>
       </div>
-      <div className="flex items-center gap-4 rounded-card-lg border border-border bg-surface px-5 py-4">
+      <div className="flex items-center gap-4 rounded-card-lg border border-border bg-surface p-5">
         <ButtonLink href={contentHref} variant="secondary" size="desktop">
           Back
         </ButtonLink>

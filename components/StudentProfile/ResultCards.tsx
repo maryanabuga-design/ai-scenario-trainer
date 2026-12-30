@@ -65,7 +65,7 @@ export function ExamCard({ student, now }: { student: GroupStudent; now: number 
   ];
   return (
     <ProfileCard icon={Award} title="Final exam" text={`${EXAM_TEXT} It has its own ${FINAL_EXAM.attempts} attempts. Click a row to see the answers.`}>
-      <dl className="grid grid-cols-3 gap-3 rounded-option bg-track px-4 py-3">
+      <dl className="grid grid-cols-3 gap-3 rounded-option bg-track p-4">
         {facts.map(({ label, value }) => (
           <div key={label} className="flex flex-col gap-0.5">
             <dt className="text-micro font-normal text-text-secondary">{label}</dt>

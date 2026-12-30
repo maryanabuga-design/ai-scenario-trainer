@@ -38,7 +38,7 @@ const topicTexts: Record<Kind, string> = {
 function Choice({ name, chosen, onChoose, media, title, text }: { name: string; chosen: boolean; onChoose: () => void; media: ReactNode; title: string; text: string }) {
   return (
     <label
-      className={`flex min-h-16 cursor-pointer items-center gap-3.5 rounded-option border px-4 py-2.5 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-text ${chosen ? "border-text" : "border-border hover:bg-page"}`}
+      className={`flex cursor-pointer items-center gap-3 rounded-option border p-3 pr-4 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-text ${chosen ? "border-text" : "border-border hover:bg-page"}`}
     >
       <input type="radio" name={name} checked={chosen} onChange={onChoose} className="sr-only" />
       {media}

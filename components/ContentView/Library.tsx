@@ -76,7 +76,7 @@ export function Library({
                   aria-expanded={open}
                   disabled={narrowed}
                   onClick={() => setToggled({ ...toggled, [id]: !open })}
-                  className="flex min-h-14 w-full items-center gap-2.5 rounded-control px-2.5 text-left text-body font-semibold enabled:hover:bg-page"
+                  className="flex min-h-14 w-full items-center gap-2.5 rounded-control px-4 text-left text-body font-semibold enabled:hover:bg-page"
                 >
                   <Chevron aria-hidden size={18} strokeWidth={1.75} className="shrink-0" />
                   {title}
@@ -85,7 +85,7 @@ export function Library({
               {open &&
                 groups.map((group) => (
                   <div key={group.title} className="border-t border-border pt-2.5 pb-1.5 first-of-type:border-t-0 first-of-type:pt-0">
-                    <h3 className="flex justify-between px-2.5 text-micro text-text-subtle">
+                    <h3 className="flex justify-between px-4 text-micro text-text-subtle">
                       {group.title}
                       <span>{group.items.length}</span>
                     </h3>
@@ -112,7 +112,7 @@ function Row({ item: { kind, title, text, open, fix }, base, chosen }: { item: L
         href={contentPageHref({ ...base, ...open })}
         scroll={false}
         aria-current={chosen ? "true" : undefined}
-        className={`flex min-h-16 items-center gap-3 rounded-control px-2.5 py-2 ${chosen ? "bg-surface-muted" : "hover:bg-page"}`}
+        className={`flex min-h-16 items-center gap-3 rounded-control px-4 py-2 ${chosen ? "bg-surface-muted" : "hover:bg-page"}`}
       >
         <IconTile icon={icon} tone={chosen ? "black" : fix ? "blocking" : tone} size={32} />
         <span className="flex min-w-0 flex-col gap-px">

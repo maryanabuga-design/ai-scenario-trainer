@@ -66,7 +66,7 @@ export function TopicStatsView({ topicId }: { topicId: string }) {
             <h2 id="lessons" className="text-heading">
               Lessons
             </h2>
-            <ol className="mt-2">
+            <ol className="mt-2 -mb-4">
               {lessons.map(({ lesson, read: readers, score: quiz }, index) => (
                 <li key={lesson.id} className="border-t border-border first:border-t-0">
                   <Link href={trainingLessonHref(lesson.id)} className="group flex min-h-16 items-center gap-3.5 py-3">
@@ -84,7 +84,7 @@ export function TopicStatsView({ topicId }: { topicId: string }) {
             <h2 id="scenarios" className="text-heading">
               Scenarios
             </h2>
-            <ol className="mt-2">
+            <ol className="mt-2 -mb-4">
               {scenarios.map(({ scenario, done, score: result }, index) => (
                 <li key={scenario.id} className="border-t border-border first:border-t-0">
                   <Link href={contentPageHref({ scenario: scenario.id })} className="group flex min-h-16 items-center gap-3.5 py-3">

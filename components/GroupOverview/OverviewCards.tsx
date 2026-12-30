@@ -15,7 +15,7 @@ import { someNames } from "@/lib/names";
 function Card({ icon, title, aside, children }: { icon: LucideIcon; title: string; aside?: ReactNode; children: ReactNode }) {
   const id = `card-${title.toLowerCase().replace(/ /g, "-")}`;
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-3 rounded-card-lg border border-border bg-surface px-6 py-5">
+    <section aria-labelledby={id} className="flex flex-col gap-3 rounded-card-lg border border-border bg-surface p-6">
       <div className="flex items-center gap-3">
         <IconTile icon={icon} size={36} />
         <h2 id={id} className="flex-1 text-heading">

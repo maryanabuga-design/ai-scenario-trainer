@@ -21,5 +21,6 @@ Taken on 29 December 2026 from the finished app. The numbers are the screen grou
 | I11 · Updates and Messages | [`stage-4-updates-messages/`](stage-4-updates-messages/) | 10 |
 | I12 · Account | [`stage-4-account/`](stage-4-account/) | 5 |
 | Not in the design: page not found, the skip link, Results at 1024px | [`stage-5/`](stage-5/) | 3 |
+| Before and after the fixes from the review of the live instructor app | [`review-fixes/`](review-fixes/) | 9 |
 
 `stage-2/` shows the foundation before the screens were built. The numbered pictures next to this file and `desktop/` show the version before the redesign.

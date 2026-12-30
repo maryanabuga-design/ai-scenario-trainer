@@ -97,13 +97,13 @@ function WriteQuestions({ place }: { place: Place }) {
       <AddHeader place={place} title="Write questions" text={`For the ${placeKind(place)}: ${placeName(place)}. Drafts save as you type.`} />
       <div className="grid grid-cols-[320px_minmax(0,1fr)] items-start gap-6">
         <section aria-label="Questions" className="flex flex-col gap-2 rounded-card-lg border border-border bg-surface p-4">
-          <h2 className="px-3 pb-1 text-caption font-semibold text-text-muted">{counted(list.length, "question")}</h2>
+          <h2 className="px-4 pb-1 text-caption font-semibold text-text-muted">{counted(list.length, "question")}</h2>
           <ol className="flex flex-col gap-1">
             {list.map(({ id, question }, index) => {
               const chosen = id === open.id;
               return (
                 <li key={id}>
-                  <button type="button" aria-current={chosen ? "true" : undefined} onClick={() => show(id)} className={`flex min-h-16 w-full items-center gap-3 rounded-control px-3 py-2 text-left ${chosen ? "bg-surface-muted" : "hover:bg-page"}`}>
+                  <button type="button" aria-current={chosen ? "true" : undefined} onClick={() => show(id)} className={`flex min-h-16 w-full items-center gap-3 rounded-control px-4 py-2 text-left ${chosen ? "bg-surface-muted" : "hover:bg-page"}`}>
                     <span aria-hidden className={`flex size-7 shrink-0 items-center justify-center rounded-tile text-caption font-semibold ${chosen ? "bg-text text-text-on-dark" : "bg-surface-muted"}`}>
                       {index + 1}
                     </span>

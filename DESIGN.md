@@ -129,6 +129,18 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes. Each
 - Cards: `--surface`, 1px `--border`, no shadow. Only layers above the page have a soft shadow: sheets `0 -8px 30px rgba(17,17,17,0.08)`, dialogs `0 16px 40px rgba(17,17,17,0.12)`, instructor dialogs `0 24px 64px rgba(17,17,17,0.18)`, menus `0 12px 32px rgba(17,17,17,0.12)`, side panels `-12px 0 32px rgba(17,17,17,0.08)`, toasts `0 8px 24px rgba(17,17,17,0.10)`.
 - Icons: Lucide outline, stroke 1.5, 18–20px; icon tiles 32/36/40/44px with radius 10–12.
 
+### Padding (instructor)
+A tile or a photo at the start of a box has the same space on the left as above it.
+
+| Box | Padding |
+|---|---|
+| Card on the page | 24 on every side, also under the last row of a list or a table |
+| Number card | 20 |
+| Message card: a tile, a sentence and an action over the full width | 20 |
+| Box inside a card, a dialog or a side panel, tinted or with a border | 16 |
+| Option card with a tile or a photo | 12, and 16 on the right before the radio |
+| Row that can be chosen in a list (Content library) | 16 on the sides, at least 64px high |
+
 ## 6. Components
 - **Primary button:** 48px high, radius 12, `--text` fill, white 15/500 label. One per screen.
 - **Secondary button:** 48px, radius 12, `--fill-secondary`, black label.
@@ -172,7 +184,7 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes. Each
 - **Side panel (instructor):** white, 460px wide, on the right over the full height, padding 28, over `--scrim`: 44px square buttons at the top, the actions of a message or a reminder at the bottom above a thin line. It is a dialog; previous and next go through the list it was opened from.
 - **Number card (instructor):** white, radius 20, padding 20: a 13/500 label, the number in `display` and a 13px line; readiness has a bar with the pass mark.
 - **Filter tabs (instructor):** 36px high, radius 10, `--surface-muted` with a count; the chosen one is black.
-- **Select (instructor):** a 48px field with a chevron. The list opens below it as a white card, radius 14: per option a 15px name, a 12px explanation and a number; the chosen one is bold with a check.
+- **Select (instructor):** a 48px field with a chevron. The list opens below it, or above it when there is more room there, as a white card, radius 14, over everything else: a dialog never cuts it off. Per option a 15px name, a 12px explanation and a number; the chosen one is bold with a check.
 - **Table (instructor):** a white card, radius 20, with 12px bold column titles and a thin line between the rows. A click on a row opens it, and its name is the link for the keyboard. Below: "Showing 1–10 of 26" and grey Previous and Next. Column titles that sort have an arrow when they are in use.
 - **Message above a table:** a card in the "On track" card colours (grey when there is nothing left to do) with a 48px icon tile, an 18px title, one sentence and an underlined action.
 - **Question to the instructor:** a card in the permission card colours with a key icon, a small line in capitals ("Needs your permission"), an 18px question, and a black and a white button.
@@ -181,7 +193,10 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes. Each
 - **Test tabs (instructor):** the topic tests of a course on Results and the kinds of updates, 44px high, 14/500 in `--text-subtle` over a thin line. The chosen tab is 14/600 in `--text` with a black 2px line under it.
 - **Tip box (instructor):** in a side panel, an icon tile, a 14/600 title and a short text on a tinted card. Blue with a lightbulb says what to do; yellow marks a knowledge gap; brown asks to check the wording.
 - **Answer row (instructor):** a 24px letter, the answer and its share, over a 6px bar. The right answer is green and says "Correct", the others are grey.
-- **Section editor (instructor):** a list of cards, radius 14. The open one has a black border and its fields; "Move up", "Move down" and "Delete" are text buttons in its top line. A closed one is a 56px row with its number, heading and a chevron.
+- **Section editor (instructor):** a list of cards, radius 14: the sections of a lesson or the steps of a scenario. Every card has a 56px top line: the drag handle, its number, the heading, a chevron and the actions menu. A closed one is only that line, with the chevron to the right; the open one has a black border, the chevron down and its fields below. A click on the line opens or closes it.
+- **Drag handle:** six dots (18px, `--text-subtle`) at the start of a row, with a grab cursor. The row that is dragged has a black border and the toast shadow, and the others make room at once. Dragging is never the only way: the actions menu has "Move up" and "Move down".
+- **Section menu (instructor):** the actions menu, with its three dots in a line across, at the end of every section: "Move up", "Move down" and, last, "Delete". What is not possible is left out: the first has no "Move up", the last no "Move down", and a single section cannot be deleted. After a move the focus stays on the menu button and screen readers hear the new place.
+- **Undo toast (instructor):** "Section deleted" with one action, "Undo", that puts the section back in its place with its text. Nothing is asked before a delete, because it can be undone, and students see it only after "Save changes".
 - **Content library (instructor):** a white card, radius 20, padding 16, on the left (5 of 12 columns), or the full width when nothing is open: a search field, filter tabs 44px high, and the topics as a list that opens. A row is 64px with a 32px icon tile in the colour of its type; the open one is `--surface-muted` with a black tile. What our check found has a red tile.
 - **Content details (instructor):** a white card on the right (7 of 12 columns), padding 24 to 28: a 13px line, a `title-2` title, a chip, the buttons, and three numbers in a `--page` box, radius 14. Editing opens in the same card.
 - **Question editor (instructor):** each answer has a round or square mark in front (`--answer-right` when chosen) and a 44px field; the field of the right answer has a green border. A missing answer puts a red border around all answers, with the reason below.
@@ -198,12 +213,14 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes. Each
 - **Update row (instructor):** a 40px status icon tile, a 12/600 line, a 15px title (bold and with a black dot when it is new) and a 13px text. An update that needs action has its buttons below the text, the others one button on the right.
 - **Count (instructor):** in the sidebar, how much is new: black, 20px high, round, 12/600.
 - **People chips:** the people a message goes to, 36px, radius 10, `--surface-muted` with a `--border-strong` border and a remove button, inside a field.
-- **Update card (instructor):** white, radius 16, 400px wide, at the top right: a 40px status icon tile, a 12px line, a 15/600 title and up to two actions. It stays until it is closed, and each update shows once.
+- **Update card (instructor):** white, radius 16, padding 16, 480px wide, at the top right: a 40px status icon tile, a 12px line, a 15/600 title and up to two actions side by side, a secondary button and then a text link. It stays until it is closed, and each update shows once.
+- **Activity list (instructor):** on the student's profile, at most 480px high with its own scroll. "Show all 48" adds the rest inside the same box, so the page keeps its length.
+- **Visible scrollbar:** 8px, radius 4, `--border-control` on `--track`, always shown while a box has more than fits.
 - **Actions menu:** opened by a 44px button with three dots; white, 220px wide, radius 14, with rows of 44px: an 18px icon and a 14/500 label. An action that removes something is last, below a line, in `--answer-wrong-text`. The row it belongs to is `--page` while the menu is open.
 - **Start card (instructor Overview):** black, radius 24, padding 36, two columns: a 13px line, a title in `display`, text in `--text-on-dark-muted`, chips on `--chip-on-dark` (radius 8, 13/500) and a white 48px button; on the right a picture of each course, 112px high, radius 14.
 - **Emails to invite:** a list with a thin border, radius 12, rows of 48px with a 28px letter circle and a button to remove the email. It scrolls after five rows; the end of a longer list fades to white.
 - **Instructor sign-in:** a picture on the left (44% of the width) with the logo on it, and a 420px column on the right with the title in `display`.
-- **Toast:** a short confirmation, black with white text and a check icon or a small picture, closes by itself. It can have one action, 40px on `--chip-on-dark`. Student: above the bottom navigation, radius 14. Instructor: bottom left of the content area, radius 16, with a Dismiss button.
+- **Toast:** a short confirmation, black with white text and a check icon or a small picture, closes by itself after 6 seconds, or 10 when it has an action. It can have one action, 40px on `--chip-on-dark`. Student: above the bottom navigation, radius 14. Instructor: bottom left of the content area, radius 16, with a Dismiss button.
 - **Skip link (instructor):** "Skip to the page", the first stop of the Tab key: a black 44px button at the top left, seen only while it has the focus. It jumps over the sidebar.
 - **Group menu (instructor):** opened by the group button (44px, thin border, radius 10, an up and down chevron); white, 300px wide, radius 16, `shadow-menu`: a 12/600 title, rows of 56px with the name (15/500) and one 12px line, a note below a line. The open group is `--surface-muted` with 600 weight and a check.
 - **Account menu (instructor):** opened by the name at the bottom of the sidebar, upwards; white, 280px wide, radius 16: the name and the email, then rows of 48px with an 18px icon and a 15/500 label; "Log out" is last, below a line. On "Profile and settings" the name in the sidebar has the active background.

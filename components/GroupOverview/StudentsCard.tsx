@@ -60,7 +60,7 @@ export function StudentsCard({
   const shown = searchable && words ? list.filter(({ student }) => `${student.name} ${student.email}`.toLowerCase().includes(words)) : list;
 
   return (
-    <section aria-labelledby="students" className="rounded-card-lg border border-border bg-surface px-6 py-5">
+    <section aria-labelledby="students" className="rounded-card-lg border border-border bg-surface p-6">
       <div className="flex items-center justify-between gap-3">
         <h2 id="students" className="text-heading">
           Students
@@ -112,7 +112,7 @@ export function StudentsCard({
         </p>
       )}
       {/* the focus ring of a row needs some room at the edge of the scrolling list */}
-      <ul aria-label={filterLabels[filter]} className="-mx-2 mt-1 max-h-[520px] overflow-y-auto px-2">
+      <ul aria-label={filterLabels[filter]} className="-mx-2 mt-1 -mb-3 max-h-[520px] overflow-y-auto px-2">
         {shown.map((status) => {
           const { student, reason, summary } = status;
           const { level, label, icon } = filter === "attention" ? listLook(status) : standingLook(status);

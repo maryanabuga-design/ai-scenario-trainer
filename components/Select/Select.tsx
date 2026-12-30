@@ -1,11 +1,17 @@
 "use client";
 
 import { Check, ChevronDown } from "lucide-react";
-import { useEffect, useId, useState, type KeyboardEvent, type Ref } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type Ref } from "react";
 
 export type SelectOption<Value extends string> = { value: Value; label: string; text?: string; count?: number };
 
-/** A list to choose from with a line of explanation and a number per option. The focus stays on the button. */
+const GAP = 8;
+const MAX_HEIGHT = 288;
+
+/**
+ * A list to choose from with a line of explanation and a number per option. The focus stays on the button.
+ * The list is a native popover: a dialog or a scrolling area does not cut it off.
+ */
 export function Select<Value extends string>({
   ref,
   label,
@@ -27,8 +33,37 @@ export function Select<Value extends string>({
   const id = useId();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
+  const field = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLUListElement>(null);
   const chosen = options.findIndex((option) => option.value === value);
   const shown = options[chosen];
+
+  // under the button, or above it when there is more room
+  useLayoutEffect(() => {
+    const menu = list.current;
+    if (!open || !menu || !field.current) return;
+    const { top, bottom, left, width } = field.current.getBoundingClientRect();
+    const roomBelow = window.innerHeight - bottom - 2 * GAP;
+    const roomAbove = top - 2 * GAP;
+    menu.showPopover();
+    const below = roomBelow >= Math.min(menu.scrollHeight, MAX_HEIGHT) || roomBelow >= roomAbove;
+    Object.assign(menu.style, {
+      left: `${left}px`,
+      width: `${width}px`,
+      top: below ? `${bottom + GAP}px` : "auto",
+      bottom: below ? "auto" : `${window.innerHeight - top + GAP}px`,
+      maxHeight: `${Math.min(MAX_HEIGHT, below ? roomBelow : roomAbove)}px`,
+    });
+    // the button moves away from the list
+    const hide = ({ target }: Event) => target !== menu && setOpen(false);
+    window.addEventListener("scroll", hide, true);
+    window.addEventListener("resize", hide);
+    return () => {
+      window.removeEventListener("scroll", hide, true);
+      window.removeEventListener("resize", hide);
+      menu.hidePopover();
+    };
+  }, [open]);
 
   // a long list scrolls with the keyboard
   useEffect(() => {
@@ -68,7 +103,7 @@ export function Select<Value extends string>({
       <span id={`${id}-label`} className="text-body-sm font-semibold">
         {label}
       </span>
-      <div className={`relative flex flex-col ${inline ? "w-[320px]" : ""}`}>
+      <div ref={field} className={`flex flex-col ${inline ? "w-[320px]" : ""}`}>
         <button
           ref={ref}
           type="button"
@@ -90,10 +125,12 @@ export function Select<Value extends string>({
           <ChevronDown aria-hidden size={18} strokeWidth={1.75} className={open ? "rotate-180" : ""} />
         </button>
         <ul
+          ref={list}
           id={`${id}-list`}
+          popover="manual"
           role="listbox"
           aria-labelledby={`${id}-label`}
-          className={`absolute inset-x-0 top-full z-10 mt-2 max-h-72 flex-col gap-0.5 overflow-y-auto rounded-option border border-border bg-surface p-1.5 shadow-dialog ${open ? "flex" : "hidden"}`}
+          className={`fixed inset-auto m-0 flex-col gap-0.5 overflow-y-auto rounded-option border border-border bg-surface p-1.5 text-text shadow-dialog ${open ? "flex" : "hidden"}`}
         >
           {options.map((option, index) => (
             <li

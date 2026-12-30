@@ -64,7 +64,7 @@ export function LessonEditor({ lesson, topic, group, base, onSaved }: { lesson?:
               {questions.length > 0 && <p className="text-caption text-text-muted">Correct on first try · most correct first</p>}
             </div>
             {questions.length > 0 && (
-              <ul className="rounded-option border border-border px-3.5">
+              <ul className="rounded-option border border-border px-4">
                 {questions.map(({ question, percent }) => (
                   <li key={question.id} className="border-t border-border first:border-t-0">
                     <Link href={contentPageHref({ ...base, question: question.id })} scroll={false} className="group flex min-h-14 items-center gap-3 py-2 text-body-sm">

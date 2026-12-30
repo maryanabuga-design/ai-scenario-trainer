@@ -128,6 +128,18 @@ test("the demo student gets the extra attempt in the student app", async ({ page
   await expect(page.getByText(/Needs time to revise/)).toHaveCount(0);
 });
 
+test("the whole activity opens inside its own box", async ({ page }) => {
+  await page.goto("/instructor/students/dario-pell");
+  const list = page.getByRole("list", { name: "Activity" });
+  const height = () => page.evaluate(() => document.documentElement.scrollHeight);
+  await expect(list.getByRole("listitem")).toHaveCount(8);
+  const before = await height();
+  await page.getByRole("button", { name: "Show all 48" }).click();
+  await expect(list.getByRole("listitem")).toHaveCount(48);
+  expect(await height()).toBe(before);
+  expect(await list.evaluate((box) => box.scrollHeight > box.clientHeight)).toBe(true);
+});
+
 test("a student who is not known has no profile", async ({ page }) => {
   await page.goto("/instructor/students/nobody");
   await expect(page.getByRole("heading", { level: 1, name: "We can’t find this page" })).toBeVisible();

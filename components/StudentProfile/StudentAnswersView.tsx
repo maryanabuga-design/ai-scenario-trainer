@@ -175,7 +175,7 @@ function AnswerRow({ question, number, answer, right, firstName, topic }: { ques
         {right ? (
           <p className="text-body-sm text-text-muted">{`${given}: ${answerLines(question, answer).join(" · ")}`}</p>
         ) : (
-          <div className="mt-1 flex flex-col gap-1.5 rounded-option bg-track px-4 py-3 text-body-sm text-text-secondary">
+          <div className="mt-1 flex flex-col gap-1.5 rounded-option bg-track p-4 text-body-sm text-text-secondary">
             <p>
               <strong className="font-semibold text-text">{given}:</strong> {answerLines(question, answer).join(" · ")}
             </p>
