@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronRight, CircleAlert } from "lucide-react";
+import { Check, CircleAlert } from "lucide-react";
 import Link from "next/link";
 import { ButtonLink } from "@/components/Button/Button";
 import { ActionBar } from "@/components/ContentEditor/parts";
@@ -8,6 +8,7 @@ import { EmptyState } from "@/components/EmptyState/EmptyState";
 import { IconTile } from "@/components/IconTile/IconTile";
 import { Breadcrumb } from "@/components/InstructorTraining/parts";
 import { PageHeader } from "@/components/PageHeader/PageHeader";
+import { RowChevron, TileRow } from "@/components/TileRow/TileRow";
 import { placeName } from "@/lib/content-drafts";
 import { updatesHref } from "@/lib/instructor-routes";
 import { useTrainingChanges } from "@/lib/training-changes";
@@ -33,13 +34,15 @@ export function QuestionCheckView() {
                 const { draft: { id, row, place, question }, problem } = item;
                 return (
                 <li key={id} className="border-t border-border first:border-t-0">
-                  <Link href={fixQuestionHref(item)} className="group flex min-h-20 items-center gap-3.5 py-3">
-                    <IconTile icon={CircleAlert} tone={problem.kind === "noAnswer" ? "blocking" : "warning"} size={32} />
-                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <Link href={fixQuestionHref(item)} className="group flex min-h-20 items-start gap-3.5 py-4.75">
+                    <TileRow
+                      tile={<IconTile icon={CircleAlert} tone={problem.kind === "noAnswer" ? "blocking" : "warning"} size={32} />}
+                      height={42}
+                      end={<RowChevron />}
+                    >
                       <span className="text-body font-medium group-hover:underline">{`Question ${row} · ${question.text}`}</span>
                       <span className="text-caption text-text-muted">{`${problem.title}.${samePlace ? "" : ` ${placeName(place)}`}`}</span>
-                    </span>
-                    <ChevronRight aria-hidden size={18} strokeWidth={1.75} className="text-text-subtle" />
+                    </TileRow>
                   </Link>
                 </li>
                 );

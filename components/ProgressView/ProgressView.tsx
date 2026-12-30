@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ProgressBar } from "@/components/ProgressBar/ProgressBar";
 import { useStudent } from "@/components/StudentGate/StudentGate";
 import { TabHeader } from "@/components/TabHeader/TabHeader";
+import { RowChevron, TileRow } from "@/components/TileRow/TileRow";
 import { entryHref, findAssessment, FINAL_ID, statusOf } from "@/lib/assessment";
 import { courses, findCourse, type CourseId } from "@/lib/content";
 import { deadlineDay } from "@/lib/dates";
@@ -92,15 +93,19 @@ function resultOf({ kind, score }: PracticeItem) {
 
 function NextLink({ href, icon: Icon, title, text }: { href: string; icon: LucideIcon; title: string; text: string }) {
   return (
-    <Link href={href} className="flex items-center gap-3 rounded-option bg-fill-secondary px-3.5 py-3 hover:bg-border-strong">
-      <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-control bg-surface">
-        <Icon size={20} strokeWidth={1.5} />
-      </span>
-      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+    <Link href={href} className="flex items-start gap-3 rounded-option bg-fill-secondary px-3.5 py-3 hover:bg-border-strong">
+      <TileRow
+        tile={
+          <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-control bg-surface">
+            <Icon size={20} strokeWidth={1.5} />
+          </span>
+        }
+        height={42}
+        end={<RowChevron tone="" />}
+      >
         <span className="text-body font-semibold">{title}</span>
         <span className="text-caption text-text-muted">{text}</span>
-      </span>
-      <ChevronRight aria-hidden size={18} strokeWidth={1.5} className="shrink-0" />
+      </TileRow>
     </Link>
   );
 }

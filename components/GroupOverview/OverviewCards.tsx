@@ -16,12 +16,12 @@ function Card({ icon, title, aside, children }: { icon: LucideIcon; title: strin
   const id = `card-${title.toLowerCase().replace(/ /g, "-")}`;
   return (
     <section aria-labelledby={id} className="flex flex-col gap-3 rounded-card-lg border border-border bg-surface p-6">
-      <div className="flex items-center gap-3">
+      <div className="flex items-start gap-3 has-[a]:py-1">
         <IconTile icon={icon} size={36} />
-        <h2 id={id} className="flex-1 text-heading">
+        <h2 id={id} className="flex-1 py-[calc((2.25rem-1lh)/2)] text-heading">
           {title}
         </h2>
-        {aside}
+        {aside && <div className="flex h-9 items-center">{aside}</div>}
       </div>
       {children}
     </section>

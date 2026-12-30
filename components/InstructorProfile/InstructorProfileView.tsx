@@ -1,6 +1,6 @@
 "use client";
 
-import { Camera, ChevronRight, CircleHelp, ExternalLink, Lock, Mail, MessageCircle, Send, Shield, Users, type LucideIcon } from "lucide-react";
+import { Camera, CircleHelp, ExternalLink, Lock, Mail, MessageCircle, Send, Shield, Users, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from "react";
@@ -14,6 +14,7 @@ import { PageHeader } from "@/components/PageHeader/PageHeader";
 import { cardLook, ProfileCard } from "@/components/StudentProfile/parts";
 import { Switch } from "@/components/Switch/Switch";
 import { FieldError } from "@/components/TextField/TextField";
+import { RowChevron, RowEnd, TileRow } from "@/components/TileRow/TileRow";
 import { Toast, type ToastMessage } from "@/components/Toast/Toast";
 import accounts from "@/content/accounts.json";
 import { INSTRUCTOR_EMAIL } from "@/lib/instructor-auth";
@@ -112,18 +113,20 @@ export function InstructorProfileView() {
   );
 }
 
-const groupRow = "group flex w-full items-center gap-4 rounded-card bg-page p-4 text-left";
+const groupRow = "group flex w-full items-start gap-4 rounded-card bg-page p-4 text-left";
 
 function GroupContent({ group: { name, students, training, when, addedOn, picture } }: { group: InstructorGroup }) {
   return (
     <>
-      <Image src={`/images/${picture}.webp`} alt="" width={64} height={64} className="size-16 shrink-0 self-start rounded-control object-cover" />
-      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+      <TileRow
+        tile={<Image src={`/images/${picture}.webp`} alt="" width={64} height={64} className="size-16 shrink-0 rounded-control object-cover" />}
+        height={64}
+        end={<RowChevron />}
+      >
         <span className="text-body-lg font-semibold group-hover:underline">{name}</span>
         <span className="text-caption text-text-muted">{`${studentCount(students)} · ${training} · ${when}`}</span>
         <span className="text-micro font-normal text-text-subtle">{`Added by ${admin.name}, admin, on ${addedOn}`}</span>
-      </span>
-      <ChevronRight aria-hidden size={18} strokeWidth={1.5} className="shrink-0 text-text-subtle" />
+      </TileRow>
     </>
   );
 }
@@ -131,13 +134,19 @@ function GroupContent({ group: { name, students, training, when, addedOn, pictur
 function HelpRow({ icon, title, text, href }: { icon: LucideIcon; title: string; text: string; href: string }) {
   return (
     <li>
-      <a href={href} className="group flex min-h-19 items-center gap-3 py-2.5">
-        <IconTile icon={icon} size={36} />
-        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+      <a href={href} className="group flex min-h-19 items-start gap-3 py-4.25">
+        <TileRow
+          tile={<IconTile icon={icon} size={36} />}
+          height={42}
+          end={
+            <RowEnd>
+              <ExternalLink aria-hidden size={16} strokeWidth={1.5} className="text-text-subtle" />
+            </RowEnd>
+          }
+        >
           <span className="text-body font-medium group-hover:underline">{title}</span>
           <span className="text-caption text-text-subtle">{text}</span>
-        </span>
-        <ExternalLink aria-hidden size={16} strokeWidth={1.5} className="shrink-0 text-text-subtle" />
+        </TileRow>
       </a>
     </li>
   );

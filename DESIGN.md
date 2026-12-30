@@ -141,6 +141,13 @@ A tile or a photo at the start of a box has the same space on the left as above 
 | Option card with a tile or a photo | 12, and 16 on the right before the radio |
 | Row that can be chosen in a list (Content library) | 16 on the sides, at least 64px high |
 
+### Tile at the top (student and instructor)
+In every card or row with a tile next to a text, the tile stands at the top and is never centred on the content. This is for icon tiles, course and scenario pictures, number tiles and the marker of an answer option: topic, lesson and scenario rows, course cards, tasks, messages, notifications, awards, links, options to choose, card headings and info cards.
+- The row is `items-start`. When the title wraps, or a line or a label is added, the tile keeps its place and the card grows downwards only.
+- With a one-line title the tile and the text are level: the space above them is fixed, and the lower of the two is centred on the other.
+- A chevron, a time ("2 min"), a radio, a check or a dot at the end stands on the first line of the title. A button at the end stays level with the tile.
+- Use `TileRow` (`RowTop`, `RowEnd` and `RowChevron` go with it).
+
 ## 6. Components
 - **Primary button:** 48px high, radius 12, `--text` fill, white 15/500 label. One per screen.
 - **Secondary button:** 48px, radius 12, `--fill-secondary`, black label.
@@ -151,9 +158,9 @@ A tile or a photo at the start of a box has the same space on the left as above 
 - **Status chip:** 12/16 500, padding 2px 8px, radius 6, with a 12px icon (alert, check, clock) and the status colours above. In a row with a title the chip is aligned to the right edge.
 - **Topic path:** three 28px circles joined by 2px lines: done black with a check, now a black ring with a dot, next a grey ring; 12/500 labels below.
 - **Learning screens:** a 44px back button, the title 15/600 in the middle or a 13px line on the right, and a white bar with the main button at the bottom. Results have a 180px badge, a `title-1` heading and a card with the score.
-- **Order card:** the option card with a drag handle (a 48px wide touch area over the full height) and a number. The handle drags at once, with a finger too; a finger on the rest of the card scrolls the page. The dragged card has a black border and the toast shadow, and the others slide to make room. Tapping a card and then its new place does the same.
+- **Order card:** the option card with a drag handle (a 48px wide touch area over the full height) and a number that stands level with the first line of the text. The handle drags at once, with a finger too; a finger on the rest of the card scrolls the page. The dragged card has a black border and the toast shadow, and the others slide to make room. Tapping a card and then its new place does the same.
 - **Test buttons:** "Previous" and "Next" under a question of a test or the exam. "Next" opens the next question without an answer and starts again from the first after the last one. When every question has an answer, every question shows "Submit test" or "Submit exam" instead. On the only question left without an answer the button is disabled and a line above it says why.
-- **Info card:** an icon tile and a text, often on a tinted background. The icon stays at the top of the text and is never centred on it: `items-start`, and the text is at least as high as the tile, so one or two short lines still sit level with the icon. A button or a chevron at the end is centred. Rows that open another screen and options to choose are not info cards: their icon is centred.
+- **Info card:** an icon tile and a text, often on a tinted background. It follows "Tile at the top".
 - **Path card (Exams):** black, radius 20, padding 18: a 13px line, the training 22/600, a white date chip (radius 8, 13/600), a 6px white bar on `--track-on-dark` and a white 44px button.
 - **Path of tests (Exams):** 28px circles joined by a 2px line: passed black with a check, now a black ring with a dot, locked `--segment-off` with a lock. The card next to it is white; the one to do now has a 1.5px black border and a button; a locked one is `--track` with `--text-muted` text.
 - **Dark header:** the top of a test, the exam and the training details: black, a back button with `--border-on-dark`, a white date chip, the title in `title-1`.
@@ -180,7 +187,7 @@ A tile or a photo at the start of a box has the same space on the left as above 
 - **Unread dot:** 7px black with a white edge, on the corner of the Messages and Notifications buttons. The button label says how many are unread.
 - **Message bubble:** radius 18 with a 6px corner on the sender's side, at most 300px wide. The instructor: white with a border, left. The student: black, right. The time is below in 12px.
 - **Note:** `--track` background, radius 16, a white icon tile, a 15/600 title and a 13px line; a chevron when it opens another screen.
-- **Topic row:** a lesson or a scenario in a topic: the whole card is one link on `--fill-secondary`, radius 16, padding 14, with a 44px white icon tile (black with a check when it is done), a 15/600 title, a 13px line with the state and a chevron at the end. A row never has a button inside.
+- **Topic row:** a lesson or a scenario in a topic: the whole card is one link on `--fill-secondary`, radius 16, padding 14, with a 44px white icon tile (black with a check when it is done), a 15/600 title, a 13px line with the state and, on the line of the title, the time and a chevron. A row never has a button inside.
 - **Option card (student):** white, radius 14, 1px `--border`; the marker stands level with the first line of the text, and both stay in place when a label makes the card higher; selected 1.5px black border; after Check the right/wrong answer colours with an icon and a label ("Your answer", "Correct answer").
 - **Bottom sheet:** white, radius 24 on top, a 36×4 handle (answer feedback has a 56px badge next to the title instead), over `--scrim`; used for answer feedback, hints and "Continue or start over". A sheet never opens another sheet.
 - **Dialog:** for leaving or finishing a test or exam; it states what happens to the attempt.
@@ -192,7 +199,7 @@ A tile or a photo at the start of a box has the same space on the left as above 
 - **Table (instructor):** a white card, radius 20, with 12px bold column titles and a thin line between the rows. A click on a row opens it, and its name is the link for the keyboard. Below: "Showing 1–10 of 26" and grey Previous and Next. Column titles that sort have an arrow when they are in use.
 - **Message above a table:** a card in the "On track" card colours (grey when there is nothing left to do) with a 48px icon tile, an 18px title, one sentence and an underlined action.
 - **Question to the instructor:** a card in the permission card colours with a key icon, a small line in capitals ("Needs your permission"), an 18px question, and a black and a white button.
-- **Option card (instructor):** a white card, radius 14, with a 40px icon tile, a 15px name, a 13px explanation and a round radio on the right. The chosen one has a black border and a black tile. The fields of the chosen option are below in a grey box, radius 14.
+- **Option card (instructor):** a white card, radius 14, with a 40px icon tile, a 15px name, a 13px explanation and a round radio on the right, on the line of the name. The chosen one has a black border and a black tile. The fields of the chosen option are below in a grey box, radius 14.
 - **Score chart (instructor):** six columns 12px apart, 80px high at most, with the number above and the band of scores below. Bands from the pass mark up have the `-text` colour of the course, the others its `-bar` colour at 40%. The final exam is black and `--segment-off`. A black 2px line with a label marks the pass mark.
 - **Test tabs (instructor):** the topic tests of a course on Results and the kinds of updates, 44px high, 14/500 in `--text-subtle` over a thin line. The chosen tab is 14/600 in `--text` with a black 2px line under it.
 - **Tip box (instructor):** in a side panel, an icon tile, a 14/600 title and a short text on a tinted card. Blue with a lightbulb says what to do; yellow marks a knowledge gap; brown asks to check the wording.

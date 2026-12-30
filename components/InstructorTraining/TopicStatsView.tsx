@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ChevronRight, CircleAlert, CircleQuestionMark, ClipboardList, Mail } from "lucide-react";
+import { ArrowRight, CircleAlert, CircleQuestionMark, ClipboardList, Mail } from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
 import { Button } from "@/components/Button/Button";
@@ -10,6 +10,7 @@ import { useCourseChoice } from "@/components/InstructorGate/CourseChoice";
 import { PageHeader } from "@/components/PageHeader/PageHeader";
 import { ProgressBar } from "@/components/ProgressBar/ProgressBar";
 import { cardLook, ProfileCard } from "@/components/StudentProfile/parts";
+import { RowChevron, RowTop } from "@/components/TileRow/TileRow";
 import { findTopic } from "@/lib/content";
 import { contentPageHref, resultsHref, studentsHref, trainingCourseHref, trainingLessonHref } from "@/lib/instructor-routes";
 import { sendReminder } from "@/lib/reminders";
@@ -69,12 +70,18 @@ export function TopicStatsView({ topicId }: { topicId: string }) {
             <ol className="mt-2 -mb-4">
               {lessons.map(({ lesson, read: readers, score: quiz }, index) => (
                 <li key={lesson.id} className="border-t border-border first:border-t-0">
-                  <Link href={trainingLessonHref(lesson.id)} className="group flex min-h-16 items-center gap-3.5 py-3">
-                    <NumberTile>{index + 1}</NumberTile>
-                    <span className="flex-1 text-body font-medium group-hover:underline">{lesson.title}</span>
-                    <RowFact label="Read" value={`${readers} of ${total}`} />
-                    <RowFact label="Quiz, first try" value={percentText(quiz)} />
-                    <ChevronRight aria-hidden size={18} strokeWidth={1.75} className="shrink-0 text-text-subtle" />
+                  <Link href={trainingLessonHref(lesson.id)} className="group flex min-h-16 items-start gap-3.5 py-3">
+                    <RowTop height={40}>
+                      <NumberTile>{index + 1}</NumberTile>
+                    </RowTop>
+                    <span className="flex-1 py-[calc((2.5rem-1lh)/2)] text-body font-medium group-hover:underline">{lesson.title}</span>
+                    <RowTop height={40}>
+                      <span className="flex items-center gap-3.5">
+                        <RowFact label="Read" value={`${readers} of ${total}`} />
+                        <RowFact label="Quiz, first try" value={percentText(quiz)} />
+                        <RowChevron />
+                      </span>
+                    </RowTop>
                   </Link>
                 </li>
               ))}
@@ -87,12 +94,18 @@ export function TopicStatsView({ topicId }: { topicId: string }) {
             <ol className="mt-2 -mb-4">
               {scenarios.map(({ scenario, done, score: result }, index) => (
                 <li key={scenario.id} className="border-t border-border first:border-t-0">
-                  <Link href={contentPageHref({ scenario: scenario.id })} className="group flex min-h-16 items-center gap-3.5 py-3">
-                    <NumberTile>{index + 1}</NumberTile>
-                    <span className="flex-1 text-body font-medium group-hover:underline">{scenario.title}</span>
-                    <RowFact label="Completed" value={`${done} of ${total}`} />
-                    <RowFact label="Average score" value={percentText(result)} />
-                    <ChevronRight aria-hidden size={18} strokeWidth={1.75} className="shrink-0 text-text-subtle" />
+                  <Link href={contentPageHref({ scenario: scenario.id })} className="group flex min-h-16 items-start gap-3.5 py-3">
+                    <RowTop height={40}>
+                      <NumberTile>{index + 1}</NumberTile>
+                    </RowTop>
+                    <span className="flex-1 py-[calc((2.5rem-1lh)/2)] text-body font-medium group-hover:underline">{scenario.title}</span>
+                    <RowTop height={40}>
+                      <span className="flex items-center gap-3.5">
+                        <RowFact label="Completed" value={`${done} of ${total}`} />
+                        <RowFact label="Average score" value={percentText(result)} />
+                        <RowChevron />
+                      </span>
+                    </RowTop>
                   </Link>
                 </li>
               ))}

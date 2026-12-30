@@ -21,12 +21,12 @@ export function ProfileCard({ icon, title, text, aside, children }: { icon: Luci
   return (
     // the last row of a table has its own space below
     <section aria-labelledby={id} className={`${cardLook} flex flex-col gap-3 [&>table:last-child]:-mb-4`}>
-      <div className="flex items-center gap-3">
+      <div className="flex items-start gap-3 has-[button]:py-1">
         <IconTile icon={icon} size={36} />
-        <h2 id={id} className="text-title-3">
+        <h2 id={id} className="py-[calc((2.25rem-1lh)/2)] text-title-3">
           {title}
         </h2>
-        {aside && <div className="ml-auto">{aside}</div>}
+        {aside && <div className="ml-auto flex h-9 items-center">{aside}</div>}
       </div>
       {text && <p className="text-caption text-text-muted">{text}</p>}
       {children}

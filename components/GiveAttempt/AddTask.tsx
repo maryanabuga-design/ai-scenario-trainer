@@ -2,6 +2,7 @@ import { BookOpen, Search, Signpost } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Checkbox } from "@/components/Checkbox/Checkbox";
 import { IconTile } from "@/components/IconTile/IconTile";
+import { TileRow } from "@/components/TileRow/TileRow";
 import { courses, type CourseId } from "@/lib/content";
 import type { RevisionTask, StudentProgress } from "@/lib/progress";
 import { taskKey } from "@/lib/revision-tasks";
@@ -94,19 +95,22 @@ export function AddTask({
           const checked = given || picked.some((other) => taskKey(other) === taskKey(task));
           return (
             <li key={taskKey(task)} className="border-t border-border first:border-t-0">
-              <label className={`flex min-h-16 items-center gap-3 px-1 py-2 ${given ? "cursor-not-allowed" : "cursor-pointer"}`}>
+              <label className={`flex min-h-16 items-start gap-3 px-1 py-2.5 ${given ? "cursor-not-allowed" : "cursor-pointer"}`}>
                 <Checkbox
                   label={`${task.kind === "quiz" ? "Lesson" : "Scenario"}: ${title}`}
                   checked={checked}
                   disabled={given}
                   onChange={() => onPick(checked ? picked.filter((other) => taskKey(other) !== taskKey(task)) : [...picked, task])}
                 />
-                <IconTile icon={task.kind === "quiz" ? BookOpen : Signpost} tone={task.kind === "quiz" ? "lesson" : "scenario"} />
-                <span className="flex min-w-0 flex-1 flex-col gap-px">
+                <TileRow
+                  tile={<IconTile icon={task.kind === "quiz" ? BookOpen : Signpost} tone={task.kind === "quiz" ? "lesson" : "scenario"} />}
+                  height={44}
+                  gap="gap-px"
+                  end={<span className="text-micro font-normal text-text-muted">{given ? "Already in the tasks" : state}</span>}
+                >
                   <span className={`text-body-sm font-semibold ${given ? "text-text-subtle" : ""}`}>{title}</span>
                   <span className="text-micro font-normal text-text-subtle">{text}</span>
-                </span>
-                <span className="text-micro font-normal text-text-muted">{given ? "Already in the tasks" : state}</span>
+                </TileRow>
               </label>
             </li>
           );

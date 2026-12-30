@@ -3,6 +3,7 @@
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Select } from "@/components/Select/Select";
+import { RowTop } from "@/components/TileRow/TileRow";
 import { courses, findTopic, type CourseId } from "@/lib/content";
 import { demoNow } from "@/lib/demo-date";
 import { changeTraining, readTrainingChanges, useTrainingChanges } from "@/lib/training-changes";
@@ -157,9 +158,11 @@ export function TopicsForm({ formId, courseId, action, onAction, onSaved }: Form
             {order.map((id, index) => {
               const name = findTopic(id)?.title;
               return (
-                <li key={id} className="flex min-h-13 items-center gap-3 border-t border-border px-3 first:border-t-0">
-                  <NumberTile>{index + 1}</NumberTile>
-                  <span className="flex-1 text-body-sm font-medium">{name}</span>
+                <li key={id} className="flex min-h-13 items-start gap-3 border-t border-border px-3 py-1 first:border-t-0">
+                  <RowTop height={44}>
+                    <NumberTile>{index + 1}</NumberTile>
+                  </RowTop>
+                  <span className="flex-1 py-[calc((2.75rem-1lh)/2)] text-body-sm font-medium">{name}</span>
                   <Move label={`Move ${name} up`} icon={ArrowUp} disabled={index === 0} onClick={() => move(index, -1)} />
                   <Move label={`Move ${name} down`} icon={ArrowDown} disabled={index === order.length - 1} onClick={() => move(index, 1)} />
                 </li>

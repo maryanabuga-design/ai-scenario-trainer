@@ -5,6 +5,7 @@ import { useCallback, useEffect, useId, useState } from "react";
 import { Button } from "@/components/Button/Button";
 import { DesktopDialog } from "@/components/Dialog/DesktopDialog";
 import { IconTile } from "@/components/IconTile/IconTile";
+import { RowEnd, TileRow } from "@/components/TileRow/TileRow";
 import type { ToastMessage } from "@/components/Toast/Toast";
 import { courses } from "@/lib/content";
 import { deadlineDay } from "@/lib/dates";
@@ -109,7 +110,7 @@ export function EditTrainingDialog({
           return (
             <label
               key={value}
-              className={`flex cursor-pointer items-center gap-3 rounded-option border p-3 pr-4 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-text ${chosen ? "border-text" : "border-border hover:bg-page"}`}
+              className={`flex cursor-pointer items-start gap-3 rounded-option border p-3 pr-4 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-text ${chosen ? "border-text" : "border-border hover:bg-page"}`}
             >
               <input
                 type="radio"
@@ -118,12 +119,18 @@ export function EditTrainingDialog({
                 onChange={() => setSection(value)}
                 className="sr-only"
               />
-              <IconTile icon={icon} tone={chosen ? "black" : "neutral"} />
-              <span className="flex flex-1 flex-col gap-0.5">
+              <TileRow
+                tile={<IconTile icon={icon} tone={chosen ? "black" : "neutral"} />}
+                height={42}
+                end={
+                  <RowEnd>
+                    <span aria-hidden className={`size-5.5 shrink-0 rounded-full border-2 ${chosen ? "border-[7px] border-text" : "border-border-control"}`} />
+                  </RowEnd>
+                }
+              >
                 <span className="text-body font-semibold">{title}</span>
                 <span className="text-caption text-text-muted">{text}</span>
-              </span>
-              <span aria-hidden className={`size-5.5 shrink-0 rounded-full border-2 ${chosen ? "border-[7px] border-text" : "border-border-control"}`} />
+              </TileRow>
             </label>
           );
         })}

@@ -9,6 +9,7 @@ import { IconTile } from "@/components/IconTile/IconTile";
 import { counted } from "@/components/InstructorTraining/parts";
 import { Select } from "@/components/Select/Select";
 import { StepStrip } from "@/components/StepStrip/StepStrip";
+import { RowEnd, TileRow } from "@/components/TileRow/TileRow";
 import { TopicPicture } from "@/components/TopicPicture/TopicPicture";
 import { courses, newLessonsOf, type Place, type Topic } from "@/lib/content";
 import { addQuestionsHref, contentPageHref, QUESTIONS_TEMPLATE } from "@/lib/instructor-routes";
@@ -38,15 +39,21 @@ const topicTexts: Record<Kind, string> = {
 function Choice({ name, chosen, onChoose, media, title, text }: { name: string; chosen: boolean; onChoose: () => void; media: ReactNode; title: string; text: string }) {
   return (
     <label
-      className={`flex cursor-pointer items-center gap-3 rounded-option border p-3 pr-4 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-text ${chosen ? "border-text" : "border-border hover:bg-page"}`}
+      className={`flex cursor-pointer items-start gap-3 rounded-option border p-3 pr-4 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-text ${chosen ? "border-text" : "border-border hover:bg-page"}`}
     >
       <input type="radio" name={name} checked={chosen} onChange={onChoose} className="sr-only" />
-      {media}
-      <span className="flex flex-1 flex-col gap-0.5">
+      <TileRow
+        tile={media}
+        height={44}
+        end={
+          <RowEnd>
+            <span aria-hidden className={`size-5.5 shrink-0 rounded-full border-2 ${chosen ? "border-[7px] border-text" : "border-border-control"}`} />
+          </RowEnd>
+        }
+      >
         <span className="text-body font-semibold">{title}</span>
         <span className="text-caption text-text-muted">{text}</span>
-      </span>
-      <span aria-hidden className={`size-5.5 shrink-0 rounded-full border-2 ${chosen ? "border-[7px] border-text" : "border-border-control"}`} />
+      </TileRow>
     </label>
   );
 }

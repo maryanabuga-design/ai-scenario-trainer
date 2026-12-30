@@ -10,6 +10,7 @@ import { PageHeader } from "@/components/PageHeader/PageHeader";
 import { StatusChip } from "@/components/StatusChip/StatusChip";
 import { cell, ProfileCard, SmallTable } from "@/components/StudentProfile/parts";
 import { Switch } from "@/components/Switch/Switch";
+import { TileRow } from "@/components/TileRow/TileRow";
 import { Toast } from "@/components/Toast/Toast";
 import { FINAL_ID } from "@/lib/assessment";
 import { courses, type Course } from "@/lib/content";
@@ -87,16 +88,15 @@ function CourseRow({ course, number, group, now }: { course: Course; number: num
   return (
     <tr onClick={() => router.push(href)} className="group cursor-pointer hover:bg-page">
       <th scope="row" className={`${cell} h-16 text-left font-normal`}>
-        <span className="flex items-center gap-3.5">
-          <NumberTile>{number}</NumberTile>
-          <span className="flex flex-col gap-0.5">
+        <span className="flex items-start gap-3.5">
+          <TileRow tile={<NumberTile>{number}</NumberTile>} height={42}>
             <Link href={href} onClick={(event) => event.stopPropagation()} className="text-body font-semibold group-hover:underline">
               {course.title}
             </Link>
             <span className="text-caption text-text-muted">
               {[counted(course.topics.length, "topic"), counted(lessons, "lesson"), counted(scenarios, "scenario")].join(" · ")}
             </span>
-          </span>
+          </TileRow>
         </span>
       </th>
       <td className={cell}>{`${started} of ${total}`}</td>

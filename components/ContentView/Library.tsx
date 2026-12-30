@@ -2,6 +2,7 @@ import { BookOpen, ChevronDown, ChevronRight, CircleQuestionMark, ClipboardList,
 import Link from "next/link";
 import { useState } from "react";
 import { IconTile } from "@/components/IconTile/IconTile";
+import { TileRow } from "@/components/TileRow/TileRow";
 import { countIn, filterLibrary, libraryFilters, type LibraryFilter, type LibraryItem, type LibraryTopic } from "@/lib/content-library";
 import { contentPageHref, type ContentParams } from "@/lib/instructor-routes";
 import { filterCountLook, filterLook } from "./parts";
@@ -112,13 +113,12 @@ function Row({ item: { kind, title, text, open, fix }, base, chosen }: { item: L
         href={contentPageHref({ ...base, ...open })}
         scroll={false}
         aria-current={chosen ? "true" : undefined}
-        className={`flex min-h-16 items-center gap-3 rounded-control px-4 py-2 ${chosen ? "bg-surface-muted" : "hover:bg-page"}`}
+        className={`flex min-h-16 items-start gap-3 rounded-control px-4 py-3.25 ${chosen ? "bg-surface-muted" : "hover:bg-page"}`}
       >
-        <IconTile icon={icon} tone={chosen ? "black" : fix ? "blocking" : tone} size={32} />
-        <span className="flex min-w-0 flex-col gap-px">
+        <TileRow tile={<IconTile icon={icon} tone={chosen ? "black" : fix ? "blocking" : tone} size={32} />} height={38} gap="gap-px">
           <span className={`line-clamp-2 text-body-sm ${chosen ? "font-semibold" : "font-medium"}`}>{title}</span>
           <span className="text-micro font-normal text-text-muted">{text}</span>
-        </span>
+        </TileRow>
       </Link>
     </li>
   );

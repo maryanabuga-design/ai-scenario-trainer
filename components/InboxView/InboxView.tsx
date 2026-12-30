@@ -12,6 +12,7 @@ import { useInstructor } from "@/components/InstructorGate/InstructorGate";
 import { MessageStudentsDialog } from "@/components/MessageStudents/MessageStudentsDialog";
 import { useSendMessage } from "@/components/MessageStudents/useSendMessage";
 import { PageHeader } from "@/components/PageHeader/PageHeader";
+import { RowEnd, RowTop } from "@/components/TileRow/TileRow";
 import { Toast, type ToastMessage } from "@/components/Toast/Toast";
 import groups from "@/content/groups.json";
 import { messageDay } from "@/lib/dates";
@@ -167,9 +168,11 @@ function ConversationRow({ row: { id, name, last, unread }, draft, chosen, count
         replace
         scroll={false}
         aria-current={chosen ? "true" : undefined}
-        className={`flex items-center gap-3 rounded-control p-3 focus-visible:-outline-offset-2 ${chosen ? "bg-surface-muted" : "hover:bg-surface-muted"}`}
+        className={`flex items-start gap-3 rounded-control p-3 focus-visible:-outline-offset-2 ${chosen ? "bg-surface-muted" : "hover:bg-surface-muted"}`}
       >
-        <Avatar name={isGroup ? name.split(" ").slice(0, 2).join(" ") : name} tone={isGroup ? "dark" : "tint"} />
+        <RowTop height={42}>
+          <Avatar name={isGroup ? name.split(" ").slice(0, 2).join(" ") : name} tone={isGroup ? "dark" : "tint"} />
+        </RowTop>
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="flex items-baseline justify-between gap-2">
             <span className={`truncate text-body ${isNew ? "font-semibold" : "font-medium"}`}>{isGroup ? `${name} · ${count} students` : name}</span>
@@ -178,9 +181,11 @@ function ConversationRow({ row: { id, name, last, unread }, draft, chosen, count
           <span className={`truncate text-caption ${isNew ? "text-text" : "text-text-subtle"}`}>{last ? `${last.mine ? "You: " : ""}${last.text}` : "New conversation"}</span>
         </span>
         {isNew && (
-          <span className="flex size-2 shrink-0 rounded-full bg-text">
-            <span className="sr-only">New</span>
-          </span>
+          <RowEnd>
+            <span className="size-2 rounded-full bg-text">
+              <span className="sr-only">New</span>
+            </span>
+          </RowEnd>
         )}
       </Link>
     </li>

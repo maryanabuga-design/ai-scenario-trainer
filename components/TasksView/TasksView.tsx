@@ -1,9 +1,10 @@
 "use client";
 
-import { BookOpen, Calendar, ChevronLeft, ChevronRight, ClipboardCheck, Signpost } from "lucide-react";
+import { BookOpen, Calendar, ChevronLeft, ClipboardCheck, Signpost } from "lucide-react";
 import Link from "next/link";
 import { IconTile } from "@/components/IconTile/IconTile";
 import { useStudent } from "@/components/StudentGate/StudentGate";
+import { RowChevron, TileRow } from "@/components/TileRow/TileRow";
 import { findCourse } from "@/lib/content";
 import { deadlineDay, timeLeft } from "@/lib/dates";
 import { demoNow } from "@/lib/demo-date";
@@ -53,14 +54,12 @@ function TaskList({ id, title, tasks }: { id: string; title: string; tasks: Task
           <li key={task.id}>
             <Link
               href={task.href}
-              className="flex min-h-19.5 items-center gap-3 px-4 py-3 hover:bg-surface-muted focus-visible:-outline-offset-2"
+              className="flex min-h-19.5 items-start gap-3 px-4 py-3.75 hover:bg-surface-muted focus-visible:-outline-offset-2"
             >
-              <IconTile icon={icons[task.kind]} size={48} />
-              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <TileRow tile={<IconTile icon={icons[task.kind]} size={48} />} height={48} end={<RowChevron />}>
                 <span className="text-body font-semibold">{task.title}</span>
                 <span className="text-caption text-text-subtle">{task.action}</span>
-              </span>
-              <ChevronRight aria-hidden size={18} strokeWidth={1.5} className="shrink-0 text-text-subtle" />
+              </TileRow>
             </Link>
           </li>
         ))}

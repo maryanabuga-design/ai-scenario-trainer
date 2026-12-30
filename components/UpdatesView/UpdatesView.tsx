@@ -12,6 +12,7 @@ import { MessageStudentsDialog } from "@/components/MessageStudents/MessageStude
 import { useSendMessage } from "@/components/MessageStudents/useSendMessage";
 import { PageHeader } from "@/components/PageHeader/PageHeader";
 import { UnderlineTabs } from "@/components/TabLinks/UnderlineTabs";
+import { RowEnd } from "@/components/TileRow/TileRow";
 import { closeUpdate } from "@/lib/closed-updates";
 import { dayAndTimeInText, dayName } from "@/lib/dates";
 import { useGroupMessages } from "@/lib/group-messages";
@@ -252,15 +253,17 @@ function Row({
   aside?: ReactNode;
 }) {
   return (
-    <li className={`flex gap-3.5 border-t border-border py-4 first:border-t-0 ${below || detail ? "items-start" : "items-center"}`}>
+    <li className="flex items-start gap-3.5 border-t border-border py-4 first:border-t-0">
       {icon}
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <p className="text-micro font-semibold text-text-muted">{label}</p>
-        <h3 className={`flex items-center gap-2 text-body ${strong || unread ? "font-semibold" : "font-normal"}`}>
+        <h3 className={`flex items-baseline gap-2 text-body ${strong || unread ? "font-semibold" : "font-normal"}`}>
           {unread && (
-            <span className="size-2 shrink-0 rounded-full bg-text">
-              <span className="sr-only">New: </span>
-            </span>
+            <RowEnd>
+              <span className="size-2 rounded-full bg-text">
+                <span className="sr-only">New: </span>
+              </span>
+            </RowEnd>
           )}
           {title}
         </h3>
@@ -268,7 +271,7 @@ function Row({
         {detail && <p className="mt-1.5 rounded-option bg-page p-4 text-body-sm whitespace-pre-line text-text-secondary">{detail}</p>}
         {below && <div className="mt-2.5 flex flex-wrap gap-2">{below}</div>}
       </div>
-      {aside}
+      {aside && <div className="mt-2">{aside}</div>}
     </li>
   );
 }

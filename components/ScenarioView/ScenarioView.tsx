@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, Check, ChevronRight, ClipboardCheck, Clock, Flag, RotateCcw, Signpost, User, type LucideIcon } from "lucide-react";
+import { BookOpen, Check, ClipboardCheck, Clock, Flag, RotateCcw, Signpost, User, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AnswerReview } from "@/components/AnswerReview/AnswerReview";
@@ -14,6 +14,7 @@ import { PracticeRun } from "@/components/PracticeRun/PracticeRun";
 import { ResultScreen, ScoreCard } from "@/components/ResultScreen/ResultScreen";
 import { ScenarioPicture } from "@/components/ScenarioPicture/ScenarioPicture";
 import { useStudent } from "@/components/StudentGate/StudentGate";
+import { RowChevron, TileRow } from "@/components/TileRow/TileRow";
 import { allTopics, findLesson, findScenario, topicOfScenario, type Course, type Scenario, type Topic } from "@/lib/content";
 import { demoNow } from "@/lib/demo-date";
 import { answerQuestion, isRetake, latestScore, triedQuestions } from "@/lib/practice";
@@ -71,19 +72,23 @@ export function ScenarioBriefingView({ scenarioId }: { scenarioId: string }) {
             <li key={id}>
               <Link
                 href={lessonHref(id)}
-                className="flex min-h-16 items-center gap-3 rounded-card border border-border bg-surface px-3 py-2.5 hover:bg-surface-muted"
+                className="flex min-h-16 items-start gap-3 rounded-card border border-border bg-surface px-3 py-2.75 hover:bg-surface-muted"
               >
-                <span
-                  aria-hidden
-                  className={`flex size-9 shrink-0 items-center justify-center rounded-nav ${read ? "bg-text text-text-on-dark" : "bg-surface-muted"}`}
+                <TileRow
+                  tile={
+                    <span
+                      aria-hidden
+                      className={`flex size-9 shrink-0 items-center justify-center rounded-nav ${read ? "bg-text text-text-on-dark" : "bg-surface-muted"}`}
+                    >
+                      {read ? <Check size={18} strokeWidth={2} /> : <BookOpen size={18} strokeWidth={1.5} />}
+                    </span>
+                  }
+                  height={40}
+                  end={<RowChevron />}
                 >
-                  {read ? <Check size={18} strokeWidth={2} /> : <BookOpen size={18} strokeWidth={1.5} />}
-                </span>
-                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <span className="text-body font-medium">{findLesson(id)?.title}</span>
                   <span className="text-micro font-normal text-text-subtle">{read ? "Read" : "Not read yet"} · open lesson</span>
-                </span>
-                <ChevronRight aria-hidden size={18} strokeWidth={1.5} className="shrink-0 text-text-subtle" />
+                </TileRow>
               </Link>
             </li>
           );

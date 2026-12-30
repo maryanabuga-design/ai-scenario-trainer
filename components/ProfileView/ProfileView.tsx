@@ -1,6 +1,6 @@
 "use client";
 
-import { Award, Bell, ChevronRight, ClipboardList, LogOut, Mail, Signpost } from "lucide-react";
+import { Award, Bell, ClipboardList, LogOut, Mail, Signpost } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Avatar } from "@/components/Avatar/Avatar";
@@ -9,6 +9,7 @@ import { IconTile } from "@/components/IconTile/IconTile";
 import { InnerScreen } from "@/components/InnerScreen/InnerScreen";
 import { LinkList, LinkRow } from "@/components/LinkList/LinkList";
 import { useStudent } from "@/components/StudentGate/StudentGate";
+import { RowChevron, TileRow } from "@/components/TileRow/TileRow";
 import accounts from "@/content/accounts.json";
 import { TRAINING_TITLE } from "@/lib/assessment";
 import { findStudent, logOut } from "@/lib/auth";
@@ -63,14 +64,12 @@ export function ProfileView() {
       </section>
       <Link
         href={awardsHref}
-        className="mt-7 flex items-center gap-3 rounded-card-lg border border-border bg-surface px-4 py-3.5 hover:bg-surface-muted"
+        className="mt-7 flex items-start gap-3 rounded-card-lg border border-border bg-surface px-4 py-3.5 hover:bg-surface-muted"
       >
-        <IconTile icon={Award} size={44} />
-        <span className="flex flex-1 flex-col gap-0.5">
+        <TileRow tile={<IconTile icon={Award} size={44} />} height={44} end={<RowChevron />}>
           <span className="text-body font-semibold">Awards</span>
           <span className="text-caption text-text-subtle">See your certificates</span>
-        </span>
-        <ChevronRight aria-hidden size={18} strokeWidth={1.5} className="shrink-0 text-text-subtle" />
+        </TileRow>
       </Link>
       <Section title="Your training">
         <LinkList>
