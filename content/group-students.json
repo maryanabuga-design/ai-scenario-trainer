@@ -1,0 +1,415 @@
+{
+  "harder": {
+    "first-aid": 20,
+    "electric-shock": 12,
+    "recovery-position": 26,
+    "calling-for-help-after-a-shock": 26
+  },
+  "students": [
+    {
+      "id": "dario-pell",
+      "firstName": "Dario",
+      "lastName": "Pell",
+      "email": "dario.pell@example.com",
+      "joinedDaysAgo": 29,
+      "practisedDaysAgo": 6,
+      "activeDaysAgo": 0,
+      "device": "computer",
+      "score": 77,
+      "topics": "PPPP PPP PPP PPPP",
+      "practice": {
+        "hazardous": 58
+      },
+      "exam": [
+        {
+          "daysAgo": 5,
+          "correct": 38
+        },
+        {
+          "daysAgo": 3,
+          "correct": 41
+        },
+        {
+          "hoursAgo": 2,
+          "correct": 43
+        }
+      ],
+      "failedTests": {
+        "storage": [14]
+      }
+    },
+    {
+      "id": "sofia-marsh",
+      "firstName": "Sofia",
+      "lastName": "Marsh",
+      "email": "sofia.marsh@example.com",
+      "joinedDaysAgo": 29,
+      "practisedDaysAgo": 8,
+      "activeDaysAgo": 1,
+      "device": "phone",
+      "score": 62,
+      "topics": "PO1- --- PP- P---",
+      "scenarios": {
+        "a-colleague-collapses": {
+          "correct": 2,
+          "daysAgo": 1
+        }
+      },
+      "failedTests": {
+        "calling-for-help": [13]
+      }
+    },
+    {
+      "id": "oleh-kravets",
+      "firstName": "Oleh",
+      "lastName": "Kravets",
+      "email": "oleh.kravets@example.com",
+      "joinedDaysAgo": 29,
+      "practisedDaysAgo": 2,
+      "activeDaysAgo": 0,
+      "device": "phone",
+      "score": 57,
+      "topics": "PPPP PPP PPP PPPP",
+      "practice": {
+        "hazardous": 44
+      },
+      "failedTests": {
+        "evacuation": [15],
+        "labels": [12, 14]
+      }
+    },
+    {
+      "id": "tom-reyes",
+      "firstName": "Tom",
+      "lastName": "Reyes",
+      "email": "tom.reyes@example.com",
+      "joinedDaysAgo": 29,
+      "practisedDaysAgo": 12,
+      "activeDaysAgo": 12,
+      "device": "phone",
+      "score": 66,
+      "topics": "PPP2 P1- P-- P---",
+      "failedTests": {
+        "evacuation": [14]
+      }
+    },
+    {
+      "id": "anna-bilyk",
+      "firstName": "Anna",
+      "lastName": "Bilyk",
+      "email": "anna.bilyk@example.com",
+      "joinedDaysAgo": 9
+    },
+    {
+      "id": "lena-ortiz",
+      "firstName": "Lena",
+      "lastName": "Ortiz",
+      "email": "lena.ortiz@example.com",
+      "joinedDaysAgo": 29,
+      "practisedDaysAgo": 3,
+      "activeDaysAgo": 1,
+      "device": "phone",
+      "score": 91,
+      "topics": "PPPP PPP PPP PPPP",
+      "exam": [
+        {
+          "daysAgo": 1,
+          "correct": 55
+        }
+      ]
+    },
+    {
+      "id": "mark-chen",
+      "firstName": "Mark",
+      "lastName": "Chen",
+      "email": "mark.chen@example.com",
+      "joinedDaysAgo": 29,
+      "practisedDaysAgo": 3,
+      "activeDaysAgo": 1,
+      "device": "computer",
+      "score": 86,
+      "topics": "PPPP PPP PPP PPPP",
+      "exam": [
+        {
+          "daysAgo": 1,
+          "correct": 51
+        }
+      ]
+    },
+    {
+      "id": "elena-ruiz",
+      "firstName": "Elena",
+      "lastName": "Ruiz",
+      "email": "elena.ruiz@example.com",
+      "joinedDaysAgo": 29,
+      "practisedDaysAgo": 4,
+      "activeDaysAgo": 1,
+      "device": "phone",
+      "score": 84,
+      "topics": "PPPP PPP PPP PPPP",
+      "exam": [
+        {
+          "daysAgo": 1,
+          "correct": 53
+        }
+      ]
+    },
+    {
+      "id": "jonas-weber",
+      "firstName": "Jonas",
+      "lastName": "Weber",
+      "email": "jonas.weber@example.com",
+      "joinedDaysAgo": 29,
+      "practisedDaysAgo": 2,
+      "activeDaysAgo": 0,
+      "device": "phone",
+      "score": 81,
+      "topics": "PPPP PPP PPP PPPP"
+    },
+    {
+      "id": "priya-shah",
+      "firstName": "Priya",
+      "lastName": "Shah",
+      "email": "priya.shah@example.com",
+      "joinedDaysAgo": 29,
+      "practisedDaysAgo": 2,
+      "activeDaysAgo": 2,
+      "device": "computer",
+      "score": 77,
+      "topics": "PPPP PPP PPP PPPP"
+    },
+    {
+      "id": "maria-costa",
+      "firstName": "Maria",
+      "lastName": "Costa",
+      "email": "maria.costa@example.com",
+      "joinedDaysAgo": 29,
+      "practisedDaysAgo": 2,
+      "activeDaysAgo": 1,
+      "device": "phone",
+      "score": 66,
+      "topics": "PPPP PPP PPP PPPP",
+      "failedTests": {
+        "ladders": [15]
+      }
+    },
+    {
+      "id": "emma-novak",
+      "firstName": "Emma",
+      "lastName": "Novak",
+      "email": "emma.novak@example.com",
+      "joinedDaysAgo": 29,
+      "practisedDaysAgo": 3,
+      "activeDaysAgo": 1,
+      "device": "phone",
+      "score": 68,
+      "topics": "PPPP PPP PPP PPPP",
+      "failedTests": {
+        "calling-for-help": [14]
+      }
+    },
+    {
+      "id": "kai-andersen",
+      "firstName": "Kai",
+      "lastName": "Andersen",
+      "email": "kai.andersen@example.com",
+      "joinedDaysAgo": 29,
+      "practisedDaysAgo": 2,
+      "activeDaysAgo": 0,
+      "device": "phone",
+      "score": 65,
+      "topics": "PPPP PPP PPP PPPP",
+      "failedTests": {
+        "first-aid": [15]
+      }
+    },
+    {
+      "id": "sam-ortega",
+      "firstName": "Sam",
+      "lastName": "Ortega",
+      "email": "sam.ortega@example.com",
+      "joinedDaysAgo": 29,
+      "practisedDaysAgo": 4,
+      "activeDaysAgo": 1,
+      "device": "phone",
+      "score": 70,
+      "topics": "PPPP PPP PPP PPPP",
+      "exam": [
+        {
+          "daysAgo": 2,
+          "correct": 46
+        }
+      ]
+    },
+    {
+      "id": "leo-marino",
+      "firstName": "Leo",
+      "lastName": "Marino",
+      "email": "leo.marino@example.com",
+      "joinedDaysAgo": 29,
+      "practisedDaysAgo": 5,
+      "activeDaysAgo": 2,
+      "device": "phone",
+      "score": 62,
+      "topics": "PPPP PPP PPP PPPP",
+      "exam": [
+        {
+          "daysAgo": 3,
+          "correct": 39
+        }
+      ],
+      "failedTests": {
+        "flood": [14]
+      }
+    },
+    {
+      "id": "chloe-martin",
+      "firstName": "Chloe",
+      "lastName": "Martin",
+      "email": "chloe.martin@example.com",
+      "joinedDaysAgo": 29,
+      "practisedDaysAgo": 2,
+      "activeDaysAgo": 0,
+      "device": "phone",
+      "score": 66,
+      "topics": "PPOO PPP PPO PPPO",
+      "failedTests": {
+        "first-aid": [15],
+        "flood": [12],
+        "fall-protection": [15],
+        "spills": [13]
+      }
+    },
+    {
+      "id": "marta-lysenko",
+      "firstName": "Marta",
+      "lastName": "Lysenko",
+      "email": "marta.lysenko@example.com",
+      "joinedDaysAgo": 29,
+      "practisedDaysAgo": 2,
+      "activeDaysAgo": 1,
+      "device": "computer",
+      "score": 63,
+      "topics": "PPPO PPP POO PPPO",
+      "failedTests": {
+        "evacuation": [15],
+        "flood": [15],
+        "platforms": [15]
+      }
+    },
+    {
+      "id": "omar-haddad",
+      "firstName": "Omar",
+      "lastName": "Haddad",
+      "email": "omar.haddad@example.com",
+      "joinedDaysAgo": 29,
+      "practisedDaysAgo": 2,
+      "activeDaysAgo": 0,
+      "device": "phone",
+      "score": 62,
+      "topics": "PPPP PPO PP- PP2-",
+      "practice": {
+        "electrical": 67
+      },
+      "failedTests": {
+        "evacuation": [13],
+        "electric-shock": [15]
+      }
+    },
+    {
+      "id": "pavlo-shevchuk",
+      "firstName": "Pavlo",
+      "lastName": "Shevchuk",
+      "email": "pavlo.shevchuk@example.com",
+      "joinedDaysAgo": 29,
+      "practisedDaysAgo": 2,
+      "activeDaysAgo": 1,
+      "device": "phone",
+      "score": 60,
+      "topics": "PPPP PPO PPP P1--",
+      "practice": {
+        "electrical": 67
+      },
+      "failedTests": {
+        "calling-for-help": [15],
+        "electric-shock": [14]
+      }
+    },
+    {
+      "id": "ivan-petrenko",
+      "firstName": "Ivan",
+      "lastName": "Petrenko",
+      "email": "ivan.petrenko@example.com",
+      "joinedDaysAgo": 29,
+      "practisedDaysAgo": 2,
+      "activeDaysAgo": 0,
+      "device": "phone",
+      "score": 62,
+      "topics": "PPO- POO PP- P3--",
+      "practice": {
+        "fire": 66
+      },
+      "failedTests": {
+        "evacuation": [15],
+        "first-aid": [13, 15],
+        "panels-and-cables": [13]
+      }
+    },
+    {
+      "id": "nina-kowal",
+      "firstName": "Nina",
+      "lastName": "Kowal",
+      "email": "nina.kowal@example.com",
+      "joinedDaysAgo": 29,
+      "practisedDaysAgo": 2,
+      "activeDaysAgo": 1,
+      "device": "phone",
+      "score": 61,
+      "topics": "PPP2 OOO PP- P1--",
+      "practice": {
+        "electrical": 67
+      },
+      "failedTests": {
+        "electrical-hazards": [14],
+        "panels-and-cables": [15]
+      }
+    },
+    {
+      "id": "yulia-hrytsenko",
+      "firstName": "Yulia",
+      "lastName": "Hrytsenko",
+      "email": "yulia.hrytsenko@example.com",
+      "joinedDaysAgo": 29,
+      "practisedDaysAgo": 2,
+      "activeDaysAgo": 1,
+      "device": "phone",
+      "score": 61,
+      "topics": "PPP3 OO- PPO PP1-",
+      "failedTests": {
+        "electrical-hazards": [15],
+        "fall-protection": [14]
+      }
+    },
+    {
+      "id": "lena-fischer",
+      "firstName": "Lena",
+      "lastName": "Fischer",
+      "email": "lena.fischer@example.com",
+      "invitedDaysAgo": 5
+    },
+    {
+      "id": "max-berg",
+      "firstName": "Max",
+      "lastName": "Berg",
+      "email": "max.berg@example.com",
+      "invitedDaysAgo": 5
+    },
+    {
+      "id": "eva-lindqvist",
+      "firstName": "Eva",
+      "lastName": "Lindqvist",
+      "email": "eva.lindqvist@example.com",
+      "invitedDaysAgo": 3
+    }
+  ]
+}

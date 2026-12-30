@@ -1,25 +1,13 @@
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
+import { IconTile } from "@/components/IconTile/IconTile";
 
-/** A calm empty state: a large decorative icon, one line of text and an optional action. */
-export function EmptyState({
-  icon: Icon,
-  text,
-  action,
-}: {
-  icon: LucideIcon;
-  text: string;
-  action?: ReactNode;
-}) {
+/** A grey icon, one sentence and at most one action. */
+export function EmptyState({ icon, children, action }: { icon: LucideIcon; children: string; action?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center gap-4 py-4 text-center">
-      <span
-        aria-hidden="true"
-        className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-surface-muted text-text-secondary"
-      >
-        <Icon size={40} strokeWidth={2} />
-      </span>
-      <p className="text-text-secondary">{text}</p>
+    <div className="flex flex-col items-center gap-4 rounded-card border border-border bg-surface px-4 py-10 text-center">
+      <IconTile icon={icon} size={44} />
+      <p className="max-w-[320px] text-body text-text-secondary">{children}</p>
       {action}
     </div>
   );

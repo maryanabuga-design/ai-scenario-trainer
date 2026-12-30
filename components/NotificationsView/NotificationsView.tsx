@@ -1,153 +1,72 @@
 "use client";
 
-import { Bell, ClipboardCheck, Clock, MessageSquare } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { Bell, Calendar, ClipboardList, MessageCircle, RotateCcw } from "lucide-react";
 import Link from "next/link";
-import { AssignedExamCard } from "@/components/AssignedExamCard/AssignedExamCard";
-import { Chevron } from "@/components/Chevron/Chevron";
-import { CircleBackButton } from "@/components/CircleBackButton/CircleBackButton";
-import { EmptyState } from "@/components/EmptyState/EmptyState";
+import { useEffect, useRef, useState } from "react";
 import { IconTile } from "@/components/IconTile/IconTile";
-import type { GroupExam } from "@/lib/group-exams";
-import { relativeTime } from "@/lib/notifications";
-import type { AppNotification, NotificationType } from "@/lib/notifications";
+import { InnerScreen } from "@/components/InnerScreen/InnerScreen";
+import { useStudent } from "@/components/StudentGate/StudentGate";
+import { timeAgo } from "@/lib/dates";
+import { demoNow } from "@/lib/demo-date";
+import { useMyInstructor } from "@/lib/instructor-profile";
+import { notificationsOf, readNotificationsSeenAt, writeNotificationsSeenAt, type Notification } from "@/lib/notifications";
+import { useReminders } from "@/lib/reminders";
+import { useTrainingChanges } from "@/lib/training-changes";
 
-const icons: Record<NotificationType, LucideIcon> = {
-  reminder: Clock,
-  result: ClipboardCheck,
-  message: MessageSquare,
-};
+const icons = { test: ClipboardList, training: Calendar, extra: RotateCcw, reminder: Bell, message: MessageCircle };
 
-const rowClass =
-  "flex h-[72px] w-full items-center gap-3 rounded-card bg-card px-4 text-left shadow-(--card-shadow) has-focus-visible:outline-2";
+export function NotificationsView() {
+  const { id, progress } = useStudent();
+  const list = notificationsOf(progress, useReminders(id), useTrainingChanges().news, useMyInstructor().name);
+  // what was new when the page opened stays under "New" until the student leaves it
+  const [seenAt, setSeenAt] = useState(() => readNotificationsSeenAt(id));
+  const latest = Math.max(demoNow(), list[0]?.at ?? 0);
 
-/** The exam a target opens ("/exam?id=<id>"), or null for any other target. */
-export const examOfTarget = (target: string | null) => {
-  const match = target === null ? null : /^\/exam\?id=([A-Za-z0-9-]+)$/.exec(target);
-  return match ? match[1] : null;
-};
+  const leaving = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-/**
- * One history row of a fixed 72px: the icon tile, the title on one line, the date and a small dot
- * while it is new. It is a link with a chevron only when it leads somewhere: a row about an exam
- * leads there only while that exam is still Active; any other row with a target always does.
- */
-function HistoryRow({
-  notification,
-  now,
-  fresh,
-  activeExamIds,
-}: {
-  notification: AppNotification;
-  now: number;
-  fresh: boolean;
-  activeExamIds: Set<string>;
-}) {
-  const Icon = icons[notification.type];
-  const exam = examOfTarget(notification.target);
-  const opens = notification.target !== null && (exam === null || activeExamIds.has(exam));
-  const content = (
-    <>
-      <IconTile size="compact">
-        <Icon size={18} strokeWidth={1.75} />
-      </IconTile>
-      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="type-body-strong line-clamp-2 leading-snug">
-          {fresh && <span className="sr-only">Unread: </span>}
-          {notification.title}
-        </span>
-        <span className="type-caption text-text-secondary">
-          {relativeTime(notification.createdAt, now)}
-        </span>
-      </span>
-      {fresh && (
-        <span
-          aria-hidden="true"
-          data-unread-dot
-          className="h-2 w-2 shrink-0 rounded-full bg-primary"
-        />
-      )}
-      {opens && <Chevron />}
-    </>
-  );
-  return opens ? (
-    <Link href={notification.target!} data-history-row={notification.id} className={rowClass}>
-      {content}
-    </Link>
-  ) : (
-    <div data-history-row={notification.id} className={rowClass}>
-      {content}
-    </div>
+  useEffect(() => {
+    clearTimeout(leaving.current);
+    writeNotificationsSeenAt(id, latest);
+    return () => {
+      // Next.js keeps the page and its state after leaving it; the timeout skips effects that only run again
+      leaving.current = setTimeout(() => setSeenAt(latest));
+    };
+  }, [id, latest]);
+
+  return (
+    <InnerScreen back={{ href: "/", label: "Back to Home" }} title="Notifications">
+      {list.length === 0 && <p className="mt-6 text-body text-text-secondary">Nothing yet. Test results and news will be here.</p>}
+      <Group id="new" title="New" unread list={list.filter(({ at }) => at > seenAt)} />
+      <Group id="earlier" title="Earlier" list={list.filter(({ at }) => at <= seenAt)} />
+    </InnerScreen>
   );
 }
 
-/**
- * The Notifications screen (DESIGN.md: Assigned exams move into Notifications): Back, the title and
- * two sections, "EXAMS TO TAKE" (the assigned exams still to do, from the current exam state) and
- * "EARLIER" (the history). Demo data and in-app events only.
- */
-export function NotificationsView({
-  items,
-  toTake,
-  now,
-  freshIds,
-  activeIds,
-}: {
-  /** The history, newest first. */
-  items: AppNotification[];
-  /** The Active group exams this student has not passed yet. */
-  toTake: GroupExam[];
-  now: number;
-  /** The ids that were unread when the screen was opened: their dots stay for this visit. */
-  freshIds: Set<string>;
-  /** The ids of every Active exam (passed or not): a row about one of them opens its intro. */
-  activeIds?: Set<string>;
-}) {
-  const activeExamIds = activeIds ?? new Set(toTake.map((exam) => exam.id));
-  const sorted = [...items].sort((a, b) => b.createdAt - a.createdAt);
+function Group({ id, title, list, unread = false }: { id: string; title: string; list: Notification[]; unread?: boolean }) {
+  if (list.length === 0) return null;
+  const now = demoNow();
   return (
-    <div className="flex flex-col gap-6 pb-4">
-      <CircleBackButton href="/" label="Back to Home" size="small" />
-      <h1 className="type-page-title">Notifications</h1>
-      {items.length === 0 && toTake.length === 0 ? (
-        <EmptyState icon={Bell} text="No notifications yet" />
-      ) : (
-        <>
-          {toTake.length > 0 && (
-            <section aria-labelledby="to-take-title" className="flex flex-col gap-3">
-              <h2 id="to-take-title" className="type-label text-text-secondary">
-                EXAMS TO TAKE
-              </h2>
-              <ul className="flex flex-col gap-3">
-                {toTake.map((exam) => (
-                  <li key={exam.id}>
-                    <AssignedExamCard exam={exam} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-          {sorted.length > 0 && (
-            <section aria-labelledby="earlier-title" className="flex flex-col gap-3">
-              <h2 id="earlier-title" className="type-label text-text-secondary">
-                EARLIER
-              </h2>
-              <ul className="flex flex-col gap-2">
-                {sorted.map((notification) => (
-                  <li key={notification.id}>
-                    <HistoryRow
-                      notification={notification}
-                      now={now}
-                      fresh={freshIds.has(notification.id)}
-                      activeExamIds={activeExamIds}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-        </>
-      )}
-    </div>
+    <section aria-labelledby={id} className="mt-6">
+      <h2 id={id} className="text-caption font-semibold text-text-muted">
+        {title}
+      </h2>
+      <ul>
+        {list.map((item) => (
+          <li key={item.id} className="border-b border-border">
+            <Link href={item.href} className="flex items-start gap-3 py-3.5">
+              <IconTile icon={icons[item.kind]} tone="white" />
+              <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
+                <span className={`text-body ${unread ? "font-semibold" : "font-medium"}`}>{item.title}</span>
+                <span className="text-body-sm wrap-anywhere text-text-secondary">{item.text}</span>
+                <span className="text-micro font-normal text-text-subtle">{timeAgo(item.at, now)}</span>
+              </span>
+              <span className="w-2 shrink-0 pt-1.5">
+                {unread && <span role="img" aria-label="Unread" className="block size-2 rounded-full bg-text" />}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

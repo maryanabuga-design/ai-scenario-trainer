@@ -1,277 +1,93 @@
 "use client";
 
-import { Clock, FileText, ListChecks, Target } from "lucide-react";
-import Link from "next/link";
-import type { LucideIcon } from "lucide-react";
-import { buttonClasses } from "@/components/Button/Button";
-import { IconTile } from "@/components/IconTile/IconTile";
-import { Chevron } from "@/components/Chevron/Chevron";
-import { MiniQuizLink } from "@/components/MiniQuizLink/MiniQuizLink";
-import { Media3D } from "@/components/Media3D/Media3D";
-import { Chip } from "@/components/Chip/Chip";
-import { CircleBackButton } from "@/components/CircleBackButton/CircleBackButton";
-import { Ring } from "@/components/Ring/Ring";
-import { SegmentedControl } from "@/components/SegmentedControl/SegmentedControl";
-import type { ModeStats, PartRecords, PartState } from "@/lib/part-progress";
-import { partRing } from "@/lib/part-progress";
-import { cardPictureFiles } from "@/lib/media-frames";
-import type { Deadline } from "@/lib/exam-deadline";
-import type { Part, TrainingMode } from "@/lib/parts";
-import { questionCountLabel } from "@/lib/quiz-draw";
+import { Award, CircleQuestionMark, Lock, RotateCcw, Target } from "lucide-react";
+import { ButtonLink } from "@/components/Button/Button";
+import { DarkHeader } from "@/components/DarkHeader/DarkHeader";
+import { Note, Point } from "@/components/InfoRow/InfoRow";
+import { useStudent } from "@/components/StudentGate/StudentGate";
+import accounts from "@/content/accounts.json";
+import { trainingMinutes, TRAINING_TITLE } from "@/lib/assessment";
+import { courses, topics } from "@/lib/content";
+import { deadlineTime, formatDuration } from "@/lib/dates";
+import { demoNow } from "@/lib/demo-date";
+import { certificate, topicsPassed } from "@/lib/progress";
+import { certificateHref } from "@/lib/routes";
+import { isCourseStarted } from "@/lib/tasks";
+import { CERTIFICATE_MONTHS, FINAL_EXAM, HOURS_BETWEEN_ATTEMPTS, PASS_MARK, TOPIC_TEST } from "@/lib/training-rules";
 
-/** An assigned exam as the Training screen lists it: its title and deadline text. */
-export type TrainingExam = { id: string; title: string; deadline: Deadline };
-
-export const miniQuizPath = "/mini-quiz?from=training";
-
-/** A published set of the instructor: an extra card at the end of the Quiz list. */
-export type InstructorSet = { id: string; title: string; topicTitle: string; count: number };
-
-export type TrainingTopic = {
-  sectionId: string;
-  title: string;
-  /** Questions in this section whose latest answer is wrong (in this mode). */
-  toRepeat: number;
-  parts: { part: Part; state: PartState; recommended: boolean }[];
-};
-
-function StatTile({
-  icon: Icon,
-  label,
-  value,
-}: {
-  icon: LucideIcon;
-  label: string;
-  value: string;
-}) {
+/** What the training consists of and how to pass it. */
+export function TrainingView() {
+  const { progress } = useStudent();
+  const earned = certificate(progress, demoNow()) !== null;
   return (
-    <div className="flex flex-1 items-center gap-3">
-      <IconTile size="compact">
-        <Icon size={18} strokeWidth={1.75} />
-      </IconTile>
-      <div className="flex min-w-0 flex-col">
-        <span className="type-small text-text-secondary">{label}</span>
-        <span className="type-numeral tabular-nums">{value}</span>
-      </div>
-    </div>
-  );
-}
-
-/**
- * The Training screen: the stats of the mode, the Scenario/Quiz switch, the Mini-quiz card (Quiz
- * mode only) and a card per topic with its parts. Nothing is configured: a row starts its part.
- */
-export function TrainingView({
-  guideName,
-  mode,
-  onModeChange,
-  stats,
-  topics,
-  records,
-  onStartPart,
-  resume,
-  exams = [],
-  instructorSets = [],
-  onStartSet,
-}: {
-  guideName: string;
-  mode: TrainingMode;
-  onModeChange: (mode: TrainingMode) => void;
-  stats: ModeStats;
-  topics: TrainingTopic[];
-  records: PartRecords | null;
-  onStartPart: (part: Part) => void;
-  /** An unfinished session: the one place Home sends people to pick it up again. */
-  resume?: string;
-  /** The assigned exams, nearest deadline first: each opens its exam screen. No percentage here. */
-  exams?: TrainingExam[];
-  /** Published sets of the instructor (Quiz mode only): practice, never part of readiness or the exam. */
-  instructorSets?: InstructorSet[];
-  onStartSet?: (id: string) => void;
-}) {
-  return (
-    <div className="flex flex-col gap-4 pb-6">
-      <CircleBackButton href="/" label="Back to Home" />
-      <header className="flex flex-col gap-0.5">
-        <h1 className="type-page-title">Training</h1>
-        <p className="type-small text-text-secondary">{guideName}</p>
-      </header>
-
-      {resume && (
-        <Link
-          href="/session"
-          className="flex min-h-16 items-center gap-3 rounded-card bg-card p-4 shadow-(--card-shadow) has-focus-visible:outline-2"
-        >
-          <Media3D variant="card" src={cardPictureFiles.continueSession} priority />
-          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span className="type-body-strong">Continue your session</span>
-            <span className="type-small text-text-secondary">{resume}</span>
-          </span>
-          <Chevron />
-        </Link>
-      )}
-
-      {exams.length > 0 && (
-        <section aria-labelledby="training-exams" className="flex flex-col gap-3">
-          <h2 id="training-exams" className="type-label text-text-secondary">
-            Exams
-          </h2>
-          <ul className="flex flex-col gap-3">
-            {exams.map((exam) => (
-              <li key={exam.id}>
-                <Link
-                  href={`/exam?id=${encodeURIComponent(exam.id)}`}
-                  className="flex min-h-16 items-center gap-3 rounded-card bg-card p-4 shadow-(--card-shadow) has-focus-visible:outline-2"
-                >
-                  <Media3D variant="card" src={cardPictureFiles.examCard} priority />
-                  <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-                    <span className="type-body-strong">{exam.title}</span>
-                    <Chip tone="sand" size="caption">
-                      <Clock size={14} strokeWidth={2} aria-hidden="true" />
-                      {exam.deadline.label}
-                    </Chip>
-                  </span>
-                  <Chevron />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <section
-        aria-label="Your progress"
-        className="flex items-center gap-4 rounded-[28px] bg-card p-5 shadow-(--card-shadow)"
-      >
-        <StatTile icon={ListChecks} label="Questions" value={`${stats.answered}/${stats.total}`} />
-        <span aria-hidden="true" className="h-10 w-px shrink-0 bg-border" />
-        <StatTile icon={Target} label="Correct" value={`${stats.correct}/${stats.answered}`} />
-      </section>
-
-      <SegmentedControl
-        name="training-mode"
-        legend="Mode"
-        hideLegend
-        options={[
-          { value: "scenario", label: "Scenario" },
-          { value: "quiz", label: "Quiz" },
-        ]}
-        value={mode}
-        onChange={onModeChange}
+    <>
+      <DarkHeader
+        back={{ href: "/exams", label: "Back to exams" }}
+        date={`Finish by ${deadlineTime()}`}
+        title={TRAINING_TITLE}
+        text={`Assigned by your instructor · ${accounts.instructor.group}`}
       />
-
-      {mode === "quiz" && (
-        <MiniQuizLink
-          href={miniQuizPath}
-          subtitle="Choose topics and 5, 10 or 15 questions"
-          minHeight="min-h-16"
-        />
-      )}
-
-      {topics.map((topic) => (
-        <section
-          key={topic.sectionId}
-          aria-labelledby={`topic-${topic.sectionId}`}
-          className="flex flex-col rounded-card bg-card shadow-(--card-shadow)"
-        >
-          <header className="flex items-center gap-3 p-4">
-            <span
-              aria-hidden="true"
-              className="type-small flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-olive-tint tabular-nums"
-            >
-              {topic.sectionId.slice(1)}
-            </span>
-            <h2
-              id={`topic-${topic.sectionId}`}
-              className="type-label min-w-0 flex-1 text-text-secondary"
-            >
-              <span className="sr-only">{topic.sectionId} </span>
-              {topic.title}
-            </h2>
-            {topic.toRepeat > 0 && (
-              <Chip tone="olive" size="caption">
-                {topic.toRepeat} to repeat
-              </Chip>
-            )}
-          </header>
-          <ul className="flex flex-col border-t border-border">
-            {topic.parts.map(({ part, state, recommended }, index) => {
-              const ring = partRing(part, records);
-              return (
-                <li key={part.id} className={index > 0 ? "border-t border-border" : ""}>
-                  <button
-                    type="button"
-                    onClick={() => onStartPart(part)}
-                    className="flex min-h-16 w-full items-center justify-between gap-3 px-4 py-3 text-left active:bg-surface-muted"
-                  >
-                    <span className="flex flex-col">
-                      <span className="type-body-strong">Part {part.n}</span>
-                      <span className="type-small text-text-secondary">
-                        {questionCountLabel(part.itemIds.length)}
-                      </span>
-                    </span>
-                    {recommended ? (
-                      <span
-                        data-pill
-                        className={buttonClasses({ variant: "primary", pill: true, wide: false })}
-                      >
-                        {state === "in progress" ? "Continue" : "Start"}
-                      </span>
-                    ) : (
-                      <Ring
-                        percent={ring.percent}
-                        text={`${ring.correct}/${part.itemIds.length}`}
-                        check={ring.passed}
-                        muted={!ring.started}
-                        label={
-                          ring.started
-                            ? `Part ${part.n}: ${ring.correct} of ${part.itemIds.length} correct last time`
-                            : `Part ${part.n}: not started`
-                        }
-                      />
-                    )}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      ))}
-      {mode === "quiz" &&
-        instructorSets.map((set) => (
-          <section
-            key={set.id}
-            data-instructor-set={set.id}
-            aria-labelledby={`set-${set.id}`}
-            className="flex flex-col rounded-card bg-card shadow-(--card-shadow)"
-          >
-            <header className="flex items-center gap-3 p-4">
-              <IconTile size="compact">
-                <FileText size={16} strokeWidth={2} />
-              </IconTile>
-              <h2 id={`set-${set.id}`} className="type-label min-w-0 flex-1 text-text-secondary">
-                From your instructor: {set.title}
-              </h2>
-            </header>
-            <ul className="flex flex-col border-t border-border">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onStartSet?.(set.id)}
-                  className="flex min-h-16 w-full items-center justify-between gap-3 px-4 py-3 text-left active:bg-surface-muted"
-                >
-                  <span className="flex min-w-0 flex-col">
-                    <span className="type-body-strong">Practise</span>
-                    <span className="type-small truncate text-text-secondary">
-                      {set.topicTitle} · {questionCountLabel(set.count)}
-                    </span>
+      <main className="flex flex-1 flex-col px-4 pt-6 pb-8">
+        <h2 className="text-heading">What’s in it</h2>
+        <p className="mt-1 text-body-sm text-text-secondary">
+          {courses.length} courses, {topics.length} topics, about {formatDuration(trainingMinutes())} with tests. Take the courses in any
+          order.
+        </p>
+        <ul className="mt-3 divide-y divide-border rounded-card-lg border border-border bg-surface px-4">
+          {courses.map((course) => {
+            const { passed, total } = topicsPassed(progress, course.id);
+            const started = isCourseStarted(progress, course);
+            return (
+              <li key={course.id} className="flex items-center justify-between gap-3 py-3">
+                <span className="flex min-w-0 flex-col">
+                  <span className="text-body font-medium">{course.title}</span>
+                  <span className="text-caption text-text-subtle">
+                    {total} topics{started && ` · ${passed} of ${total} topic tests passed`}
                   </span>
-                  <Chevron />
-                </button>
+                </span>
+                <span className={`text-caption whitespace-nowrap ${started ? "font-medium" : "text-text-subtle"}`}>
+                  {passed === total ? "Done" : started ? "In progress" : "Not started"}
+                </span>
               </li>
-            </ul>
-          </section>
-        ))}
-    </div>
+            );
+          })}
+        </ul>
+        <h2 className="mt-7 text-heading">How you pass</h2>
+        <ul className="mt-3 flex flex-col gap-4">
+          <Point
+            icon={CircleQuestionMark}
+            title="A topic test after each topic"
+            text={`${TOPIC_TEST.questions} questions · ${TOPIC_TEST.minutes} min · ${TOPIC_TEST.passMark}%. Opens after the topic’s lessons.`}
+          />
+          <Point
+            icon={Target}
+            title="One final exam"
+            text={`${FINAL_EXAM.questions} questions · ${FINAL_EXAM.minutes} min · ${PASS_MARK}%. Opens after all topic tests.`}
+          />
+          <Point
+            icon={RotateCcw}
+            title={TOPIC_TEST.attempts === FINAL_EXAM.attempts ? `${TOPIC_TEST.attempts} attempts for each` : `${TOPIC_TEST.attempts} attempts for a test, ${FINAL_EXAM.attempts} for the exam`}
+            text={`${HOURS_BETWEEN_ATTEMPTS} hours apart. After the last one, your instructor decides.`}
+          />
+        </ul>
+        <h2 className="mt-7 mb-3 text-heading">What you earn</h2>
+        <Note
+          icon={earned ? Award : Lock}
+          title="Training certificate"
+          text={
+            earned
+              ? `You earned it. One certificate for all ${courses.length} courses, valid ${CERTIFICATE_MONTHS} months.`
+              : `One certificate for all ${courses.length} courses, valid ${CERTIFICATE_MONTHS} months. Pass all exams to get it.`
+          }
+        />
+        {earned && (
+          <div className="mt-3 flex flex-col">
+            <ButtonLink href={certificateHref} wide>
+              View certificate
+            </ButtonLink>
+          </div>
+        )}
+      </main>
+    </>
   );
 }

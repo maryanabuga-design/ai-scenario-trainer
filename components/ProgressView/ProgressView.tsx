@@ -1,307 +1,202 @@
 "use client";
 
-import { ArrowDown, ArrowUp, ChevronDown, Minus } from "lucide-react";
-import { useRef, useState } from "react";
-import type { MouseEvent } from "react";
-import { Button, ButtonLink } from "@/components/Button/Button";
-import { Chevron } from "@/components/Chevron/Chevron";
-import { ProfileAvatar } from "@/components/ProfileAvatar/ProfileAvatar";
-import { PageHeaderBand } from "@/components/PageHeaderBand/PageHeaderBand";
-import { ReadinessBar } from "@/components/ReadinessBar/ReadinessBar";
-import { useSourceSheet } from "@/components/SourceSheet/SourceSheet";
-import { stepsCard } from "@/components/StepsView/StepCard";
-import type { AssignedExam } from "@/lib/assigned-exams";
-import {
-  allTopicIds,
-  changeText,
-  readinessChange,
-  readinessCard,
-  topicGroups,
-} from "@/lib/progress-view";
-import type { TopicProgress } from "@/lib/progress-view";
-import { hasWeakTopics } from "@/lib/readiness";
-import type { FinishedSession } from "@/lib/session";
-import { examPath } from "@/lib/weak-session";
+import { ArrowRight, Award, BookOpen, ChevronRight, ClipboardList, Signpost, Target, type LucideIcon } from "lucide-react";
+import Link from "next/link";
+import { ProgressBar } from "@/components/ProgressBar/ProgressBar";
+import { useStudent } from "@/components/StudentGate/StudentGate";
+import { TabHeader } from "@/components/TabHeader/TabHeader";
+import { entryHref, findAssessment, FINAL_ID, statusOf } from "@/lib/assessment";
+import { courses, findCourse, type CourseId } from "@/lib/content";
+import { deadlineDay } from "@/lib/dates";
+import { demoNow } from "@/lib/demo-date";
+import { topicsPassed, type StudentProgress } from "@/lib/progress";
+import { practiceNext, readiness, topicScore, weakestFirst, weakestTopic, type PracticeItem, type TopicScore } from "@/lib/readiness";
+import { certificateHref, lessonHref, scenarioHref, topicHref } from "@/lib/routes";
+import { isCourseStarted } from "@/lib/tasks";
+import { PASS_MARK } from "@/lib/training-rules";
 
-const focusClass =
-  "active:bg-secondary-sand has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const TOPICS_SHOWN = 3;
 
-/**
- * The change line: how readiness moved with the last session, in points (no percent sign, so
- * Readiness stays the one percentage). Up is the success colour on the icon; no change and down are
- * neutral. Never red.
- */
-function ChangeLine({ delta }: { delta: number }) {
-  const Icon = delta > 0 ? ArrowUp : delta < 0 ? ArrowDown : Minus;
+const stateLabels = { notStarted: "Not started", practise: "Practise", onTrack: "On track", passed: "Passed" };
+
+export function ProgressView() {
+  const { progress } = useStudent();
+  const now = demoNow();
+  const course = findCourse(progress.courseId) ?? courses[0];
+  const started = isCourseStarted(progress, course);
+  const { passed, total } = topicsPassed(progress, course.id);
+  const scores = course.topics.map((topic) => topicScore(progress, topic, now));
+  const items = practiceNext(progress, course);
+
   return (
-    <p
-      data-readiness-change
-      className="type-small -mt-2 flex items-center gap-1.5 text-neutral-tile-ink"
-    >
-      <Icon
-        size={16}
-        strokeWidth={2}
-        aria-hidden="true"
-        data-change-icon={delta > 0 ? "up" : delta < 0 ? "down" : "none"}
-        className={`shrink-0 ${delta > 0 ? "text-status-success-ink" : "text-neutral-tile-ink"}`}
-      />
-      <span className="min-w-0 truncate">{changeText(delta)}</span>
-    </p>
-  );
-}
-
-/**
- * The readiness card: the ONE measured percentage of the screen ("Readiness"), the shared bar with
- * its pass-mark marker, one plain sentence and one button (Repeat weak topics, or Start exam once
- * ready). No red anywhere.
- */
-function ReadinessSection({
-  exam,
-  history,
-  now,
-  onRepeat,
-}: {
-  exam: AssignedExam | null;
-  history: FinishedSession[];
-  now: Date;
-  onRepeat: () => void;
-}) {
-  const topics = exam?.topicIds ?? null;
-  const card = readinessCard(topics, history, now, exam);
-  const change = readinessChange(history, card.readiness);
-  return (
-    <section
-      aria-labelledby="exam-readiness"
-      className="flex flex-col gap-4 rounded-card bg-card p-4 shadow-(--card-shadow)"
-    >
-      <div className="flex min-w-0 flex-col gap-0.5">
-        <h2 id="exam-readiness" className="type-item-title">
-          {card.title}
-        </h2>
-        {card.subtitle && (
-          <p
-            data-readiness-exam
-            title={card.subtitle}
-            className="type-small truncate text-text-secondary"
-          >
-            {card.subtitle}
-          </p>
-        )}
-      </div>
-      <p className="type-numeral tabular-nums" data-readiness-number>
-        Readiness {card.readiness}%
-      </p>
-      <ReadinessBar percent={card.readiness} />
-      {change !== null && <ChangeLine delta={change} />}
-      <p className="type-body">{card.sentence}</p>
-      {card.ready ? (
-        <ButtonLink variant="secondary" href={exam ? examPath(exam.id) : "/exam"}>
-          Start exam
-        </ButtonLink>
-      ) : (
-        hasWeakTopics(topics ?? allTopicIds, history) && (
-          <Button onClick={onRepeat}>Repeat weak topics</Button>
-        )
-      )}
-    </section>
-  );
-}
-
-/**
- * One topic: a card of EXACTLY 80px (the Steps list card), one tap target that practises the topic.
- * The title is one line, cut with an ellipsis; "X of N correct" and a thin bar tell the state.
- */
-function TopicRow({
-  row,
-  title,
-  onPractise,
-}: {
-  row: TopicProgress;
-  title: string;
-  onPractise: (topicId: string) => void;
-}) {
-  const share = row.total === 0 ? 0 : (row.correct / row.total) * 100;
-  return (
-    <button
-      type="button"
-      data-topic-row={row.sectionId}
-      onClick={() => onPractise(row.sectionId)}
-      className={`${stepsCard} flex h-[var(--list-card-height,80px)] w-full items-center gap-3 px-[var(--gutter,1rem)] text-left ${focusClass}`}
-    >
-      <span
-        aria-hidden="true"
-        className="type-caption flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-olive-tint text-text"
-      >
-        {row.sectionId}
-      </span>
-      <span className="flex min-w-0 flex-1 flex-col gap-1">
-        <span data-topic-title className="type-body truncate">
-          <span className="sr-only">{row.sectionId} </span>
-          {title}
-        </span>
-        <span className="type-small text-text-secondary tabular-nums">
-          {row.correct} of {row.total} correct
-        </span>
-        <span aria-hidden="true" className="h-1.5 overflow-hidden rounded-full bg-secondary-sand">
-          <span className="block h-full rounded-full bg-primary" style={{ width: `${share}%` }} />
-        </span>
-      </span>
-      <Chevron />
-    </button>
-  );
-}
-
-function TopicList({
-  rows,
-  titleOf,
-  onPractise,
-}: {
-  rows: TopicProgress[];
-  titleOf: (id: string) => string;
-  onPractise: (topicId: string) => void;
-}) {
-  return (
-    <ul className="flex flex-col gap-3">
-      {rows.map((row) => (
-        <li key={row.sectionId}>
-          <TopicRow row={row} title={titleOf(row.sectionId)} onPractise={onPractise} />
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/**
- * "By topic": ONE list in number order, the exam's topics first ("In your exam") and the others
- * behind ONE underlined text toggle at the end of the list ("Show other topics (N)" / "Hide other
- * topics"), closed until it is opened. Without an exam every topic
- * is listed under "Topics".
- */
-function TopicsSection({
-  exam,
-  history,
-  titleOf,
-  onPractise,
-  initiallyOpen,
-}: {
-  exam: AssignedExam | null;
-  history: FinishedSession[];
-  titleOf: (id: string) => string;
-  onPractise: (topicId: string) => void;
-  initiallyOpen: boolean;
-}) {
-  const [open, setOpen] = useState(initiallyOpen);
-  const wrapperRef = useRef<HTMLDivElement>(null);
-  const { inExam, other } = topicGroups(exam?.topicIds ?? null, history);
-
-  function toggle(event: MouseEvent<HTMLButtonElement>) {
-    // Safari does not focus a button on click: keep the focus on the toggle, which stays in place
-    event.currentTarget.focus();
-    const closing = open;
-    setOpen(!open);
-    if (!closing) return;
-    // Hide: the page gets shorter; once the transition has run the toggle is brought back into view
-    // if it ended up outside the screen.
-    window.setTimeout(() => {
-      wrapperRef.current?.querySelector("button")?.scrollIntoView({ block: "nearest" });
-    }, 220);
-  }
-  return (
-    <section aria-labelledby="by-topic" className="flex flex-col gap-4">
-      <h2 id="by-topic" className="type-item-title">
-        By topic
-      </h2>
-      {inExam.length > 0 && (
-        <div className="flex flex-col gap-3">
-          <h3 className="type-label text-text-secondary">In your exam</h3>
-          <TopicList rows={inExam} titleOf={titleOf} onPractise={onPractise} />
-        </div>
-      )}
-      {inExam.length === 0 ? (
-        <div className="flex flex-col gap-3">
-          <h3 className="type-label text-text-secondary">Topics</h3>
-          <TopicList rows={other} titleOf={titleOf} onPractise={onPractise} />
-        </div>
-      ) : (
-        <div ref={wrapperRef} className="flex flex-col">
-          {/* the group opens and closes with a height transition; closed, it is inert (not focusable) */}
-          <div
-            id="other-topics"
-            inert={!open}
-            className={`grid transition-[grid-template-rows,visibility] duration-200 motion-reduce:transition-none ${open ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"}`}
-          >
-            <div className="min-h-0 overflow-hidden">
-              <div className="flex flex-col gap-3 pb-3">
-                <h3 className="type-label text-text-secondary">Other topics</h3>
-                <TopicList rows={other} titleOf={titleOf} onPractise={onPractise} />
-              </div>
-            </div>
-          </div>
-          <div className="-ml-3 self-start">
-            <Button
-              variant="tertiary"
-              aria-expanded={open}
-              aria-controls="other-topics"
-              onClick={toggle}
-              trailing={
-                <ChevronDown
-                  size={16}
-                  strokeWidth={2}
-                  aria-hidden="true"
-                  className={`shrink-0 transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
-                />
-              }
-            >
-              {open ? "Hide other topics" : `Show other topics (${other.length})`}
-            </Button>
-          </div>
-        </div>
-      )}
-    </section>
-  );
-}
-
-/**
- * Progress (DESIGN.md: Progress): how ready you are and what to practise next. Exactly one measured
- * percentage, "Readiness"; the topic list shows counts only.
- */
-export function ProgressView({
-  history,
-  exam = null,
-  now,
-  onRepeat = () => {},
-  onPractise = () => {},
-  otherOpen = false,
-}: {
-  history: FinishedSession[];
-  /** The assigned exam with the nearest deadline, if any. */
-  exam?: AssignedExam | null;
-  now: Date;
-  onRepeat?: () => void;
-  /** Starts (or resumes) practice of a topic. */
-  onPractise?: (topicId: string) => void;
-  /** Only for the screen review page: the other topics start open. */
-  otherOpen?: boolean;
-}) {
-  const { sections } = useSourceSheet();
-  const titleOf = (id: string) => sections.find((section) => section.id === id)?.title ?? id;
-  return (
-    <div className="flex flex-col gap-4 pb-4">
-      <PageHeaderBand
+    <div className="flex flex-col">
+      <TabHeader
         title="Progress"
-        subtitle="How you are doing over time."
-        action={<ProfileAvatar />}
+        description={`${started ? `${passed} of ${total} topics done` : "Nothing started yet"} · all courses due ${deadlineDay()}`}
       />
-      <div className="flex flex-col gap-6">
-        <ReadinessSection exam={exam} history={history} now={now} onRepeat={onRepeat} />
-        <TopicsSection
-          exam={exam}
-          history={history}
-          titleOf={titleOf}
-          onPractise={onPractise}
-          initiallyOpen={otherOpen}
-        />
-      </div>
+      <ReadinessCard progress={progress} now={now} />
+      <section aria-labelledby="topics" className="mt-7">
+        <div className="flex items-center justify-between gap-3">
+          <h2 id="topics" className="text-heading">
+            By topic in {course.title}
+          </h2>
+          <Link
+            href="/materials"
+            aria-label={`View all topics in ${course.title}`}
+            className="flex min-h-11 shrink-0 items-center gap-1 text-body-sm font-medium hover:underline"
+          >
+            View all
+            <ArrowRight aria-hidden size={16} strokeWidth={1.75} />
+          </Link>
+        </div>
+        <p className="mt-1 mb-3 text-body-sm text-text-muted">
+          {started ? "Weakest first. The line marks the pass mark." : "Your practice score per topic. The line marks the pass mark."}
+        </p>
+        <ul className="flex flex-col gap-2">
+          {(started ? weakestFirst(scores) : scores).slice(0, TOPICS_SHOWN).map((score) => (
+            <li key={score.topic.id}>
+              <TopicCard score={score} course={course.id} />
+            </li>
+          ))}
+        </ul>
+      </section>
+      {items.length > 0 && (
+        <section aria-labelledby="practise" className="mt-7">
+          <h2 id="practise" className="text-heading">
+            What to practise next
+          </h2>
+          <p className="mt-1 mb-3 text-body-sm text-text-muted">Lessons and scenarios where you lost the most points.</p>
+          <ul className="flex flex-col gap-2">
+            {items.map((item) => (
+              <li key={item.id}>
+                <NextLink
+                  href={item.kind === "lesson" ? lessonHref(item.id) : scenarioHref(item.id)}
+                  icon={item.kind === "lesson" ? BookOpen : Signpost}
+                  title={item.title}
+                  text={`${item.topic.title} · ${resultOf(item)}`}
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
+  );
+}
+
+function resultOf({ kind, score }: PracticeItem) {
+  if (!score) return "scenario not done yet";
+  const result = `${score.correct} of ${score.total}`;
+  return kind === "lesson" ? `quiz ${result} on first try` : `scenario ${result}`;
+}
+
+function NextLink({ href, icon: Icon, title, text }: { href: string; icon: LucideIcon; title: string; text: string }) {
+  return (
+    <Link href={href} className="flex items-center gap-3 rounded-option bg-fill-secondary px-3.5 py-3 hover:bg-border-strong">
+      <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-control bg-surface">
+        <Icon size={20} strokeWidth={1.5} />
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="text-body font-semibold">{title}</span>
+        <span className="text-caption text-text-muted">{text}</span>
+      </span>
+      <ChevronRight aria-hidden size={18} strokeWidth={1.5} className="shrink-0" />
+    </Link>
+  );
+}
+
+/** For the final exam, so it is the same in every course and black. */
+function ReadinessCard({ progress, now }: { progress: StudentProgress; now: number }) {
+  const { score, change } = readiness(progress, now);
+  return (
+    <section aria-labelledby="readiness" className="mt-5 flex flex-col gap-3.5 rounded-card-lg border border-border bg-surface p-4.5">
+      <div className="flex items-center justify-between gap-2">
+        <h2 id="readiness" className="text-body font-semibold text-text-secondary">
+          Final exam readiness
+        </h2>
+        <span className="rounded-chip border border-border-strong bg-surface-muted px-2 py-0.5 text-micro text-text-secondary">All courses</span>
+      </div>
+      {score === null ? (
+        <p className="text-title-1">No score yet</p>
+      ) : (
+        <div className="flex flex-wrap items-end gap-x-3 gap-y-1">
+          <p className="flex items-baseline gap-3">
+            <span className="text-score">{score}%</span>
+            <span className="text-body text-text-muted">practice score</span>
+          </p>
+          {change !== 0 && (
+            <p className="ml-auto rounded-nav bg-surface-muted px-2 py-1 text-caption font-medium">
+              {change > 0 ? "+" : "−"}
+              {Math.abs(change)}% this week
+            </p>
+          )}
+        </div>
+      )}
+      <div className="flex flex-col gap-2">
+        <ProgressBar label={`Practice score, pass mark ${PASS_MARK}%`} percent={score ?? 0} passMark={PASS_MARK} thick />
+        <div aria-hidden className="relative h-4 text-micro text-text-muted">
+          0%
+          <span className="absolute -translate-x-1/2 font-semibold whitespace-nowrap text-text" style={{ left: `${PASS_MARK}%` }}>
+            Pass mark {PASS_MARK}%
+          </span>
+        </div>
+      </div>
+      <p className="text-caption text-text-muted">
+        {score === null
+          ? "Your score appears after your first quiz. It shows how close you are to passing the final exam."
+          : `Your average quiz and scenario score in all ${courses.length} courses from the last 30 days.`}
+      </p>
+      <NextLink {...nextStep(progress, score, now)} />
+    </section>
+  );
+}
+
+function nextStep(progress: StudentProgress, score: number | null, now: number) {
+  const weakest = weakestTopic(progress, now);
+  if (!weakest) {
+    const exam = findAssessment(FINAL_ID)!;
+    return statusOf(progress, exam, now).state === "passed"
+      ? { href: certificateHref, icon: Award, title: "Final exam passed", text: "Your certificate is ready." }
+      : { href: entryHref(progress, exam, now), icon: ClipboardList, title: "Next: the final exam", text: "All topic tests are passed." };
+  }
+  const { topic, state } = weakest;
+  const [lesson] = topic.lessons;
+  if (score === null && state === "notStarted") {
+    return { href: lessonHref(lesson.id), icon: BookOpen, title: "Start your first lesson", text: `${topic.title} · ${lesson.title}` };
+  }
+  const difference = (score ?? 0) - PASS_MARK;
+  const place = difference === 0 ? "at" : `${Math.abs(difference)}% ${difference < 0 ? "below" : "above"}`;
+  const where = score === null ? "" : `You’re ${place} the pass mark. `;
+  return state === "notStarted"
+    ? { href: topicHref(topic.id), icon: BookOpen, title: `Next: start ${topic.title}`, text: `${where}This topic is not started yet.` }
+    : { href: topicHref(topic.id), icon: Target, title: `Next: practise ${topic.title}`, text: `${where}${topic.title} is your weakest topic.` };
+}
+
+function TopicCard({ score: { topic, state, percent }, course }: { score: TopicScore; course: CourseId }) {
+  return (
+    <Link href={topicHref(topic.id)} className="flex items-center gap-3 rounded-card border border-border bg-surface p-3.5 hover:bg-surface-muted">
+      <span className="flex min-w-0 flex-1 flex-col gap-3">
+        <span className="flex items-center justify-between gap-2">
+          <span className="truncate text-body font-semibold">{topic.title}</span>
+          <span
+            className={`shrink-0 rounded-chip border border-border-strong bg-surface-muted px-2 py-0.5 text-micro ${state === "notStarted" ? "text-text-muted" : ""}`}
+          >
+            {stateLabels[state]}
+          </span>
+        </span>
+        <span className="flex items-center gap-2.5">
+          <ProgressBar
+            label={`${topic.title} ${state === "passed" ? "test" : "practice"} score, pass mark ${PASS_MARK}%`}
+            percent={percent}
+            fill={course}
+            passMark={PASS_MARK}
+          />
+          <span className="min-w-9 text-right text-caption font-semibold">
+            {percent}%
+          </span>
+        </span>
+      </span>
+      <ChevronRight aria-hidden size={18} strokeWidth={1.5} className="shrink-0 text-text-subtle" />
+    </Link>
   );
 }

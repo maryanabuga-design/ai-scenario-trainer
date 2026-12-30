@@ -1,88 +1,38 @@
-import { describe, expect, it } from "vitest";
-import { getItem } from "@/lib/items";
-import { correctCount, currentWeakItems, scoreItem, weakItems, weakSections } from "@/lib/scoring";
+import { expect, it } from "vitest";
+import type { Question } from "./content";
+import { isCorrect, isPass, percent, scoreAnswers } from "./scoring";
 
-// s1: b is right. s2: c is right. s3: a is right.
-const right = scoreItem(getItem("q-scn-s01-001"), "b");
-const wrong = scoreItem(getItem("q-scn-s01-001"), "a");
-
-describe("binary grading", () => {
-  it("is right when the chosen option is the correct one, and otherwise wrong", () => {
-    expect(right.correct).toBe(true);
-    expect(wrong.correct).toBe(false);
-    for (const option of getItem("q-scn-s01-001").options) {
-      expect(scoreItem(getItem("q-scn-s01-001"), option.id).correct).toBe(option.id === "b");
-    }
-  });
-
-  it("works for a quiz question the same way, including true or false", () => {
-    expect(scoreItem(getItem("q-quiz-s01-001"), "a").correct).toBe(true);
-    expect(scoreItem(getItem("q-quiz-s01-001"), "b").correct).toBe(false);
-    expect(scoreItem(getItem("q-quiz-s01-002"), "b").correct).toBe(true);
-  });
-
-  it("keeps the choice, the correct option, the section and the full prompt", () => {
-    expect(wrong).toMatchObject({
-      id: "q-scn-s01-001",
-      kind: "step",
-      section: "S1",
-      guideRef: ["S1"],
-      chosenOptionId: "a",
-      correctOptionId: "b",
-      title: "The alarm sounds",
-    });
-    expect(wrong.prompt).toContain(getItem("q-scn-s01-001").situation);
-    expect(wrong.prompt).toContain(getItem("q-scn-s01-001").question);
-    expect(scoreItem(getItem("q-quiz-s01-001"), "a").title).toBe(
-      getItem("q-quiz-s01-001").question,
-    );
-  });
-
-  it("has no error type, confidence or partial score anywhere", () => {
-    expect(Object.keys(right).sort()).toEqual(
-      [
-        "chosenOptionId",
-        "correct",
-        "correctOptionId",
-        "guideRef",
-        "id",
-        "image",
-        "kind",
-        "prompt",
-        "section",
-        "title",
-      ].sort(),
-    );
-  });
+const question = (type: Question["type"], correct: string[]): Question => ({
+  id: type,
+  type,
+  text: "",
+  options: ["a", "b", "c"].map((id) => ({ id, text: id })),
+  correct,
+  why: "",
 });
 
-describe("weak answers", () => {
-  const items = [
-    scoreItem(getItem("q-scn-s01-001"), "d"),
-    scoreItem(getItem("s2"), "c"),
-    scoreItem(getItem("s4"), "a"),
-    scoreItem(getItem("s5"), "a"),
-  ];
+it("needs every right option for choose all that apply, in any order", () => {
+  const multiple = question("multiple", ["a", "c"]);
+  expect(isCorrect(multiple, ["c", "a"])).toBe(true);
+  expect(isCorrect(multiple, ["a"])).toBe(false);
+  expect(isCorrect(multiple, ["a", "b", "c"])).toBe(false);
+});
 
-  it("counts the right answers and lists the wrong ones", () => {
-    expect(correctCount(items)).toBe(1);
-    expect(weakItems(items).map((item) => item.id)).toEqual(["q-scn-s01-001", "s4", "s5"]);
-  });
+it("needs the right order for put in order", () => {
+  const order = question("order", ["b", "a", "c"]);
+  expect(isCorrect(order, ["b", "a", "c"])).toBe(true);
+  expect(isCorrect(order, ["a", "b", "c"])).toBe(false);
+});
 
-  it("names the guide sections with a wrong answer, once each", () => {
-    expect(weakSections(items)).toEqual(["S1", "S6", "S5"]);
-    expect(weakSections([...items, scoreItem(getItem("q-scn-s01-011"), "a")])).toEqual([
-      "S1",
-      "S6",
-      "S5",
-    ]);
-  });
+it("counts questions without an answer as wrong", () => {
+  const questions = [question("single", ["a"]), question("multiple", ["a", "b"])];
+  expect(scoreAnswers(questions, { single: ["a"] })).toEqual({ correct: 1, total: 2 });
+});
 
-  it("lets a later right answer clear an earlier wrong one", () => {
-    const later = [...items, scoreItem(getItem("q-scn-s01-001"), "b")];
-    expect(currentWeakItems(later).map((item) => item.id)).toEqual(["s4", "s5"]);
-    expect(
-      currentWeakItems([...later, scoreItem(getItem("q-scn-s01-001"), "a")]).map((item) => item.id),
-    ).toContain("q-scn-s01-001");
-  });
+it("passes at exactly 80%, and rounding never turns a fail into a pass", () => {
+  expect(isPass({ correct: 16, total: 20 })).toBe(true);
+  expect(isPass({ correct: 15, total: 20 })).toBe(false);
+  expect(percent({ correct: 159, total: 200 })).toBe(80);
+  expect(isPass({ correct: 159, total: 200 })).toBe(false);
+  expect(isPass({ correct: 0, total: 0 })).toBe(false);
 });

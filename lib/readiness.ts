@@ -1,125 +1,101 @@
-import { latestAnswers } from "@/lib/part-progress";
-import { modeItems, trainingSections } from "@/lib/parts";
-import { sectionOrder } from "@/lib/items";
-import { PASS_MARK } from "@/lib/config";
-import type { FinishedSession } from "@/lib/session";
+import { courses, topics, type Course, type Topic } from "@/lib/content";
+import { latestScore } from "@/lib/practice";
+import { isTopicPassed, topicTestStatus, type StudentProgress } from "@/lib/progress";
+import { percent, type Score } from "@/lib/scoring";
+import { questionsOf, topicFilter } from "@/lib/topic-step";
+import { PASS_MARK } from "@/lib/training-rules";
 
-/**
- * Exam readiness (DESIGN.md: Exam readiness). CLIENT ONLY by the server/client rule: it is about
- * progress, so server pages never import it. Everything here is pure: the history is a parameter.
- */
+const DAY = 24 * 60 * 60 * 1000;
+const WINDOW_DAYS = 30;
 
-/** The pass mark of an assigned exam: the app's one pass mark. */
-export const EXAM_PASS_MARK = PASS_MARK;
-
-/** The most questions one "Repeat weak topics" session has. */
-export const REPEAT_SESSION_QUESTIONS = 10;
-
-/** The topics of an exam that exist in the guide, in guide order; unknown ids are ignored. */
-export function knownTopics(topicIds: string[]): string[] {
-  return trainingSections
-    .filter((section) => topicIds.includes(section))
-    .sort((a, b) => sectionOrder(a) - sectionOrder(b));
-}
-
-/** The exam's question pool: every training question (both modes) of its topics, in guide order. */
-export function scopeItemIds(topicIds: string[]): string[] {
-  const topics = new Set(knownTopics(topicIds));
-  return [...modeItems("scenario"), ...modeItems("quiz")]
-    .filter((item) => topics.has(item.section))
-    .sort((a, b) => sectionOrder(a.section) - sectionOrder(b.section))
-    .map((item) => item.id);
-}
-
-/** The latest result (true correct, false wrong) of every question answered in any finished session. */
-export function latestResults(history: FinishedSession[] | null): Map<string, boolean> {
-  return latestAnswers(history);
-}
-
-const wholePercent = (part: number, whole: number) =>
-  whole === 0 ? 0 : Math.floor((part / whole) * 100 + 1e-9);
-
-/** Readiness of a set of questions: those whose latest answer is correct over all of them, rounded down. */
-export function readinessOver(ids: string[], history: FinishedSession[] | null): number {
-  const latest = latestResults(history);
-  return wholePercent(ids.filter((id) => latest.get(id) === true).length, ids.length);
-}
-
-/** Readiness for an exam: an unanswered question is not correct; an empty scope is 0. */
-export function examReadiness(topicIds: string[], history: FinishedSession[] | null): number {
-  return readinessOver(scopeItemIds(topicIds), history);
-}
-
-/** The exam's questions whose latest answer is wrong. */
-export function mistakes(topicIds: string[], history: FinishedSession[] | null): string[] {
-  const latest = latestResults(history);
-  return scopeItemIds(topicIds).filter((id) => latest.get(id) === false);
-}
-
-/** The exam's questions that were never answered. */
-export function unanswered(topicIds: string[], history: FinishedSession[] | null): string[] {
-  const latest = latestResults(history);
-  return scopeItemIds(topicIds).filter((id) => !latest.has(id));
-}
-
-export type TopicReadiness = { sectionId: string; readiness: number; total: number };
-
-/** Readiness per topic of the exam, the weakest first (ties in guide order). */
-export function topicReadiness(
-  topicIds: string[],
-  history: FinishedSession[] | null,
-): TopicReadiness[] {
-  return knownTopics(topicIds)
-    .map((sectionId) => {
-      const ids = scopeItemIds([sectionId]);
-      return { sectionId, readiness: readinessOver(ids, history), total: ids.length };
-    })
-    .sort(
-      (a, b) => a.readiness - b.readiness || sectionOrder(a.sectionId) - sectionOrder(b.sectionId),
-    );
-}
-
-/** Whether the exam's readiness asks for another look: below the pass mark. */
-export const isReady = (readiness: number) => readiness >= EXAM_PASS_MARK;
-
-/** Whether "Repeat weak topics" has anything to bring back. */
-export function hasWeakTopics(topicIds: string[], history: FinishedSession[] | null): boolean {
-  return mistakes(topicIds, history).length > 0 || unanswered(topicIds, history).length > 0;
-}
-
-/**
- * The questions of a "Repeat weak topics" session, at most `limit`: the mistakes first, the weakest
- * topic first, then the unanswered questions of the weakest topic while there is room. The rest
- * stay for the next session.
- */
-export function weakSessionIds(
-  topicIds: string[],
-  history: FinishedSession[] | null,
-  limit: number = REPEAT_SESSION_QUESTIONS,
-): string[] {
-  const order = topicReadiness(topicIds, history).map((topic) => topic.sectionId);
-  if (order.length === 0) return [];
-  const wrong = new Set(mistakes(topicIds, history));
-  const sections = new Map(
-    [...modeItems("scenario"), ...modeItems("quiz")].map((item) => [item.id, item.section]),
+/** First tries only: a retake is practice and does not change the score. */
+function firstTries(progress: StudentProgress, topic: Topic) {
+  return [...topic.lessons.map(({ id }) => progress.lessons[id]?.quiz), ...topic.scenarios.map(({ id }) => progress.scenarios[id])].flatMap(
+    (practice) => (practice?.firstScore ? [{ score: practice.firstScore, at: practice.doneAt ?? 0 }] : []),
   );
-  const rank = (id: string) => order.indexOf(sections.get(id) ?? "");
-  const picked = scopeItemIds(topicIds)
-    .filter((id) => wrong.has(id))
-    .sort((a, b) => rank(a) - rank(b))
-    .slice(0, limit);
-  if (picked.length < limit) {
-    const open = new Set(unanswered(topicIds, history));
-    const weakest = scopeItemIds([order[0]]).filter((id) => open.has(id));
-    picked.push(...weakest.slice(0, limit - picked.length));
-  }
-  return picked;
 }
 
+/** The average of the scores in percent: every quiz and scenario counts the same. */
+function average(scores: Score[]) {
+  if (scores.length === 0) return null;
+  return Math.round(scores.reduce((sum, { correct, total }) => sum + (correct / total) * 100, 0) / scores.length);
+}
+
+/** The practice score of a topic: the average of the first tries. */
+export const practiceScore = (progress: StudentProgress, scope: Topic[]) =>
+  average(scope.flatMap((topic) => firstTries(progress, topic)).map(({ score }) => score));
+
+/** The practice score in all courses, or in some topics, from the last 30 days, and how much it changed in a week. */
+export function readiness(progress: StudentProgress, now: number, scope: Topic[] = topics) {
+  const tries = scope.flatMap((topic) => firstTries(progress, topic));
+  // whole days, so the score does not change during a day by itself
+  const today = new Date(now).setHours(0, 0, 0, 0);
+  const scoreAt = (end: number, start: number) => average(tries.filter(({ at }) => at >= start && at <= end).map(({ score }) => score));
+  const score = scoreAt(now, today - WINDOW_DAYS * DAY);
+  const before = scoreAt(now - 7 * DAY, today - (WINDOW_DAYS + 7) * DAY);
+  return { score, change: score === null || before === null ? 0 : score - before };
+}
+
+export type TopicScore = { topic: Topic; state: "notStarted" | "practise" | "onTrack" | "passed"; percent: number };
+
+/** A passed topic shows the score of its test, any other topic the practice score. */
+export function topicScore(progress: StudentProgress, topic: Topic, now: number): TopicScore {
+  const status = topicTestStatus(progress, topic, now);
+  if (status.state === "passed") return { topic, state: "passed", percent: percent(status.score) };
+  const score = practiceScore(progress, [topic]);
+  if (score === null) return { topic, state: topicFilter(progress, topic) === "notStarted" ? "notStarted" : "practise", percent: 0 };
+  return { topic, state: score < PASS_MARK ? "practise" : "onTrack", percent: score };
+}
+
+/** Lowest score first. With the same score, a topic that is still to pass comes first. */
+export function weakestFirst(scores: TopicScore[]) {
+  return [...scores].sort((a, b) => a.percent - b.percent || Number(a.state === "passed") - Number(b.state === "passed"));
+}
+
+/** The topic to work on: the weakest one that is started and not passed, or else the next one to start. */
+export function weakestTopic(progress: StudentProgress, now: number): TopicScore | undefined {
+  const open = courses.flatMap((course) => course.topics.map((topic) => topicScore(progress, topic, now))).filter(({ state }) => state !== "passed");
+  return weakestFirst(open.filter(({ state }) => state !== "notStarted"))[0] ?? open[0];
+}
+
+export type PracticeItem = { kind: "lesson" | "scenario"; id: string; title: string; topic: Topic; score?: Score };
+
+const ITEMS = 3;
+
 /**
- * The readiness a session record stores (`readinessAfter`): the readiness of the assigned exam's
- * scope after the session, or of all topics when no exam is assigned. `history` includes the session.
+ * Up to 3 quizzes and scenarios of a course with the lowest first scores. An item goes away when its last try had
+ * no mistakes. When there is a scenario to try, in a topic with all lessons read, it takes the last place.
  */
-export function readinessAfter(history: FinishedSession[], examTopicIds: string[] | null): number {
-  return examReadiness(examTopicIds ?? trainingSections, history);
+export function practiceNext(progress: StudentProgress, course: Course): PracticeItem[] {
+  const lost = course.topics
+    .flatMap((topic) => [
+      ...topic.lessons.map(({ id, title, quiz }) => ({
+        item: { kind: "lesson" as const, id, title, topic },
+        practice: progress.lessons[id]?.quiz,
+        questions: quiz,
+      })),
+      ...topic.scenarios.map((scenario) => ({
+        item: { kind: "scenario" as const, id: scenario.id, title: scenario.title, topic },
+        practice: progress.scenarios[scenario.id],
+        questions: questionsOf(scenario),
+      })),
+    ])
+    .flatMap(({ item, practice, questions }) => {
+      const score = practice?.firstScore;
+      const latest = latestScore(practice, questions);
+      if (!score || !latest || score.correct === score.total || latest.correct === latest.total) return [];
+      return [{ item: { ...item, score }, share: score.correct / score.total, at: practice?.doneAt ?? 0 }];
+    })
+    .sort((a, b) => a.share - b.share || b.at - a.at)
+    .map(({ item }): PracticeItem => item);
+
+  const ready = course.topics.filter((topic) => topic.lessons.every(({ id }) => progress.lessons[id]?.readAt !== undefined));
+  const [untried] = [...ready]
+    .sort((a, b) => Number(isTopicPassed(progress, a)) - Number(isTopicPassed(progress, b)))
+    .flatMap((topic) =>
+      topic.scenarios
+        .filter(({ id }) => !progress.scenarios[id]?.firstScore)
+        .map(({ id, title }): PracticeItem => ({ kind: "scenario", id, title, topic })),
+    );
+  return untried ? [...lost.slice(0, ITEMS - 1), untried] : lost.slice(0, ITEMS);
 }

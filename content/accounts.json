@@ -1,0 +1,32 @@
+{
+  "student": {
+    "id": "maryana",
+    "firstName": "Maryana",
+    "lastName": "Buga",
+    "email": "maryana@example.com",
+    "notificationsSeenAt": "2026-12-15T18:00:00"
+  },
+  "invitedStudent": {
+    "id": "maryana-invited",
+    "firstName": "Maryana",
+    "lastName": "Buga",
+    "email": "maryana@example.com"
+  },
+  "instructor": {
+    "id": "iryna-koval",
+    "name": "Iryna Koval",
+    "email": "iryna.koval@example.com",
+    "group": "Fire safety team",
+    "phone": "+380 67 123 45 67"
+  },
+  "invitedInstructor": {
+    "id": "iryna-koval-invited",
+    "invitedBy": "Hanna Lee",
+    "organisation": "Safety Training Centre"
+  },
+  "admin": {
+    "name": "Hanna Lee",
+    "email": "hanna.lee@example.com"
+  },
+  "supportEmail": "support@example.com"
+}

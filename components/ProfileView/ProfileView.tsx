@@ -1,287 +1,118 @@
 "use client";
 
-import { CircleHelp, Info, LogOut, Trash2 } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { Award, Bell, ChevronRight, ClipboardList, LogOut, Mail, Signpost } from "lucide-react";
 import Link from "next/link";
-import { Button } from "@/components/Button/Button";
-import { Chevron } from "@/components/Chevron/Chevron";
-import { ConfirmDialog } from "@/components/ConfirmDialog/ConfirmDialog";
-import { DirectionPicker } from "@/components/DirectionPicker/DirectionPicker";
-import { FooterNote } from "@/components/Footer/Footer";
-import { PageHeaderBand } from "@/components/PageHeaderBand/PageHeaderBand";
-import { SegmentedControl } from "@/components/SegmentedControl/SegmentedControl";
-import { INSTRUCTOR_SEES } from "@/lib/cohort";
-import { groupNames, groups } from "@/lib/groups";
-import { shortLabel } from "@/lib/field-of-work";
-import { onboardingHref } from "@/lib/onboarding";
-import { ROLES, roleLabel } from "@/lib/role";
-import type { FieldOfWork } from "@/lib/field-of-work";
-import type { Role } from "@/lib/role";
-import { initialOf } from "@/lib/user";
+import type { ReactNode } from "react";
+import { Avatar } from "@/components/Avatar/Avatar";
+import { Button, ButtonLink } from "@/components/Button/Button";
+import { IconTile } from "@/components/IconTile/IconTile";
+import { InnerScreen } from "@/components/InnerScreen/InnerScreen";
+import { LinkList, LinkRow } from "@/components/LinkList/LinkList";
+import { useStudent } from "@/components/StudentGate/StudentGate";
+import accounts from "@/content/accounts.json";
+import { TRAINING_TITLE } from "@/lib/assessment";
+import { findStudent, logOut } from "@/lib/auth";
+import { courses } from "@/lib/content";
+import { deadlineDay } from "@/lib/dates";
+import { demoNow } from "@/lib/demo-date";
+import { useMyInstructor } from "@/lib/instructor-profile";
+import { useProfile } from "@/lib/profile";
+import { certificate, type StudentProgress } from "@/lib/progress";
+import { awardsHref, editProfileHref, howExamsWorkHref, howScenariosWorkHref, notificationSettingsHref } from "@/lib/routes";
+import { isCourseStarted } from "@/lib/tasks";
+import { ResetDemo } from "./ResetDemo";
 
-export const DEMO_HELPER =
-  "Demo only. In the real product your role comes from your organisation account.";
+const { instructor } = accounts;
 
-/** The bare 24px icon on the left of a Profile row, no tile behind it (DESIGN.md: Sand scale, touch fixes and Profile icons). */
-function RowIcon({ icon: Icon, destructive = false }: { icon: LucideIcon; destructive?: boolean }) {
+function trainingState(progress: StudentProgress) {
+  if (certificate(progress, demoNow())) return "Completed · your certificate is ready";
+  const started = courses.some((course) => isCourseStarted(progress, course));
+  return `${started ? "In progress" : "Not started"} · finish by ${deadlineDay()}`;
+}
+
+export function ProfileView() {
+  const { id, name, progress } = useStudent();
+  const { photo } = useProfile(id);
+  const fullName = `${name.firstName} ${name.lastName}`;
+  const subject = encodeURIComponent(`${TRAINING_TITLE} · ${fullName}`);
+  const facts = [
+    ["Group", instructor.group],
+    ["Instructor", useMyInstructor().name],
+  ];
   return (
-    <span
-      aria-hidden="true"
-      className={`flex h-6 w-6 shrink-0 items-center justify-center ${destructive ? "text-wrong" : "text-neutral-tile-ink"}`}
-    >
-      <Icon size={24} strokeWidth={1.75} />
-    </span>
+    <InnerScreen back={{ href: "/", label: "Back to Home" }} title="Profile">
+      <section aria-label="Your details" className="mt-5 flex flex-col rounded-card-lg border border-border bg-surface px-4 pt-4.5 pb-4">
+        <div className="flex items-center gap-3.5 border-b border-border pb-3.5">
+          <Avatar name={fullName} photo={photo} size={64} tone="muted" />
+          <div className="flex min-w-0 flex-col gap-0.5">
+            <p className="text-title-3 wrap-anywhere">{fullName}</p>
+            <p className="text-body-sm wrap-anywhere text-text-subtle">{findStudent(id)?.email}</p>
+          </div>
+        </div>
+        <dl className="divide-y divide-border pb-3">
+          {facts.map(([label, value]) => (
+            <div key={label} className="flex justify-between gap-3 py-3 text-body-sm">
+              <dt className="text-text-subtle">{label}</dt>
+              <dd className="text-right font-medium">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <ButtonLink href={editProfileHref} variant="secondary" size="desktop" wide>
+          Edit details
+        </ButtonLink>
+      </section>
+      <Link
+        href={awardsHref}
+        className="mt-7 flex items-center gap-3 rounded-card-lg border border-border bg-surface px-4 py-3.5 hover:bg-surface-muted"
+      >
+        <IconTile icon={Award} size={44} />
+        <span className="flex flex-1 flex-col gap-0.5">
+          <span className="text-body font-semibold">Awards</span>
+          <span className="text-caption text-text-subtle">See your certificates</span>
+        </span>
+        <ChevronRight aria-hidden size={18} strokeWidth={1.5} className="shrink-0 text-text-subtle" />
+      </Link>
+      <Section title="Your training">
+        <LinkList>
+          <LinkRow href="/exams" icon={ClipboardList} title={TRAINING_TITLE} text={trainingState(progress)} />
+        </LinkList>
+      </Section>
+      <Section title="Settings">
+        <LinkList>
+          <LinkRow href={notificationSettingsHref} icon={Bell} title="Notifications" text="Deadlines, exams, messages" />
+        </LinkList>
+      </Section>
+      <Section title="Help">
+        <LinkList>
+          <LinkRow href={howScenariosWorkHref} icon={Signpost} title="How scenarios work" />
+          <LinkRow href={howExamsWorkHref} icon={ClipboardList} title="How exams work" />
+          <LinkRow
+            href={`mailto:${instructor.email}?subject=${subject}`}
+            icon={Mail}
+            title="Contact your instructor"
+            text={`Email · ${instructor.email}`}
+          />
+        </LinkList>
+      </Section>
+      <Section title="Demo">
+        <ResetDemo />
+      </Section>
+      <div className="mt-7 flex flex-col gap-2.5">
+        <Button variant="secondary" wide onClick={logOut}>
+          <LogOut aria-hidden size={18} strokeWidth={1.5} />
+          Log out
+        </Button>
+        <p className="text-center text-caption text-text-subtle">To delete your account, contact your instructor.</p>
+      </div>
+    </InnerScreen>
   );
 }
 
-const rowClass =
-  "flex min-h-16 items-center gap-3 rounded-card bg-card p-4 shadow-(--card-shadow) has-focus-visible:outline-2";
-
-/**
- * Profile (DESIGN.md: Roles and Profile): the user card with the role label, the demo role switch,
- * Direction and Reset progress (students only) and the Help rows.
- */
-export function ProfileView({
-  account,
-  onRoleChange,
-  direction,
-  onDirectionChange,
-  dialog,
-  onAskReset,
-  onAskDelete,
-  onCancelDialog,
-  onReset,
-  onDelete,
-  onSignOut,
-  resetDone,
-  dialogInline = false,
-  backHref,
-  certificates = 0,
-  onLeaveGroup,
-}: {
-  account: {
-    name: string;
-    email: string;
-    role: Role;
-    field?: FieldOfWork | null;
-  };
-  onRoleChange: (role: Role) => void;
-  direction: string;
-  onDirectionChange: (id: string) => void;
-  /** The confirmation that is open, if any. */
-  dialog: "reset" | "delete" | null;
-  onAskReset: () => void;
-  onAskDelete: () => void;
-  onCancelDialog: () => void;
-  onReset: () => void;
-  onDelete: () => void;
-  onSignOut: () => void;
-  resetDone: boolean;
-  dialogInline?: boolean;
-  /** Back on Profile always goes to the Home of the role (never the browser history). */
-  backHref?: string;
-  /** The number of certificates (a Student's row "Certificates"). */
-  certificates?: number;
-  /** Demo: a Student in a group can leave it, to see the empty home (DESIGN.md: Invitation-only entry). */
-  onLeaveGroup?: () => void;
-}) {
-  const { role } = account;
-  const student = role === "student";
+function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-4 idesk:[&>*:not([data-page-header-band])]:max-w-[720px]">
-      <PageHeaderBand
-        title="Profile"
-        subtitle="Your account and settings"
-        back={
-          backHref
-            ? {
-                label: student ? "Back to Home" : "Back to Overview",
-                href: backHref,
-              }
-            : undefined
-        }
-      />
-      <div className="flex flex-col gap-8">
-        <Link href="/profile/edit" data-user-card className={rowClass}>
-          <span
-            aria-hidden="true"
-            className="type-body-strong flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-olive-tint text-primary"
-          >
-            {initialOf(account.name)}
-          </span>
-          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span data-user-name className="type-body-strong truncate">
-              {account.name}
-            </span>
-            <span data-user-email className="type-small truncate text-text-secondary">
-              {account.email}
-            </span>
-            <span data-role-label className="type-small text-text-secondary">
-              {roleLabel[role]}
-            </span>
-          </span>
-          <Chevron />
-        </Link>
-
-        <section aria-labelledby="demo-title" className="flex flex-col gap-3">
-          <h2 id="demo-title" className="type-body-strong">
-            Demo mode
-          </h2>
-          <div className="contents idesk:block idesk:w-[320px]">
-            <SegmentedControl
-              name="role"
-              legend="Switch role (demo)"
-              options={ROLES.map((value) => ({ value, label: roleLabel[value] }))}
-              value={role}
-              onChange={onRoleChange}
-            />
-          </div>
-          <p className="type-small text-text-secondary">{DEMO_HELPER}</p>
-          {student && onLeaveGroup && (
-            <Button variant="secondary" onClick={onLeaveGroup}>
-              Leave group (demo)
-            </Button>
-          )}
-        </section>
-
-        {student && (
-          <DirectionPicker value={direction} onChange={onDirectionChange} legend="Direction" />
-        )}
-
-        {student && (
-          <Link
-            href="/profile/field"
-            data-field-row
-            className="flex h-14 items-center gap-3 rounded-card bg-card px-4 shadow-(--card-shadow) has-focus-visible:outline-2"
-          >
-            <span className="type-body-strong min-w-0 flex-1">Field of work</span>
-            <span data-field-value className="type-body text-text-secondary">
-              {shortLabel(account.field ?? null)}
-            </span>
-            <Chevron />
-          </Link>
-        )}
-
-        {student && (
-          <Link
-            href="/profile/certificates"
-            data-certificates-row
-            className="flex h-14 items-center gap-3 rounded-card bg-card px-4 shadow-(--card-shadow) has-focus-visible:outline-2"
-          >
-            <span className="type-body-strong min-w-0 flex-1">Certificates</span>
-            <span data-certificates-count className="type-body text-text-secondary tabular-nums">
-              {certificates}
-            </span>
-            <Chevron />
-          </Link>
-        )}
-
-        {!student && (
-          <div
-            data-group-row
-            className="flex h-14 items-center gap-3 rounded-card bg-card px-4 shadow-(--card-shadow)"
-          >
-            <span className="type-body-strong">Groups</span>
-            <span
-              data-group-name
-              className="type-body min-w-0 flex-1 truncate text-right text-text-secondary"
-            >
-              {groupNames(groups.map((group) => group.id))}
-            </span>
-          </div>
-        )}
-
-        <section aria-labelledby="help-title" className="flex flex-col gap-3">
-          <h2 id="help-title" className="type-body-strong">
-            Help
-          </h2>
-          <Link href={onboardingHref} className={rowClass}>
-            <RowIcon icon={CircleHelp} />
-            <span className="type-body-strong min-w-0 flex-1">How the app works</span>
-            <Chevron />
-          </Link>
-          <Link href="/about" className={rowClass}>
-            <RowIcon icon={Info} />
-            <span className="type-body-strong min-w-0 flex-1">About this prototype</span>
-            <Chevron />
-          </Link>
-          {student && (
-            <p data-instructor-sees className="type-small text-text-secondary">
-              {INSTRUCTOR_SEES}
-            </p>
-          )}
-        </section>
-
-        <section aria-labelledby="settings-title" className="flex flex-col gap-3">
-          <h2 id="settings-title" className="type-body-strong">
-            Settings
-          </h2>
-          {student && (
-            <div className="flex flex-col gap-3 rounded-card bg-card shadow-(--card-shadow) p-4">
-              <div className="flex flex-col gap-1">
-                <h3 className="type-body-strong">Reset progress</h3>
-                <p className="type-small text-text-secondary">
-                  Deletes your saved sessions, weak topics and created trainings on this device.
-                  Your direction and uploaded files stay.
-                </p>
-              </div>
-              <div className="-ml-3">
-                <Button variant="tertiary" onClick={onAskReset}>
-                  Reset progress
-                </Button>
-              </div>
-              {resetDone && (
-                <p role="status" className="type-small">
-                  Progress reset. Your sessions, weak topics and created trainings are deleted.
-                </p>
-              )}
-            </div>
-          )}
-          <button
-            type="button"
-            data-delete-account
-            onClick={onAskDelete}
-            className={`${rowClass} min-h-14 w-full text-left`}
-          >
-            <RowIcon icon={Trash2} destructive />
-            <span className="type-body-strong min-w-0 flex-1 text-wrong">Delete account</span>
-          </button>
-          <button
-            type="button"
-            data-sign-out
-            onClick={onSignOut}
-            className={`${rowClass} min-h-14 w-full text-left`}
-          >
-            <RowIcon icon={LogOut} />
-            <span className="type-body-strong min-w-0 flex-1">Sign out</span>
-          </button>
-        </section>
-
-        <FooterNote />
-
-        {(dialog === "reset" || !dialogInline) && student && (
-          <ConfirmDialog
-            open={dialog === "reset"}
-            inline={dialogInline}
-            title="Reset progress?"
-            description="This deletes your saved sessions, weak topics and created trainings on this device. It cannot be undone."
-            confirmLabel="Reset progress"
-            onConfirm={onReset}
-            onCancel={onCancelDialog}
-          />
-        )}
-        {(dialog === "delete" || !dialogInline) && (
-          <ConfirmDialog
-            open={dialog === "delete"}
-            inline={dialogInline}
-            title="Delete account?"
-            description="Delete this account and its progress from this device? This cannot be undone."
-            confirmLabel="Delete"
-            onConfirm={onDelete}
-            onCancel={onCancelDialog}
-          />
-        )}
-      </div>
-    </div>
+    <section aria-label={title} className="mt-7 flex flex-col gap-2.5">
+      <h2 className="text-heading">{title}</h2>
+      {children}
+    </section>
   );
 }

@@ -1,0 +1,3670 @@
+{
+  "id": "electrical",
+  "title": "Electrical safety",
+  "summary": "Spot electrical hazards, work safely near panels and cables, and help if someone gets a shock.",
+  "topics": [
+    {
+      "id": "electrical-hazards",
+      "title": "Electrical hazards at work",
+      "summary": "Spot damaged cables and sockets, keep water away from power and report faults straight away.",
+      "lessons": [
+        {
+          "id": "spotting-damaged-cables",
+          "title": "Spotting damaged cables",
+          "minutes": 2,
+          "summary": "How to tell that a cable, plug or socket is no longer safe to use.",
+          "intro": "Most electrical accidents at work start with equipment that was already damaged. A quick look before you plug in takes seconds.",
+          "sections": [
+            {
+              "heading": "Look before you plug in",
+              "text": "Check the cable along its length. Cuts, crushed spots, tape repairs or bare wires mean it is unsafe."
+            },
+            {
+              "heading": "Check the plug and socket",
+              "text": "Cracked plastic, loose pins, scorch marks or a burning smell are warning signs."
+            },
+            {
+              "heading": "Notice heat and sparks",
+              "text": "A plug or socket that feels hot, crackles or sparks must not be used."
+            },
+            {
+              "heading": "Take it out of use",
+              "text": "Switch it off, unplug it if it is safe to do so, and put a “Do not use” note on it."
+            }
+          ],
+          "remember": [
+            "Look at the cable before you plug in.",
+            "Hot, cracked or scorched means stop.",
+            "Never use tape as a repair."
+          ],
+          "quizLength": 5,
+          "quiz": [
+            {
+              "id": "spotting-damaged-cables-q1",
+              "type": "single",
+              "text": "You notice tape wrapped around a cable. What does it tell you?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "It has been repaired well"
+                },
+                {
+                  "id": "b",
+                  "text": "It is a newer cable"
+                },
+                {
+                  "id": "c",
+                  "text": "Nothing, tape is normal"
+                },
+                {
+                  "id": "d",
+                  "text": "It may hide damage, so the cable is unsafe"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Tape is not a proper repair and can hide bare wires."
+            },
+            {
+              "id": "spotting-damaged-cables-q2",
+              "type": "multiple",
+              "text": "Which of these is a warning sign on a plug?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Scorch marks"
+                },
+                {
+                  "id": "b",
+                  "text": "A burning smell"
+                },
+                {
+                  "id": "c",
+                  "text": "A printed brand name"
+                },
+                {
+                  "id": "d",
+                  "text": "Cracked plastic"
+                }
+              ],
+              "correct": [
+                "a",
+                "b",
+                "d"
+              ],
+              "why": "Scorching, cracks and a burning smell all show the plug is damaged or overheating."
+            },
+            {
+              "id": "spotting-damaged-cables-q3",
+              "type": "trueFalse",
+              "text": "A socket that feels hot is safe as long as it still works.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "Heat means a fault. Stop using it and report it."
+            },
+            {
+              "id": "spotting-damaged-cables-q4",
+              "type": "single",
+              "text": "When should you check a cable?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Each time before you plug it in"
+                },
+                {
+                  "id": "b",
+                  "text": "Only if someone asks you to"
+                },
+                {
+                  "id": "c",
+                  "text": "Once a year"
+                },
+                {
+                  "id": "d",
+                  "text": "Only when it stops working"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "A quick look before each use catches damage before it hurts someone."
+            },
+            {
+              "id": "spotting-damaged-cables-q5",
+              "type": "order",
+              "text": "You find a damaged extension lead. Put the steps in order.",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Put a “Do not use” note on it"
+                },
+                {
+                  "id": "b",
+                  "text": "Unplug it if it is safe"
+                },
+                {
+                  "id": "c",
+                  "text": "Switch it off"
+                },
+                {
+                  "id": "d",
+                  "text": "Report it"
+                }
+              ],
+              "correct": [
+                "c",
+                "b",
+                "a",
+                "d"
+              ],
+              "why": "Make it safe first, then make sure nobody else uses it, then report it."
+            }
+          ]
+        },
+        {
+          "id": "water-and-electricity",
+          "title": "Water and electricity",
+          "minutes": 2,
+          "summary": "Why water near power is dangerous and how to keep them apart.",
+          "intro": "Water carries electricity. Wet hands, spilled drinks or a leak near a socket can turn ordinary equipment into a shock risk.",
+          "sections": [
+            {
+              "heading": "Dry hands only",
+              "text": "Don’t touch plugs, switches or equipment with wet hands."
+            },
+            {
+              "heading": "Keep drinks away",
+              "text": "Don’t put cups or bottles on or next to computers, chargers or extension leads."
+            },
+            {
+              "heading": "Leaks near power",
+              "text": "If water reaches a socket, cable or panel, don’t touch it. Keep people away and report it at once."
+            },
+            {
+              "heading": "Cleaning",
+              "text": "Switch off and unplug equipment before you wipe it, and use a cloth that is only damp."
+            }
+          ],
+          "remember": [
+            "Water carries electricity.",
+            "Never touch power with wet hands.",
+            "Water near a socket: keep away and report."
+          ],
+          "quizLength": 5,
+          "quiz": [
+            {
+              "id": "water-and-electricity-q1",
+              "type": "single",
+              "text": "Why is water near power dangerous?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "It makes plugs rust quickly"
+                },
+                {
+                  "id": "b",
+                  "text": "It is only dangerous outdoors"
+                },
+                {
+                  "id": "c",
+                  "text": "Water carries electricity"
+                },
+                {
+                  "id": "d",
+                  "text": "It cools the equipment too much"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "Water conducts electricity, so wet hands or spills can cause a shock."
+            },
+            {
+              "id": "water-and-electricity-q2",
+              "type": "single",
+              "text": "A colleague has just washed their hands and reaches for a plug. What do you say?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Unplug it quickly"
+                },
+                {
+                  "id": "b",
+                  "text": "Nothing, it is fine"
+                },
+                {
+                  "id": "c",
+                  "text": "Use the other hand"
+                },
+                {
+                  "id": "d",
+                  "text": "Dry your hands first"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Never touch plugs or switches with wet hands."
+            },
+            {
+              "id": "water-and-electricity-q3",
+              "type": "single",
+              "text": "Water is dripping onto a socket. What do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Unplug everything from it"
+                },
+                {
+                  "id": "b",
+                  "text": "Wipe the socket dry with a towel"
+                },
+                {
+                  "id": "c",
+                  "text": "Put a bucket under it and carry on"
+                },
+                {
+                  "id": "d",
+                  "text": "Keep away, keep others away and report it at once"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Touching it could give you a shock. Keep people away and report it."
+            },
+            {
+              "id": "water-and-electricity-q4",
+              "type": "trueFalse",
+              "text": "A cup of coffee on top of a computer is fine if it has a lid.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "Lids leak and cups get knocked over. Keep drinks away from equipment."
+            },
+            {
+              "id": "water-and-electricity-q5",
+              "type": "single",
+              "text": "How should you clean a keyboard or charger?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Under the tap"
+                },
+                {
+                  "id": "b",
+                  "text": "Switched off and unplugged, with a damp cloth"
+                },
+                {
+                  "id": "c",
+                  "text": "With a spray cleaner"
+                },
+                {
+                  "id": "d",
+                  "text": "With a wet cloth while it is on"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "Switch off and unplug first, and use only a little water."
+            }
+          ]
+        },
+        {
+          "id": "reporting-a-fault",
+          "title": "Reporting a fault",
+          "minutes": 2,
+          "summary": "What to do when you find a fault, and who to tell.",
+          "intro": "A fault that is not reported will hurt the next person. Reporting is quick and is part of your job.",
+          "sections": [
+            {
+              "heading": "Make it safe",
+              "text": "Stop using the equipment. Switch it off if you can do so safely."
+            },
+            {
+              "heading": "Mark it",
+              "text": "Put a clear “Do not use” note on it so nobody else uses it."
+            },
+            {
+              "heading": "Tell the right person",
+              "text": "Report it to your manager or facilities team, the same day."
+            },
+            {
+              "heading": "Say what you saw",
+              "text": "Name the item, where it is and what is wrong, for example “burning smell from the socket by desk 12”."
+            }
+          ],
+          "remember": [
+            "Stop, mark it, report it.",
+            "Report the same day.",
+            "Never try to fix it yourself."
+          ],
+          "quizLength": 5,
+          "quiz": [
+            {
+              "id": "reporting-a-fault-q1",
+              "type": "single",
+              "text": "What is the first thing you do when you find a faulty device?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Stop using it"
+                },
+                {
+                  "id": "b",
+                  "text": "Ask a colleague to test it"
+                },
+                {
+                  "id": "c",
+                  "text": "Report it by email"
+                },
+                {
+                  "id": "d",
+                  "text": "Try to fix it"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "Stop using it first so it can’t hurt you, then mark and report it."
+            },
+            {
+              "id": "reporting-a-fault-q2",
+              "type": "single",
+              "text": "Why do you put a “Do not use” note on faulty equipment?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Because it is a legal form"
+                },
+                {
+                  "id": "b",
+                  "text": "So nobody else uses it before it is fixed"
+                },
+                {
+                  "id": "c",
+                  "text": "To remind yourself to fix it"
+                },
+                {
+                  "id": "d",
+                  "text": "To show who found it"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "A clear note stops the next person from using it."
+            },
+            {
+              "id": "reporting-a-fault-q3",
+              "type": "single",
+              "text": "When should you report a fault?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "When the electrician next visits"
+                },
+                {
+                  "id": "b",
+                  "text": "At the end of the week"
+                },
+                {
+                  "id": "c",
+                  "text": "The same day"
+                },
+                {
+                  "id": "d",
+                  "text": "Only if it gets worse"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "Report it the same day so it is fixed before someone gets hurt."
+            },
+            {
+              "id": "reporting-a-fault-q4",
+              "type": "single",
+              "text": "Which report is the most useful?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "“Please check the office”"
+                },
+                {
+                  "id": "b",
+                  "text": "“Burning smell from the socket by desk 12”"
+                },
+                {
+                  "id": "c",
+                  "text": "“The kettle is old”"
+                },
+                {
+                  "id": "d",
+                  "text": "“Something is wrong with the power”"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "Name the item, where it is and what is wrong."
+            },
+            {
+              "id": "reporting-a-fault-q5",
+              "type": "trueFalse",
+              "text": "If you are good with tools, you can repair a faulty plug yourself.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "Only a qualified person repairs electrical equipment."
+            }
+          ]
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "a-frayed-cable",
+          "title": "A frayed cable by the coffee machine",
+          "minutes": 5,
+          "briefing": "It’s a busy morning in the office kitchen. The coffee machine cable is frayed near the plug, and there’s a puddle of water on the counter next to it. Colleagues keep coming in for coffee.",
+          "role": "Office worker",
+          "goal": "Keep people safe and get the fault reported",
+          "lessonIds": [
+            "spotting-damaged-cables",
+            "water-and-electricity"
+          ],
+          "stepCount": 6,
+          "steps": [
+            {
+              "situation": "You see that the coffee machine cable is frayed near the plug. There’s a puddle of water on the counter next to it.",
+              "question": {
+                "id": "a-frayed-cable-s1",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Wipe up the water while it’s still plugged in"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Keep people away and don’t touch the machine or the water"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Wrap tape around the damaged part"
+                  },
+                  {
+                    "id": "d",
+                    "text": "Leave it, someone else will report it"
+                  }
+                ],
+                "correct": [
+                  "b"
+                ],
+                "why": "Water and electricity don’t mix. Keep yourself and others away from both."
+              }
+            },
+            {
+              "situation": "A colleague walks in and reaches for the coffee machine.",
+              "question": {
+                "id": "a-frayed-cable-s2",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Let them, it still works"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Stop them: “Don’t touch it, the cable is damaged and there’s water”"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Hand them a towel for the water"
+                  }
+                ],
+                "correct": [
+                  "b"
+                ],
+                "why": "Warn people before they touch it."
+              }
+            },
+            {
+              "situation": "The machine’s plug is in a socket with a switch, away from the water.",
+              "question": {
+                "id": "a-frayed-cable-s3",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Pull the frayed cable out"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Leave it on"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Switch the socket off with dry hands, without touching the water"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "Switch off at the source only if you can do it safely."
+              }
+            },
+            {
+              "situation": "The power is off.",
+              "question": {
+                "id": "a-frayed-cable-s4",
+                "type": "single",
+                "text": "What next?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Wrap the cable in tape and switch it back on"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Move the machine to another socket"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Put a “Do not use” note on the machine"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "Stop others using it before it is repaired."
+              }
+            },
+            {
+              "situation": null,
+              "question": {
+                "id": "a-frayed-cable-s5",
+                "type": "single",
+                "text": "Who do you tell?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Nobody, the note is enough"
+                  },
+                  {
+                    "id": "b",
+                    "text": "The coffee supplier next month"
+                  },
+                  {
+                    "id": "c",
+                    "text": "The facilities team or your manager, today"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "Report it the same day."
+              }
+            },
+            {
+              "situation": null,
+              "question": {
+                "id": "a-frayed-cable-s6",
+                "type": "single",
+                "text": "What do you say in the report?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "“Please buy a new machine”"
+                  },
+                  {
+                    "id": "b",
+                    "text": "“The kitchen has a problem”"
+                  },
+                  {
+                    "id": "c",
+                    "text": "“Coffee machine in the 3rd-floor kitchen: cable frayed near the plug, water on the counter, switched off and marked”"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "What, where, what is wrong and what you did."
+              }
+            }
+          ]
+        }
+      ],
+      "test": [
+        {
+          "id": "electrical-hazards-test-q1",
+          "type": "single",
+          "text": "Which of these makes a cable unsafe to use?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A cable with a label on it"
+            },
+            {
+              "id": "b",
+              "text": "A cable of a different colour"
+            },
+            {
+              "id": "c",
+              "text": "A cable that is long"
+            },
+            {
+              "id": "d",
+              "text": "A crushed spot where a chair rolled over it"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Crushing can break the inner insulation even if the outside looks almost fine."
+        },
+        {
+          "id": "electrical-hazards-test-q2",
+          "type": "trueFalse",
+          "text": "A cable repaired with insulating tape is safe to keep using.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "Tape is not a proper repair. The cable must be replaced or repaired by a qualified person."
+        },
+        {
+          "id": "electrical-hazards-test-q3",
+          "type": "single",
+          "text": "A plug crackles when you push it in. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Stop using it and report it"
+            },
+            {
+              "id": "b",
+              "text": "Use it but keep an eye on it"
+            },
+            {
+              "id": "c",
+              "text": "Try a different socket and carry on"
+            },
+            {
+              "id": "d",
+              "text": "Push it in harder"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Crackling or sparks mean a fault that can cause a shock or fire."
+        },
+        {
+          "id": "electrical-hazards-test-q4",
+          "type": "multiple",
+          "text": "Which signs show a socket is overheating?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A smell of hot plastic"
+            },
+            {
+              "id": "b",
+              "text": "The socket is white"
+            },
+            {
+              "id": "c",
+              "text": "Brown or black marks around it"
+            },
+            {
+              "id": "d",
+              "text": "The plug feels warm or hot"
+            }
+          ],
+          "correct": [
+            "a",
+            "c",
+            "d"
+          ],
+          "why": "Marks, smell and heat all show overheating."
+        },
+        {
+          "id": "electrical-hazards-test-q5",
+          "type": "single",
+          "text": "Where should you look when you check a cable?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nowhere, cables don’t wear out"
+            },
+            {
+              "id": "b",
+              "text": "Only at the plug"
+            },
+            {
+              "id": "c",
+              "text": "Along its whole length, the plug and where it enters the device"
+            },
+            {
+              "id": "d",
+              "text": "Only where it is coiled"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Damage often happens at the ends, where cables bend most."
+        },
+        {
+          "id": "electrical-hazards-test-q6",
+          "type": "single",
+          "text": "You unplug a heater and notice the pins are loose. What is the next step?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Bend the pins back"
+            },
+            {
+              "id": "b",
+              "text": "Wrap the plug in tape"
+            },
+            {
+              "id": "c",
+              "text": "Leave it for someone else"
+            },
+            {
+              "id": "d",
+              "text": "Put a “Do not use” note on it and report it"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Mark it so nobody uses it, then report it."
+        },
+        {
+          "id": "electrical-hazards-test-q7",
+          "type": "single",
+          "text": "Why are wet hands a risk around electricity?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wet hands slip off switches"
+            },
+            {
+              "id": "b",
+              "text": "Water lets current pass through your body more easily"
+            },
+            {
+              "id": "c",
+              "text": "Wet hands damage plastic"
+            },
+            {
+              "id": "d",
+              "text": "They are not a risk"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "Water carries electricity, so a shock is more likely and more serious."
+        },
+        {
+          "id": "electrical-hazards-test-q8",
+          "type": "single",
+          "text": "A drink is spilled over an extension lead. What do you do first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Pour more water to dilute it"
+            },
+            {
+              "id": "b",
+              "text": "Wipe the lead dry"
+            },
+            {
+              "id": "c",
+              "text": "Lift the lead out of the water"
+            },
+            {
+              "id": "d",
+              "text": "Don’t touch it, keep people away and report it"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "The lead may be live. Keep away and get it made safe."
+        },
+        {
+          "id": "electrical-hazards-test-q9",
+          "type": "trueFalse",
+          "text": "It is safe to keep a kettle next to a computer as long as the kettle is off.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "Water from the kettle can still spill onto the computer and its cables."
+        },
+        {
+          "id": "electrical-hazards-test-q10",
+          "type": "single",
+          "text": "A leak from the ceiling is dripping near a wall socket. Who do you tell?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A colleague in another office"
+            },
+            {
+              "id": "b",
+              "text": "Your manager or the facilities team, at once"
+            },
+            {
+              "id": "c",
+              "text": "The cleaner, next week"
+            },
+            {
+              "id": "d",
+              "text": "Nobody, it will dry"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "Water near power must be made safe quickly by the right people."
+        },
+        {
+          "id": "electrical-hazards-test-q11",
+          "type": "single",
+          "text": "What is the safest way to clean a desk lamp?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wipe it while it is on, quickly"
+            },
+            {
+              "id": "b",
+              "text": "Rinse it under the tap"
+            },
+            {
+              "id": "c",
+              "text": "Spray cleaner on it while it is on"
+            },
+            {
+              "id": "d",
+              "text": "Switch off, unplug and wipe it with a damp cloth"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "No power and little water keep you safe."
+        },
+        {
+          "id": "electrical-hazards-test-q12",
+          "type": "single",
+          "text": "Which is the best way to keep water and electricity apart at a desk?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Use only cups without handles"
+            },
+            {
+              "id": "b",
+              "text": "Keep the power strip on the desk next to drinks"
+            },
+            {
+              "id": "c",
+              "text": "Keep drinks away from computers, chargers and leads"
+            },
+            {
+              "id": "d",
+              "text": "Keep drinks on the floor next to the power strip"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Distance stops spills from reaching anything electrical."
+        },
+        {
+          "id": "electrical-hazards-test-q13",
+          "type": "order",
+          "text": "Put the steps in order when you find a fault.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Stop using it"
+            },
+            {
+              "id": "b",
+              "text": "Report it"
+            },
+            {
+              "id": "c",
+              "text": "Mark it “Do not use”"
+            },
+            {
+              "id": "d",
+              "text": "Switch off if safe"
+            }
+          ],
+          "correct": [
+            "a",
+            "d",
+            "c",
+            "b"
+          ],
+          "why": "Make it safe, stop others using it, then report."
+        },
+        {
+          "id": "electrical-hazards-test-q14",
+          "type": "single",
+          "text": "Why must you report even a small fault?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To get a new device"
+            },
+            {
+              "id": "b",
+              "text": "Small faults fix themselves"
+            },
+            {
+              "id": "c",
+              "text": "It is only a formality"
+            },
+            {
+              "id": "d",
+              "text": "The next person to use it could get hurt"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "An unreported fault stays dangerous for everyone."
+        },
+        {
+          "id": "electrical-hazards-test-q15",
+          "type": "multiple",
+          "text": "Which details make a fault report useful?",
+          "options": [
+            {
+              "id": "a",
+              "text": "What the item is"
+            },
+            {
+              "id": "b",
+              "text": "Your favourite colour"
+            },
+            {
+              "id": "c",
+              "text": "Where it is"
+            },
+            {
+              "id": "d",
+              "text": "What is wrong with it"
+            }
+          ],
+          "correct": [
+            "a",
+            "c",
+            "d"
+          ],
+          "why": "With these details, the fault can be found and fixed quickly."
+        },
+        {
+          "id": "electrical-hazards-test-q16",
+          "type": "trueFalse",
+          "text": "If a device works, there is no need to report a burning smell.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "A burning smell can mean overheating, which can start a fire."
+        },
+        {
+          "id": "electrical-hazards-test-q17",
+          "type": "single",
+          "text": "Who may repair a faulty socket?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The office manager"
+            },
+            {
+              "id": "b",
+              "text": "Anyone with a screwdriver"
+            },
+            {
+              "id": "c",
+              "text": "A qualified electrician"
+            },
+            {
+              "id": "d",
+              "text": "The person who found it"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Electrical repairs need training and the right tools."
+        },
+        {
+          "id": "electrical-hazards-test-q18",
+          "type": "single",
+          "text": "A colleague says, “It has been like that for months, it’s fine.” What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Unplug it and plug it back in"
+            },
+            {
+              "id": "b",
+              "text": "Report it anyway"
+            },
+            {
+              "id": "c",
+              "text": "Fix it after work"
+            },
+            {
+              "id": "d",
+              "text": "Agree and carry on"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "Being used to a fault does not make it safe."
+        },
+        {
+          "id": "electrical-hazards-test-q19",
+          "type": "single",
+          "text": "You see a scorch mark on the wall above a socket. What does it mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The paint is old"
+            },
+            {
+              "id": "b",
+              "text": "Nothing"
+            },
+            {
+              "id": "c",
+              "text": "The socket may have overheated or sparked"
+            },
+            {
+              "id": "d",
+              "text": "It is dirt"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Scorching is a sign of heat or sparks. Stop using it and report it."
+        },
+        {
+          "id": "electrical-hazards-test-q20",
+          "type": "single",
+          "text": "When should you report a fault?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The same day"
+            },
+            {
+              "id": "b",
+              "text": "At the next team meeting"
+            },
+            {
+              "id": "c",
+              "text": "Only if it breaks completely"
+            },
+            {
+              "id": "d",
+              "text": "At the end of the month"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Reporting the same day means it is fixed before someone gets hurt."
+        }
+      ]
+    },
+    {
+      "id": "panels-and-cables",
+      "title": "Working near panels and cables",
+      "summary": "Read warning signs, keep a safe distance from panels and run cables so nobody trips or damages them.",
+      "lessons": [
+        {
+          "id": "reading-warning-signs",
+          "title": "Reading warning signs",
+          "minutes": 2,
+          "summary": "What the common electrical signs mean and what they ask you to do.",
+          "intro": "Safety signs use shape and colour so you can read them at a glance, even from a distance.",
+          "sections": [
+            {
+              "heading": "Yellow triangle",
+              "text": "A warning. A lightning bolt inside means risk of electric shock."
+            },
+            {
+              "heading": "Red circle with a line",
+              "text": "Something is not allowed, such as “No entry” or “Do not switch on”."
+            },
+            {
+              "heading": "Blue circle",
+              "text": "Something you must do, such as wear gloves or switch off before work."
+            },
+            {
+              "heading": "Tags and locks",
+              "text": "A tag or lock on a switch means someone is working on that circuit. Never remove or switch it."
+            }
+          ],
+          "remember": [
+            "Yellow warns, red forbids, blue instructs.",
+            "A lightning bolt means shock risk.",
+            "Never touch a tagged or locked switch."
+          ],
+          "quizLength": 5,
+          "quiz": [
+            {
+              "id": "reading-warning-signs-q1",
+              "type": "single",
+              "text": "What does a yellow triangle with a lightning bolt mean?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Risk of electric shock"
+                },
+                {
+                  "id": "b",
+                  "text": "Emergency exit"
+                },
+                {
+                  "id": "c",
+                  "text": "Lighting switch"
+                },
+                {
+                  "id": "d",
+                  "text": "Power saving mode"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "A yellow triangle warns, and the lightning bolt names the danger: electric shock."
+            },
+            {
+              "id": "reading-warning-signs-q2",
+              "type": "single",
+              "text": "A red circle with a line through it means…",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Something you must do"
+                },
+                {
+                  "id": "b",
+                  "text": "Something is not allowed"
+                },
+                {
+                  "id": "c",
+                  "text": "A first aid point"
+                },
+                {
+                  "id": "d",
+                  "text": "A safe condition"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "Red circles forbid, for example “No entry”."
+            },
+            {
+              "id": "reading-warning-signs-q3",
+              "type": "single",
+              "text": "A blue circle with a glove on it means…",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Gloves are for sale here"
+                },
+                {
+                  "id": "b",
+                  "text": "Gloves are not allowed"
+                },
+                {
+                  "id": "c",
+                  "text": "Gloves are optional"
+                },
+                {
+                  "id": "d",
+                  "text": "You must wear gloves"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Blue circles show something you must do."
+            },
+            {
+              "id": "reading-warning-signs-q4",
+              "type": "single",
+              "text": "There is a tag on a switch that says “Do not switch on”. What do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Remove the tag and keep it"
+                },
+                {
+                  "id": "b",
+                  "text": "Switch it on if you need power"
+                },
+                {
+                  "id": "c",
+                  "text": "Leave it as it is"
+                },
+                {
+                  "id": "d",
+                  "text": "Ask a colleague to switch it on"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "A tag means someone is working on that circuit. Never remove it or switch it."
+            },
+            {
+              "id": "reading-warning-signs-q5",
+              "type": "single",
+              "text": "Match each colour to its meaning, in this order: yellow, red, blue.",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Must do · warning · not allowed"
+                },
+                {
+                  "id": "b",
+                  "text": "Not allowed · must do · warning"
+                },
+                {
+                  "id": "c",
+                  "text": "Warning · not allowed · must do"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "Yellow warns, red forbids, blue instructs."
+            }
+          ]
+        },
+        {
+          "id": "safe-distance-from-panels",
+          "title": "Keeping a safe distance from panels",
+          "minutes": 3,
+          "summary": "Why the space around an electrical panel matters, and how to keep it safe.",
+          "intro": "Electrical panels carry a lot of power. Most problems start when people block them, open them or let water get close.",
+          "sections": [
+            {
+              "heading": "Keep the area clear",
+              "text": "Leave at least 1 metre of free space in front of every panel. Don’t park trolleys or store boxes there."
+            },
+            {
+              "heading": "Never open a panel",
+              "text": "Only a qualified electrician opens a panel. If a door is open or a cover is missing, keep away and report it."
+            },
+            {
+              "heading": "Read the warning sign",
+              "text": "A yellow triangle with a lightning bolt means risk of electric shock. Treat it as a stop sign."
+            },
+            {
+              "heading": "Keep water away",
+              "text": "Don’t mop, spray or put drinks near a panel. Water and electricity don’t mix."
+            }
+          ],
+          "remember": [
+            "Keep 1 metre clear in front of panels.",
+            "Never open a panel yourself.",
+            "A lightning sign means stop.",
+            "Keep water away from panels."
+          ],
+          "quizLength": 5,
+          "quiz": [
+            {
+              "id": "safe-distance-from-panels-q1",
+              "type": "single",
+              "text": "A trolley is parked right in front of an electrical panel. What do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Leave it, it’s not yours"
+                },
+                {
+                  "id": "b",
+                  "text": "Move it away and keep the space clear"
+                },
+                {
+                  "id": "c",
+                  "text": "Open the panel to check everything is fine"
+                },
+                {
+                  "id": "d",
+                  "text": "Put a note on the trolley"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "Leave at least 1 metre of free space in front of every panel."
+            },
+            {
+              "id": "safe-distance-from-panels-q2",
+              "type": "single",
+              "text": "How much free space should you keep in front of an electrical panel?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Just enough to open the door"
+                },
+                {
+                  "id": "b",
+                  "text": "No space is needed"
+                },
+                {
+                  "id": "c",
+                  "text": "20 centimetres"
+                },
+                {
+                  "id": "d",
+                  "text": "At least 1 metre"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Keep at least 1 metre clear so the panel can be reached quickly and safely."
+            },
+            {
+              "id": "safe-distance-from-panels-q3",
+              "type": "single",
+              "text": "The cover of a panel is missing. What do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Keep away and report it"
+                },
+                {
+                  "id": "b",
+                  "text": "Put the cover back on yourself"
+                },
+                {
+                  "id": "c",
+                  "text": "Cover it with a box"
+                },
+                {
+                  "id": "d",
+                  "text": "Look inside to check the problem"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "Only a qualified electrician works on a panel. Keep away and report it."
+            },
+            {
+              "id": "safe-distance-from-panels-q4",
+              "type": "trueFalse",
+              "text": "You can mop the floor right in front of a panel if you are careful.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "Water and electricity don’t mix. Keep water away from panels."
+            },
+            {
+              "id": "safe-distance-from-panels-q5",
+              "type": "single",
+              "text": "Who may open an electrical panel?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Anyone with the key"
+                },
+                {
+                  "id": "b",
+                  "text": "The manager on duty"
+                },
+                {
+                  "id": "c",
+                  "text": "The cleaner, to dust inside"
+                },
+                {
+                  "id": "d",
+                  "text": "Only a qualified electrician"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Opening a panel exposes live parts. Only a qualified electrician does it."
+            }
+          ]
+        },
+        {
+          "id": "extension-leads-and-cable-runs",
+          "title": "Extension leads and cable runs",
+          "minutes": 2,
+          "summary": "How to use extension leads safely and lay cables so nobody trips.",
+          "intro": "Extension leads are useful but easy to overload, and loose cables are one of the most common causes of trips at work.",
+          "sections": [
+            {
+              "heading": "Don’t overload",
+              "text": "Don’t plug heaters, kettles or other high-power devices into one lead together."
+            },
+            {
+              "heading": "Don’t daisy-chain",
+              "text": "Never plug one extension lead into another."
+            },
+            {
+              "heading": "Uncoil it fully",
+              "text": "A coiled cable reel can overheat when it is in use."
+            },
+            {
+              "heading": "Lay cables safely",
+              "text": "Run cables along walls, use cable covers across walkways and never under rugs or through doors."
+            }
+          ],
+          "remember": [
+            "One lead, no chains.",
+            "Unroll cable reels fully.",
+            "Keep cables out of walkways."
+          ],
+          "quizLength": 5,
+          "quiz": [
+            {
+              "id": "extension-leads-and-cable-runs-q1",
+              "type": "single",
+              "text": "Which is safe?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "One lead plugged straight into the wall socket"
+                },
+                {
+                  "id": "b",
+                  "text": "A heater and a kettle on the same lead"
+                },
+                {
+                  "id": "c",
+                  "text": "Plugging one extension lead into another"
+                },
+                {
+                  "id": "d",
+                  "text": "Leaving the cable reel wound up while in use"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "Never daisy-chain leads or overload one with high-power devices."
+            },
+            {
+              "id": "extension-leads-and-cable-runs-q2",
+              "type": "single",
+              "text": "Why should you uncoil a cable reel fully?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "It makes the cable longer"
+                },
+                {
+                  "id": "b",
+                  "text": "It looks tidier"
+                },
+                {
+                  "id": "c",
+                  "text": "It saves power"
+                },
+                {
+                  "id": "d",
+                  "text": "A coiled reel can overheat when in use"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Heat builds up in a coiled cable and can damage it or start a fire."
+            },
+            {
+              "id": "extension-leads-and-cable-runs-q3",
+              "type": "single",
+              "text": "Where is the safest place to run a cable?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Along the wall"
+                },
+                {
+                  "id": "b",
+                  "text": "Across a doorway"
+                },
+                {
+                  "id": "c",
+                  "text": "Under a rug"
+                },
+                {
+                  "id": "d",
+                  "text": "Across the middle of a walkway"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "Along the wall it is out of the way. Under rugs it hides damage, and in walkways people trip."
+            },
+            {
+              "id": "extension-leads-and-cable-runs-q4",
+              "type": "single",
+              "text": "A cable must cross a walkway. What do you use?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A cable cover"
+                },
+                {
+                  "id": "b",
+                  "text": "Nothing, people will step over it"
+                },
+                {
+                  "id": "c",
+                  "text": "Tape it down with paper tape"
+                },
+                {
+                  "id": "d",
+                  "text": "A piece of carpet"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "A cable cover protects the cable and stops people tripping."
+            },
+            {
+              "id": "extension-leads-and-cable-runs-q5",
+              "type": "trueFalse",
+              "text": "It is fine to run a cable under a closed door.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "The door can crush the cable and damage it."
+            }
+          ]
+        },
+        {
+          "id": "switching-off-before-you-clean",
+          "title": "Switching off before you clean",
+          "minutes": 2,
+          "summary": "Why equipment must be switched off and unplugged before you clean it.",
+          "intro": "Cleaning brings water and hands close to live parts. Switching off first removes the risk.",
+          "sections": [
+            {
+              "heading": "Switch off and unplug",
+              "text": "Turn the equipment off and remove the plug, not just the screen or standby."
+            },
+            {
+              "heading": "Hold the plug, not the cable",
+              "text": "Pulling the cable can damage it."
+            },
+            {
+              "heading": "Use little water",
+              "text": "Use a damp cloth, never spray liquid onto equipment or sockets."
+            },
+            {
+              "heading": "Let it dry",
+              "text": "Wait until it is completely dry before you plug it in again."
+            }
+          ],
+          "remember": [
+            "Off and unplugged before cleaning.",
+            "Damp cloth, no spray.",
+            "Dry before you plug in."
+          ],
+          "quizLength": 4,
+          "quiz": [
+            {
+              "id": "switching-off-before-you-clean-q1",
+              "type": "single",
+              "text": "Before you clean a printer, you…",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Switch it off and unplug it"
+                },
+                {
+                  "id": "b",
+                  "text": "Put it in standby"
+                },
+                {
+                  "id": "c",
+                  "text": "Leave it on so you can see the lights"
+                },
+                {
+                  "id": "d",
+                  "text": "Turn off the screen"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "Standby still has power. Switch off and unplug."
+            },
+            {
+              "id": "switching-off-before-you-clean-q2",
+              "type": "single",
+              "text": "How do you unplug a device?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Switch off at the wall only"
+                },
+                {
+                  "id": "b",
+                  "text": "Pull the cable"
+                },
+                {
+                  "id": "c",
+                  "text": "Hold the plug and pull it out"
+                },
+                {
+                  "id": "d",
+                  "text": "Yank it quickly"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "Pulling the cable can damage it. Hold the plug."
+            },
+            {
+              "id": "switching-off-before-you-clean-q3",
+              "type": "single",
+              "text": "What should you clean equipment with?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A damp cloth"
+                },
+                {
+                  "id": "b",
+                  "text": "A spray straight onto it"
+                },
+                {
+                  "id": "c",
+                  "text": "A wet sponge"
+                },
+                {
+                  "id": "d",
+                  "text": "Water from a bottle"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "Use only a little water, and never spray liquid onto equipment."
+            },
+            {
+              "id": "switching-off-before-you-clean-q4",
+              "type": "single",
+              "text": "When can you plug the equipment back in?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Straight away"
+                },
+                {
+                  "id": "b",
+                  "text": "After one minute"
+                },
+                {
+                  "id": "c",
+                  "text": "When it is completely dry"
+                },
+                {
+                  "id": "d",
+                  "text": "When the lights come back on"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "Water left inside can cause a shock or a fault."
+            }
+          ]
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "an-open-panel-in-the-corridor",
+          "title": "An open panel in the corridor",
+          "minutes": 4,
+          "briefing": "On your way to a meeting you see that the door of the electrical panel in the corridor is open. Boxes are stacked in front of it and a cleaner is mopping nearby.",
+          "role": "Office worker",
+          "goal": "Keep people safe and get the panel made safe",
+          "lessonIds": [
+            "safe-distance-from-panels"
+          ],
+          "stepCount": 5,
+          "steps": [
+            {
+              "situation": "You see the open panel door with wires visible inside.",
+              "question": {
+                "id": "an-open-panel-in-the-corridor-s1",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Keep away from it and don’t touch anything inside"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Close the door yourself"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Look inside to see what’s wrong"
+                  }
+                ],
+                "correct": [
+                  "a"
+                ],
+                "why": "Only a qualified electrician works on a panel."
+              }
+            },
+            {
+              "situation": "The cleaner is about to mop the floor in front of the panel.",
+              "question": {
+                "id": "an-open-panel-in-the-corridor-s2",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Help them mop faster"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Let them carry on"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Ask them to keep water away from the panel"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "Water and electricity don’t mix."
+              }
+            },
+            {
+              "situation": "Boxes block the space in front of the panel.",
+              "question": {
+                "id": "an-open-panel-in-the-corridor-s3",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Stack them inside the panel"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Leave them, they’re not yours"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Move them so at least 1 metre is clear, without touching the panel"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "The panel must be reachable in an emergency."
+              }
+            },
+            {
+              "situation": "People keep walking past.",
+              "question": {
+                "id": "an-open-panel-in-the-corridor-s4",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Close the corridor completely"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Warn people and put up a sign or barrier if you can"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Nothing to do"
+                  }
+                ],
+                "correct": [
+                  "b"
+                ],
+                "why": "Keep others away until it is made safe."
+              }
+            },
+            {
+              "situation": null,
+              "question": {
+                "id": "an-open-panel-in-the-corridor-s5",
+                "type": "single",
+                "text": "Who do you report it to?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Nobody, someone opened it on purpose"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Facilities or your manager, at once – “Panel in the 2nd-floor corridor is open with wires visible”"
+                  },
+                  {
+                    "id": "c",
+                    "text": "A colleague over lunch"
+                  }
+                ],
+                "correct": [
+                  "b"
+                ],
+                "why": "An open panel must be dealt with straight away."
+              }
+            }
+          ]
+        }
+      ],
+      "test": [
+        {
+          "id": "panels-and-cables-test-q1",
+          "type": "single",
+          "text": "What does a yellow triangle sign tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Something you must do"
+            },
+            {
+              "id": "b",
+              "text": "Where the exit is"
+            },
+            {
+              "id": "c",
+              "text": "There is a hazard to watch out for"
+            },
+            {
+              "id": "d",
+              "text": "Something is not allowed"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Yellow triangles warn of a hazard."
+        },
+        {
+          "id": "panels-and-cables-test-q2",
+          "type": "single",
+          "text": "A door has a yellow triangle with a lightning bolt. What should you assume is behind it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A storeroom"
+            },
+            {
+              "id": "b",
+              "text": "A first aid room"
+            },
+            {
+              "id": "c",
+              "text": "Electrical equipment with a risk of shock"
+            },
+            {
+              "id": "d",
+              "text": "A fire exit"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "The lightning bolt means risk of electric shock."
+        },
+        {
+          "id": "panels-and-cables-test-q3",
+          "type": "single",
+          "text": "Which sign means you MUST do something?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A yellow triangle"
+            },
+            {
+              "id": "b",
+              "text": "A green square"
+            },
+            {
+              "id": "c",
+              "text": "A blue circle"
+            },
+            {
+              "id": "d",
+              "text": "A red circle with a line"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Blue circles give an instruction, such as wearing gloves."
+        },
+        {
+          "id": "panels-and-cables-test-q4",
+          "type": "single",
+          "text": "A switch has a lock and a tag on it. What does that mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Someone is working on that circuit"
+            },
+            {
+              "id": "b",
+              "text": "It is broken forever"
+            },
+            {
+              "id": "c",
+              "text": "It is the main light switch"
+            },
+            {
+              "id": "d",
+              "text": "It is a new switch"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "A lock and tag protect the person working on the circuit. Never remove them."
+        },
+        {
+          "id": "panels-and-cables-test-q5",
+          "type": "trueFalse",
+          "text": "You may remove a tag from a switch if you need the power urgently.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "Only the person who put the tag on removes it, when their work is finished."
+        },
+        {
+          "id": "panels-and-cables-test-q6",
+          "type": "single",
+          "text": "Boxes are stacked in front of an electrical panel. What is the risk?",
+          "options": [
+            {
+              "id": "a",
+              "text": "There is no risk"
+            },
+            {
+              "id": "b",
+              "text": "The boxes may get dusty"
+            },
+            {
+              "id": "c",
+              "text": "The panel can’t be reached quickly in an emergency"
+            },
+            {
+              "id": "d",
+              "text": "The panel will get cold"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "In an emergency someone may need to switch off the power at once."
+        },
+        {
+          "id": "panels-and-cables-test-q7",
+          "type": "single",
+          "text": "How much free space should be kept in front of a panel?",
+          "options": [
+            {
+              "id": "a",
+              "text": "At least 1 metre"
+            },
+            {
+              "id": "b",
+              "text": "10 centimetres"
+            },
+            {
+              "id": "c",
+              "text": "Half a metre"
+            },
+            {
+              "id": "d",
+              "text": "None"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Keep at least 1 metre clear in front of every panel."
+        },
+        {
+          "id": "panels-and-cables-test-q8",
+          "type": "single",
+          "text": "A panel door is open and nobody is around. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Look inside to check the problem"
+            },
+            {
+              "id": "b",
+              "text": "Close it and lock it"
+            },
+            {
+              "id": "c",
+              "text": "Put a chair in front of it"
+            },
+            {
+              "id": "d",
+              "text": "Keep away and report it"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "An open panel may have exposed live parts. Report it and let an electrician deal with it."
+        },
+        {
+          "id": "panels-and-cables-test-q9",
+          "type": "multiple",
+          "text": "Which of these should never be near a panel?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Boxes and trolleys"
+            },
+            {
+              "id": "b",
+              "text": "Drinks"
+            },
+            {
+              "id": "c",
+              "text": "A safety sign"
+            },
+            {
+              "id": "d",
+              "text": "A bucket of water"
+            }
+          ],
+          "correct": [
+            "a",
+            "b",
+            "d"
+          ],
+          "why": "Water causes shocks and stored items block access."
+        },
+        {
+          "id": "panels-and-cables-test-q10",
+          "type": "single",
+          "text": "Why should extension leads not be plugged into each other?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It looks untidy"
+            },
+            {
+              "id": "b",
+              "text": "It wastes power"
+            },
+            {
+              "id": "c",
+              "text": "It makes the cable too short"
+            },
+            {
+              "id": "d",
+              "text": "They can overload and overheat"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Chained leads carry more power than they are made for."
+        },
+        {
+          "id": "panels-and-cables-test-q11",
+          "type": "multiple",
+          "text": "Which devices should not share one extension lead?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A phone charger alone"
+            },
+            {
+              "id": "b",
+              "text": "A kettle"
+            },
+            {
+              "id": "c",
+              "text": "A heater"
+            }
+          ],
+          "correct": [
+            "b",
+            "c"
+          ],
+          "why": "Heaters and kettles use a lot of power and can overload the lead together."
+        },
+        {
+          "id": "panels-and-cables-test-q12",
+          "type": "trueFalse",
+          "text": "A cable reel should be fully unwound before you use it.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "true"
+          ],
+          "why": "A coiled reel can overheat."
+        },
+        {
+          "id": "panels-and-cables-test-q13",
+          "type": "single",
+          "text": "Why should cables not run under rugs?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Rugs get dirty"
+            },
+            {
+              "id": "b",
+              "text": "Rugs are not allowed at work"
+            },
+            {
+              "id": "c",
+              "text": "It makes the rug uneven"
+            },
+            {
+              "id": "d",
+              "text": "Damage is hidden and the cable can overheat"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "You can’t see damage under a rug, and heat can’t escape."
+        },
+        {
+          "id": "panels-and-cables-test-q14",
+          "type": "single",
+          "text": "A cable crosses the corridor to a printer. What is the best fix?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Move the printer or use a cable cover"
+            },
+            {
+              "id": "b",
+              "text": "Tape it with paper tape"
+            },
+            {
+              "id": "c",
+              "text": "Put a chair over it"
+            },
+            {
+              "id": "d",
+              "text": "Leave it, people will notice"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Loose cables in walkways are a common cause of trips."
+        },
+        {
+          "id": "panels-and-cables-test-q15",
+          "type": "single",
+          "text": "Which is a safe cable run?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Hanging between two desks"
+            },
+            {
+              "id": "b",
+              "text": "Across a doorway"
+            },
+            {
+              "id": "c",
+              "text": "Through a door that closes"
+            },
+            {
+              "id": "d",
+              "text": "Along the wall, out of the way"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Along walls cables are protected and nobody trips."
+        },
+        {
+          "id": "panels-and-cables-test-q16",
+          "type": "single",
+          "text": "What should you do before cleaning a coffee machine?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Switch it off and unplug it"
+            },
+            {
+              "id": "b",
+              "text": "Let it run while cleaning"
+            },
+            {
+              "id": "c",
+              "text": "Nothing"
+            },
+            {
+              "id": "d",
+              "text": "Turn it to standby"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Standby still has power. Switch off and unplug."
+        },
+        {
+          "id": "panels-and-cables-test-q17",
+          "type": "trueFalse",
+          "text": "Spraying cleaner directly onto a keyboard is fine if it is switched off.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "Liquid can get inside. Use a damp cloth instead."
+        },
+        {
+          "id": "panels-and-cables-test-q18",
+          "type": "single",
+          "text": "How do you safely remove a plug from a socket?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Use your foot"
+            },
+            {
+              "id": "b",
+              "text": "Pull on the cable"
+            },
+            {
+              "id": "c",
+              "text": "Pull it at an angle"
+            },
+            {
+              "id": "d",
+              "text": "Hold the plug and pull it out"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Pulling the cable damages it."
+        },
+        {
+          "id": "panels-and-cables-test-q19",
+          "type": "single",
+          "text": "After cleaning, when can you plug the device back in?",
+          "options": [
+            {
+              "id": "a",
+              "text": "When the screen is on"
+            },
+            {
+              "id": "b",
+              "text": "When it is completely dry"
+            },
+            {
+              "id": "c",
+              "text": "After five seconds"
+            },
+            {
+              "id": "d",
+              "text": "At once"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "Moisture inside can cause a shock or a fault."
+        },
+        {
+          "id": "panels-and-cables-test-q20",
+          "type": "order",
+          "text": "Put the cleaning steps in order.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Unplug"
+            },
+            {
+              "id": "b",
+              "text": "Switch off"
+            },
+            {
+              "id": "c",
+              "text": "Plug in"
+            },
+            {
+              "id": "d",
+              "text": "Wipe with a damp cloth"
+            },
+            {
+              "id": "e",
+              "text": "Let it dry"
+            }
+          ],
+          "correct": [
+            "b",
+            "a",
+            "d",
+            "e",
+            "c"
+          ],
+          "why": "No power while cleaning, and dry before power returns."
+        }
+      ]
+    },
+    {
+      "id": "electric-shock",
+      "title": "If someone gets a shock",
+      "summary": "Make the area safe before you help, call for help and know what to do until it arrives.",
+      "lessons": [
+        {
+          "id": "make-the-area-safe-first",
+          "title": "Make the area safe first",
+          "minutes": 2,
+          "summary": "How to protect yourself before you help someone who got a shock.",
+          "intro": "A person still touching a live source can pass the current to you. Your first job is to stop the current without touching them.",
+          "sections": [
+            {
+              "heading": "Don’t touch them yet",
+              "text": "If the person may still be in contact with the source, do not touch them."
+            },
+            {
+              "heading": "Switch off the power",
+              "text": "Use the switch, unplug the device or switch off at the panel if you know how."
+            },
+            {
+              "heading": "Can’t switch off?",
+              "text": "Keep everyone away and call for help. Don’t use anything wet or metal."
+            },
+            {
+              "heading": "High voltage",
+              "text": "For overhead lines or industrial power, stay well away and call the emergency number."
+            }
+          ],
+          "remember": [
+            "Don’t touch until the power is off.",
+            "Switch off at the source.",
+            "If you can’t, keep away and call."
+          ],
+          "quizLength": 5,
+          "quiz": [
+            {
+              "id": "make-the-area-safe-first-q1",
+              "type": "single",
+              "text": "A colleague is holding a device that is giving them a shock. What do you do first?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Throw water on the device"
+                },
+                {
+                  "id": "b",
+                  "text": "Switch off the power at the source"
+                },
+                {
+                  "id": "c",
+                  "text": "Call their name loudly"
+                },
+                {
+                  "id": "d",
+                  "text": "Pull them away by the arm"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "Touching them could pass the current to you. Stop the current first."
+            },
+            {
+              "id": "make-the-area-safe-first-q2",
+              "type": "single",
+              "text": "You can’t find the switch. What do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Keep everyone away and call for help"
+                },
+                {
+                  "id": "b",
+                  "text": "Wait to see if it stops"
+                },
+                {
+                  "id": "c",
+                  "text": "Pull them away with a metal pole"
+                },
+                {
+                  "id": "d",
+                  "text": "Touch them quickly with one hand"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "Without a safe way to stop the current, keep away and get help."
+            },
+            {
+              "id": "make-the-area-safe-first-q3",
+              "type": "single",
+              "text": "Which statement about working near a live source is correct?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A wet mop is fine if the floor is dry"
+                },
+                {
+                  "id": "b",
+                  "text": "A metal ladder is fine if you wear gloves"
+                },
+                {
+                  "id": "c",
+                  "text": "Any tool with a handle"
+                },
+                {
+                  "id": "d",
+                  "text": "Nothing wet or metal"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Water and metal carry electricity."
+            },
+            {
+              "id": "make-the-area-safe-first-q4",
+              "type": "trueFalse",
+              "text": "Near a fallen overhead power line you should stay well away and call the emergency number.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "true"
+              ],
+              "why": "High voltage can reach you without touching. Keep far away and call."
+            },
+            {
+              "id": "make-the-area-safe-first-q5",
+              "type": "order",
+              "text": "Put the first steps in order.",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Don’t touch them"
+                },
+                {
+                  "id": "b",
+                  "text": "Go to help"
+                },
+                {
+                  "id": "c",
+                  "text": "Switch off at the source"
+                },
+                {
+                  "id": "d",
+                  "text": "Check the area is safe"
+                }
+              ],
+              "correct": [
+                "a",
+                "c",
+                "d",
+                "b"
+              ],
+              "why": "Protect yourself first, then help."
+            }
+          ]
+        },
+        {
+          "id": "calling-for-help-after-a-shock",
+          "title": "Calling for help",
+          "minutes": 2,
+          "summary": "When to call the emergency number after a shock and what to say.",
+          "intro": "An electric shock can harm the heart and cause burns inside the body that you can’t see. Get help even if the person seems fine.",
+          "sections": [
+            {
+              "heading": "Call at once",
+              "text": "Call the emergency number if the person is unconscious, not breathing normally, has burns or was hit by high voltage."
+            },
+            {
+              "heading": "Say what happened",
+              "text": "Say it was an electric shock, where you are and how the person is."
+            },
+            {
+              "heading": "Send someone",
+              "text": "Ask a colleague to meet the responders and bring the first aid kit and defibrillator."
+            },
+            {
+              "heading": "Seen by a doctor",
+              "text": "Anyone who had a shock should be checked by a doctor, even if they feel well."
+            }
+          ],
+          "remember": [
+            "Shock is always serious.",
+            "Say “electric shock” on the call.",
+            "A doctor checks everyone afterwards."
+          ],
+          "quizLength": 4,
+          "quiz": [
+            {
+              "id": "calling-for-help-after-a-shock-q1",
+              "type": "single",
+              "text": "When should you call the emergency number after a shock?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Only if there is a fire"
+                },
+                {
+                  "id": "b",
+                  "text": "If they are unconscious, not breathing normally, burned or it was high voltage"
+                },
+                {
+                  "id": "c",
+                  "text": "Never, a manager handles it"
+                },
+                {
+                  "id": "d",
+                  "text": "Only if they ask you to"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "These signs mean serious harm that needs emergency care."
+            },
+            {
+              "id": "calling-for-help-after-a-shock-q2",
+              "type": "single",
+              "text": "What should you say on the call?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Your job title"
+                },
+                {
+                  "id": "b",
+                  "text": "The make of the device"
+                },
+                {
+                  "id": "c",
+                  "text": "That it was an electric shock, where you are and how the person is"
+                },
+                {
+                  "id": "d",
+                  "text": "Just the address"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "Responders need the cause, the place and the person’s condition."
+            },
+            {
+              "id": "calling-for-help-after-a-shock-q3",
+              "type": "single",
+              "text": "While you stay with the person, what can a colleague do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Take photos"
+                },
+                {
+                  "id": "b",
+                  "text": "Meet the responders and bring the first aid kit and defibrillator"
+                },
+                {
+                  "id": "c",
+                  "text": "Clean up the area"
+                },
+                {
+                  "id": "d",
+                  "text": "Repair the device"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "That saves time for responders and gets equipment to you."
+            },
+            {
+              "id": "calling-for-help-after-a-shock-q4",
+              "type": "trueFalse",
+              "text": "A person who had a shock but feels fine does not need to see a doctor.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "A shock can harm the heart and cause hidden burns. A doctor checks everyone."
+            }
+          ]
+        },
+        {
+          "id": "care-until-help-arrives",
+          "title": "Care until help arrives",
+          "minutes": 3,
+          "summary": "What to do for the person once the power is off.",
+          "intro": "Once the power is off and the area is safe, you can help. Stay with the person until responders take over.",
+          "sections": [
+            {
+              "heading": "Check breathing",
+              "text": "If they are not breathing normally, start chest compressions and use a defibrillator if one is available."
+            },
+            {
+              "heading": "If they are breathing",
+              "text": "Keep them still and warm. If they are unconscious, put them in the recovery position."
+            },
+            {
+              "heading": "Cool burns",
+              "text": "Cool burns under cool running water for 20 minutes. Don’t burst blisters or put creams on."
+            },
+            {
+              "heading": "Watch and tell",
+              "text": "Keep watching their breathing and tell the responders what happened and what you did."
+            }
+          ],
+          "remember": [
+            "Not breathing normally: start compressions.",
+            "Cool burns for 20 minutes.",
+            "Stay with them until help arrives."
+          ],
+          "quizLength": 5,
+          "quiz": [
+            {
+              "id": "care-until-help-arrives-q1",
+              "type": "single",
+              "text": "The power is off and the person is not breathing normally. What do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Start chest compressions and use a defibrillator if there is one"
+                },
+                {
+                  "id": "b",
+                  "text": "Put them on their side and leave"
+                },
+                {
+                  "id": "c",
+                  "text": "Wait for the responders"
+                },
+                {
+                  "id": "d",
+                  "text": "Give them water"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "Not breathing normally means their heart may have stopped. Start compressions straight away."
+            },
+            {
+              "id": "care-until-help-arrives-q2",
+              "type": "single",
+              "text": "The person is unconscious but breathing normally. What do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Put them in the recovery position"
+                },
+                {
+                  "id": "b",
+                  "text": "Sit them up"
+                },
+                {
+                  "id": "c",
+                  "text": "Start chest compressions"
+                },
+                {
+                  "id": "d",
+                  "text": "Leave them to rest alone"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "The recovery position keeps the airway open."
+            },
+            {
+              "id": "care-until-help-arrives-q3",
+              "type": "single",
+              "text": "How long do you cool a burn under running water?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "5 minutes"
+                },
+                {
+                  "id": "b",
+                  "text": "Until help arrives, then stop"
+                },
+                {
+                  "id": "c",
+                  "text": "1 minute"
+                },
+                {
+                  "id": "d",
+                  "text": "20 minutes"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Cooling for 20 minutes limits the damage."
+            },
+            {
+              "id": "care-until-help-arrives-q4",
+              "type": "multiple",
+              "text": "What should you NOT do with a burn?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Burst the blisters"
+                },
+                {
+                  "id": "b",
+                  "text": "Cool it under running water"
+                },
+                {
+                  "id": "c",
+                  "text": "Put creams on it"
+                }
+              ],
+              "correct": [
+                "a",
+                "c"
+              ],
+              "why": "Blisters protect the skin, and creams hold the heat in."
+            },
+            {
+              "id": "care-until-help-arrives-q5",
+              "type": "single",
+              "text": "When the responders arrive, what do you tell them?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Nothing, they will see"
+                },
+                {
+                  "id": "b",
+                  "text": "Only the person’s name"
+                },
+                {
+                  "id": "c",
+                  "text": "Where the device was bought"
+                },
+                {
+                  "id": "d",
+                  "text": "What happened and what you did"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "It helps them choose the right treatment."
+            }
+          ]
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "someone-gets-a-shock-in-the-workshop",
+          "title": "Someone gets a shock in the workshop",
+          "minutes": 5,
+          "briefing": "In the workshop you hear a shout. Your colleague Ivan is holding a power drill and can’t let go. The drill’s cable runs to a wall socket.",
+          "role": "Workshop team member",
+          "goal": "Stop the current safely and care for your colleague",
+          "lessonIds": [
+            "make-the-area-safe-first",
+            "calling-for-help-after-a-shock",
+            "care-until-help-arrives"
+          ],
+          "stepCount": 6,
+          "steps": [
+            {
+              "situation": "Ivan is still holding the drill and shaking.",
+              "question": {
+                "id": "someone-gets-a-shock-in-the-workshop-s1",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Don’t touch him – switch off the power at the socket or main switch"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Grab his arm and pull"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Throw water on the drill"
+                  }
+                ],
+                "correct": [
+                  "a"
+                ],
+                "why": "The current can pass into you."
+              }
+            },
+            {
+              "situation": "The power is off. Ivan drops the drill and falls to the floor.",
+              "question": {
+                "id": "someone-gets-a-shock-in-the-workshop-s2",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Leave him to rest"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Check the area is safe, then check if he responds"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Pick up the drill to look at it"
+                  }
+                ],
+                "correct": [
+                  "b"
+                ],
+                "why": "Make sure the power is off and the area is safe before you go to him."
+              }
+            },
+            {
+              "situation": "He doesn’t respond. Two colleagues come in.",
+              "question": {
+                "id": "someone-gets-a-shock-in-the-workshop-s3",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "“Someone call!”"
+                  },
+                  {
+                    "id": "b",
+                    "text": "“Maria, call 112 – electric shock. Tom, bring the AED”"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Ask them to wait outside"
+                  }
+                ],
+                "correct": [
+                  "b"
+                ],
+                "why": "Give named people clear jobs."
+              }
+            },
+            {
+              "situation": "He isn’t breathing normally.",
+              "question": {
+                "id": "someone-gets-a-shock-in-the-workshop-s4",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Cool his hands"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Recovery position"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Start chest compressions and use the AED when it arrives"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "Not breathing normally means compressions now."
+              }
+            },
+            {
+              "situation": "He starts breathing normally but stays unconscious. You see a burn on his hand.",
+              "question": {
+                "id": "someone-gets-a-shock-in-the-workshop-s5",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Put cream on the burn"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Burst the blister"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Recovery position, then cool the burn under running water if you can do it without moving him much – and keep checking his breathing"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "Airway first, then the burn."
+              }
+            },
+            {
+              "situation": "The responders arrive.",
+              "question": {
+                "id": "someone-gets-a-shock-in-the-workshop-s6",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "“Ask Maria, she called”"
+                  },
+                  {
+                    "id": "b",
+                    "text": "“Electric shock from a drill at 14:10, power switched off, not breathing normally, compressions and one AED shock, breathing since 14:16, burn on the right hand”"
+                  },
+                  {
+                    "id": "c",
+                    "text": "“He’s over there”"
+                  }
+                ],
+                "correct": [
+                  "b"
+                ],
+                "why": "What happened, what you found, what you did and when."
+              }
+            }
+          ]
+        }
+      ],
+      "test": [
+        {
+          "id": "electric-shock-test-q1",
+          "type": "single",
+          "text": "Why must you not touch a person who is still in contact with a live source?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is against the rules"
+            },
+            {
+              "id": "b",
+              "text": "The current can pass into you"
+            },
+            {
+              "id": "c",
+              "text": "You might move them too much"
+            },
+            {
+              "id": "d",
+              "text": "They may be embarrassed"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "You can become a second casualty."
+        },
+        {
+          "id": "electric-shock-test-q2",
+          "type": "single",
+          "text": "What is the best way to stop the current?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Pull the person away by their clothes"
+            },
+            {
+              "id": "b",
+              "text": "Pour water on the device"
+            },
+            {
+              "id": "c",
+              "text": "Switch off at the switch, plug or panel"
+            },
+            {
+              "id": "d",
+              "text": "Hit the device with a tool"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Cutting the power at the source is the safest way."
+        },
+        {
+          "id": "electric-shock-test-q3",
+          "type": "single",
+          "text": "You can’t switch off the power. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Use a metal bar to push them away"
+            },
+            {
+              "id": "b",
+              "text": "Keep everyone away and call for help"
+            },
+            {
+              "id": "c",
+              "text": "Wait for the device to stop"
+            },
+            {
+              "id": "d",
+              "text": "Touch them with gloves on"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "If there is no safe way to stop the current, keep away and get help."
+        },
+        {
+          "id": "electric-shock-test-q4",
+          "type": "trueFalse",
+          "text": "Rubber-soled shoes make it safe to touch someone who is still in contact with a live source.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "Shoes do not protect you. Stop the current first."
+        },
+        {
+          "id": "electric-shock-test-q5",
+          "type": "single",
+          "text": "A power line has fallen across a car park. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Check if it is live by touching it quickly"
+            },
+            {
+              "id": "b",
+              "text": "Drive over it"
+            },
+            {
+              "id": "c",
+              "text": "Stay well away, keep others away and call the emergency number"
+            },
+            {
+              "id": "d",
+              "text": "Move it with a wooden broom"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "High voltage can harm you even at a distance."
+        },
+        {
+          "id": "electric-shock-test-q6",
+          "type": "multiple",
+          "text": "Which of these are dangerous to use near a live source?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A metal pole"
+            },
+            {
+              "id": "b",
+              "text": "A metal ladder"
+            },
+            {
+              "id": "c",
+              "text": "A wet cloth"
+            }
+          ],
+          "correct": [
+            "a",
+            "b",
+            "c"
+          ],
+          "why": "Water and metal carry electricity."
+        },
+        {
+          "id": "electric-shock-test-q7",
+          "type": "multiple",
+          "text": "When should you call the emergency number after a shock?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They are not breathing normally"
+            },
+            {
+              "id": "b",
+              "text": "They felt a small tingle and feel fine"
+            },
+            {
+              "id": "c",
+              "text": "They have burns"
+            },
+            {
+              "id": "d",
+              "text": "The person is unconscious"
+            }
+          ],
+          "correct": [
+            "a",
+            "c",
+            "d"
+          ],
+          "why": "These are signs of serious harm. Even after a small shock, a doctor should check them."
+        },
+        {
+          "id": "electric-shock-test-q8",
+          "type": "single",
+          "text": "What is the most important thing to say on the emergency call?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The time the device was bought"
+            },
+            {
+              "id": "b",
+              "text": "Who is to blame"
+            },
+            {
+              "id": "c",
+              "text": "The make of the device"
+            },
+            {
+              "id": "d",
+              "text": "That it was an electric shock, where you are and how the person is"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Responders need the cause, the place and the condition."
+        },
+        {
+          "id": "electric-shock-test-q9",
+          "type": "single",
+          "text": "A colleague offers to help. What is the most useful job for them?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Call the person’s family first"
+            },
+            {
+              "id": "b",
+              "text": "Take photos for the report"
+            },
+            {
+              "id": "c",
+              "text": "Clean the area"
+            },
+            {
+              "id": "d",
+              "text": "Bring the first aid kit and defibrillator and meet the responders"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "This gets equipment to you and guides responders quickly."
+        },
+        {
+          "id": "electric-shock-test-q10",
+          "type": "trueFalse",
+          "text": "After a shock, a person who feels fine can go back to work without a check.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "A shock can affect the heart and cause hidden burns. A doctor checks everyone."
+        },
+        {
+          "id": "electric-shock-test-q11",
+          "type": "single",
+          "text": "Why can an electric shock be more serious than it looks?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It only affects the skin"
+            },
+            {
+              "id": "b",
+              "text": "It is never serious"
+            },
+            {
+              "id": "c",
+              "text": "It always causes broken bones"
+            },
+            {
+              "id": "d",
+              "text": "It can affect the heart and cause burns inside the body"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Current passes through the body and can harm the heart and tissues."
+        },
+        {
+          "id": "electric-shock-test-q12",
+          "type": "single",
+          "text": "The power is off. The person doesn’t respond and isn’t breathing normally. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Give them water"
+            },
+            {
+              "id": "b",
+              "text": "Put them in the recovery position"
+            },
+            {
+              "id": "c",
+              "text": "Call for help and start chest compressions"
+            },
+            {
+              "id": "d",
+              "text": "Wait for the responders"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Not breathing normally means you start compressions at once."
+        },
+        {
+          "id": "electric-shock-test-q13",
+          "type": "single",
+          "text": "When should you use a defibrillator?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Never after an electric shock"
+            },
+            {
+              "id": "b",
+              "text": "As soon as it arrives, if the person isn’t breathing normally"
+            },
+            {
+              "id": "c",
+              "text": "Only after 10 minutes of compressions"
+            },
+            {
+              "id": "d",
+              "text": "Only if a doctor is present"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "A defibrillator can restart a heart. Switch it on and follow its spoken instructions."
+        },
+        {
+          "id": "electric-shock-test-q14",
+          "type": "single",
+          "text": "The person is unconscious but breathing normally. What position do you put them in?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The recovery position"
+            },
+            {
+              "id": "b",
+              "text": "Lying on their back"
+            },
+            {
+              "id": "c",
+              "text": "Standing"
+            },
+            {
+              "id": "d",
+              "text": "Sitting up"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "It keeps the airway open."
+        },
+        {
+          "id": "electric-shock-test-q15",
+          "type": "single",
+          "text": "How do you treat an electrical burn?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Put ice straight on it"
+            },
+            {
+              "id": "b",
+              "text": "Burst the blisters"
+            },
+            {
+              "id": "c",
+              "text": "Cover it with butter"
+            },
+            {
+              "id": "d",
+              "text": "Cool it under cool running water for 20 minutes"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Cool running water limits the damage; ice and creams can make it worse."
+        },
+        {
+          "id": "electric-shock-test-q16",
+          "type": "trueFalse",
+          "text": "You should burst blisters so the burn heals faster.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "Blisters protect the damaged skin."
+        },
+        {
+          "id": "electric-shock-test-q17",
+          "type": "single",
+          "text": "While you wait for help, what do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Let them walk around"
+            },
+            {
+              "id": "b",
+              "text": "Leave to fetch your things"
+            },
+            {
+              "id": "c",
+              "text": "Give them food"
+            },
+            {
+              "id": "d",
+              "text": "Stay with the person and keep watching their breathing"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Their condition can change. Be ready to start compressions."
+        },
+        {
+          "id": "electric-shock-test-q18",
+          "type": "order",
+          "text": "Put the steps in order.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Check breathing"
+            },
+            {
+              "id": "b",
+              "text": "Give care until help arrives"
+            },
+            {
+              "id": "c",
+              "text": "Call for help"
+            },
+            {
+              "id": "d",
+              "text": "Make the area safe"
+            }
+          ],
+          "correct": [
+            "d",
+            "c",
+            "a",
+            "b"
+          ],
+          "why": "Safety first, then help, then care."
+        },
+        {
+          "id": "electric-shock-test-q19",
+          "type": "multiple",
+          "text": "What should you tell the responders when they arrive?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Your opinion of the device brand"
+            },
+            {
+              "id": "b",
+              "text": "How the person has changed since"
+            },
+            {
+              "id": "c",
+              "text": "What happened"
+            },
+            {
+              "id": "d",
+              "text": "What you did"
+            }
+          ],
+          "correct": [
+            "b",
+            "c",
+            "d"
+          ],
+          "why": "This helps them choose the right treatment."
+        },
+        {
+          "id": "electric-shock-test-q20",
+          "type": "single",
+          "text": "Which item should be reported after the person is safe?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The responders’ names"
+            },
+            {
+              "id": "b",
+              "text": "Nothing"
+            },
+            {
+              "id": "c",
+              "text": "The first aid kit"
+            },
+            {
+              "id": "d",
+              "text": "The device or socket that caused the shock"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "The fault must be marked and reported so nobody else gets hurt."
+        }
+      ]
+    }
+  ]
+}

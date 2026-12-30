@@ -1,60 +1,29 @@
-import type { ContentImage, Item } from "@/lib/items";
+import type { Question } from "@/lib/content";
+import { PASS_MARK } from "@/lib/training-rules";
 
-/** One answered step or question, ready for results, weak topics and history. Only right or wrong. */
-export type ScoredItem = {
-  kind: "step" | "question";
-  id: string;
-  /** A short name: the step's title, or the question itself. */
-  title: string;
-  /** The situation (steps) and the question, in full. */
-  prompt: string;
-  image?: ContentImage;
-  section: string;
-  guideRef: string[];
-  correct: boolean;
-  chosenOptionId: string;
-  correctOptionId: string;
-};
+/** `passMark`: only when it was not the usual one. A later change of the rule does not change a result. */
+export type Score = { correct: number; total: number; passMark?: number };
 
-/** Binary grading: the chosen option is the correct one, or it is not. */
-export function scoreItem(item: Item, optionId: string): ScoredItem {
+/** An answer is the chosen option ids. For "order" their order counts, for the other types it does not. */
+export function isCorrect(question: Question, answer: string[]) {
+  const [given, right] =
+    question.type === "order" ? [answer, question.correct] : [[...answer].sort(), [...question.correct].sort()];
+  return given.length === right.length && given.every((id, index) => id === right[index]);
+}
+
+/** Questions without an answer count as wrong. */
+export function scoreAnswers(questions: Question[], answers: Record<string, string[]>): Score {
   return {
-    kind: item.kind,
-    id: item.id,
-    title: item.title ?? item.question,
-    prompt: item.situation ? `${item.situation} ${item.question}` : item.question,
-    ...(item.image && { image: item.image }),
-    section: item.section,
-    guideRef: item.guideRef,
-    correct: optionId === item.correctOptionId,
-    chosenOptionId: optionId,
-    correctOptionId: item.correctOptionId,
+    correct: questions.filter((question) => isCorrect(question, answers[question.id] ?? [])).length,
+    total: questions.length,
   };
 }
 
-export function correctCount(items: ScoredItem[]) {
-  return items.filter((item) => item.correct).length;
+/** Rounded for display only: whether it is a pass is decided by `isPass`. */
+export function percent({ correct, total }: Score) {
+  return total === 0 ? 0 : Math.round((correct / total) * 100);
 }
 
-/** Items to repeat: every answer that was wrong. */
-export function weakItems(items: ScoredItem[]): ScoredItem[] {
-  return items.filter((item) => !item.correct);
-}
-
-/** Guide sections with at least one wrong answer, without duplicates, in order of appearance. */
-export function weakSections(items: ScoredItem[]): string[] {
-  return [...new Set(weakItems(items).map((item) => item.section))];
-}
-
-/**
- * Weak items across the whole history: for each step or question the most recent answer counts,
- * so a later right answer clears it. Items must be in the order they were answered.
- */
-export function currentWeakItems(items: ScoredItem[]): ScoredItem[] {
-  const latest = new Map<string, ScoredItem>();
-  items.forEach((item) => {
-    latest.delete(item.id);
-    latest.set(item.id, item);
-  });
-  return weakItems([...latest.values()]);
+export function isPass({ correct, total, passMark = PASS_MARK }: Score) {
+  return total > 0 && correct * 100 >= passMark * total;
 }

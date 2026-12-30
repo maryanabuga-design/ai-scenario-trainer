@@ -1,428 +1,379 @@
 @import "tailwindcss";
 
-/* The one desktop variant (DESIGN.md: Responsive instructor): true at 1024px and wider. Used only by the instructor shell and instructor components. */
-@custom-variant desk (@media (min-width: 1024px));
+/* Tokens from DESIGN.md. Change DESIGN.md first, then this file (lib/design-tokens.test.ts compares them). */
+:root {
+  /* Neutrals */
+  --page: #f7f7f8;
+  --surface: #ffffff;
+  --surface-muted: #f4f4f6;
+  --fill-secondary: #e9e9ec;
+  --track: #efeff2;
+  --segment-off: #e3e3e8;
+  --border: #ececef;
+  --border-strong: #e2e2e7;
+  --border-input: #d4d4da;
+  --border-control: #8a8a93;
+  --text: #111111;
+  --text-hover: #3a3a40;
+  --text-body: #22222a;
+  --text-secondary: #4a4a52;
+  --text-muted: #5c5c64;
+  --text-subtle: #6b6b73;
+  --text-on-dark: #ffffff;
+  --text-on-dark-muted: #c9c9d1;
+  --track-on-dark: rgba(255, 255, 255, 0.24);
+  --border-on-dark: rgba(255, 255, 255, 0.2);
+  --fill-on-dark: rgba(255, 255, 255, 0.06);
+  --chip-on-dark: rgba(255, 255, 255, 0.12);
+  --scrim: rgba(17, 17, 17, 0.16);
+  --scrim-dialog: rgba(17, 17, 17, 0.32);
+  --scrim-desktop: rgba(17, 17, 17, 0.44);
+  --switch-text: #34507a;
+  --switch-ring: #c9d6e8;
+  --focus-ring: #111111;
 
-/* The instructor's desktop: 1024px and wider AND inside the instructor shell (the side navigation is drawn). Never true for the student, and never inside a [data-phone-frame] (the preview as student), where the phone layout is kept. */
-@custom-variant idesk {
-  @media (min-width: 1024px) {
-    &:where([data-shell-frame]:has([data-shell="instructor"]) *):not(:where([data-phone-frame] *)) {
-      @slot;
+  /* Status */
+  --status-blocking-bg: #f6e8e6;
+  --status-blocking-text: #7a3a32;
+  --status-blocking-border: #ebd3cf;
+  --status-blocking-card: #fbf5f4;
+  --status-blocking-card-border: #f0deda;
+  --status-warning-bg: #f3ede9;
+  --status-warning-text: #6e5244;
+  --status-warning-border: #e5d8cf;
+  --status-warning-card: #faf6f3;
+  --status-warning-card-border: #efe4dd;
+  --status-neutral-bg: #f4f4f6;
+  --status-neutral-text: #4a4a52;
+  --status-neutral-border: #e2e2e7;
+  --status-neutral-card: #f7f7f8;
+  --status-neutral-card-border: #ececef;
+  --status-done-bg: #eaf0ed;
+  --status-done-text: #475b54;
+  --status-done-border: #d3e0d9;
+  --status-done-card: #f4f8f6;
+  --status-done-card-border: #dce7e1;
+  --status-on-track-bg: #e6eef7;
+  --status-on-track-text: #3f5a7a;
+  --status-on-track-border: #cedcec;
+  --status-on-track-card: #f4f7fb;
+  --status-on-track-card-border: #dfe8f2;
+  --status-permission-bg: #efe5cf;
+  --status-permission-text: #7a6436;
+  --status-permission-border: #e8d9b5;
+  --status-permission-card: #f7f2e7;
+  --status-permission-card-border: #e8d9b5;
+
+  /* Answers */
+  --answer-right: #2f6b4f;
+  --answer-right-bg: #eef6f1;
+  --answer-wrong: #a23b2c;
+  --answer-wrong-bg: #fbedea;
+  --answer-wrong-text: #8a2f22;
+
+  /* Content types */
+  --type-lesson-bg: #e6eef7;
+  --type-lesson-icon: #3f5a7a;
+  --type-scenario-bg: #eef0e6;
+  --type-scenario-icon: #56603f;
+
+  /* Course accents */
+  --course-fire-bar: #b8613d;
+  --course-fire-bg: #f7e9e2;
+  --course-fire-text: #8a4428;
+  --course-electrical-bar: #7a5aa8;
+  --course-electrical-bg: #efe9f7;
+  --course-electrical-text: #5b3f86;
+  --course-height-bar: #3f7486;
+  --course-height-bg: #e6f0f2;
+  --course-height-text: #2e5866;
+  --course-hazardous-bar: #6b7843;
+  --course-hazardous-bg: #eef0e4;
+  --course-hazardous-text: #4f5a2e;
+
+  /* Pastel bars */
+  --bar-passed: #a8c6b4;
+  --bar-open: #e6c7af;
+  --bar-locked: #e3e3e8;
+  --bar-stripe: #b9776c;
+  --bar-stripe-bg: #f6e8e6;
+
+  /* Toast */
+  --toast-check: #7fb396;
+
+  /* Avatars */
+  --avatar-1: #f3f2f6;
+  --avatar-2: #f1f4f2;
+  --avatar-3: #f5f3ef;
+  --avatar-4: #f0f3f6;
+  --avatar-5: #f6f1f3;
+  --avatar-6: #eff4f4;
+  --avatar-7: #f5f2ef;
+}
+
+/* Only the tokens are available as colour, type, radius and shadow utilities: the Tailwind defaults are switched off. */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-fill-secondary: var(--fill-secondary);
+  --color-track: var(--track);
+  --color-segment-off: var(--segment-off);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-border-input: var(--border-input);
+  --color-border-control: var(--border-control);
+  --color-text: var(--text);
+  --color-text-hover: var(--text-hover);
+  --color-text-body: var(--text-body);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-subtle: var(--text-subtle);
+  --color-text-on-dark: var(--text-on-dark);
+  --color-text-on-dark-muted: var(--text-on-dark-muted);
+  --color-switch-text: var(--switch-text);
+  --color-switch-ring: var(--switch-ring);
+  --color-focus-ring: var(--focus-ring);
+  --color-track-on-dark: var(--track-on-dark);
+  --color-border-on-dark: var(--border-on-dark);
+  --color-fill-on-dark: var(--fill-on-dark);
+  --color-chip-on-dark: var(--chip-on-dark);
+  --color-scrim: var(--scrim);
+  --color-scrim-dialog: var(--scrim-dialog);
+  --color-scrim-desktop: var(--scrim-desktop);
+  --color-status-blocking-bg: var(--status-blocking-bg);
+  --color-status-blocking-text: var(--status-blocking-text);
+  --color-status-blocking-border: var(--status-blocking-border);
+  --color-status-blocking-card: var(--status-blocking-card);
+  --color-status-blocking-card-border: var(--status-blocking-card-border);
+  --color-status-warning-bg: var(--status-warning-bg);
+  --color-status-warning-text: var(--status-warning-text);
+  --color-status-warning-border: var(--status-warning-border);
+  --color-status-warning-card: var(--status-warning-card);
+  --color-status-warning-card-border: var(--status-warning-card-border);
+  --color-status-neutral-bg: var(--status-neutral-bg);
+  --color-status-neutral-text: var(--status-neutral-text);
+  --color-status-neutral-border: var(--status-neutral-border);
+  --color-status-neutral-card: var(--status-neutral-card);
+  --color-status-neutral-card-border: var(--status-neutral-card-border);
+  --color-status-done-bg: var(--status-done-bg);
+  --color-status-done-text: var(--status-done-text);
+  --color-status-done-border: var(--status-done-border);
+  --color-status-done-card: var(--status-done-card);
+  --color-status-done-card-border: var(--status-done-card-border);
+  --color-status-on-track-bg: var(--status-on-track-bg);
+  --color-status-on-track-text: var(--status-on-track-text);
+  --color-status-on-track-border: var(--status-on-track-border);
+  --color-status-on-track-card: var(--status-on-track-card);
+  --color-status-on-track-card-border: var(--status-on-track-card-border);
+  --color-status-permission-bg: var(--status-permission-bg);
+  --color-status-permission-text: var(--status-permission-text);
+  --color-status-permission-border: var(--status-permission-border);
+  --color-status-permission-card: var(--status-permission-card);
+  --color-status-permission-card-border: var(--status-permission-card-border);
+  --color-answer-right: var(--answer-right);
+  --color-answer-right-bg: var(--answer-right-bg);
+  --color-answer-wrong: var(--answer-wrong);
+  --color-answer-wrong-bg: var(--answer-wrong-bg);
+  --color-answer-wrong-text: var(--answer-wrong-text);
+  --color-type-lesson-bg: var(--type-lesson-bg);
+  --color-type-lesson-icon: var(--type-lesson-icon);
+  --color-type-scenario-bg: var(--type-scenario-bg);
+  --color-type-scenario-icon: var(--type-scenario-icon);
+  --color-course-fire-bar: var(--course-fire-bar);
+  --color-course-fire-bg: var(--course-fire-bg);
+  --color-course-fire-text: var(--course-fire-text);
+  --color-course-electrical-bar: var(--course-electrical-bar);
+  --color-course-electrical-bg: var(--course-electrical-bg);
+  --color-course-electrical-text: var(--course-electrical-text);
+  --color-course-height-bar: var(--course-height-bar);
+  --color-course-height-bg: var(--course-height-bg);
+  --color-course-height-text: var(--course-height-text);
+  --color-course-hazardous-bar: var(--course-hazardous-bar);
+  --color-course-hazardous-bg: var(--course-hazardous-bg);
+  --color-course-hazardous-text: var(--course-hazardous-text);
+  --color-bar-passed: var(--bar-passed);
+  --color-bar-open: var(--bar-open);
+  --color-bar-locked: var(--bar-locked);
+  --background-image-bar-no-attempts: repeating-linear-gradient(135deg, var(--bar-stripe) 0 2px, var(--bar-stripe-bg) 2px 5px);
+  --color-toast-check: var(--toast-check);
+  --color-avatar-1: var(--avatar-1);
+  --color-avatar-2: var(--avatar-2);
+  --color-avatar-3: var(--avatar-3);
+  --color-avatar-4: var(--avatar-4);
+  --color-avatar-5: var(--avatar-5);
+  --color-avatar-6: var(--avatar-6);
+  --color-avatar-7: var(--avatar-7);
+
+  --font-*: initial;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+@theme {
+  --text-*: initial;
+  --text-display: 32px;
+  --text-display--line-height: 1.15;
+  --text-display--font-weight: 600;
+  --text-score: 40px;
+  --text-score--line-height: 1.1;
+  --text-score--font-weight: 600;
+  --text-score--letter-spacing: -1px;
+  --text-title-1: 28px;
+  --text-title-1--line-height: 1.2;
+  --text-title-1--font-weight: 600;
+  --text-title-1--letter-spacing: -0.5px;
+  --text-title-2: 22px;
+  --text-title-2--line-height: 1.35;
+  --text-title-2--font-weight: 600;
+  --text-title-3: 20px;
+  --text-title-3--line-height: 1.3;
+  --text-title-3--font-weight: 600;
+  --text-heading: 18px;
+  --text-heading--line-height: 1.3;
+  --text-heading--font-weight: 600;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 1.55;
+  --text-body: 15px;
+  --text-body--line-height: 1.45;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 1.45;
+  --text-caption: 13px;
+  --text-caption--line-height: 1.4;
+  --text-micro: 12px;
+  --text-micro--line-height: 16px;
+  --text-micro--font-weight: 500;
+
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --radius-*: initial;
+  --radius-chip: 6px;
+  --radius-tile: 8px;
+  --radius-nav: 10px;
+  --radius-control: 12px;
+  --radius-option: 14px;
+  --radius-card: 16px;
+  --radius-card-lg: 20px;
+  --radius-sheet: 24px;
+  --radius-full: 50%;
+
+  --shadow-*: initial;
+  --shadow-sheet: 0 -8px 30px rgba(17, 17, 17, 0.08);
+  --shadow-dialog: 0 16px 40px rgba(17, 17, 17, 0.12);
+  --shadow-dialog-desktop: 0 24px 64px rgba(17, 17, 17, 0.18);
+  --shadow-menu: 0 12px 32px rgba(17, 17, 17, 0.12);
+  --shadow-panel: -12px 0 32px rgba(17, 17, 17, 0.08);
+  --shadow-switch: 0 1px 2px rgba(17, 17, 17, 0.06), 0 0 0 1px var(--switch-ring);
+  --shadow-toast: 0 8px 24px rgba(17, 17, 17, 0.1);
+
+  --container-phone: 430px;
+
+  --animate-launch-mark: launch-mark 2.6s ease-in-out both;
+  --animate-launch-name: launch-name 2.6s ease-in-out both;
+  --animate-launch-cover: launch-cover 2.6s linear both;
+  --animate-loading-bar: loading-bar 1.4s ease-in-out infinite;
+
+  /* Splash to Home: the mark turns over like an hourglass, fills the screen and fades */
+  @keyframes launch-mark {
+    0% {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    12%,
+    22% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    42% {
+      opacity: 1;
+      transform: scale(1) rotate(180deg);
+    }
+    62% {
+      opacity: 1;
+      transform: scale(28) rotate(180deg);
+    }
+    70%,
+    100% {
+      opacity: 0;
+      transform: scale(28) rotate(180deg);
+    }
+  }
+  @keyframes launch-name {
+    0%,
+    8% {
+      opacity: 0;
+    }
+    16%,
+    34% {
+      opacity: 1;
+    }
+    42%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes launch-cover {
+    0%,
+    58% {
+      opacity: 1;
+    }
+    68%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes loading-bar {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(225%);
     }
   }
 }
 
-/* Tokens from DESIGN.md. Change DESIGN.md first, then this file. */
-:root {
-  --bg: #f6f4f0;
-  --surface: #ffffff;
-  --secondary-sand: #f0ece6;
-  --secondary-sand-pressed: #e2ded5;
-  --surface-muted: #e2ded5;
-  --border: #e2ded5;
-  --border-strong: #8a867e;
-  --text: #1a1a1a;
-  --text-secondary: #5c5a55;
-  --primary: #3f4638;
-  --primary-pressed: color-mix(in srgb, var(--primary) 70%, var(--text));
-  --primary-text: #ffffff;
-  --accent: #3d3a8c;
-  --correct: #2e7d4f;
-  --correct-text: #1f6b3f;
-  --wrong: #c0392b;
-  --wrong-text: #9b2c1f;
-  --correct-bg: #e3f2e8;
-  --wrong-bg: #fbe4e1;
-  --neutral-tile-bg: #e2ded6;
-  --neutral-tile-ink: #5c5a56;
-  --status-attention-bg: #f1e4c8;
-  --status-attention-ink: #6f5120;
-  --status-success-bg: #e1eada;
-  --status-success-ink: #44683a;
-  --chip-neutral-bg: #efece6;
-  --icon-muted: #6b7062;
-  --chip-neutral-ink: #646a5a;
-  --caution: #8a5a00;
-
-  /* Results screen (soft surface), measured from the reference screens */
-  --soft-card: var(--card);
-  --soft-divider: #eae8e7;
-  --soft-shadow: var(--card-shadow);
-
-  /* The sand scale (DESIGN.md: Sand scale); sand-700 is never text on white (4.2:1) */
-  --sand-50: #f8f5ed;
-  --sand-100: #f0e8d8;
-  --sand-200: #e4d6bc;
-  --sand-300: #d7c4a0;
-  --sand-400: #cbb58e;
-  --sand-500: #c5b28a;
-  --sand-600: #ac956a;
-  --sand-700: #907851;
-  --sand-800: #705b3d;
-  --sand-900: #4d3f2d;
-
-  /* The one shared pastel palette (DESIGN.md: Pastel palette) */
-  --pastel-yellow: #f8f2cc;
-  --pastel-rose: #f8e4e2;
-  --pastel-blue: #dfecf0;
-  --pastel-lilac: #ede7f5;
-  --pastel-green: #ddebe3;
-  --pastel-peach: #f7e1d8;
-  --pastel-sand: #e5dfd4;
-  --gutter: 1rem;
-  --secondary-pressed: #e3e8dc;
-  --next-card: #f2f3ee;
-  --selectable-stroke: #e4dfd5;
-  --hover-stroke: #c9d3b8;
-  --hover-shadow: 0 2px 8px color-mix(in srgb, var(--text) 6%, transparent);
-  --highlight: #ffe9a0;
-  --olive-tint: #e0e6d6;
-  --sage-dash: #b8c2a4;
-  --success-soft-bg: #edf2e9;
-  --success-soft-stroke: #c8d8be;
-  --olive-tint-pressed: #d6ddcb;
-  --filter-active: #d3dcc3;
-  --menu-highlight: #f6f4f0;
-  --placeholder-stroke: #b9c4ac;
-  --card: #ffffff;
-  --list-card: #faf7f4;
-  --step-caption: #3f6b2a;
-  --list-card-height: 80px;
-  --arrow-stroke: #e4dfd5;
-  --arrow-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
-  --card-shadow: 0 1px 2px rgb(60 45 30 / 0.04), 0 8px 24px rgb(60 45 30 / 0.05);
-}
-
-@theme inline {
-  --color-arrow-stroke: var(--arrow-stroke);
-  --color-secondary-sand: var(--secondary-sand);
-  --color-secondary-sand-pressed: var(--secondary-sand-pressed);
-  --color-primary-pressed: var(--primary-pressed);
-  --color-surface-muted: var(--surface-muted);
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
-  --color-text: var(--text);
-  --color-text-secondary: var(--text-secondary);
-  --color-primary: var(--primary);
-  --color-primary-text: var(--primary-text);
-  --color-accent: var(--accent);
-  --color-correct: var(--correct);
-  --color-correct-text: var(--correct-text);
-  --color-wrong-text: var(--wrong-text);
-  --color-correct-bg: var(--correct-bg);
-  --color-neutral-tile-bg: var(--neutral-tile-bg);
-  --color-neutral-tile-ink: var(--neutral-tile-ink);
-  --color-status-attention-bg: var(--status-attention-bg);
-  --color-status-attention-ink: var(--status-attention-ink);
-  --color-status-success-bg: var(--status-success-bg);
-  --color-status-success-ink: var(--status-success-ink);
-  --color-chip-neutral-bg: var(--chip-neutral-bg);
-  --color-icon-muted: var(--icon-muted);
-  --color-chip-neutral-ink: var(--chip-neutral-ink);
-  --color-wrong-bg: var(--wrong-bg);
-  --color-wrong: var(--wrong);
-  --color-caution: var(--caution);
-  --color-soft-card: var(--soft-card);
-  --color-soft-divider: var(--soft-divider);
-  --color-sand-50: var(--sand-50);
-  --color-sand-100: var(--sand-100);
-  --color-sand-200: var(--sand-200);
-  --color-sand-300: var(--sand-300);
-  --color-sand-400: var(--sand-400);
-  --color-sand-500: var(--sand-500);
-  --color-sand-600: var(--sand-600);
-  --color-sand-700: var(--sand-700);
-  --color-sand-800: var(--sand-800);
-  --color-sand-900: var(--sand-900);
-  --color-pastel-yellow: var(--pastel-yellow);
-  --color-pastel-rose: var(--pastel-rose);
-  --color-pastel-blue: var(--pastel-blue);
-  --color-pastel-lilac: var(--pastel-lilac);
-  --color-pastel-green: var(--pastel-green);
-  --color-pastel-peach: var(--pastel-peach);
-  --color-pastel-sand: var(--pastel-sand);
-  --color-secondary-pressed: var(--secondary-pressed);
-  --color-next-card: var(--next-card);
-  --color-selectable-stroke: var(--selectable-stroke);
-  --color-hover-stroke: var(--hover-stroke);
-  --color-highlight: var(--highlight);
-  --color-olive-tint: var(--olive-tint);
-  --color-sage-dash: var(--sage-dash);
-  --color-success-soft-bg: var(--success-soft-bg);
-  --color-success-soft-stroke: var(--success-soft-stroke);
-  --color-list-card: var(--list-card);
-  --color-step-caption: var(--step-caption);
-  --color-olive-tint-pressed: var(--olive-tint-pressed);
-  --color-filter-active: var(--filter-active);
-  --color-menu-highlight: var(--menu-highlight);
-  --color-placeholder-stroke: var(--placeholder-stroke);
-  --color-card: var(--card);
-
-  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
-}
-
-@theme {
-  /* Type scale: 12 labels / 14 secondary / 16 body / 18 lead / 22 / 28 / 34 */
-  --text-xs: 12px;
-  --text-sm: 14px;
-  --text-base: 16px;
-  --text-lg: 18px;
-  --text-xl: 22px;
-  --text-2xl: 28px;
-  --text-3xl: 34px;
-
-  --radius-button: 14px;
-  --radius-panel: 16px;
-  --radius-card: 24px;
-
-  --container-app: 430px;
-}
-
 body {
-  background: var(--surface-muted);
+  background: var(--page);
   color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.6;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
 }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+button:not(:disabled) {
+  cursor: pointer;
 }
 
-/* Containers and headings that receive focus from the app (the answer sheet, its hidden title,
-   a step headline) are not controls: they never show a ring (DESIGN.md: Focus). */
-dialog:focus-visible,
-[tabindex="-1"]:focus-visible {
-  outline: none;
+/* In the base layer, so a component can change its ring. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Dialogs and headings that receive focus from the app are not controls. */
+  dialog:focus-visible,
+  [tabindex="-1"]:focus-visible {
+    outline: none;
+  }
 }
 
-/* No focus ring after a mouse click or tap, also when the app moves focus itself: the ring is
-   for the keyboard only (DESIGN.md: Focus). Covers the rings drawn on a parent of a focused input. */
-:root[data-input="pointer"] :focus-visible,
-:root[data-input="pointer"] :has(:focus-visible) {
-  outline-color: transparent;
+/* The student app has bars that stay at the top and the bottom: what gets the focus scrolls clear of them. */
+html:has([data-phone-column]) {
+  scroll-padding-block: 5.5rem 10rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
   *,
-  *::before,
-  *::after {
+  ::before,
+  ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* The browser's autofill tint is switched off: a field stays white with dark text. */
-input:-webkit-autofill,
-input:-webkit-autofill:hover,
-input:-webkit-autofill:focus,
-input:autofill {
-  -webkit-box-shadow: 0 0 0 1000px var(--card) inset;
-  box-shadow: 0 0 0 1000px var(--card) inset;
-  -webkit-text-fill-color: var(--text);
-  caret-color: var(--text);
-  transition:
-    background-color 600000s 0s,
-    color 600000s 0s;
-}
-
-@keyframes slide-in-next {
-  from {
-    opacity: 0;
-    transform: translateX(24px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes slide-in-previous {
-  from {
-    opacity: 0;
-    transform: translateX(-24px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-/* An onboarding slide: 250ms translate and fade (the reduced-motion rule above makes it instant). */
-.slide-in-next {
-  animation: slide-in-next 250ms ease-out;
-}
-.slide-in-previous {
-  animation: slide-in-previous 250ms ease-out;
-}
-
-@keyframes sheet-in {
-  from {
-    transform: translateY(100%);
-  }
-}
-
-dialog[data-sheet] {
-  animation: sheet-in 200ms ease-out;
-  box-shadow: 0 -4px 16px color-mix(in srgb, var(--text) 8%, transparent);
-}
-
-.filter-sheet,
-.bottom-sheet {
-  animation: sheet-in 200ms ease-out;
-}
-
-dialog[data-sheet]::backdrop,
-.scrim {
-  background: color-mix(in srgb, var(--text) 40%, transparent);
-}
-
-/* Text styles (DESIGN.md: Typography). The only font sizes, weights, line heights and
-   letter-spacing the screens use. Locked from the Results screen. */
-@utility type-display {
-  font-size: 28px;
-  line-height: 1.25;
-  font-weight: 600;
-}
-@utility type-display-sub {
-  font-size: 18px;
-  line-height: 28px;
-  font-weight: 400;
-}
-@utility type-page-title {
-  font-size: 28px;
-  line-height: 1.25;
-  font-weight: 600;
-}
-@utility type-card-title {
-  font-size: 22px;
-  line-height: 1.25;
-  font-weight: 600;
-}
-@utility type-item-title {
-  font-size: 18px;
-  line-height: 1.375;
-  font-weight: 600;
-}
-@utility type-body {
-  font-size: 16px;
-  line-height: 1.6;
-  font-weight: 400;
-}
-@utility type-body-strong {
-  font-size: 16px;
-  line-height: 1.6;
-  font-weight: 600;
-}
-@utility type-small {
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 400;
-}
-@utility type-small-strong {
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 600;
-}
-@utility type-slide-title {
-  font-size: 26px;
-  line-height: 32px;
-  font-weight: 600;
-}
-@utility type-code {
-  font-size: 24px;
-  line-height: 32px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-}
-@utility type-label {
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-@utility type-score {
-  font-size: 48px;
-  line-height: 52px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-/* Line heights of the picture empty states (DESIGN.md: Empty state spacing). */
-@utility lh-title {
-  line-height: 1.3;
-}
-@utility lh-text {
-  line-height: 1.45;
-}
-@utility type-numeral {
-  font-size: 28px;
-  line-height: 1.33;
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-}
-@utility type-button {
-  font-size: 16px;
-  line-height: 24px;
-  font-weight: 500;
-}
-@utility type-micro {
-  font-size: 11px;
-  line-height: 16px;
-  font-weight: 500;
-}
-@utility type-caption {
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 500;
-}
-@utility type-caption-strong {
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 600;
-}
-
-/* The status chip text (DESIGN.md: One status chip for the whole app). */
-@utility type-chip {
-  font-size: 13px;
-  line-height: 16px;
-  font-weight: 600;
-}
-
-/* Tertiary buttons: small underlined actions. */
-@utility type-action {
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 500;
-}
-
-/* Printing a certificate (DESIGN.md: Completion certificates): A4, only the card. */
-@media print {
-  @page {
-    size: A4;
-    margin: 16mm;
-  }
-  body * {
-    visibility: hidden;
-  }
-  [data-certificate],
-  [data-certificate] * {
-    visibility: visible;
-  }
-  [data-certificate] {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    box-shadow: none;
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
-  }
-  [data-print-hide] {
-    display: none !important;
   }
 }

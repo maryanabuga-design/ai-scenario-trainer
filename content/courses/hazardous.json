@@ -1,0 +1,4984 @@
+{
+  "id": "hazardous",
+  "title": "Hazardous substances",
+  "summary": "Read labels and safety data sheets, store and handle chemicals safely, choose the right protective equipment and know the first steps after a spill.",
+  "topics": [
+    {
+      "id": "labels",
+      "title": "Labels and safety sheets",
+      "summary": "Read the hazard symbols and words on a label and find what you need in a safety data sheet.",
+      "lessons": [
+        {
+          "id": "labels-lesson-1",
+          "title": "Hazard pictograms",
+          "minutes": 2,
+          "summary": "What the red-bordered symbols on a chemical label mean.",
+          "intro": "Chemical labels use red diamond-shaped symbols so you can see the main danger at a glance, in any language.",
+          "sections": [
+            {
+              "heading": "Flame",
+              "text": "The substance catches fire easily. Keep it away from heat, sparks and open flames."
+            },
+            {
+              "heading": "Skull and crossbones",
+              "text": "It can be toxic, even in small amounts. Avoid any contact and don’t breathe it in."
+            },
+            {
+              "heading": "Corrosion",
+              "text": "It can burn skin and eyes and damage metal. Wear gloves and eye protection."
+            },
+            {
+              "heading": "Exclamation mark and health hazard",
+              "text": "An exclamation mark means it can irritate or harm. A person with a star on the chest means serious long-term harm to health."
+            }
+          ],
+          "remember": [
+            "Red diamond = check the danger.",
+            "Each symbol names a different risk.",
+            "No label, no use."
+          ],
+          "quizLength": 5,
+          "quiz": [
+            {
+              "id": "labels-lesson-1-q1",
+              "type": "single",
+              "text": "What shape and colour are hazard pictograms on chemical labels?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A yellow star"
+                },
+                {
+                  "id": "b",
+                  "text": "A diamond with a red border"
+                },
+                {
+                  "id": "c",
+                  "text": "A green square"
+                },
+                {
+                  "id": "d",
+                  "text": "A blue circle"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "The red diamond shows the main danger at a glance, in any language."
+            },
+            {
+              "id": "labels-lesson-1-q2",
+              "type": "single",
+              "text": "A label shows a flame. What does it mean?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "The product is hot"
+                },
+                {
+                  "id": "b",
+                  "text": "It must be heated before use"
+                },
+                {
+                  "id": "c",
+                  "text": "It is for cooking"
+                },
+                {
+                  "id": "d",
+                  "text": "It catches fire easily"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Keep it away from heat, sparks and open flames."
+            },
+            {
+              "id": "labels-lesson-1-q3",
+              "type": "single",
+              "text": "Which pictogram warns that a product can burn skin and damage metal?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "The exclamation mark"
+                },
+                {
+                  "id": "b",
+                  "text": "Corrosion: liquid eating into a hand and metal"
+                },
+                {
+                  "id": "c",
+                  "text": "The flame"
+                },
+                {
+                  "id": "d",
+                  "text": "The skull and crossbones"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "Corrosive products need gloves and eye protection."
+            },
+            {
+              "id": "labels-lesson-1-q4",
+              "type": "trueFalse",
+              "text": "A skull and crossbones means the product can be toxic even in small amounts.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "true"
+              ],
+              "why": "Avoid any contact and don’t breathe it in."
+            },
+            {
+              "id": "labels-lesson-1-q5",
+              "type": "single",
+              "text": "A person with a star on the chest means…",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "The product is safe for people"
+                },
+                {
+                  "id": "b",
+                  "text": "It can cause serious long-term harm to health"
+                },
+                {
+                  "id": "c",
+                  "text": "It is approved by a doctor"
+                },
+                {
+                  "id": "d",
+                  "text": "It is for first aid"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "This pictogram warns of serious health effects that may appear later."
+            }
+          ]
+        },
+        {
+          "id": "labels-lesson-2",
+          "title": "Signal words and statements",
+          "minutes": 2,
+          "summary": "How the words on a label tell you how serious the danger is and what to do.",
+          "intro": "Next to the symbols, a label says how serious the danger is and how to stay safe.",
+          "sections": [
+            {
+              "heading": "Danger",
+              "text": "The signal word for the more serious hazards."
+            },
+            {
+              "heading": "Warning",
+              "text": "The signal word for less serious hazards. It still needs care."
+            },
+            {
+              "heading": "Hazard statements",
+              "text": "Short sentences that describe the danger, such as “Causes serious eye damage”."
+            },
+            {
+              "heading": "Precautions",
+              "text": "Sentences that tell you what to do, such as “Wear protective gloves” or “Keep away from heat”."
+            }
+          ],
+          "remember": [
+            "“Danger” is more serious than “Warning”.",
+            "Read the hazard statements.",
+            "Follow the precautions on the label."
+          ],
+          "quizLength": 5,
+          "quiz": [
+            {
+              "id": "labels-lesson-2-q1",
+              "type": "single",
+              "text": "Which signal word is used for the more serious hazards?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Notice"
+                },
+                {
+                  "id": "b",
+                  "text": "Caution"
+                },
+                {
+                  "id": "c",
+                  "text": "Danger"
+                },
+                {
+                  "id": "d",
+                  "text": "Warning"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "“Danger” means a more serious hazard than “Warning”."
+            },
+            {
+              "id": "labels-lesson-2-q2",
+              "type": "trueFalse",
+              "text": "A label that says “Warning” means the product is safe.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "“Warning” means a less serious hazard, but it still needs care."
+            },
+            {
+              "id": "labels-lesson-2-q3",
+              "type": "single",
+              "text": "“Causes serious eye damage” is an example of…",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A precaution"
+                },
+                {
+                  "id": "b",
+                  "text": "A hazard statement"
+                },
+                {
+                  "id": "c",
+                  "text": "A signal word"
+                },
+                {
+                  "id": "d",
+                  "text": "A brand name"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "Hazard statements describe the danger."
+            },
+            {
+              "id": "labels-lesson-2-q4",
+              "type": "single",
+              "text": "“Wear protective gloves” is an example of…",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A signal word"
+                },
+                {
+                  "id": "b",
+                  "text": "A pictogram"
+                },
+                {
+                  "id": "c",
+                  "text": "A hazard statement"
+                },
+                {
+                  "id": "d",
+                  "text": "A precaution"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Precautions tell you what to do to stay safe."
+            },
+            {
+              "id": "labels-lesson-2-q5",
+              "type": "single",
+              "text": "What should you do before you use a product for the first time?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Smell it"
+                },
+                {
+                  "id": "b",
+                  "text": "Ask a colleague how it smells"
+                },
+                {
+                  "id": "c",
+                  "text": "Read the label: the symbols, the signal word and the precautions"
+                },
+                {
+                  "id": "d",
+                  "text": "Test it on your skin"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "The label tells you the danger and how to protect yourself."
+            }
+          ]
+        },
+        {
+          "id": "labels-lesson-3",
+          "title": "The safety data sheet",
+          "minutes": 2,
+          "summary": "What a safety data sheet is and where to find the most useful parts.",
+          "intro": "Every hazardous product comes with a safety data sheet. It holds far more than the label, in 16 standard sections.",
+          "sections": [
+            {
+              "heading": "Where to find it",
+              "text": "Your workplace must keep the sheets where you can reach them. Ask your manager if you don’t know where."
+            },
+            {
+              "heading": "First-aid measures",
+              "text": "Section 4 says what to do if someone breathes it in, swallows it or gets it on skin or in eyes."
+            },
+            {
+              "heading": "Handling and storage",
+              "text": "Section 7 says how to use and store it safely."
+            },
+            {
+              "heading": "Protection",
+              "text": "Section 8 lists the protective equipment you need."
+            }
+          ],
+          "remember": [
+            "Read the sheet before first use.",
+            "Section 4: first aid.",
+            "Section 8: protective equipment."
+          ],
+          "quizLength": 5,
+          "quiz": [
+            {
+              "id": "labels-lesson-3-q1",
+              "type": "single",
+              "text": "How many standard sections does a safety data sheet have?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "8"
+                },
+                {
+                  "id": "b",
+                  "text": "16"
+                },
+                {
+                  "id": "c",
+                  "text": "4"
+                },
+                {
+                  "id": "d",
+                  "text": "25"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "Every sheet follows the same 16 sections, so information is easy to find."
+            },
+            {
+              "id": "labels-lesson-3-q2",
+              "type": "single",
+              "text": "Which section tells you what to do if someone swallows a product or gets it in their eyes?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Section 16"
+                },
+                {
+                  "id": "b",
+                  "text": "Section 4: first-aid measures"
+                },
+                {
+                  "id": "c",
+                  "text": "Section 1"
+                },
+                {
+                  "id": "d",
+                  "text": "Section 7"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "Section 4 lists first aid for each kind of exposure."
+            },
+            {
+              "id": "labels-lesson-3-q3",
+              "type": "single",
+              "text": "Which section lists the protective equipment you need?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Section 2"
+                },
+                {
+                  "id": "b",
+                  "text": "Section 4"
+                },
+                {
+                  "id": "c",
+                  "text": "Section 12"
+                },
+                {
+                  "id": "d",
+                  "text": "Section 8"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Section 8 covers exposure controls and personal protection."
+            },
+            {
+              "id": "labels-lesson-3-q4",
+              "type": "single",
+              "text": "You don’t know where the safety data sheets are kept. What do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Search online for any sheet"
+                },
+                {
+                  "id": "b",
+                  "text": "Ask your manager"
+                },
+                {
+                  "id": "c",
+                  "text": "Guess from the label"
+                },
+                {
+                  "id": "d",
+                  "text": "Use the product without it"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "Your workplace must keep the sheets where you can reach them."
+            },
+            {
+              "id": "labels-lesson-3-q5",
+              "type": "trueFalse",
+              "text": "The safety data sheet holds more information than the label.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "true"
+              ],
+              "why": "The label is a summary; the sheet gives the full details."
+            }
+          ]
+        },
+        {
+          "id": "labels-lesson-4",
+          "title": "Labelling containers you fill",
+          "minutes": 2,
+          "summary": "Why every container you fill needs its own label.",
+          "intro": "Many accidents happen with an unlabelled bottle. Nobody knows what is inside, so nobody knows the danger.",
+          "sections": [
+            {
+              "heading": "Label every container",
+              "text": "When you pour a chemical into another container, label it at once with the product name and its hazards."
+            },
+            {
+              "heading": "Never use food or drink bottles",
+              "text": "Someone may drink from them by mistake."
+            },
+            {
+              "heading": "Keep labels readable",
+              "text": "Replace labels that are damaged, faded or covered."
+            },
+            {
+              "heading": "Unknown contents",
+              "text": "If you find a container without a label, don’t open it or use it. Report it."
+            }
+          ],
+          "remember": [
+            "Every container gets a label.",
+            "Never use food or drink bottles.",
+            "Unlabelled? Don’t use it, report it."
+          ],
+          "quizLength": 5,
+          "quiz": [
+            {
+              "id": "labels-lesson-4-q1",
+              "type": "single",
+              "text": "You pour cleaner into a spray bottle. What must you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Label it with the product name and its hazards"
+                },
+                {
+                  "id": "b",
+                  "text": "Remember what is inside"
+                },
+                {
+                  "id": "c",
+                  "text": "Nothing if you use it today"
+                },
+                {
+                  "id": "d",
+                  "text": "Write your initials on it"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "Without a label, nobody else knows what is inside or how dangerous it is."
+            },
+            {
+              "id": "labels-lesson-4-q2",
+              "type": "trueFalse",
+              "text": "An empty water bottle is fine for a small amount of a chemical.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "Someone may drink from it by mistake."
+            },
+            {
+              "id": "labels-lesson-4-q3",
+              "type": "single",
+              "text": "A label is faded and you can’t read it. What do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Replace the label"
+                },
+                {
+                  "id": "b",
+                  "text": "Leave it"
+                },
+                {
+                  "id": "c",
+                  "text": "Guess what it is"
+                },
+                {
+                  "id": "d",
+                  "text": "Throw the product away down the sink"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "Labels must stay readable."
+            },
+            {
+              "id": "labels-lesson-4-q4",
+              "type": "single",
+              "text": "You find a bottle with no label in the storeroom. What do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Smell it to find out"
+                },
+                {
+                  "id": "b",
+                  "text": "Use it if it looks like water"
+                },
+                {
+                  "id": "c",
+                  "text": "Don’t open or use it, and report it"
+                },
+                {
+                  "id": "d",
+                  "text": "Pour it into the sink"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "Unknown contents means unknown danger."
+            },
+            {
+              "id": "labels-lesson-4-q5",
+              "type": "single",
+              "text": "When should you label a container you have filled?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Only if it is a large container"
+                },
+                {
+                  "id": "b",
+                  "text": "At once"
+                },
+                {
+                  "id": "c",
+                  "text": "At the end of the day"
+                },
+                {
+                  "id": "d",
+                  "text": "Only if you leave the room"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "Label it straight away so there is never an unlabelled container."
+            }
+          ]
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "labels-scenario",
+          "title": "The unlabelled bottle",
+          "minutes": 3,
+          "briefing": "In the kitchen cupboard you find a plastic drinks bottle half full of a blue liquid. There is no label.",
+          "role": "Office worker",
+          "goal": "Deal with an unknown chemical safely",
+          "lessonIds": [
+            "labels-lesson-1",
+            "labels-lesson-2",
+            "labels-lesson-3",
+            "labels-lesson-4"
+          ],
+          "stepCount": 5,
+          "steps": [
+            {
+              "situation": null,
+              "question": {
+                "id": "labels-scenario-s1",
+                "type": "single",
+                "text": "What do you do with the bottle?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Pour it down the sink"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Don’t open or use it"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Smell it to find out what it is"
+                  }
+                ],
+                "correct": [
+                  "b"
+                ],
+                "why": "Unknown contents means unknown danger."
+              }
+            },
+            {
+              "situation": "A colleague says, “It’s probably the window cleaner I diluted.”",
+              "question": {
+                "id": "labels-scenario-s2",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Then it’s fine to leave it"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Write “blue” on it"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Ask them to put it in a proper container and label it with the product name and hazards – or report it"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "Every container needs a label, and never a drinks bottle."
+              }
+            },
+            {
+              "situation": null,
+              "question": {
+                "id": "labels-scenario-s3",
+                "type": "single",
+                "text": "Why is a drinks bottle a problem?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Someone could drink from it"
+                  },
+                  {
+                    "id": "b",
+                    "text": "It’s too small"
+                  },
+                  {
+                    "id": "c",
+                    "text": "It looks untidy"
+                  }
+                ],
+                "correct": [
+                  "a"
+                ],
+                "why": "Many poisonings happen this way."
+              }
+            },
+            {
+              "situation": "The colleague wants to know the safe dilution.",
+              "question": {
+                "id": "labels-scenario-s4",
+                "type": "single",
+                "text": "Where do you look?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "The product label and its safety data sheet"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Ask the cleaner"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Online forums"
+                  }
+                ],
+                "correct": [
+                  "a"
+                ],
+                "why": "The label and sheet are the reliable source."
+              }
+            },
+            {
+              "situation": null,
+              "question": {
+                "id": "labels-scenario-s5",
+                "type": "single",
+                "text": "Where does the labelled container go?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "In the chemicals store, not with food or drinks"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Back in the kitchen cupboard next to food"
+                  },
+                  {
+                    "id": "c",
+                    "text": "On a desk"
+                  }
+                ],
+                "correct": [
+                  "a"
+                ],
+                "why": "Chemicals are stored away from food."
+              }
+            }
+          ]
+        }
+      ],
+      "test": [
+        {
+          "id": "labels-test-q1",
+          "type": "single",
+          "text": "Why do labels use pictograms?",
+          "options": [
+            {
+              "id": "a",
+              "text": "So the main danger can be seen at a glance, in any language"
+            },
+            {
+              "id": "b",
+              "text": "To show the brand"
+            },
+            {
+              "id": "c",
+              "text": "To make the bottle look nicer"
+            },
+            {
+              "id": "d",
+              "text": "To show the price"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Symbols are understood quickly by everyone."
+        },
+        {
+          "id": "labels-test-q2",
+          "type": "single",
+          "text": "A product shows a flame pictogram. Where should it not be stored?",
+          "options": [
+            {
+              "id": "a",
+              "text": "On a low shelf"
+            },
+            {
+              "id": "b",
+              "text": "In a ventilated store"
+            },
+            {
+              "id": "c",
+              "text": "Next to a heater"
+            },
+            {
+              "id": "d",
+              "text": "In a cool cupboard"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Flammable products must be kept away from heat, sparks and flames."
+        },
+        {
+          "id": "labels-test-q3",
+          "type": "single",
+          "text": "Which pictogram tells you a product can burn your skin?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Exclamation mark"
+            },
+            {
+              "id": "b",
+              "text": "Gas cylinder"
+            },
+            {
+              "id": "c",
+              "text": "Corrosion"
+            },
+            {
+              "id": "d",
+              "text": "Flame"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "The corrosion symbol shows liquid eating into a hand and metal."
+        },
+        {
+          "id": "labels-test-q4",
+          "type": "single",
+          "text": "An exclamation mark pictogram means the product…",
+          "options": [
+            {
+              "id": "a",
+              "text": "Is new"
+            },
+            {
+              "id": "b",
+              "text": "Is explosive"
+            },
+            {
+              "id": "c",
+              "text": "Can irritate or harm"
+            },
+            {
+              "id": "d",
+              "text": "Is completely safe"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "It warns of less severe but real hazards, such as skin irritation."
+        },
+        {
+          "id": "labels-test-q5",
+          "type": "trueFalse",
+          "text": "A product without any pictogram may still need careful handling.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "true"
+          ],
+          "why": "Always read the label and follow its instructions."
+        },
+        {
+          "id": "labels-test-q6",
+          "type": "single",
+          "text": "Which signal word shows the higher level of hazard?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Warning"
+            },
+            {
+              "id": "b",
+              "text": "Danger"
+            },
+            {
+              "id": "c",
+              "text": "Attention"
+            },
+            {
+              "id": "d",
+              "text": "Caution"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "“Danger” is used for the more serious hazards."
+        },
+        {
+          "id": "labels-test-q7",
+          "type": "single",
+          "text": "What is a hazard statement?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A first aid phone number"
+            },
+            {
+              "id": "b",
+              "text": "A sentence about the price"
+            },
+            {
+              "id": "c",
+              "text": "A sentence about the supplier"
+            },
+            {
+              "id": "d",
+              "text": "A sentence describing the danger, such as “Toxic if swallowed”"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Hazard statements say what harm the product can do."
+        },
+        {
+          "id": "labels-test-q8",
+          "type": "single",
+          "text": "“Keep away from heat” is a…",
+          "options": [
+            {
+              "id": "a",
+              "text": "Precaution"
+            },
+            {
+              "id": "b",
+              "text": "Signal word"
+            },
+            {
+              "id": "c",
+              "text": "Product name"
+            },
+            {
+              "id": "d",
+              "text": "Hazard statement"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Precautions tell you what to do to stay safe."
+        },
+        {
+          "id": "labels-test-q9",
+          "type": "single",
+          "text": "What is a safety data sheet?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A sales leaflet"
+            },
+            {
+              "id": "b",
+              "text": "A cleaning schedule"
+            },
+            {
+              "id": "c",
+              "text": "A document with full safety information about a product, in 16 sections"
+            },
+            {
+              "id": "d",
+              "text": "A delivery note"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "It holds far more information than the label."
+        },
+        {
+          "id": "labels-test-q10",
+          "type": "single",
+          "text": "Someone gets a product in their eyes. Which section of the safety data sheet helps most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Section 9"
+            },
+            {
+              "id": "b",
+              "text": "Section 1"
+            },
+            {
+              "id": "c",
+              "text": "Section 14"
+            },
+            {
+              "id": "d",
+              "text": "Section 4"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Section 4 lists first-aid measures."
+        },
+        {
+          "id": "labels-test-q11",
+          "type": "single",
+          "text": "You want to know how to store a product. Which section do you check?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Section 11"
+            },
+            {
+              "id": "b",
+              "text": "Section 16"
+            },
+            {
+              "id": "c",
+              "text": "Section 7"
+            },
+            {
+              "id": "d",
+              "text": "Section 2"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Section 7 covers handling and storage."
+        },
+        {
+          "id": "labels-test-q12",
+          "type": "single",
+          "text": "Which section names the gloves and eye protection to wear?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Section 13"
+            },
+            {
+              "id": "b",
+              "text": "Section 8"
+            },
+            {
+              "id": "c",
+              "text": "Section 5"
+            },
+            {
+              "id": "d",
+              "text": "Section 3"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "Section 8 covers exposure controls and personal protection."
+        },
+        {
+          "id": "labels-test-q13",
+          "type": "trueFalse",
+          "text": "You should read the safety data sheet before using a product for the first time.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "true"
+          ],
+          "why": "It tells you the hazards and how to protect yourself."
+        },
+        {
+          "id": "labels-test-q14",
+          "type": "single",
+          "text": "Where should the safety data sheets be?",
+          "options": [
+            {
+              "id": "a",
+              "text": "At the supplier’s office only"
+            },
+            {
+              "id": "b",
+              "text": "In the manager’s car"
+            },
+            {
+              "id": "c",
+              "text": "Somewhere at work you can reach them"
+            },
+            {
+              "id": "d",
+              "text": "Nowhere, they are not needed"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "You need them quickly, especially in an emergency."
+        },
+        {
+          "id": "labels-test-q15",
+          "type": "single",
+          "text": "You fill a smaller bottle from a large container. What goes on the new bottle?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The product name and its hazards"
+            },
+            {
+              "id": "b",
+              "text": "Nothing"
+            },
+            {
+              "id": "c",
+              "text": "Only the date"
+            },
+            {
+              "id": "d",
+              "text": "Your name only"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Every container needs a label so others know what is inside."
+        },
+        {
+          "id": "labels-test-q16",
+          "type": "single",
+          "text": "Why must chemicals never go into food or drink containers?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Someone may eat or drink from them by mistake"
+            },
+            {
+              "id": "b",
+              "text": "It is untidy"
+            },
+            {
+              "id": "c",
+              "text": "They are too small"
+            },
+            {
+              "id": "d",
+              "text": "They are not strong enough"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Many poisonings happen this way."
+        },
+        {
+          "id": "labels-test-q17",
+          "type": "single",
+          "text": "You find an unlabelled container with a clear liquid. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Pour it away"
+            },
+            {
+              "id": "b",
+              "text": "Don’t open or use it, and report it"
+            },
+            {
+              "id": "c",
+              "text": "Assume it is water"
+            },
+            {
+              "id": "d",
+              "text": "Smell it"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "Unknown contents means unknown danger."
+        },
+        {
+          "id": "labels-test-q18",
+          "type": "single",
+          "text": "A label is damaged and only half readable. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Write “chemical” on it"
+            },
+            {
+              "id": "b",
+              "text": "Use the product if you remember what it is"
+            },
+            {
+              "id": "c",
+              "text": "Replace the label"
+            },
+            {
+              "id": "d",
+              "text": "Ignore it"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Labels must stay complete and readable."
+        },
+        {
+          "id": "labels-test-q19",
+          "type": "multiple",
+          "text": "Which information does a label give you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The product name"
+            },
+            {
+              "id": "b",
+              "text": "Pictograms and a signal word"
+            },
+            {
+              "id": "c",
+              "text": "Your work schedule"
+            },
+            {
+              "id": "d",
+              "text": "Hazard statements and precautions"
+            }
+          ],
+          "correct": [
+            "a",
+            "b",
+            "d"
+          ],
+          "why": "These tell you what the product is, how dangerous it is and how to stay safe."
+        },
+        {
+          "id": "labels-test-q20",
+          "type": "order",
+          "text": "Put these in the order you use them before working with a new product.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Start the work"
+            },
+            {
+              "id": "b",
+              "text": "Put on the equipment it names"
+            },
+            {
+              "id": "c",
+              "text": "Read the safety data sheet"
+            },
+            {
+              "id": "d",
+              "text": "Read the label"
+            }
+          ],
+          "correct": [
+            "d",
+            "c",
+            "b",
+            "a"
+          ],
+          "why": "Know the hazards first, then protect yourself, then work."
+        }
+      ]
+    },
+    {
+      "id": "storage",
+      "title": "Storage and handling",
+      "summary": "Store chemicals in the right place and handle them so they don’t spill, mix or reach you.",
+      "lessons": [
+        {
+          "id": "storage-lesson-1",
+          "title": "Keeping chemicals apart",
+          "minutes": 2,
+          "summary": "Why some chemicals must never be stored or used together.",
+          "intro": "Some chemicals react when they meet. They can produce heat, fire or toxic gas.",
+          "sections": [
+            {
+              "heading": "Never mix products",
+              "text": "Mixing cleaning products, such as bleach with an acid cleaner or with ammonia, can release toxic gas."
+            },
+            {
+              "heading": "Store them apart",
+              "text": "Keep flammable, corrosive and oxidising products on separate shelves or in separate cabinets."
+            },
+            {
+              "heading": "Check the sheet",
+              "text": "Section 7 of the safety data sheet says what a product must be kept away from."
+            },
+            {
+              "heading": "Acids and bases",
+              "text": "Keep them apart, and keep both away from metal containers."
+            }
+          ],
+          "remember": [
+            "Never mix products.",
+            "Store different hazards apart.",
+            "The safety data sheet lists what to avoid."
+          ],
+          "quizLength": 5,
+          "quiz": [
+            {
+              "id": "storage-lesson-1-q1",
+              "type": "single",
+              "text": "Why must some chemicals never be mixed?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "They smell worse"
+                },
+                {
+                  "id": "b",
+                  "text": "They become too weak"
+                },
+                {
+                  "id": "c",
+                  "text": "They lose their colour"
+                },
+                {
+                  "id": "d",
+                  "text": "They can react and give off heat, fire or toxic gas"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Some combinations react dangerously."
+            },
+            {
+              "id": "storage-lesson-1-q2",
+              "type": "single",
+              "text": "Which mix can release a toxic gas?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Two bottles of the same cleaner"
+                },
+                {
+                  "id": "b",
+                  "text": "Dish soap and warm water"
+                },
+                {
+                  "id": "c",
+                  "text": "Water and soap"
+                },
+                {
+                  "id": "d",
+                  "text": "Bleach and an acid cleaner"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Bleach mixed with acids or ammonia releases toxic gases."
+            },
+            {
+              "id": "storage-lesson-1-q3",
+              "type": "trueFalse",
+              "text": "Mixing two cleaners makes them work better.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "Never mix products. Use one at a time as the label says."
+            },
+            {
+              "id": "storage-lesson-1-q4",
+              "type": "single",
+              "text": "Where do you find what a product must be kept away from?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Nowhere"
+                },
+                {
+                  "id": "b",
+                  "text": "On the shop receipt"
+                },
+                {
+                  "id": "c",
+                  "text": "On the cupboard door"
+                },
+                {
+                  "id": "d",
+                  "text": "In section 7 of the safety data sheet"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Section 7 covers handling and storage."
+            },
+            {
+              "id": "storage-lesson-1-q5",
+              "type": "single",
+              "text": "How should flammable and corrosive products be stored?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "On the same shelf, side by side"
+                },
+                {
+                  "id": "b",
+                  "text": "In one box"
+                },
+                {
+                  "id": "c",
+                  "text": "On separate shelves or in separate cabinets"
+                },
+                {
+                  "id": "d",
+                  "text": "Next to the heater"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "Products with different hazards are kept apart."
+            }
+          ]
+        },
+        {
+          "id": "storage-lesson-2",
+          "title": "Safe storage areas",
+          "minutes": 2,
+          "summary": "What a safe place for storing chemicals looks like.",
+          "intro": "A good store keeps chemicals stable, contained and away from people who don’t need them.",
+          "sections": [
+            {
+              "heading": "Cool, dry and ventilated",
+              "text": "Keep chemicals away from heat, sunlight and damp, in a space with fresh air."
+            },
+            {
+              "heading": "Low and contained",
+              "text": "Store liquids on low shelves, never above head height, with a tray to catch leaks."
+            },
+            {
+              "heading": "Lids closed",
+              "text": "Keep containers closed when you are not using them."
+            },
+            {
+              "heading": "Only what you need",
+              "text": "Keep small amounts at the workplace and return the rest to the main store."
+            }
+          ],
+          "remember": [
+            "Cool, dry, ventilated.",
+            "Liquids low, with a spill tray.",
+            "Lids on when not in use."
+          ],
+          "quizLength": 5,
+          "quiz": [
+            {
+              "id": "storage-lesson-2-q1",
+              "type": "multiple",
+              "text": "What makes a good chemical store?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Next to a radiator"
+                },
+                {
+                  "id": "b",
+                  "text": "Cool"
+                },
+                {
+                  "id": "c",
+                  "text": "Dry"
+                },
+                {
+                  "id": "d",
+                  "text": "Ventilated"
+                }
+              ],
+              "correct": [
+                "b",
+                "c",
+                "d"
+              ],
+              "why": "Heat, damp and stale air make chemicals less stable."
+            },
+            {
+              "id": "storage-lesson-2-q2",
+              "type": "single",
+              "text": "Where should liquids be stored?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "On the floor in the walkway"
+                },
+                {
+                  "id": "b",
+                  "text": "On low shelves, with a tray to catch leaks"
+                },
+                {
+                  "id": "c",
+                  "text": "On the top shelf"
+                },
+                {
+                  "id": "d",
+                  "text": "Above head height"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "Low shelves reduce splashes if a container falls."
+            },
+            {
+              "id": "storage-lesson-2-q3",
+              "type": "trueFalse",
+              "text": "Lids can stay off while you are in the room.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "Keep containers closed whenever you are not pouring from them."
+            },
+            {
+              "id": "storage-lesson-2-q4",
+              "type": "single",
+              "text": "How much should you keep at your workplace?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Only what you need, with the rest in the main store"
+                },
+                {
+                  "id": "b",
+                  "text": "A month’s supply"
+                },
+                {
+                  "id": "c",
+                  "text": "As much as possible"
+                },
+                {
+                  "id": "d",
+                  "text": "Everything the supplier delivers"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "Smaller amounts mean smaller risks."
+            },
+            {
+              "id": "storage-lesson-2-q5",
+              "type": "single",
+              "text": "A bottle in the store is leaking into the tray. What do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Empty the tray into the sink"
+                },
+                {
+                  "id": "b",
+                  "text": "Move it to your desk"
+                },
+                {
+                  "id": "c",
+                  "text": "Leave it, the tray catches it"
+                },
+                {
+                  "id": "d",
+                  "text": "Report it so it can be dealt with safely"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "A leaking container needs to be dealt with by the person responsible."
+            }
+          ]
+        },
+        {
+          "id": "storage-lesson-3",
+          "title": "Decanting and mixing",
+          "minutes": 2,
+          "summary": "How to pour and dilute chemicals safely.",
+          "intro": "Pouring is when splashes and spills happen most. A few habits make it much safer.",
+          "sections": [
+            {
+              "heading": "Wear protection first",
+              "text": "Put on the gloves and eye protection named on the label before you open the container."
+            },
+            {
+              "heading": "Use the right tools",
+              "text": "Use a funnel or a pump, and pour slowly at waist height."
+            },
+            {
+              "heading": "Follow the dilution",
+              "text": "Use the amounts on the label. Stronger is not better."
+            },
+            {
+              "heading": "Add chemical to water",
+              "text": "When diluting, add the product to the water, not water to the product."
+            }
+          ],
+          "remember": [
+            "Protection on before opening.",
+            "Pour slowly at waist height.",
+            "Follow the dilution on the label."
+          ],
+          "quizLength": 5,
+          "quiz": [
+            {
+              "id": "storage-lesson-3-q1",
+              "type": "single",
+              "text": "When do you put on gloves and eye protection?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "At the end"
+                },
+                {
+                  "id": "b",
+                  "text": "Only if you spill something"
+                },
+                {
+                  "id": "c",
+                  "text": "After you open the container"
+                },
+                {
+                  "id": "d",
+                  "text": "Before you open the container"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Splashes happen most when you open and pour."
+            },
+            {
+              "id": "storage-lesson-3-q2",
+              "type": "multiple",
+              "text": "Which tools help you pour safely?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A funnel"
+                },
+                {
+                  "id": "b",
+                  "text": "A cup from the kitchen"
+                },
+                {
+                  "id": "c",
+                  "text": "A pump"
+                }
+              ],
+              "correct": [
+                "a",
+                "c"
+              ],
+              "why": "Funnels and pumps reduce splashes and spills."
+            },
+            {
+              "id": "storage-lesson-3-q3",
+              "type": "trueFalse",
+              "text": "A stronger mix than the label says cleans better and is safe.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "Stronger is not better. Follow the dilution on the label."
+            },
+            {
+              "id": "storage-lesson-3-q4",
+              "type": "single",
+              "text": "When you dilute a product, what goes in first?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "The product, then the water"
+                },
+                {
+                  "id": "b",
+                  "text": "Both at the same time"
+                },
+                {
+                  "id": "c",
+                  "text": "It doesn’t matter"
+                },
+                {
+                  "id": "d",
+                  "text": "The water, then the product is added to it"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Adding product to water reduces splashing and heat."
+            },
+            {
+              "id": "storage-lesson-3-q5",
+              "type": "single",
+              "text": "At what height should you pour?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Above your head"
+                },
+                {
+                  "id": "b",
+                  "text": "At waist height"
+                },
+                {
+                  "id": "c",
+                  "text": "At eye level"
+                },
+                {
+                  "id": "d",
+                  "text": "On the floor"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "Waist height keeps splashes away from your face."
+            }
+          ]
+        },
+        {
+          "id": "storage-lesson-4",
+          "title": "Handling and moving containers",
+          "minutes": 2,
+          "summary": "How to carry and move chemicals without dropping or spilling them.",
+          "intro": "A dropped container can break, splash or leak. Moving chemicals needs a little planning.",
+          "sections": [
+            {
+              "heading": "Check the container",
+              "text": "Make sure the lid is tight and the container is not damaged before you move it."
+            },
+            {
+              "heading": "Use a carrier",
+              "text": "Carry bottles in a tray or a carrier, not in your hands or under your arm."
+            },
+            {
+              "heading": "Use a trolley",
+              "text": "Move heavy or many containers on a trolley with raised edges."
+            },
+            {
+              "heading": "Clear route",
+              "text": "Plan a clear route and avoid stairs with liquids when you can."
+            }
+          ],
+          "remember": [
+            "Lid tight, container intact.",
+            "Carry in a tray, not by hand.",
+            "Heavy loads go on a trolley."
+          ],
+          "quizLength": 5,
+          "quiz": [
+            {
+              "id": "storage-lesson-4-q1",
+              "type": "single",
+              "text": "Before you move a container, what do you check?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Its price"
+                },
+                {
+                  "id": "b",
+                  "text": "That the lid is tight and the container is not damaged"
+                },
+                {
+                  "id": "c",
+                  "text": "Its expiry date only"
+                },
+                {
+                  "id": "d",
+                  "text": "Its colour"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "A loose lid or crack can spill on the way."
+            },
+            {
+              "id": "storage-lesson-4-q2",
+              "type": "single",
+              "text": "How should you carry two bottles of cleaner?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "One under each arm"
+                },
+                {
+                  "id": "b",
+                  "text": "By their lids"
+                },
+                {
+                  "id": "c",
+                  "text": "In your pockets"
+                },
+                {
+                  "id": "d",
+                  "text": "In a tray or carrier"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "A tray or carrier keeps them upright and catches leaks."
+            },
+            {
+              "id": "storage-lesson-4-q3",
+              "type": "single",
+              "text": "You need to move ten heavy containers. What do you use?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A trolley with raised edges"
+                },
+                {
+                  "id": "b",
+                  "text": "A cardboard box"
+                },
+                {
+                  "id": "c",
+                  "text": "Your arms, in several trips"
+                },
+                {
+                  "id": "d",
+                  "text": "A chair with wheels"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "Raised edges stop containers sliding off."
+            },
+            {
+              "id": "storage-lesson-4-q4",
+              "type": "trueFalse",
+              "text": "Carrying liquids on the stairs is the best route because it is quickest.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "Avoid stairs with liquids when you can; use a lift or a level route."
+            },
+            {
+              "id": "storage-lesson-4-q5",
+              "type": "order",
+              "text": "Put the steps in order to move a chemical.",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Put it in a tray or on a trolley"
+                },
+                {
+                  "id": "b",
+                  "text": "Check the container"
+                },
+                {
+                  "id": "c",
+                  "text": "Take a clear route"
+                },
+                {
+                  "id": "d",
+                  "text": "Store it in the right place"
+                }
+              ],
+              "correct": [
+                "b",
+                "a",
+                "c",
+                "d"
+              ],
+              "why": "Check, carry safely, then store correctly."
+            }
+          ]
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "storage-scenario",
+          "title": "The cleaning cupboard",
+          "minutes": 4,
+          "briefing": "You are asked to tidy the cleaning cupboard. Bottles of bleach, an acid descaler and a flammable spray are on one high shelf next to a heater pipe.",
+          "role": "Facilities assistant",
+          "goal": "Make the cleaning cupboard safe",
+          "lessonIds": [
+            "storage-lesson-1",
+            "storage-lesson-2",
+            "storage-lesson-3",
+            "storage-lesson-4"
+          ],
+          "stepCount": 5,
+          "steps": [
+            {
+              "situation": null,
+              "question": {
+                "id": "storage-scenario-s1",
+                "type": "single",
+                "text": "What is the first problem you notice?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "The shelf is dusty"
+                  },
+                  {
+                    "id": "b",
+                    "text": "The bottles are different colours"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Products with different hazards are stored together near heat"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "Some can react, and heat makes them less stable."
+              }
+            },
+            {
+              "situation": null,
+              "question": {
+                "id": "storage-scenario-s2",
+                "type": "single",
+                "text": "Where do you put the liquids?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "On the floor by the door"
+                  },
+                  {
+                    "id": "b",
+                    "text": "On the top shelf"
+                  },
+                  {
+                    "id": "c",
+                    "text": "On low shelves with a spill tray"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "Low shelves reduce splashes if something falls."
+              }
+            },
+            {
+              "situation": null,
+              "question": {
+                "id": "storage-scenario-s3",
+                "type": "single",
+                "text": "How do you arrange them?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "In alphabetical order"
+                  },
+                  {
+                    "id": "b",
+                    "text": "All together in one box"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Bleach, acid descaler and the flammable spray on separate shelves or in separate cabinets, away from the heater"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "Keep different hazards apart."
+              }
+            },
+            {
+              "situation": "One bottle’s lid is cracked and slightly leaking.",
+              "question": {
+                "id": "storage-scenario-s4",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Pour it into a cup"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Put it back as it is"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Wear gloves, put it in a tray and report it so it can be dealt with safely"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "A leaking container needs proper handling."
+              }
+            },
+            {
+              "situation": "A colleague wants to mix the bleach and the descaler to clean faster.",
+              "question": {
+                "id": "storage-scenario-s5",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Stop them – mixing them can release toxic gas"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Help them"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Only a little"
+                  }
+                ],
+                "correct": [
+                  "a"
+                ],
+                "why": "Never mix products."
+              }
+            }
+          ]
+        }
+      ],
+      "test": [
+        {
+          "id": "storage-test-q1",
+          "type": "single",
+          "text": "A colleague wants to mix two cleaners for a stubborn stain. What do you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Good idea"
+            },
+            {
+              "id": "b",
+              "text": "Only a little of each"
+            },
+            {
+              "id": "c",
+              "text": "Only if the window is open"
+            },
+            {
+              "id": "d",
+              "text": "Don’t – mixing products can release toxic gas"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Never mix products."
+        },
+        {
+          "id": "storage-test-q2",
+          "type": "single",
+          "text": "Which pair must never be mixed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Water and a diluted cleaner"
+            },
+            {
+              "id": "b",
+              "text": "Bleach and ammonia"
+            },
+            {
+              "id": "c",
+              "text": "Hand soap and water"
+            },
+            {
+              "id": "d",
+              "text": "Two packs of the same soap"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "Bleach with ammonia or acids releases toxic gas."
+        },
+        {
+          "id": "storage-test-q3",
+          "type": "single",
+          "text": "How should products with different hazards be stored?",
+          "options": [
+            {
+              "id": "a",
+              "text": "All together on one shelf"
+            },
+            {
+              "id": "b",
+              "text": "In alphabetical order"
+            },
+            {
+              "id": "c",
+              "text": "Apart, on separate shelves or in separate cabinets"
+            },
+            {
+              "id": "d",
+              "text": "By bottle size"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Keeping them apart stops dangerous reactions if something leaks."
+        },
+        {
+          "id": "storage-test-q4",
+          "type": "trueFalse",
+          "text": "Acids can be stored in metal containers.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "Acids can attack metal. Keep them in their original containers."
+        },
+        {
+          "id": "storage-test-q5",
+          "type": "multiple",
+          "text": "Which conditions suit a chemical store?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Direct sunlight"
+            },
+            {
+              "id": "b",
+              "text": "Dry"
+            },
+            {
+              "id": "c",
+              "text": "Cool"
+            },
+            {
+              "id": "d",
+              "text": "Fresh air"
+            }
+          ],
+          "correct": [
+            "b",
+            "c",
+            "d"
+          ],
+          "why": "Heat, sunlight and damp make chemicals less stable."
+        },
+        {
+          "id": "storage-test-q6",
+          "type": "single",
+          "text": "Why are liquids stored on low shelves?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They are heavy to lift"
+            },
+            {
+              "id": "b",
+              "text": "It is cooler near the floor"
+            },
+            {
+              "id": "c",
+              "text": "It looks tidier"
+            },
+            {
+              "id": "d",
+              "text": "If a container falls, it splashes less and not near your face"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "High shelves mean falls and splashes at face height."
+        },
+        {
+          "id": "storage-test-q7",
+          "type": "single",
+          "text": "What is a spill tray for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Holding labels"
+            },
+            {
+              "id": "b",
+              "text": "Drying gloves"
+            },
+            {
+              "id": "c",
+              "text": "Carrying lunch"
+            },
+            {
+              "id": "d",
+              "text": "Catching leaks so they don’t spread"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "A tray contains a leak."
+        },
+        {
+          "id": "storage-test-q8",
+          "type": "trueFalse",
+          "text": "It is fine to leave a container open if you’ll use it again in an hour.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "Keep lids closed when not in use."
+        },
+        {
+          "id": "storage-test-q9",
+          "type": "single",
+          "text": "Why keep only small amounts at the workplace?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To save money"
+            },
+            {
+              "id": "b",
+              "text": "Because big bottles are heavy"
+            },
+            {
+              "id": "c",
+              "text": "It doesn’t matter"
+            },
+            {
+              "id": "d",
+              "text": "A smaller amount means a smaller risk if something goes wrong"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Less product, smaller spill or fire."
+        },
+        {
+          "id": "storage-test-q10",
+          "type": "single",
+          "text": "When do you put on protective equipment for pouring?",
+          "options": [
+            {
+              "id": "a",
+              "text": "After the first splash"
+            },
+            {
+              "id": "b",
+              "text": "Before opening the container"
+            },
+            {
+              "id": "c",
+              "text": "Only for large amounts"
+            },
+            {
+              "id": "d",
+              "text": "When you finish"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "Splashes are most likely while opening and pouring."
+        },
+        {
+          "id": "storage-test-q11",
+          "type": "single",
+          "text": "Which is the safe way to pour into a small bottle?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Above your head so you can see"
+            },
+            {
+              "id": "b",
+              "text": "On the floor, kneeling"
+            },
+            {
+              "id": "c",
+              "text": "Straight from the large drum, quickly"
+            },
+            {
+              "id": "d",
+              "text": "Slowly, using a funnel or pump, at waist height"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Funnels, pumps and a steady pace reduce splashes."
+        },
+        {
+          "id": "storage-test-q12",
+          "type": "single",
+          "text": "The label says to dilute 1 part product to 10 parts water. A colleague uses 1 to 2. What is the problem?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It will freeze"
+            },
+            {
+              "id": "b",
+              "text": "None, stronger cleans better"
+            },
+            {
+              "id": "c",
+              "text": "The mix is too strong and more dangerous"
+            },
+            {
+              "id": "d",
+              "text": "It wastes water"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Follow the dilution on the label. Stronger is not better."
+        },
+        {
+          "id": "storage-test-q13",
+          "type": "single",
+          "text": "When diluting, which is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Add the product to the water"
+            },
+            {
+              "id": "b",
+              "text": "Add water to the product"
+            },
+            {
+              "id": "c",
+              "text": "Add both at once from a height"
+            },
+            {
+              "id": "d",
+              "text": "Shake them together first"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "This reduces splashing and heat."
+        },
+        {
+          "id": "storage-test-q14",
+          "type": "single",
+          "text": "What do you check before moving a container?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The weight in kilograms"
+            },
+            {
+              "id": "b",
+              "text": "The colour of the label"
+            },
+            {
+              "id": "c",
+              "text": "The lid is tight and the container is undamaged"
+            },
+            {
+              "id": "d",
+              "text": "Who bought it"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "A loose lid or crack can spill on the way."
+        },
+        {
+          "id": "storage-test-q15",
+          "type": "single",
+          "text": "How should several bottles be carried?",
+          "options": [
+            {
+              "id": "a",
+              "text": "In your arms"
+            },
+            {
+              "id": "b",
+              "text": "In a plastic bag"
+            },
+            {
+              "id": "c",
+              "text": "One in each pocket"
+            },
+            {
+              "id": "d",
+              "text": "In a tray, carrier or on a trolley with raised edges"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "They stay upright and leaks are caught."
+        },
+        {
+          "id": "storage-test-q16",
+          "type": "trueFalse",
+          "text": "You can carry an open bottle in your hand if it is nearly empty.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "Close it first; even a little can splash."
+        },
+        {
+          "id": "storage-test-q17",
+          "type": "single",
+          "text": "Which route is best for moving liquids?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Through a crowded corridor"
+            },
+            {
+              "id": "b",
+              "text": "A clear, level route, using a lift if needed"
+            },
+            {
+              "id": "c",
+              "text": "The stairs, because they are quicker"
+            },
+            {
+              "id": "d",
+              "text": "Past the kitchen"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "Level routes reduce the risk of dropping and spilling."
+        },
+        {
+          "id": "storage-test-q18",
+          "type": "single",
+          "text": "Where does a chemical go after you have used it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "In the corridor"
+            },
+            {
+              "id": "b",
+              "text": "In the kitchen cupboard"
+            },
+            {
+              "id": "c",
+              "text": "Back to its proper place in the store"
+            },
+            {
+              "id": "d",
+              "text": "On your desk"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Correct storage keeps it apart from incompatible products."
+        },
+        {
+          "id": "storage-test-q19",
+          "type": "single",
+          "text": "Which section of the safety data sheet covers storage?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Section 12"
+            },
+            {
+              "id": "b",
+              "text": "Section 7"
+            },
+            {
+              "id": "c",
+              "text": "Section 4"
+            },
+            {
+              "id": "d",
+              "text": "Section 8"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "Section 7 is handling and storage."
+        },
+        {
+          "id": "storage-test-q20",
+          "type": "order",
+          "text": "Put the steps in order to dilute a cleaner.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Put water in the container"
+            },
+            {
+              "id": "b",
+              "text": "Label the container"
+            },
+            {
+              "id": "c",
+              "text": "Put on gloves and eye protection"
+            },
+            {
+              "id": "d",
+              "text": "Add the product slowly"
+            },
+            {
+              "id": "e",
+              "text": "Read the label"
+            }
+          ],
+          "correct": [
+            "e",
+            "c",
+            "a",
+            "d",
+            "b"
+          ],
+          "why": "Know the product, protect yourself, dilute correctly and label it."
+        }
+      ]
+    },
+    {
+      "id": "protective-equipment",
+      "title": "Protective equipment",
+      "summary": "Choose, check and use the right protective equipment, and take it off safely.",
+      "lessons": [
+        {
+          "id": "protective-equipment-lesson-1",
+          "title": "Choosing the right equipment",
+          "minutes": 2,
+          "summary": "How to know which protective equipment a task needs.",
+          "intro": "Protective equipment is the last line of defence. It works only if it is the right equipment for the substance and the task.",
+          "sections": [
+            {
+              "heading": "Check the label and sheet",
+              "text": "The label and section 8 of the safety data sheet name the equipment you need."
+            },
+            {
+              "heading": "Match the task",
+              "text": "Pouring needs more protection than wiping, and spraying more than pouring."
+            },
+            {
+              "heading": "Fit matters",
+              "text": "Equipment that doesn’t fit doesn’t protect. Ask for the right size."
+            },
+            {
+              "heading": "Breathing protection",
+              "text": "Masks and respirators work only if they are the right type and fitted for you. Use them only when you have been shown how."
+            }
+          ],
+          "remember": [
+            "The label and sheet say what you need.",
+            "Right size, right type.",
+            "Breathing protection only when trained."
+          ],
+          "quizLength": 5,
+          "quiz": [
+            {
+              "id": "protective-equipment-lesson-1-q1",
+              "type": "single",
+              "text": "Why is protective equipment called the last line of defence?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "It is the cheapest option"
+                },
+                {
+                  "id": "b",
+                  "text": "It protects you only if other controls are not enough, and only if it is right"
+                },
+                {
+                  "id": "c",
+                  "text": "It is put on last in the morning"
+                },
+                {
+                  "id": "d",
+                  "text": "It is optional"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "It works only if it is the right equipment for the substance and the task."
+            },
+            {
+              "id": "protective-equipment-lesson-1-q2",
+              "type": "multiple",
+              "text": "Where do you find which equipment a product needs?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "On the price tag"
+                },
+                {
+                  "id": "b",
+                  "text": "On the label"
+                },
+                {
+                  "id": "c",
+                  "text": "In section 8 of the safety data sheet"
+                }
+              ],
+              "correct": [
+                "b",
+                "c"
+              ],
+              "why": "Both tell you the protection the product needs."
+            },
+            {
+              "id": "protective-equipment-lesson-1-q3",
+              "type": "single",
+              "text": "Which task usually needs the most protection?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Pouring a cleaner"
+                },
+                {
+                  "id": "b",
+                  "text": "Carrying a closed bottle"
+                },
+                {
+                  "id": "c",
+                  "text": "Wiping a table with a diluted cleaner"
+                },
+                {
+                  "id": "d",
+                  "text": "Spraying a cleaner"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Spraying puts droplets in the air, near your face and eyes."
+            },
+            {
+              "id": "protective-equipment-lesson-1-q4",
+              "type": "single",
+              "text": "Your gloves are too big. What do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Use them anyway"
+                },
+                {
+                  "id": "b",
+                  "text": "Tape them at the wrist"
+                },
+                {
+                  "id": "c",
+                  "text": "Wear two pairs"
+                },
+                {
+                  "id": "d",
+                  "text": "Ask for the right size"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Equipment that doesn’t fit doesn’t protect."
+            },
+            {
+              "id": "protective-equipment-lesson-1-q5",
+              "type": "trueFalse",
+              "text": "Anyone can use a respirator without being shown how.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "A respirator works only if it is the right type and fitted for you."
+            }
+          ]
+        },
+        {
+          "id": "protective-equipment-lesson-2",
+          "title": "Gloves and eye protection",
+          "minutes": 2,
+          "summary": "Why the type of glove matters and when to wear eye protection.",
+          "intro": "Hands and eyes are the most exposed parts of the body when you work with chemicals.",
+          "sections": [
+            {
+              "heading": "Not every glove protects",
+              "text": "Thin disposable gloves don’t protect against every chemical. Use the glove material the safety data sheet names."
+            },
+            {
+              "heading": "Check before use",
+              "text": "Look for holes, tears and stiffness. Replace damaged gloves at once."
+            },
+            {
+              "heading": "Eyes need cover",
+              "text": "Wear safety glasses or goggles whenever liquids could splash or spray."
+            },
+            {
+              "heading": "Goggles for splashes",
+              "text": "For corrosive liquids, goggles or a face shield protect better than glasses."
+            }
+          ],
+          "remember": [
+            "The right glove material.",
+            "Check gloves for holes.",
+            "Splash risk means eye protection."
+          ],
+          "quizLength": 5,
+          "quiz": [
+            {
+              "id": "protective-equipment-lesson-2-q1",
+              "type": "trueFalse",
+              "text": "Thin disposable gloves protect against every chemical.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "Use the glove material the safety data sheet names."
+            },
+            {
+              "id": "protective-equipment-lesson-2-q2",
+              "type": "multiple",
+              "text": "Which of these mean a glove must be replaced?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "It is a different colour from your colleague’s"
+                },
+                {
+                  "id": "b",
+                  "text": "The material has gone stiff or sticky"
+                },
+                {
+                  "id": "c",
+                  "text": "A hole"
+                },
+                {
+                  "id": "d",
+                  "text": "A tear"
+                }
+              ],
+              "correct": [
+                "b",
+                "c",
+                "d"
+              ],
+              "why": "Damaged gloves let chemicals through."
+            },
+            {
+              "id": "protective-equipment-lesson-2-q3",
+              "type": "single",
+              "text": "When should you wear eye protection?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Whenever liquids could splash or spray"
+                },
+                {
+                  "id": "b",
+                  "text": "Only outdoors"
+                },
+                {
+                  "id": "c",
+                  "text": "Only when the label shows a skull"
+                },
+                {
+                  "id": "d",
+                  "text": "Never with cleaners"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "Eyes are easily and quickly damaged by chemicals."
+            },
+            {
+              "id": "protective-equipment-lesson-2-q4",
+              "type": "single",
+              "text": "Which protects best against splashes of a corrosive liquid?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Nothing, just be careful"
+                },
+                {
+                  "id": "b",
+                  "text": "Goggles or a face shield"
+                },
+                {
+                  "id": "c",
+                  "text": "Sunglasses"
+                },
+                {
+                  "id": "d",
+                  "text": "Normal glasses"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "Goggles seal around the eyes; a face shield also covers the face."
+            },
+            {
+              "id": "protective-equipment-lesson-2-q5",
+              "type": "single",
+              "text": "You notice a small tear in your glove while pouring. What do you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Stop, take the glove off safely, wash your hands and use a new one"
+                },
+                {
+                  "id": "b",
+                  "text": "Switch hands"
+                },
+                {
+                  "id": "c",
+                  "text": "Cover it with tape"
+                },
+                {
+                  "id": "d",
+                  "text": "Finish the job quickly"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "The chemical may already be getting through."
+            }
+          ]
+        },
+        {
+          "id": "protective-equipment-lesson-3",
+          "title": "Taking it off safely",
+          "minutes": 2,
+          "summary": "How to remove protective equipment without touching the chemical.",
+          "intro": "The outside of your equipment may carry the chemical. Taking it off carelessly can bring it onto your skin.",
+          "sections": [
+            {
+              "heading": "Gloves last",
+              "text": "Remove the other equipment first, then the gloves."
+            },
+            {
+              "heading": "Peel gloves inside out",
+              "text": "Pinch one glove at the wrist and peel it off, then slide a bare finger under the second glove and peel it off too."
+            },
+            {
+              "heading": "Throw away or clean",
+              "text": "Put disposable items in the right bin. Clean reusable items as instructed."
+            },
+            {
+              "heading": "Wash your hands",
+              "text": "Wash your hands with soap and water every time, even if the gloves looked clean."
+            }
+          ],
+          "remember": [
+            "Gloves off last, inside out.",
+            "Never touch the outside with bare skin.",
+            "Always wash your hands."
+          ],
+          "quizLength": 5,
+          "quiz": [
+            {
+              "id": "protective-equipment-lesson-3-q1",
+              "type": "single",
+              "text": "Which item do you take off last?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Goggles"
+                },
+                {
+                  "id": "b",
+                  "text": "Gloves"
+                },
+                {
+                  "id": "c",
+                  "text": "Apron"
+                },
+                {
+                  "id": "d",
+                  "text": "Mask"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "Gloves protect your hands while you remove everything else."
+            },
+            {
+              "id": "protective-equipment-lesson-3-q2",
+              "type": "single",
+              "text": "How do you take off disposable gloves?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Pull them off by the fingertips"
+                },
+                {
+                  "id": "b",
+                  "text": "Bite them off"
+                },
+                {
+                  "id": "c",
+                  "text": "Peel them off inside out without touching the outside with bare skin"
+                },
+                {
+                  "id": "d",
+                  "text": "Wash them while wearing them, then pull off"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "The outside may carry the chemical."
+            },
+            {
+              "id": "protective-equipment-lesson-3-q3",
+              "type": "single",
+              "text": "What do you do with used disposable gloves?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Put them in the right bin"
+                },
+                {
+                  "id": "b",
+                  "text": "Keep them for tomorrow"
+                },
+                {
+                  "id": "c",
+                  "text": "Leave them on the bench"
+                },
+                {
+                  "id": "d",
+                  "text": "Put them in your pocket"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "Used gloves may carry chemicals."
+            },
+            {
+              "id": "protective-equipment-lesson-3-q4",
+              "type": "trueFalse",
+              "text": "You don’t need to wash your hands if your gloves looked clean.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "Always wash your hands with soap and water after removing gloves."
+            },
+            {
+              "id": "protective-equipment-lesson-3-q5",
+              "type": "order",
+              "text": "Put the steps in order.",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Peel off the gloves inside out"
+                },
+                {
+                  "id": "b",
+                  "text": "Wash your hands"
+                },
+                {
+                  "id": "c",
+                  "text": "Remove the other equipment"
+                },
+                {
+                  "id": "d",
+                  "text": "Put them in the bin"
+                }
+              ],
+              "correct": [
+                "c",
+                "a",
+                "d",
+                "b"
+              ],
+              "why": "Gloves last, then the bin, then wash."
+            }
+          ]
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "protective-equipment-scenario",
+          "title": "The wrong gloves",
+          "minutes": 3,
+          "briefing": "You need to pour a corrosive cleaner into smaller bottles. The only gloves on the bench are thin disposable ones.",
+          "role": "Lab assistant",
+          "goal": "Use the right protection for a corrosive product",
+          "lessonIds": [
+            "protective-equipment-lesson-1",
+            "protective-equipment-lesson-2",
+            "protective-equipment-lesson-3"
+          ],
+          "stepCount": 5,
+          "steps": [
+            {
+              "situation": null,
+              "question": {
+                "id": "protective-equipment-scenario-s1",
+                "type": "single",
+                "text": "Before you start, what do you check?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "The label and section 8 of the safety data sheet"
+                  },
+                  {
+                    "id": "b",
+                    "text": "What a colleague used last time"
+                  },
+                  {
+                    "id": "c",
+                    "text": "The price of the gloves"
+                  }
+                ],
+                "correct": [
+                  "a"
+                ],
+                "why": "They say which protection you need."
+              }
+            },
+            {
+              "situation": "Section 8 names a thicker chemical-resistant glove. You only have thin ones.",
+              "question": {
+                "id": "protective-equipment-scenario-s2",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Get the right gloves before you start"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Be extra careful"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Wear two pairs of thin gloves"
+                  }
+                ],
+                "correct": [
+                  "a"
+                ],
+                "why": "The wrong glove may let the chemical through."
+              }
+            },
+            {
+              "situation": null,
+              "question": {
+                "id": "protective-equipment-scenario-s3",
+                "type": "single",
+                "text": "What about your eyes?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Wear goggles or a face shield – it is corrosive and may splash"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Nothing"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Glasses are enough"
+                  }
+                ],
+                "correct": [
+                  "a"
+                ],
+                "why": "Corrosives can damage eyes in seconds."
+              }
+            },
+            {
+              "situation": "While pouring, you see a small tear in a glove.",
+              "question": {
+                "id": "protective-equipment-scenario-s4",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Tape over it"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Finish the last bottle"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Stop, take the gloves off safely, wash your hands and put on new ones"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "The chemical may be getting through."
+              }
+            },
+            {
+              "situation": "You’ve finished.",
+              "question": {
+                "id": "protective-equipment-scenario-s5",
+                "type": "single",
+                "text": "How do you take everything off?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Keep gloves on to answer your phone"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Gloves first"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Goggles and apron first, gloves last, inside out, then wash your hands"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "Never touch the outside with bare skin."
+              }
+            }
+          ]
+        }
+      ],
+      "test": [
+        {
+          "id": "protective-equipment-test-q1",
+          "type": "single",
+          "text": "What does protective equipment do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Removes the need to read the label"
+            },
+            {
+              "id": "b",
+              "text": "Puts a barrier between you and the chemical"
+            },
+            {
+              "id": "c",
+              "text": "Cleans the spill for you"
+            },
+            {
+              "id": "d",
+              "text": "Makes a chemical less dangerous"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "It protects only the person wearing it, and only if it is right."
+        },
+        {
+          "id": "protective-equipment-test-q2",
+          "type": "multiple",
+          "text": "How do you know which equipment a task needs?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Check section 8 of the safety data sheet"
+            },
+            {
+              "id": "b",
+              "text": "Read the label"
+            },
+            {
+              "id": "c",
+              "text": "Copy what a colleague wears"
+            }
+          ],
+          "correct": [
+            "a",
+            "b"
+          ],
+          "why": "The label and sheet name the right protection for that product."
+        },
+        {
+          "id": "protective-equipment-test-q3",
+          "type": "trueFalse",
+          "text": "The same gloves protect against every chemical.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "Different chemicals need different glove materials."
+        },
+        {
+          "id": "protective-equipment-test-q4",
+          "type": "single",
+          "text": "Which task usually needs more protection?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Spraying a product"
+            },
+            {
+              "id": "b",
+              "text": "Carrying a closed container"
+            },
+            {
+              "id": "c",
+              "text": "Reading a label"
+            },
+            {
+              "id": "d",
+              "text": "Wiping with a diluted solution"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Spraying puts droplets in the air near your face."
+        },
+        {
+          "id": "protective-equipment-test-q5",
+          "type": "single",
+          "text": "Why does fit matter?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It doesn’t matter"
+            },
+            {
+              "id": "b",
+              "text": "It looks more professional"
+            },
+            {
+              "id": "c",
+              "text": "So it lasts longer"
+            },
+            {
+              "id": "d",
+              "text": "Loose or tight equipment can let chemicals reach you"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Equipment that doesn’t fit doesn’t protect."
+        },
+        {
+          "id": "protective-equipment-test-q6",
+          "type": "single",
+          "text": "When may you use a respirator?",
+          "options": [
+            {
+              "id": "a",
+              "text": "When the task needs it and you have been trained and fitted for it"
+            },
+            {
+              "id": "b",
+              "text": "Only when nobody else is around"
+            },
+            {
+              "id": "c",
+              "text": "Only outdoors"
+            },
+            {
+              "id": "d",
+              "text": "Whenever you like"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "A respirator works only if it is the right type and fits you."
+        },
+        {
+          "id": "protective-equipment-test-q7",
+          "type": "single",
+          "text": "Before you put on gloves, what do you check?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The brand"
+            },
+            {
+              "id": "b",
+              "text": "The price"
+            },
+            {
+              "id": "c",
+              "text": "Holes, tears and stiffness"
+            },
+            {
+              "id": "d",
+              "text": "The colour"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Damaged gloves let chemicals through."
+        },
+        {
+          "id": "protective-equipment-test-q8",
+          "type": "trueFalse",
+          "text": "If your gloves get a small hole, you can finish the task quickly.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "Stop, remove them safely, wash your hands and use new ones."
+        },
+        {
+          "id": "protective-equipment-test-q9",
+          "type": "single",
+          "text": "When do you need eye protection?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only when using a skull-and-crossbones product"
+            },
+            {
+              "id": "b",
+              "text": "Never with diluted products"
+            },
+            {
+              "id": "c",
+              "text": "Whenever a liquid could splash or spray"
+            },
+            {
+              "id": "d",
+              "text": "Only if you wear contact lenses"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Eyes can be damaged in seconds."
+        },
+        {
+          "id": "protective-equipment-test-q10",
+          "type": "single",
+          "text": "Which gives the best protection against a corrosive splash?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Reading glasses"
+            },
+            {
+              "id": "b",
+              "text": "A cap"
+            },
+            {
+              "id": "c",
+              "text": "Sunglasses"
+            },
+            {
+              "id": "d",
+              "text": "Goggles or a face shield"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Goggles seal around the eyes; face shields also cover the face."
+        },
+        {
+          "id": "protective-equipment-test-q11",
+          "type": "single",
+          "text": "In what order do you take off equipment?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It doesn’t matter"
+            },
+            {
+              "id": "b",
+              "text": "Gloves first"
+            },
+            {
+              "id": "c",
+              "text": "Gloves last"
+            },
+            {
+              "id": "d",
+              "text": "All at once"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Gloves protect your hands while you take everything else off."
+        },
+        {
+          "id": "protective-equipment-test-q12",
+          "type": "single",
+          "text": "How do you remove disposable gloves?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Peel the first inside out from the wrist, then slide a bare finger inside the second and peel it off"
+            },
+            {
+              "id": "b",
+              "text": "Pull them off with your teeth"
+            },
+            {
+              "id": "c",
+              "text": "Wash them and take them off"
+            },
+            {
+              "id": "d",
+              "text": "By pulling each fingertip"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Your bare skin never touches the outside."
+        },
+        {
+          "id": "protective-equipment-test-q13",
+          "type": "trueFalse",
+          "text": "You should always wash your hands after taking off gloves.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "true"
+          ],
+          "why": "Chemicals can reach the skin even through intact gloves or when removing them."
+        },
+        {
+          "id": "protective-equipment-test-q14",
+          "type": "single",
+          "text": "Where do used disposable gloves go?",
+          "options": [
+            {
+              "id": "a",
+              "text": "On the workbench"
+            },
+            {
+              "id": "b",
+              "text": "In your pocket"
+            },
+            {
+              "id": "c",
+              "text": "Back in the box"
+            },
+            {
+              "id": "d",
+              "text": "In the right bin"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "They may carry the chemical."
+        },
+        {
+          "id": "protective-equipment-test-q15",
+          "type": "single",
+          "text": "What happens to reusable equipment after use?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is thrown away"
+            },
+            {
+              "id": "b",
+              "text": "It is lent to someone else unwashed"
+            },
+            {
+              "id": "c",
+              "text": "It is put away dirty"
+            },
+            {
+              "id": "d",
+              "text": "It is cleaned as instructed and stored properly"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Dirty equipment can expose the next person."
+        },
+        {
+          "id": "protective-equipment-test-q16",
+          "type": "single",
+          "text": "A colleague wears their gloves to answer the phone. What is the risk?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The gloves get dirty"
+            },
+            {
+              "id": "b",
+              "text": "None"
+            },
+            {
+              "id": "c",
+              "text": "The phone stops working"
+            },
+            {
+              "id": "d",
+              "text": "The chemical gets onto the phone and then onto bare hands"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Contaminated gloves spread chemicals to everything they touch."
+        },
+        {
+          "id": "protective-equipment-test-q17",
+          "type": "single",
+          "text": "Your goggles keep fogging up. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wear them on your forehead"
+            },
+            {
+              "id": "b",
+              "text": "Take them off to work"
+            },
+            {
+              "id": "c",
+              "text": "Work with your eyes half closed"
+            },
+            {
+              "id": "d",
+              "text": "Ask for a better-fitting or anti-fog pair"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "why": "Protection only works if you wear it properly."
+        },
+        {
+          "id": "protective-equipment-test-q18",
+          "type": "single",
+          "text": "Which of these is NOT a reason to replace gloves?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They are the right size and undamaged"
+            },
+            {
+              "id": "b",
+              "text": "A hole"
+            },
+            {
+              "id": "c",
+              "text": "The material has gone stiff"
+            },
+            {
+              "id": "d",
+              "text": "A tear"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Undamaged gloves of the right type and size can be used."
+        },
+        {
+          "id": "protective-equipment-test-q19",
+          "type": "trueFalse",
+          "text": "Protective equipment means you no longer need to handle a product carefully.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "It is the last line of defence, not a replacement for safe work."
+        },
+        {
+          "id": "protective-equipment-test-q20",
+          "type": "order",
+          "text": "Put these in order.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Put it on"
+            },
+            {
+              "id": "b",
+              "text": "Check the equipment"
+            },
+            {
+              "id": "c",
+              "text": "Remove it safely and wash your hands"
+            },
+            {
+              "id": "d",
+              "text": "Do the task"
+            },
+            {
+              "id": "e",
+              "text": "Check what the label and sheet require"
+            }
+          ],
+          "correct": [
+            "e",
+            "b",
+            "a",
+            "d",
+            "c"
+          ],
+          "why": "Right equipment, in good condition, worn and removed correctly."
+        }
+      ]
+    },
+    {
+      "id": "spills",
+      "title": "Spills and first steps",
+      "summary": "Act safely in the first minutes after a spill or contact with a chemical.",
+      "lessons": [
+        {
+          "id": "spills-lesson-1",
+          "title": "The first minutes after a spill",
+          "minutes": 2,
+          "summary": "What to do as soon as a chemical spills.",
+          "intro": "The first minutes decide whether a spill stays small. Protect people first, then deal with the spill.",
+          "sections": [
+            {
+              "heading": "Warn others",
+              "text": "Tell people nearby and keep them away from the spill."
+            },
+            {
+              "heading": "Check the danger",
+              "text": "Look at the label. If there are fumes, fire risk or you don’t know what it is, leave and call for help."
+            },
+            {
+              "heading": "Stop the source",
+              "text": "If it is safe, put the container upright or close it."
+            },
+            {
+              "heading": "Report it",
+              "text": "Tell your manager or the person responsible for spills, even if you clean it yourself."
+            }
+          ],
+          "remember": [
+            "People first.",
+            "Unknown, large or fuming? Leave and call.",
+            "Report every spill."
+          ],
+          "quizLength": 5,
+          "quiz": [
+            {
+              "id": "spills-lesson-1-q1",
+              "type": "single",
+              "text": "A chemical spills on the floor. What do you do first?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Start mopping"
+                },
+                {
+                  "id": "b",
+                  "text": "Open all the windows and leave"
+                },
+                {
+                  "id": "c",
+                  "text": "Look for the bottle’s price"
+                },
+                {
+                  "id": "d",
+                  "text": "Warn people nearby and keep them away"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Protect people first."
+            },
+            {
+              "id": "spills-lesson-1-q2",
+              "type": "multiple",
+              "text": "When should you leave and call for help instead of dealing with a spill?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "You don’t know what it is"
+                },
+                {
+                  "id": "b",
+                  "text": "It is a few drops of a known, diluted cleaner"
+                },
+                {
+                  "id": "c",
+                  "text": "There are fumes"
+                },
+                {
+                  "id": "d",
+                  "text": "There is a fire risk"
+                }
+              ],
+              "correct": [
+                "a",
+                "c",
+                "d"
+              ],
+              "why": "These spills need trained responders."
+            },
+            {
+              "id": "spills-lesson-1-q3",
+              "type": "single",
+              "text": "If it is safe, what can you do to stop the spill growing?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Cover it with paper and walk away"
+                },
+                {
+                  "id": "b",
+                  "text": "Put the container upright or close it"
+                },
+                {
+                  "id": "c",
+                  "text": "Kick it into a corner"
+                },
+                {
+                  "id": "d",
+                  "text": "Pour water on it"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "Stopping the source keeps the spill small."
+            },
+            {
+              "id": "spills-lesson-1-q4",
+              "type": "trueFalse",
+              "text": "You only report a spill if you couldn’t clean it yourself.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "false"
+              ],
+              "why": "Report every spill, even ones you cleaned."
+            },
+            {
+              "id": "spills-lesson-1-q5",
+              "type": "single",
+              "text": "Where do you look to find out how dangerous the spilled product is?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Online forums"
+                },
+                {
+                  "id": "b",
+                  "text": "On the label or the safety data sheet"
+                },
+                {
+                  "id": "c",
+                  "text": "On the floor"
+                },
+                {
+                  "id": "d",
+                  "text": "In the bin"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "The label and sheet tell you the hazards and what to do."
+            }
+          ]
+        },
+        {
+          "id": "spills-lesson-2",
+          "title": "Cleaning up a small spill",
+          "minutes": 2,
+          "summary": "How to clean a small spill safely with a spill kit.",
+          "intro": "A small spill of a known product can be cleaned by a trained person with the right kit.",
+          "sections": [
+            {
+              "heading": "Only if you are trained",
+              "text": "Clean a spill only if it is small, you know what it is and you have been shown how."
+            },
+            {
+              "heading": "Protection on",
+              "text": "Wear the gloves and eye protection named on the label."
+            },
+            {
+              "heading": "Contain and absorb",
+              "text": "Use the spill kit to surround the spill, then cover it with absorbent material, working from the edges in."
+            },
+            {
+              "heading": "Dispose of it correctly",
+              "text": "Bag the used material, label it and put it where hazardous waste goes. Restock the kit."
+            }
+          ],
+          "remember": [
+            "Small, known and trained only.",
+            "Work from the edges in.",
+            "Used material is hazardous waste."
+          ],
+          "quizLength": 5,
+          "quiz": [
+            {
+              "id": "spills-lesson-2-q1",
+              "type": "multiple",
+              "text": "When may you clean up a spill yourself?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "You have been shown how"
+                },
+                {
+                  "id": "b",
+                  "text": "You know what it is"
+                },
+                {
+                  "id": "c",
+                  "text": "It is small"
+                },
+                {
+                  "id": "d",
+                  "text": "Nobody else is around to see"
+                }
+              ],
+              "correct": [
+                "a",
+                "b",
+                "c"
+              ],
+              "why": "All three must be true."
+            },
+            {
+              "id": "spills-lesson-2-q2",
+              "type": "single",
+              "text": "In which direction do you work when absorbing a spill?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "From the middle out"
+                },
+                {
+                  "id": "b",
+                  "text": "In circles"
+                },
+                {
+                  "id": "c",
+                  "text": "From the edges in"
+                },
+                {
+                  "id": "d",
+                  "text": "It doesn’t matter"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "Working from the edges stops the spill spreading."
+            },
+            {
+              "id": "spills-lesson-2-q3",
+              "type": "single",
+              "text": "What do you use to absorb a chemical spill?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A mop and bucket of water"
+                },
+                {
+                  "id": "b",
+                  "text": "The absorbent material from the spill kit"
+                },
+                {
+                  "id": "c",
+                  "text": "Your own towel"
+                },
+                {
+                  "id": "d",
+                  "text": "Newspaper"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "Spill kits are made for chemicals."
+            },
+            {
+              "id": "spills-lesson-2-q4",
+              "type": "single",
+              "text": "What do you do with the used absorbent?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Leave it on the floor to dry"
+                },
+                {
+                  "id": "b",
+                  "text": "Bag it, label it and put it with the hazardous waste"
+                },
+                {
+                  "id": "c",
+                  "text": "Wash it down the drain"
+                },
+                {
+                  "id": "d",
+                  "text": "Throw it in the normal bin"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "Used material still carries the chemical."
+            },
+            {
+              "id": "spills-lesson-2-q5",
+              "type": "trueFalse",
+              "text": "After using a spill kit, you should restock it.",
+              "options": [
+                {
+                  "id": "true",
+                  "text": "True"
+                },
+                {
+                  "id": "false",
+                  "text": "False"
+                }
+              ],
+              "correct": [
+                "true"
+              ],
+              "why": "The next person needs a full kit."
+            }
+          ]
+        },
+        {
+          "id": "spills-lesson-3",
+          "title": "Chemicals on skin or in eyes",
+          "minutes": 2,
+          "summary": "First aid when a chemical gets on skin or in the eyes.",
+          "intro": "With chemicals, speed matters. Rinsing at once limits the damage.",
+          "sections": [
+            {
+              "heading": "Skin",
+              "text": "Take off contaminated clothing and rinse the skin with plenty of running water for at least 15 minutes."
+            },
+            {
+              "heading": "Eyes",
+              "text": "Rinse at once with clean water or an eye wash, holding the eyelids open, for at least 15 minutes."
+            },
+            {
+              "heading": "Breathed in",
+              "text": "Move the person to fresh air if it is safe, and keep them still."
+            },
+            {
+              "heading": "Get help",
+              "text": "Call for help, check section 4 of the safety data sheet and give the sheet or label to the responders."
+            }
+          ],
+          "remember": [
+            "Rinse at once, at least 15 minutes.",
+            "Remove contaminated clothing.",
+            "Bring the label or sheet for the responders."
+          ],
+          "quizLength": 5,
+          "quiz": [
+            {
+              "id": "spills-lesson-3-q1",
+              "type": "single",
+              "text": "A chemical splashes on a colleague’s arm. What do you do first?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Rinse with plenty of running water"
+                },
+                {
+                  "id": "b",
+                  "text": "Wipe it with a dry cloth"
+                },
+                {
+                  "id": "c",
+                  "text": "Wait to see if it hurts"
+                },
+                {
+                  "id": "d",
+                  "text": "Put cream on it"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "Rinsing at once limits the damage."
+            },
+            {
+              "id": "spills-lesson-3-q2",
+              "type": "single",
+              "text": "For how long should skin or eyes be rinsed?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Until it stops stinging"
+                },
+                {
+                  "id": "b",
+                  "text": "At least 15 minutes"
+                },
+                {
+                  "id": "c",
+                  "text": "1 minute"
+                },
+                {
+                  "id": "d",
+                  "text": "5 minutes"
+                }
+              ],
+              "correct": [
+                "b"
+              ],
+              "why": "Long rinsing removes as much of the chemical as possible."
+            },
+            {
+              "id": "spills-lesson-3-q3",
+              "type": "single",
+              "text": "What should you do with clothing the chemical spilled on?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Keep it on"
+                },
+                {
+                  "id": "b",
+                  "text": "Dry it with a hairdryer"
+                },
+                {
+                  "id": "c",
+                  "text": "Take it off"
+                },
+                {
+                  "id": "d",
+                  "text": "Rinse it while wearing it only"
+                }
+              ],
+              "correct": [
+                "c"
+              ],
+              "why": "Contaminated clothing keeps the chemical against the skin."
+            },
+            {
+              "id": "spills-lesson-3-q4",
+              "type": "single",
+              "text": "Someone has breathed in fumes. What do you do if it is safe?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Leave them where they are"
+                },
+                {
+                  "id": "b",
+                  "text": "Make them walk around"
+                },
+                {
+                  "id": "c",
+                  "text": "Give them water"
+                },
+                {
+                  "id": "d",
+                  "text": "Move them to fresh air and keep them still"
+                }
+              ],
+              "correct": [
+                "d"
+              ],
+              "why": "Fresh air reduces exposure."
+            },
+            {
+              "id": "spills-lesson-3-q5",
+              "type": "single",
+              "text": "What should you give the responders?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "The product label or safety data sheet"
+                },
+                {
+                  "id": "b",
+                  "text": "A photo of the room"
+                },
+                {
+                  "id": "c",
+                  "text": "The person’s phone"
+                },
+                {
+                  "id": "d",
+                  "text": "Nothing"
+                }
+              ],
+              "correct": [
+                "a"
+              ],
+              "why": "It tells them exactly what the chemical is and how to treat it."
+            }
+          ]
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "spills-scenario",
+          "title": "The spill in the storeroom",
+          "minutes": 4,
+          "briefing": "A 5-litre container of floor cleaner falls off a shelf in the storeroom and cracks. Liquid is spreading across the floor.",
+          "role": "Warehouse worker",
+          "goal": "Keep people safe and deal with a spill correctly",
+          "lessonIds": [
+            "spills-lesson-1",
+            "spills-lesson-2",
+            "spills-lesson-3"
+          ],
+          "stepCount": 5,
+          "steps": [
+            {
+              "situation": null,
+              "question": {
+                "id": "spills-scenario-s1",
+                "type": "single",
+                "text": "What do you do first?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Start mopping"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Warn people nearby and keep them away"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Take a photo"
+                  }
+                ],
+                "correct": [
+                  "b"
+                ],
+                "why": "People first."
+              }
+            },
+            {
+              "situation": "You check the label: a known floor cleaner, “Warning”, irritant. No fumes. You are trained and there is a spill kit.",
+              "question": {
+                "id": "spills-scenario-s2",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Leave it for the cleaner tomorrow"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Put on the gloves and eye protection named on the label"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Wipe it with paper towels bare-handed"
+                  }
+                ],
+                "correct": [
+                  "b"
+                ],
+                "why": "Protect yourself before you clean."
+              }
+            },
+            {
+              "situation": "The container is still leaking.",
+              "question": {
+                "id": "spills-scenario-s3",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Stand it upright, cracked side up, or put it in a tray"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Leave it on its side"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Kick it into a corner"
+                  }
+                ],
+                "correct": [
+                  "a"
+                ],
+                "why": "Stop the source so the spill stays small."
+              }
+            },
+            {
+              "situation": null,
+              "question": {
+                "id": "spills-scenario-s4",
+                "type": "single",
+                "text": "How do you clean it up?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Spread it to dry faster"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Wash it down the floor drain"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Surround it with the spill kit, then absorb it from the edges in"
+                  }
+                ],
+                "correct": [
+                  "c"
+                ],
+                "why": "Contain first, then absorb."
+              }
+            },
+            {
+              "situation": "You’ve finished.",
+              "question": {
+                "id": "spills-scenario-s5",
+                "type": "single",
+                "text": "What do you do?",
+                "options": [
+                  {
+                    "id": "a",
+                    "text": "Throw the used material in the normal bin"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Bag and label the used material as hazardous waste, report the spill and restock the kit"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Leave the kit empty"
+                  }
+                ],
+                "correct": [
+                  "b"
+                ],
+                "why": "Proper disposal, reporting and a ready kit for next time."
+              }
+            }
+          ]
+        }
+      ],
+      "test": [
+        {
+          "id": "spills-test-q1",
+          "type": "single",
+          "text": "What comes first after a spill?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Protecting people: warn them and keep them away"
+            },
+            {
+              "id": "b",
+              "text": "Taking a photo"
+            },
+            {
+              "id": "c",
+              "text": "Finding out who did it"
+            },
+            {
+              "id": "d",
+              "text": "Cleaning it up"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "People first, then the spill."
+        },
+        {
+          "id": "spills-test-q2",
+          "type": "single",
+          "text": "How do you find out how dangerous the spilled product is?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Read the label or safety data sheet"
+            },
+            {
+              "id": "b",
+              "text": "Smell it"
+            },
+            {
+              "id": "c",
+              "text": "Ask a passer-by"
+            },
+            {
+              "id": "d",
+              "text": "Touch it"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "The label and sheet tell you the hazards."
+        },
+        {
+          "id": "spills-test-q3",
+          "type": "multiple",
+          "text": "When should you leave the area and call for help?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A few drops of a known diluted cleaner"
+            },
+            {
+              "id": "b",
+              "text": "Fumes are rising"
+            },
+            {
+              "id": "c",
+              "text": "It is a large spill"
+            },
+            {
+              "id": "d",
+              "text": "You don’t know what it is"
+            }
+          ],
+          "correct": [
+            "b",
+            "c",
+            "d"
+          ],
+          "why": "These spills need trained responders."
+        },
+        {
+          "id": "spills-test-q4",
+          "type": "trueFalse",
+          "text": "You should put a knocked-over container upright if it is safe to do so.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "true"
+          ],
+          "why": "Stopping the source keeps the spill small."
+        },
+        {
+          "id": "spills-test-q5",
+          "type": "single",
+          "text": "Who do you tell about a spill?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only the cleaner"
+            },
+            {
+              "id": "b",
+              "text": "A friend"
+            },
+            {
+              "id": "c",
+              "text": "Your manager or the person responsible for spills"
+            },
+            {
+              "id": "d",
+              "text": "Nobody if you cleaned it"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Report every spill so the cause can be checked."
+        },
+        {
+          "id": "spills-test-q6",
+          "type": "single",
+          "text": "Who may clean up a small spill?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Visitors"
+            },
+            {
+              "id": "b",
+              "text": "A person who is trained and knows what the product is"
+            },
+            {
+              "id": "c",
+              "text": "Anyone nearby"
+            },
+            {
+              "id": "d",
+              "text": "The person who spilled it, always"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "Cleaning a chemical needs training and the right kit."
+        },
+        {
+          "id": "spills-test-q7",
+          "type": "single",
+          "text": "What do you put on before cleaning a spill?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The gloves and eye protection named on the label"
+            },
+            {
+              "id": "b",
+              "text": "Nothing"
+            },
+            {
+              "id": "c",
+              "text": "A coat"
+            },
+            {
+              "id": "d",
+              "text": "Ear plugs"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "You will be close to the chemical."
+        },
+        {
+          "id": "spills-test-q8",
+          "type": "single",
+          "text": "How do you stop a spill from spreading?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Blow on it"
+            },
+            {
+              "id": "b",
+              "text": "Pour water on it"
+            },
+            {
+              "id": "c",
+              "text": "Surround it with material from the spill kit"
+            },
+            {
+              "id": "d",
+              "text": "Sweep it to the drain"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Containing it first keeps it small."
+        },
+        {
+          "id": "spills-test-q9",
+          "type": "single",
+          "text": "In what direction do you absorb a spill?",
+          "options": [
+            {
+              "id": "a",
+              "text": "From the edges towards the centre"
+            },
+            {
+              "id": "b",
+              "text": "From the centre outwards"
+            },
+            {
+              "id": "c",
+              "text": "Left to right"
+            },
+            {
+              "id": "d",
+              "text": "Any direction"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Working inwards stops it spreading."
+        },
+        {
+          "id": "spills-test-q10",
+          "type": "trueFalse",
+          "text": "Used spill-kit material can go in the normal bin.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "It is hazardous waste and must be bagged and labelled."
+        },
+        {
+          "id": "spills-test-q11",
+          "type": "single",
+          "text": "What should you never do with a chemical spill?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wash it down a drain"
+            },
+            {
+              "id": "b",
+              "text": "Keep people away"
+            },
+            {
+              "id": "c",
+              "text": "Check the label"
+            },
+            {
+              "id": "d",
+              "text": "Report it"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "Drains carry chemicals into the water system and can react with other substances."
+        },
+        {
+          "id": "spills-test-q12",
+          "type": "single",
+          "text": "A chemical splashes in a colleague’s eyes. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cover the eyes and wait"
+            },
+            {
+              "id": "b",
+              "text": "Tell them to rub their eyes"
+            },
+            {
+              "id": "c",
+              "text": "Rinse with clean water or an eye wash for at least 15 minutes, holding the eyelids open"
+            },
+            {
+              "id": "d",
+              "text": "Put eye drops in"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Long rinsing removes as much of the chemical as possible."
+        },
+        {
+          "id": "spills-test-q13",
+          "type": "single",
+          "text": "A chemical soaks a colleague’s sleeve. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Leave the sleeve to dry"
+            },
+            {
+              "id": "b",
+              "text": "Take off the clothing and rinse the skin with running water for at least 15 minutes"
+            },
+            {
+              "id": "c",
+              "text": "Put cream on"
+            },
+            {
+              "id": "d",
+              "text": "Wipe it with a dry towel"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "why": "Clothing keeps the chemical on the skin."
+        },
+        {
+          "id": "spills-test-q14",
+          "type": "single",
+          "text": "Someone feels dizzy after breathing in fumes. What do you do if it is safe?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Make them run outside"
+            },
+            {
+              "id": "b",
+              "text": "Give them a coffee"
+            },
+            {
+              "id": "c",
+              "text": "Move them to fresh air and keep them still"
+            },
+            {
+              "id": "d",
+              "text": "Ask them to keep working"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Fresh air reduces exposure; rest reduces strain."
+        },
+        {
+          "id": "spills-test-q15",
+          "type": "single",
+          "text": "Where do you find first-aid advice for a specific product?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The supplier’s advert"
+            },
+            {
+              "id": "b",
+              "text": "Section 16"
+            },
+            {
+              "id": "c",
+              "text": "Section 4 of the safety data sheet"
+            },
+            {
+              "id": "d",
+              "text": "Section 1 of the safety data sheet"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "Section 4 lists first-aid measures."
+        },
+        {
+          "id": "spills-test-q16",
+          "type": "single",
+          "text": "What do you give the responders when they arrive?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing"
+            },
+            {
+              "id": "b",
+              "text": "Your opinion of the product"
+            },
+            {
+              "id": "c",
+              "text": "The label or safety data sheet"
+            },
+            {
+              "id": "d",
+              "text": "The empty spill kit"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "why": "It tells them exactly what the chemical is."
+        },
+        {
+          "id": "spills-test-q17",
+          "type": "trueFalse",
+          "text": "If a chemical on the skin stops stinging, you can stop rinsing.",
+          "options": [
+            {
+              "id": "true",
+              "text": "True"
+            },
+            {
+              "id": "false",
+              "text": "False"
+            }
+          ],
+          "correct": [
+            "false"
+          ],
+          "why": "Keep rinsing for at least 15 minutes; damage can continue without pain."
+        },
+        {
+          "id": "spills-test-q18",
+          "type": "order",
+          "text": "Put the first steps after a spill in order.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Check the danger on the label"
+            },
+            {
+              "id": "b",
+              "text": "Report it"
+            },
+            {
+              "id": "c",
+              "text": "Stop the source if safe"
+            },
+            {
+              "id": "d",
+              "text": "Warn others"
+            }
+          ],
+          "correct": [
+            "d",
+            "a",
+            "c",
+            "b"
+          ],
+          "why": "People first, then understand the risk, then contain and report."
+        },
+        {
+          "id": "spills-test-q19",
+          "type": "single",
+          "text": "After cleaning a spill, what do you do with the spill kit?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Restock it"
+            },
+            {
+              "id": "b",
+              "text": "Keep it at your desk"
+            },
+            {
+              "id": "c",
+              "text": "Put it away as it is"
+            },
+            {
+              "id": "d",
+              "text": "Throw it away"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "why": "The next person needs a full kit."
+        },
+        {
+          "id": "spills-test-q20",
+          "type": "multiple",
+          "text": "Which of these spills should you NOT clean yourself?",
+          "options": [
+            {
+              "id": "a",
+              "text": "An unknown liquid"
+            },
+            {
+              "id": "b",
+              "text": "A small spill of a known product you are trained to clean"
+            },
+            {
+              "id": "c",
+              "text": "A large spill"
+            },
+            {
+              "id": "d",
+              "text": "A spill giving off fumes"
+            }
+          ],
+          "correct": [
+            "a",
+            "c",
+            "d"
+          ],
+          "why": "Leave and call for help with these."
+        }
+      ]
+    }
+  ]
+}

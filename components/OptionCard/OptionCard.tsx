@@ -1,116 +1,86 @@
 import { Check, X } from "lucide-react";
-import type { ReactNode } from "react";
-import type { OptionState } from "@/lib/option-state";
 
-/** What the person reads on a checked option, next to its icon (meaning is never colour alone). */
-export const resultLabels: Partial<Record<OptionState, string>> = {
-  correct: "Correct",
-  wrong: "Not quite",
-  "revealed-correct": "Correct answer",
+const results = {
+  right: { card: "border-[1.5px] border-answer-right bg-answer-right-bg", note: "Correct answer", noteLook: "text-answer-right" },
+  wrong: { card: "border-[1.5px] border-answer-wrong bg-answer-wrong-bg", note: "Your answer", noteLook: "text-answer-wrong-text" },
+  missed: {
+    card: "border-[1.5px] border-dashed border-answer-right bg-surface",
+    note: "Correct answer · you missed it",
+    noteLook: "text-answer-right",
+  },
+  other: { card: "border border-border bg-surface text-text-subtle", note: null, noteLook: "" },
 };
 
-/** The look of each state: always a 2px border, so nothing moves when the state changes. */
-export const looks: Record<OptionState, string> = {
-  idle: "border-selectable-stroke bg-card",
-  selected: "border-primary bg-card",
-  correct: "border-correct bg-correct-bg",
-  "revealed-correct": "border-correct bg-correct-bg",
-  wrong: "border-wrong bg-wrong-bg",
-};
+export type OptionResult = keyof typeof results;
 
-/** The control on the left: an empty radio, a filled radio, or a check or cross in a circle. */
-export function Indicator({ state }: { state: OptionState }) {
-  if (state === "correct" || state === "revealed-correct") {
-    return (
-      <span
-        aria-hidden="true"
-        className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-correct text-primary-text"
-      >
-        <Check size={16} strokeWidth={3} />
-      </span>
-    );
-  }
-  if (state === "wrong") {
-    return (
-      <span
-        aria-hidden="true"
-        className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-wrong text-primary-text"
-      >
-        <X size={16} strokeWidth={3} />
-      </span>
-    );
-  }
-  return (
-    <span
-      aria-hidden="true"
-      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-primary ${
-        state === "selected" ? "bg-primary" : ""
-      }`}
-    >
-      {state === "selected" && <span className="h-2 w-2 rounded-full bg-primary-text" />}
-    </span>
-  );
-}
+const layout = "flex items-center gap-3.5 rounded-option px-4 py-3.5 text-body";
+const markLayout = "flex size-7 shrink-0 items-center justify-center rounded-tile text-caption font-semibold";
 
-/**
- * One answer option (DESIGN.md: Option card): a white card with a 2px border, the radio on the
- * left and the text. The whole card is the label of a native radio, so a tap anywhere chooses it
- * and the arrow keys move the choice. After Check the radio is locked (`aria-disabled`) and the
- * card keeps its look: the result is shown by the feedback sheet, never on the card.
- */
+/** One answer option before Check. Put the options of a question in a fieldset. */
 export function OptionCard({
+  type = "radio",
   name,
-  value,
-  state,
-  locked,
+  letter,
+  text,
+  checked,
   onChange,
-  children,
 }: {
+  /** "checkbox" for "Choose all that apply". */
+  type?: "radio" | "checkbox";
   name: string;
-  value: string;
-  state: "idle" | "selected";
-  /** After Check in practice: the answer cannot change any more. */
-  locked: boolean;
-  onChange: (value: string) => void;
-  children: ReactNode;
+  letter?: string;
+  text: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
 }) {
   return (
     <label
-      data-state={state}
-      className={`flex min-h-11 items-center gap-3 rounded-card border-2 p-[var(--gutter,1rem)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent ${looks[state]} ${
-        locked ? "cursor-default" : "cursor-pointer active:bg-secondary-sand"
-      }`}
+      className={`${layout} cursor-pointer bg-surface outline-offset-2 has-focus-visible:outline-2 has-focus-visible:outline-focus-ring ${checked ? "border-[1.5px] border-text" : "border border-border"}`}
     >
-      <input
-        type="radio"
-        name={name}
-        value={value}
-        checked={state === "selected"}
-        disabled={locked}
-        aria-disabled={locked || undefined}
-        onChange={() => onChange(value)}
-        className="sr-only"
-      />
-      <Indicator state={state} />
-      <span className="min-w-0 flex-1">{children}</span>
+      <input type={type} name={name} checked={checked} onChange={(event) => onChange(event.target.checked)} className="sr-only" />
+      {(letter || type === "checkbox") && (
+        <span aria-hidden className={`${markLayout} ${checked ? "bg-text text-text-on-dark" : type === "checkbox" ? "border-[1.5px] border-border-control" : "bg-surface-muted"}`}>
+          {type === "checkbox" ? checked && <Check size={16} strokeWidth={2} /> : letter}
+        </span>
+      )}
+      {text}
     </label>
   );
 }
 
-/** An option in the Answer review and in Saved: the same look as a checked option, not interactive. */
-export function OptionResult({ state, children }: { state: OptionState; children: ReactNode }) {
-  const label = resultLabels[state];
-  const labelTone = state === "wrong" ? "text-wrong-text" : "text-correct-text";
+/** The same option after Check: an icon and a label say what it was, not only the colour. */
+export function OptionResultCard({
+  result,
+  letter,
+  text,
+  note = results[result].note,
+}: {
+  result: OptionResult;
+  letter?: string;
+  text: string;
+  /** Instead of the usual label. */
+  note?: string | null;
+}) {
+  const { card, noteLook } = results[result];
   return (
-    <li
-      data-state={state}
-      className={`flex min-h-11 items-center gap-3 rounded-card border-2 p-[var(--gutter,1rem)] ${looks[state]}`}
-    >
-      <Indicator state={state} />
-      <span className="flex min-w-0 flex-1 flex-col gap-1">
-        <span>{children}</span>
-        {label && <span className={`type-caption font-semibold ${labelTone}`}>{label}</span>}
+    <div className={`${layout} ${card}`}>
+      <span
+        aria-hidden
+        className={`${markLayout} ${
+          {
+            right: "bg-answer-right text-text-on-dark",
+            wrong: "bg-answer-wrong text-text-on-dark",
+            missed: "border-[1.5px] border-answer-right text-answer-right",
+            other: letter ? "bg-surface-muted" : "border-[1.5px] border-border-input",
+          }[result]
+        }`}
+      >
+        {result === "wrong" ? <X size={16} strokeWidth={2} /> : result === "other" ? letter : <Check size={16} strokeWidth={2} />}
       </span>
-    </li>
+      <span className="flex flex-col gap-0.5">
+        {text}
+        {note && <span className={`text-micro ${noteLook}`}>{note}</span>}
+      </span>
+    </div>
   );
 }

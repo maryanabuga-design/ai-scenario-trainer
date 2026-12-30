@@ -1,0 +1,1682 @@
+{
+  "title": "Workplace safety final exam",
+  "questions": [
+    {
+      "id": "final-exam-q1",
+      "topicId": "evacuation",
+      "type": "single",
+      "text": "The fire alarm starts while you are working. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wait for the alarm to stop, then leave"
+        },
+        {
+          "id": "b",
+          "text": "Stop what you’re doing and walk to the nearest exit"
+        },
+        {
+          "id": "c",
+          "text": "Finish your task first"
+        },
+        {
+          "id": "d",
+          "text": "Call a colleague to ask what’s happening"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "why": "Treat every alarm as real: stop what you are doing and leave right away."
+    },
+    {
+      "id": "final-exam-q2",
+      "topicId": "evacuation",
+      "type": "single",
+      "text": "You are on a call when the alarm starts. Nobody has announced a test. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Finish the call, then leave"
+        },
+        {
+          "id": "b",
+          "text": "Wait for an email"
+        },
+        {
+          "id": "c",
+          "text": "Ask the caller if they hear it too"
+        },
+        {
+          "id": "d",
+          "text": "End the call and leave at once"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "why": "Unannounced alarms are treated as real."
+    },
+    {
+      "id": "final-exam-q3",
+      "topicId": "evacuation",
+      "type": "single",
+      "text": "On the way out, a colleague heads for the lift. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wait for me"
+        },
+        {
+          "id": "b",
+          "text": "Take the stairs – lifts are not used in a fire alarm"
+        },
+        {
+          "id": "c",
+          "text": "Go ahead, it’s faster"
+        },
+        {
+          "id": "d",
+          "text": "Take the goods lift instead"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "why": "A lift can trap you or open onto the fire."
+    },
+    {
+      "id": "final-exam-q4",
+      "topicId": "evacuation",
+      "type": "single",
+      "text": "You reach a closed fire door on the stairs. It feels cool. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wait for a warden"
+        },
+        {
+          "id": "b",
+          "text": "Prop it open for others"
+        },
+        {
+          "id": "c",
+          "text": "Kick it open"
+        },
+        {
+          "id": "d",
+          "text": "Open it slowly, go through and let it close behind you"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "why": "Fire doors slow smoke only when they are closed."
+    },
+    {
+      "id": "final-exam-q5",
+      "topicId": "evacuation",
+      "type": "single",
+      "text": "Smoke fills the top half of a corridor. How do you move?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Low, with one hand on the wall, towards the exit"
+        },
+        {
+          "id": "b",
+          "text": "Back to your desk"
+        },
+        {
+          "id": "c",
+          "text": "Upright and fast"
+        },
+        {
+          "id": "d",
+          "text": "Through a window"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "why": "The cleanest air is near the floor."
+    },
+    {
+      "id": "final-exam-q6",
+      "topicId": "evacuation",
+      "type": "single",
+      "text": "At the assembly point you notice a colleague from your team is missing. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Say nothing in case they left early"
+        },
+        {
+          "id": "b",
+          "text": "Tell the person in charge of the headcount their name and where you last saw them"
+        },
+        {
+          "id": "c",
+          "text": "Call them and wait"
+        },
+        {
+          "id": "d",
+          "text": "Go back in to find them"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "why": "Responders can search the right place."
+    },
+    {
+      "id": "final-exam-q7",
+      "topicId": "evacuation",
+      "type": "single",
+      "text": "A visitor in your meeting doesn’t know where to go when the alarm sounds. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tell them to follow the signs alone"
+        },
+        {
+          "id": "b",
+          "text": "Take them with you to the exit and the assembly point"
+        },
+        {
+          "id": "c",
+          "text": "Ask reception to collect them"
+        },
+        {
+          "id": "d",
+          "text": "Tell them to wait in the room"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "why": "Visitors don’t know the building. Take them with you."
+    },
+    {
+      "id": "final-exam-q8",
+      "topicId": "calling-for-help",
+      "type": "single",
+      "text": "A colleague collapses in the kitchen. Three people are standing around. What is your first instruction?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Everyone call 112”"
+        },
+        {
+          "id": "b",
+          "text": "“Let’s wait a minute”"
+        },
+        {
+          "id": "c",
+          "text": "“Somebody do something!”"
+        },
+        {
+          "id": "d",
+          "text": "“Anna, call 112 now and tell me what they say”"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "why": "One named person makes sure the call happens."
+    },
+    {
+      "id": "final-exam-q9",
+      "topicId": "calling-for-help",
+      "type": "single",
+      "text": "Responders arrive. Which handover is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Ask the others”"
+        },
+        {
+          "id": "b",
+          "text": "“She collapsed at 10:05, wasn’t breathing normally, we started compressions at 10:06 and used the AED once”"
+        },
+        {
+          "id": "c",
+          "text": "“I don’t know what happened”"
+        },
+        {
+          "id": "d",
+          "text": "“She fell. Please help.”"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "why": "What happened, what you found, what you did and when."
+    },
+    {
+      "id": "final-exam-q10",
+      "topicId": "first-aid",
+      "type": "single",
+      "text": "A colleague is unresponsive but breathing normally. What do you do while waiting for help?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sit them on a chair"
+        },
+        {
+          "id": "b",
+          "text": "Give them sugar"
+        },
+        {
+          "id": "c",
+          "text": "Put them in the recovery position and keep checking their breathing"
+        },
+        {
+          "id": "d",
+          "text": "Start compressions"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "why": "The recovery position keeps the airway open."
+    },
+    {
+      "id": "final-exam-q11",
+      "topicId": "first-aid",
+      "type": "single",
+      "text": "A colleague cuts their hand deeply and it bleeds heavily. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Press firmly on the wound with a clean cloth and keep pressing"
+        },
+        {
+          "id": "b",
+          "text": "Let it bleed to clean it"
+        },
+        {
+          "id": "c",
+          "text": "Wash it under the tap for 5 minutes"
+        },
+        {
+          "id": "d",
+          "text": "Put a plaster on it"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "why": "Direct pressure controls severe bleeding."
+    },
+    {
+      "id": "final-exam-q12",
+      "topicId": "first-aid",
+      "type": "single",
+      "text": "Hot coffee spills on a colleague’s arm. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rub butter on it"
+        },
+        {
+          "id": "b",
+          "text": "Put ice on it"
+        },
+        {
+          "id": "c",
+          "text": "Cover it tightly"
+        },
+        {
+          "id": "d",
+          "text": "Cool it under cool running water for 10 to 20 minutes"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "why": "Cool running water stops the burn getting deeper."
+    },
+    {
+      "id": "final-exam-q13",
+      "topicId": "flood",
+      "type": "single",
+      "text": "A flood warning is issued while you are at work. The ground floor is still dry. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Move equipment and documents up, if it’s safe, and check your way upstairs"
+        },
+        {
+          "id": "b",
+          "text": "Go to the basement to check"
+        },
+        {
+          "id": "c",
+          "text": "Wait to see if water comes"
+        },
+        {
+          "id": "d",
+          "text": "Drive home through the low road"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "why": "A warning means act now, while it is dry and safe."
+    },
+    {
+      "id": "final-exam-q14",
+      "topicId": "flood",
+      "type": "single",
+      "text": "Water covers the car park, about ankle deep and moving. A colleague wants to walk to their car. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take your shoes off first"
+        },
+        {
+          "id": "b",
+          "text": "Fine, it’s only ankle deep"
+        },
+        {
+          "id": "c",
+          "text": "Go, but quickly"
+        },
+        {
+          "id": "d",
+          "text": "Don’t – about 15 cm of moving water can knock you over"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "why": "You can’t judge depth or current, and the water hides holes."
+    },
+    {
+      "id": "final-exam-q15",
+      "topicId": "flood",
+      "type": "single",
+      "text": "After a flood, the building is declared safe. What is your first step inside?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leave the electrics off until they are checked"
+        },
+        {
+          "id": "b",
+          "text": "Drink from the tap"
+        },
+        {
+          "id": "c",
+          "text": "Start cleaning without gloves"
+        },
+        {
+          "id": "d",
+          "text": "Switch on the lights"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "why": "Water in the wiring can cause shocks or fire."
+    },
+    {
+      "id": "final-exam-q16",
+      "topicId": "electrical-hazards",
+      "type": "single",
+      "text": "A colleague’s phone charger cable is frayed near the plug. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use it only overnight"
+        },
+        {
+          "id": "b",
+          "text": "Wrap it in tape"
+        },
+        {
+          "id": "c",
+          "text": "Stop using it, unplug it if safe, mark it and report it"
+        },
+        {
+          "id": "d",
+          "text": "Bend it the other way"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "why": "Damaged cables can cause shocks and fires."
+    },
+    {
+      "id": "final-exam-q17",
+      "topicId": "electrical-hazards",
+      "type": "single",
+      "text": "You smell burning plastic near a power strip under your desk. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Unplug and replug everything"
+        },
+        {
+          "id": "b",
+          "text": "Switch it off if safe, stop using it and report it at once"
+        },
+        {
+          "id": "c",
+          "text": "Open a window"
+        },
+        {
+          "id": "d",
+          "text": "Ignore it"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "why": "A burning smell means overheating."
+    },
+    {
+      "id": "final-exam-q18",
+      "topicId": "electrical-hazards",
+      "type": "single",
+      "text": "A leak is dripping onto a floor socket. A colleague is about to unplug a lamp from it. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use the other hand"
+        },
+        {
+          "id": "b",
+          "text": "Dry your hands first"
+        },
+        {
+          "id": "c",
+          "text": "Stop – don’t touch it, keep away and report it"
+        },
+        {
+          "id": "d",
+          "text": "Go ahead, be quick"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "why": "Water near a socket means a shock risk."
+    },
+    {
+      "id": "final-exam-q19",
+      "topicId": "electrical-hazards",
+      "type": "single",
+      "text": "You need to clean a sticky printer. What comes first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Put it on standby"
+        },
+        {
+          "id": "b",
+          "text": "Wipe it while printing"
+        },
+        {
+          "id": "c",
+          "text": "Switch it off and unplug it"
+        },
+        {
+          "id": "d",
+          "text": "Spray cleaner on it"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "why": "No power while cleaning."
+    },
+    {
+      "id": "final-exam-q20",
+      "topicId": "panels-and-cables",
+      "type": "single",
+      "text": "Boxes are stacked in front of an electrical panel in the storeroom. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stack them higher"
+        },
+        {
+          "id": "b",
+          "text": "Put a sign on the boxes"
+        },
+        {
+          "id": "c",
+          "text": "Leave them"
+        },
+        {
+          "id": "d",
+          "text": "Move them so at least 1 metre is clear"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "why": "Panels must be reachable at once."
+    },
+    {
+      "id": "final-exam-q21",
+      "topicId": "panels-and-cables",
+      "type": "single",
+      "text": "A switch has a tag saying “Work in progress – do not switch on”. The lights are off and you need them. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Switch it on briefly"
+        },
+        {
+          "id": "b",
+          "text": "Remove the tag"
+        },
+        {
+          "id": "c",
+          "text": "Leave it and use another light or wait"
+        },
+        {
+          "id": "d",
+          "text": "Ask a colleague to switch it on"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "why": "Someone is working on that circuit."
+    },
+    {
+      "id": "final-exam-q22",
+      "topicId": "panels-and-cables",
+      "type": "single",
+      "text": "Which sign tells you that you must wear gloves?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A green square with a glove"
+        },
+        {
+          "id": "b",
+          "text": "A yellow triangle with a hand"
+        },
+        {
+          "id": "c",
+          "text": "A blue circle with a glove"
+        },
+        {
+          "id": "d",
+          "text": "A red circle with a glove"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "why": "Blue circles show what you must do."
+    },
+    {
+      "id": "final-exam-q23",
+      "topicId": "panels-and-cables",
+      "type": "single",
+      "text": "Your team wants to plug a heater, a kettle and a microwave into one extension lead. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No – high-power devices together can overload the lead"
+        },
+        {
+          "id": "b",
+          "text": "Fine if the lead is new"
+        },
+        {
+          "id": "c",
+          "text": "Add another lead to it"
+        },
+        {
+          "id": "d",
+          "text": "Fine for an hour"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "why": "Overloading leads causes overheating and fires."
+    },
+    {
+      "id": "final-exam-q24",
+      "topicId": "panels-and-cables",
+      "type": "single",
+      "text": "A cable runs across the corridor to a projector. What is the best fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tell people to step over it"
+        },
+        {
+          "id": "b",
+          "text": "Re-route it along the wall or use a cable cover – never a rug"
+        },
+        {
+          "id": "c",
+          "text": "Put a rug over it"
+        },
+        {
+          "id": "d",
+          "text": "Tape it with paper tape"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "why": "Loose cables cause trips; rugs hide damage."
+    },
+    {
+      "id": "final-exam-q25",
+      "topicId": "electric-shock",
+      "type": "single",
+      "text": "A colleague is holding a kettle and shaking from an electric shock. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Switch off the power at the plug or switch – don’t touch them"
+        },
+        {
+          "id": "b",
+          "text": "Throw water on them"
+        },
+        {
+          "id": "c",
+          "text": "Grab their arm"
+        },
+        {
+          "id": "d",
+          "text": "Pull the kettle with a metal spoon"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "why": "Stop the current before you touch them."
+    },
+    {
+      "id": "final-exam-q26",
+      "topicId": "electric-shock",
+      "type": "single",
+      "text": "The power is off. Your colleague is conscious and says they feel fine after the shock. What next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing"
+        },
+        {
+          "id": "b",
+          "text": "Back to work"
+        },
+        {
+          "id": "c",
+          "text": "They should be checked by a doctor"
+        },
+        {
+          "id": "d",
+          "text": "Give them coffee"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "why": "A shock can harm the heart and cause hidden burns."
+    },
+    {
+      "id": "final-exam-q27",
+      "topicId": "electric-shock",
+      "type": "single",
+      "text": "After a shock, the person is not breathing normally. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Recovery position"
+        },
+        {
+          "id": "b",
+          "text": "Call the emergency number, start chest compressions and use an AED"
+        },
+        {
+          "id": "c",
+          "text": "Wait for them to wake up"
+        },
+        {
+          "id": "d",
+          "text": "Cool their hands"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "why": "Not breathing normally means compressions straight away."
+    },
+    {
+      "id": "final-exam-q28",
+      "topicId": "electric-shock",
+      "type": "single",
+      "text": "An electrical burn on a hand. How do you treat it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leave it"
+        },
+        {
+          "id": "b",
+          "text": "Cool running water for 20 minutes, no creams, don’t burst blisters"
+        },
+        {
+          "id": "c",
+          "text": "Ice"
+        },
+        {
+          "id": "d",
+          "text": "Cover it tightly"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "why": "Cooling limits damage; creams and ice make it worse."
+    },
+    {
+      "id": "final-exam-q29",
+      "topicId": "electric-shock",
+      "type": "single",
+      "text": "A power line has come down in the car park after a storm. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep well away, keep others away and call the emergency number"
+        },
+        {
+          "id": "b",
+          "text": "Check if it’s live"
+        },
+        {
+          "id": "c",
+          "text": "Move it with a dry wooden stick"
+        },
+        {
+          "id": "d",
+          "text": "Drive around it slowly"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "why": "High voltage can harm you without touching it."
+    },
+    {
+      "id": "final-exam-q30",
+      "topicId": "electric-shock",
+      "type": "single",
+      "text": "After the person is safe, what happens to the device that caused the shock?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Someone takes it home to fix"
+        },
+        {
+          "id": "b",
+          "text": "It is used again carefully"
+        },
+        {
+          "id": "c",
+          "text": "It is marked “Do not use” and reported"
+        },
+        {
+          "id": "d",
+          "text": "It goes back in the cupboard"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "why": "So nobody else gets hurt."
+    },
+    {
+      "id": "final-exam-q31",
+      "topicId": "ladders",
+      "type": "single",
+      "text": "You need to change one light bulb in a 3 m ceiling. What is suitable?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A stack of boxes"
+        },
+        {
+          "id": "b",
+          "text": "A swivel chair"
+        },
+        {
+          "id": "c",
+          "text": "A checked stepladder of the right height"
+        },
+        {
+          "id": "d",
+          "text": "A chair on a desk"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "why": "A short, light job suits a ladder of the right height."
+    },
+    {
+      "id": "final-exam-q32",
+      "topicId": "ladders",
+      "type": "single",
+      "text": "You need to paint a high wall for two days. What do you ask for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A chair and a long brush"
+        },
+        {
+          "id": "b",
+          "text": "Two ladders tied together"
+        },
+        {
+          "id": "c",
+          "text": "The tallest ladder"
+        },
+        {
+          "id": "d",
+          "text": "A platform or mobile tower"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "why": "Long jobs need a platform, not a ladder."
+    },
+    {
+      "id": "final-exam-q33",
+      "topicId": "ladders",
+      "type": "single",
+      "text": "The only ladder in the store has a cracked rung. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mark it “Do not use”, report it and wait for another one"
+        },
+        {
+          "id": "b",
+          "text": "Skip that rung"
+        },
+        {
+          "id": "c",
+          "text": "Tape the rung"
+        },
+        {
+          "id": "d",
+          "text": "Ask someone to hold it"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "why": "A damaged ladder goes out of use."
+    },
+    {
+      "id": "final-exam-q34",
+      "topicId": "ladders",
+      "type": "single",
+      "text": "A leaning ladder reaches 8 metres up a wall. How far from the wall should its feet be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Against the wall"
+        },
+        {
+          "id": "b",
+          "text": "1 metre"
+        },
+        {
+          "id": "c",
+          "text": "2 metres"
+        },
+        {
+          "id": "d",
+          "text": "4 metres"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "why": "1 out for every 4 up: 8 ÷ 4 = 2."
+    },
+    {
+      "id": "final-exam-q35",
+      "topicId": "ladders",
+      "type": "single",
+      "text": "You set up a stepladder behind a door that opens towards you. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask people to knock"
+        },
+        {
+          "id": "b",
+          "text": "Nothing"
+        },
+        {
+          "id": "c",
+          "text": "Lock the door or put up a sign and keep the area clear"
+        },
+        {
+          "id": "d",
+          "text": "Work quickly"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "why": "A door hitting the ladder can knock you off."
+    },
+    {
+      "id": "final-exam-q36",
+      "topicId": "ladders",
+      "type": "single",
+      "text": "You are on a ladder and the last bit of the job is just out of reach. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lean out a little"
+        },
+        {
+          "id": "b",
+          "text": "Climb down and move the ladder"
+        },
+        {
+          "id": "c",
+          "text": "Ask someone to push the ladder while you are on it"
+        },
+        {
+          "id": "d",
+          "text": "Stand on tiptoe on the top step"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "why": "Keep your belt buckle between the stiles."
+    },
+    {
+      "id": "final-exam-q37",
+      "topicId": "ladders",
+      "type": "single",
+      "text": "You need to carry a toolbox up a ladder. How?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Under your arm"
+        },
+        {
+          "id": "b",
+          "text": "In one hand while climbing"
+        },
+        {
+          "id": "c",
+          "text": "On your shoulder"
+        },
+        {
+          "id": "d",
+          "text": "Keep both hands free – use a tool belt, or have it passed up"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "why": "Three points of contact need free hands."
+    },
+    {
+      "id": "final-exam-q38",
+      "topicId": "platforms",
+      "type": "single",
+      "text": "A scaffold has a red tag. A colleague says, “It’s fine, I used it yesterday.” What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use it"
+        },
+        {
+          "id": "b",
+          "text": "Use it for a short time"
+        },
+        {
+          "id": "c",
+          "text": "Remove the tag"
+        },
+        {
+          "id": "d",
+          "text": "Don’t use it and report it"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "why": "A red tag means it is not safe to use."
+    },
+    {
+      "id": "final-exam-q39",
+      "topicId": "platforms",
+      "type": "single",
+      "text": "A guardrail on a platform is missing on one side. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Put a box there"
+        },
+        {
+          "id": "b",
+          "text": "Work on the other side"
+        },
+        {
+          "id": "c",
+          "text": "Don’t use it; report it so a competent person fixes it"
+        },
+        {
+          "id": "d",
+          "text": "Tie a rope across"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "why": "Every open side needs a guardrail."
+    },
+    {
+      "id": "final-exam-q40",
+      "topicId": "platforms",
+      "type": "single",
+      "text": "You can’t reach the top of a window from a platform. A colleague hands you a stepladder to put on it. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use it carefully"
+        },
+        {
+          "id": "b",
+          "text": "Refuse – never add a ladder on a platform; ask for the right equipment"
+        },
+        {
+          "id": "c",
+          "text": "Put it on a box first"
+        },
+        {
+          "id": "d",
+          "text": "Use the guardrail instead"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "why": "This lifts you above the guardrails."
+    },
+    {
+      "id": "final-exam-q41",
+      "topicId": "platforms",
+      "type": "single",
+      "text": "A colleague wants to push a mobile tower to the next room while you stay on top. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only a short distance"
+        },
+        {
+          "id": "b",
+          "text": "No – I’ll climb down first"
+        },
+        {
+          "id": "c",
+          "text": "Lock two wheels first"
+        },
+        {
+          "id": "d",
+          "text": "Go slowly"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "why": "Nobody stays on a tower while it moves."
+    },
+    {
+      "id": "final-exam-q42",
+      "topicId": "fall-protection",
+      "type": "single",
+      "text": "You need to clean gutters. Which option is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Climbing onto the roof"
+        },
+        {
+          "id": "b",
+          "text": "A harness tied to a pipe"
+        },
+        {
+          "id": "c",
+          "text": "A ladder against the gutter"
+        },
+        {
+          "id": "d",
+          "text": "A long-handled tool from the ground"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "why": "Avoid working at height if you can."
+    },
+    {
+      "id": "final-exam-q43",
+      "topicId": "fall-protection",
+      "type": "single",
+      "text": "A roof job has an unprotected edge. What is the next choice after avoiding work at height?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A guardrail or barrier at the edge"
+        },
+        {
+          "id": "b",
+          "text": "Working very carefully"
+        },
+        {
+          "id": "c",
+          "text": "A sign"
+        },
+        {
+          "id": "d",
+          "text": "A harness"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "why": "Prevent the fall before limiting it."
+    },
+    {
+      "id": "final-exam-q44",
+      "topicId": "fall-protection",
+      "type": "single",
+      "text": "You are trained to use a harness. Where do you clip on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A ladder"
+        },
+        {
+          "id": "b",
+          "text": "An anchor point marked for fall protection"
+        },
+        {
+          "id": "c",
+          "text": "The scaffold guardrail"
+        },
+        {
+          "id": "d",
+          "text": "A water pipe"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "why": "Only approved anchors hold a falling person."
+    },
+    {
+      "id": "final-exam-q45",
+      "topicId": "fall-protection",
+      "type": "single",
+      "text": "A colleague falls from a stepladder and lies on the floor complaining of back pain. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Help them stand"
+        },
+        {
+          "id": "b",
+          "text": "Keep them still, call for help and stay with them"
+        },
+        {
+          "id": "c",
+          "text": "Move them to a sofa"
+        },
+        {
+          "id": "d",
+          "text": "Give them painkillers"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "why": "They may have a spine injury."
+    },
+    {
+      "id": "final-exam-q46",
+      "topicId": "labels",
+      "type": "single",
+      "text": "You find a cleaning product with a corrosion pictogram. What do you put on before using it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gloves and eye protection"
+        },
+        {
+          "id": "b",
+          "text": "Nothing"
+        },
+        {
+          "id": "c",
+          "text": "A coat"
+        },
+        {
+          "id": "d",
+          "text": "A dust mask only"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "why": "Corrosive products burn skin and eyes."
+    },
+    {
+      "id": "final-exam-q47",
+      "topicId": "labels",
+      "type": "single",
+      "text": "Two products: one says “Danger”, the other “Warning”. Which is more hazardous?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Neither is hazardous"
+        },
+        {
+          "id": "b",
+          "text": "They are the same"
+        },
+        {
+          "id": "c",
+          "text": "The one that says “Danger”"
+        },
+        {
+          "id": "d",
+          "text": "The one that says “Warning”"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "why": "“Danger” is for the more serious hazards."
+    },
+    {
+      "id": "final-exam-q48",
+      "topicId": "labels",
+      "type": "single",
+      "text": "A colleague got a product in their eye. Where do you look for first-aid advice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The supplier’s website"
+        },
+        {
+          "id": "b",
+          "text": "Section 1 of the safety data sheet"
+        },
+        {
+          "id": "c",
+          "text": "Section 4 of the safety data sheet – while rinsing starts at once"
+        },
+        {
+          "id": "d",
+          "text": "The price label"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "why": "Rinse first; section 4 gives the full first aid."
+    },
+    {
+      "id": "final-exam-q49",
+      "topicId": "labels",
+      "type": "single",
+      "text": "You need to know which gloves to buy for a new product. Where do you look?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Section 14"
+        },
+        {
+          "id": "b",
+          "text": "Section 2"
+        },
+        {
+          "id": "c",
+          "text": "Section 8 of the safety data sheet"
+        },
+        {
+          "id": "d",
+          "text": "Any glove will do"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "why": "Section 8 names the protective equipment."
+    },
+    {
+      "id": "final-exam-q50",
+      "topicId": "storage",
+      "type": "single",
+      "text": "A colleague pours cleaner into an empty water bottle to take to another floor. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fine for a short trip"
+        },
+        {
+          "id": "b",
+          "text": "Don’t – use a proper container and label it"
+        },
+        {
+          "id": "c",
+          "text": "Write “not water” on it"
+        },
+        {
+          "id": "d",
+          "text": "Put it in a bag"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "why": "Someone could drink it by mistake."
+    },
+    {
+      "id": "final-exam-q51",
+      "topicId": "storage",
+      "type": "single",
+      "text": "A colleague wants to mix bleach with an acid toilet cleaner for a stronger effect. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only with the window open"
+        },
+        {
+          "id": "b",
+          "text": "Good idea"
+        },
+        {
+          "id": "c",
+          "text": "Only a little"
+        },
+        {
+          "id": "d",
+          "text": "Don’t – it can release toxic gas"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "why": "Never mix products."
+    },
+    {
+      "id": "final-exam-q52",
+      "topicId": "storage",
+      "type": "multiple",
+      "text": "A store has flammable and corrosive products on the same shelf next to a radiator. What is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chemicals should be kept away from heat"
+        },
+        {
+          "id": "b",
+          "text": "Different hazards should be stored apart"
+        },
+        {
+          "id": "c",
+          "text": "The shelf is the wrong colour"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "why": "Store apart, cool, dry and ventilated."
+    },
+    {
+      "id": "final-exam-q53",
+      "topicId": "storage",
+      "type": "single",
+      "text": "You dilute a concentrate. Which order is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both at once"
+        },
+        {
+          "id": "b",
+          "text": "Product first, then water"
+        },
+        {
+          "id": "c",
+          "text": "Water first, then add the product"
+        },
+        {
+          "id": "d",
+          "text": "Doesn’t matter"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "why": "Adding product to water reduces splashes and heat."
+    },
+    {
+      "id": "final-exam-q54",
+      "topicId": "storage",
+      "type": "single",
+      "text": "You need to move five large bottles of cleaner to another building. How?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In a backpack"
+        },
+        {
+          "id": "b",
+          "text": "In your arms"
+        },
+        {
+          "id": "c",
+          "text": "On a trolley with raised edges, lids tight"
+        },
+        {
+          "id": "d",
+          "text": "Two at a time by hand"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "why": "Secure containers and use the right equipment."
+    },
+    {
+      "id": "final-exam-q55",
+      "topicId": "protective-equipment",
+      "type": "single",
+      "text": "You notice a small tear in your glove while pouring. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop, take the gloves off safely, wash your hands and use new gloves"
+        },
+        {
+          "id": "b",
+          "text": "Pour with the other hand"
+        },
+        {
+          "id": "c",
+          "text": "Finish quickly"
+        },
+        {
+          "id": "d",
+          "text": "Put tape over it"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "why": "The chemical may be getting through."
+    },
+    {
+      "id": "final-exam-q56",
+      "topicId": "protective-equipment",
+      "type": "single",
+      "text": "In what order do you take off your apron, goggles and gloves?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Apron and goggles first, gloves last, then wash your hands"
+        },
+        {
+          "id": "b",
+          "text": "All at the same time"
+        },
+        {
+          "id": "c",
+          "text": "Goggles last"
+        },
+        {
+          "id": "d",
+          "text": "Gloves first"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "why": "Gloves protect your hands while you remove the rest."
+    },
+    {
+      "id": "final-exam-q57",
+      "topicId": "spills",
+      "type": "single",
+      "text": "A one-litre bottle of a known diluted cleaner spills in the storeroom. You are trained. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cover it with paper"
+        },
+        {
+          "id": "b",
+          "text": "Mop it with water"
+        },
+        {
+          "id": "c",
+          "text": "Leave it to evaporate"
+        },
+        {
+          "id": "d",
+          "text": "Warn others, put on protection, contain and absorb it with the spill kit, report it"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "why": "A small, known spill can be cleaned by a trained person."
+    },
+    {
+      "id": "final-exam-q58",
+      "topicId": "spills",
+      "type": "single",
+      "text": "An unknown liquid is leaking from a drum and there is a strong smell. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cover it with a coat"
+        },
+        {
+          "id": "b",
+          "text": "Smell it to identify it"
+        },
+        {
+          "id": "c",
+          "text": "Leave the area, keep others away and call for help"
+        },
+        {
+          "id": "d",
+          "text": "Clean it up quickly"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "why": "Unknown and fuming spills need trained responders."
+    },
+    {
+      "id": "final-exam-q59",
+      "topicId": "spills",
+      "type": "single",
+      "text": "A chemical splashes on a colleague’s leg through their trousers. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Remove the contaminated clothing and rinse the skin with running water for at least 15 minutes"
+        },
+        {
+          "id": "b",
+          "text": "Wipe the trousers"
+        },
+        {
+          "id": "c",
+          "text": "Put cream on it"
+        },
+        {
+          "id": "d",
+          "text": "Wait to see if it hurts"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "why": "Clothing keeps the chemical on the skin."
+    },
+    {
+      "id": "final-exam-q60",
+      "topicId": "spills",
+      "type": "single",
+      "text": "Responders arrive for a chemical injury. What do you give them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The empty bottle without a label"
+        },
+        {
+          "id": "b",
+          "text": "The spill kit"
+        },
+        {
+          "id": "c",
+          "text": "The label or safety data sheet of the product"
+        },
+        {
+          "id": "d",
+          "text": "Nothing"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "why": "They need to know exactly what the chemical is."
+    }
+  ]
+}

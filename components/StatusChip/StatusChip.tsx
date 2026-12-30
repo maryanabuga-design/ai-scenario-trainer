@@ -1,65 +1,23 @@
-import type { ReactNode } from "react";
+import { Check, CircleAlert, Clock, type LucideIcon } from "lucide-react";
 
-/**
- * The one status chip (DESIGN.md: One status chip for the whole app): a pill 24px high with 10px side
- * padding, 13px semi-bold text and NO icon. The text is always the status word. Only three tones
- * exist: positive, attention and neutral; each screen maps its own statuses to them below.
- */
-export type StatusTone = "positive" | "attention" | "neutral";
-
-const tones: Record<StatusTone, string> = {
-  positive: "bg-status-success-bg text-status-success-ink",
-  attention: "bg-status-attention-bg text-status-attention-ink",
-  neutral: "bg-chip-neutral-bg text-chip-neutral-ink",
+const levels = {
+  blocking: { look: "border-status-blocking-border bg-status-blocking-bg text-status-blocking-text", Icon: CircleAlert },
+  warning: { look: "border-status-warning-border bg-status-warning-bg text-status-warning-text", Icon: CircleAlert },
+  neutral: { look: "border-status-neutral-border bg-status-neutral-bg text-status-neutral-text", Icon: Clock },
+  done: { look: "border-status-done-border bg-status-done-bg text-status-done-text", Icon: Check },
+  "on-track": { look: "border-status-on-track-border bg-status-on-track-bg text-status-on-track-text", Icon: Check },
+  permission: { look: "border-status-permission-border bg-status-permission-bg text-status-permission-text", Icon: Clock },
 };
 
-/** Ready is positive, Needs attention attention, Almost ready and Not started neutral. */
-export const studentTone = {
-  ready: "positive",
-  needs: "attention",
-  almost: "neutral",
-  "not-started": "neutral",
-} as const satisfies Record<string, StatusTone>;
+export type StatusLevel = keyof typeof levels;
 
-/** Passed is positive, Not passed and Missed attention, In progress and Not started neutral. */
-export const examTone = {
-  passed: "positive",
-  "not-passed": "attention",
-  missed: "attention",
-  "in-progress": "neutral",
-  "not-started": "neutral",
-} as const satisfies Record<string, StatusTone>;
-
-/** A material: Ready is positive, Failed attention, Processing neutral. */
-export const materialTone = {
-  ready: "positive",
-  failed: "attention",
-  processing: "neutral",
-} as const satisfies Record<string, StatusTone>;
-
-export const materialLabel = {
-  ready: "Ready",
-  processing: "Processing",
-  failed: "Failed",
-} as const;
-
-export function StatusChip({
-  tone,
-  value,
-  children,
-}: {
-  tone: StatusTone;
-  /** The status key, for tests and the screen review (`data-status-chip`). */
-  value: string;
-  /** The status word. */
-  children: ReactNode;
-}) {
+/** `icon` takes the place of the usual icon of the level. */
+export function StatusChip({ level, icon, children }: { level: StatusLevel; icon?: LucideIcon; children: string }) {
+  const { look, Icon: LevelIcon } = levels[level];
+  const Icon = icon ?? LevelIcon;
   return (
-    <span
-      data-status-chip={value}
-      data-tone={tone}
-      className={`type-chip inline-flex h-6 w-fit shrink-0 items-center rounded-full px-2.5 whitespace-nowrap ${tones[tone]}`}
-    >
+    <span className={`inline-flex items-center gap-1 rounded-chip border px-2 py-0.5 text-micro whitespace-nowrap ${look}`}>
+      <Icon aria-hidden size={12} strokeWidth={2} />
       {children}
     </span>
   );

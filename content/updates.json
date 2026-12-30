@@ -1,0 +1,12 @@
+{
+  "readBefore": "2026-12-16T18:00:00",
+  "questionCheckAt": "2026-12-17T11:40:00",
+  "news": [
+    {
+      "id": "question-files",
+      "title": "You can now check a file with questions",
+      "text": "Fill in the template and see what to fix before your students get the questions.",
+      "at": "2026-12-16T09:00:00"
+    }
+  ]
+}

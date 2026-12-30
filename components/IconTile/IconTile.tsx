@@ -1,50 +1,41 @@
-import type { ReactNode } from "react";
+import type { LucideIcon } from "lucide-react";
 
 const tones = {
-  /** The one neutral icon tile (DESIGN.md: One icon tile): the lighter sand, the icon in the text colour. */
-  neutral: "bg-chip-neutral-bg",
-  attention: "bg-status-attention-bg text-status-attention-ink",
-  success: "bg-status-success-bg text-status-success-ink",
-} as const;
+  neutral: "bg-surface-muted text-text",
+  /** On the page background. */
+  white: "bg-surface text-text",
+  black: "bg-text text-text-on-dark",
+  lesson: "bg-type-lesson-bg text-type-lesson-icon",
+  scenario: "bg-type-scenario-bg text-type-scenario-icon",
+  blocking: "bg-status-blocking-bg text-status-blocking-text",
+  warning: "bg-status-warning-bg text-status-warning-text",
+  done: "bg-status-done-bg text-status-done-text",
+  "on-track": "bg-status-on-track-bg text-status-on-track-text",
+  permission: "bg-status-permission-bg text-status-permission-text",
+};
 
-/** The two sizes of the neutral tile: 48px (rows and cards) and 40px (compact rows); radius 14, icon 24px. */
 const sizes = {
-  default: "h-12 w-12 rounded-[14px] [&_svg]:h-6 [&_svg]:w-6",
-  compact: "h-10 w-10 rounded-[14px] [&_svg]:h-6 [&_svg]:w-6",
-  /** The round summary row (DESIGN.md: Import summary card: round tiles and padding): 36px circle, 18px icon, muted ink. */
-  round: "h-9 w-9 rounded-full text-icon-muted [&_svg]:h-[18px] [&_svg]:w-[18px]",
-} as const;
+  32: { tile: "size-8 rounded-nav", icon: 18 },
+  36: { tile: "size-9 rounded-nav", icon: 18 },
+  40: { tile: "size-10 rounded-control", icon: 20 },
+  44: { tile: "size-11 rounded-control", icon: 20 },
+  48: { tile: "size-12 rounded-control", icon: 20 },
+  64: { tile: "size-16 rounded-card", icon: 28 },
+};
 
-/**
- * The one icon tile (DESIGN.md: One icon tile). Neutral tiles take a `size` ("default" 48px or
- * "compact" 40px) and have one look everywhere: sand background, radius 14, the icon at 24px in the
- * text colour. The "attention" (muted sand-gold) and "success" (muted sage) tones are the status
- * tiles and, like the large material tile, give their own size and shape with `className`.
- * The "round" size is the circle of the import summary rows and is used nowhere else.
- * Decorative: the name of the thing is next to it.
- */
+/** Decorative: the text next to it carries the meaning. Colour only for a status or a content type. */
 export function IconTile({
-  className = "",
-  children,
+  icon: Icon,
   tone = "neutral",
-  size,
-  tileId = "",
+  size = 40,
 }: {
-  className?: string;
-  children: ReactNode;
+  icon: LucideIcon;
   tone?: keyof typeof tones;
-  /** The standard neutral size; without it `className` gives the size (status tiles, the material tile). */
   size?: keyof typeof sizes;
-  /** For tests: the attribute `data-icon-tile` (empty by default). */
-  tileId?: string;
 }) {
   return (
-    <span
-      aria-hidden="true"
-      data-icon-tile={tileId}
-      className={`flex shrink-0 items-center justify-center ${tones[tone]} ${tone === "neutral" && size !== "round" ? "text-text" : ""} ${size ? sizes[size] : ""} ${className}`}
-    >
-      {children}
+    <span aria-hidden className={`flex shrink-0 items-center justify-center ${sizes[size].tile} ${tones[tone]}`}>
+      <Icon size={sizes[size].icon} strokeWidth={1.5} />
     </span>
   );
 }
