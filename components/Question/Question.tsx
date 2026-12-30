@@ -1,7 +1,10 @@
 import { Check, X } from "lucide-react";
-import { OptionCard, OptionResultCard, type OptionResult } from "@/components/OptionCard/OptionCard";
+import { OptionCard, optionBorder, OptionResultCard, thick, thin, type OptionResult } from "@/components/OptionCard/OptionCard";
 import type { Question } from "@/lib/content";
 import { OrderInput } from "./OrderInput";
+
+/** The word of a true/false option: level with the middle of the 72px card, and it stays there when a label comes below it. */
+const trueFalseText = "mt-[calc((4.5rem-1lh)/2)] text-heading";
 
 const letter = (index: number) => String.fromCharCode(65 + index);
 
@@ -48,10 +51,10 @@ export function QuestionInput({
         {options.map(({ id, text }) => (
           <label
             key={id}
-            className={`flex min-h-18 cursor-pointer items-center justify-center rounded-option bg-surface text-heading outline-offset-2 has-focus-visible:outline-2 has-focus-visible:outline-focus-ring ${answer.includes(id) ? "border-[1.5px] border-text" : "border border-border"}`}
+            className={`${optionBorder} flex min-h-18 cursor-pointer items-start justify-center bg-surface outline-offset-2 has-focus-visible:outline-2 has-focus-visible:outline-focus-ring ${answer.includes(id) ? `${thick} before:border-text` : `${thin} before:border-border`}`}
           >
             <input type="radio" name={name} checked={answer.includes(id)} onChange={() => onChange([id])} className="sr-only" />
-            {text}
+            <span className={trueFalseText}>{text}</span>
           </label>
         ))}
       </fieldset>
@@ -116,11 +119,11 @@ export function QuestionResult({ question, answer }: { question: Question; answe
           return (
             <li
               key={id}
-              className={`flex min-h-18 flex-col items-center justify-center gap-1 rounded-option ${right ? "border-[1.5px] border-answer-right bg-answer-right-bg" : chosen ? "border-[1.5px] border-answer-wrong bg-answer-wrong-bg" : "border border-border bg-surface text-text-subtle"}`}
+              className={`${optionBorder} flex min-h-18 flex-col items-center gap-1 pb-3 ${right ? `${thick} before:border-answer-right bg-answer-right-bg` : chosen ? `${thick} before:border-answer-wrong bg-answer-wrong-bg` : `${thin} before:border-border bg-surface text-text-subtle`}`}
             >
-              <span className="flex items-center gap-2 text-heading">
+              <span className={`relative ${trueFalseText}`}>
                 {(right || chosen) && (
-                  <Icon aria-hidden size={18} strokeWidth={2} className={right ? "text-answer-right" : "text-answer-wrong"} />
+                  <Icon aria-hidden size={18} strokeWidth={2} className={`absolute top-1/2 right-full mr-2 -translate-y-1/2 ${right ? "text-answer-right" : "text-answer-wrong"}`} />
                 )}
                 {text}
               </span>

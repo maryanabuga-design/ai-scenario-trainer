@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { findLesson, type Question } from "../lib/content";
+import { demoProgress } from "../lib/demo-progress";
 import { accessibilityProblems } from "./axe";
 import { signedIn } from "./student";
 
@@ -112,6 +113,29 @@ test("steps can be dragged into order", async ({ page }) => {
   await page.mouse.up();
   await expect(steps.nth(2)).toHaveAttribute("data-step", first.options[0].id);
   await expect(page.getByText("Tap its new place")).toBeHidden();
+});
+
+test("a scenario of a passed topic is one link with its state", async ({ page }) => {
+  const answers = { "smoke-in-the-corridor-s1": ["a"], "smoke-in-the-corridor-s2": ["a"] };
+  const scenarios = {
+    "smoke-in-the-corridor": { answers, answeredAt: 1 },
+    "headcount-at-the-assembly-point": { firstScore: { correct: 3, total: 4 }, doneAt: 1 },
+  };
+  await page.addInitScript((saved) => {
+    localStorage.setItem("scenario-trainer.progress.maryana", JSON.stringify({ version: 1, progress: saved }));
+  }, { ...demoProgress, scenarios });
+  await page.goto("/topics/evacuation");
+  const practise = page.getByRole("region", { name: "Practise again" });
+  await expect(practise.getByRole("button")).toHaveCount(0);
+  await expect(practise.getByRole("link")).toHaveCount(3);
+  await expect(practise.getByText("Scenario · 6 steps")).toBeVisible();
+  await expect(practise.getByText("In progress · step 3 of 5")).toBeVisible();
+  await expect(practise.getByText("Done · 3 of 4 correct")).toBeVisible();
+  await expect(practise.getByRole("link", { name: "Evacuating a crowded hall, scenario, 6 steps", exact: true })).toBeVisible();
+  await expect(practise.getByRole("link", { name: "Headcount at the assembly point, scenario, done, 3 of 4 correct", exact: true })).toBeVisible();
+  expect(await accessibilityProblems(page)).toEqual([]);
+  await practise.getByRole("link", { name: "Moving through smoke, scenario, in progress, step 3 of 5", exact: true }).click();
+  await expect(page).toHaveURL(/\/scenarios\/smoke-in-the-corridor$/);
 });
 
 test("a passed topic leads to the next one and an unknown address is not found", async ({ page }) => {

@@ -180,7 +180,8 @@ A tile or a photo at the start of a box has the same space on the left as above 
 - **Unread dot:** 7px black with a white edge, on the corner of the Messages and Notifications buttons. The button label says how many are unread.
 - **Message bubble:** radius 18 with a 6px corner on the sender's side, at most 300px wide. The instructor: white with a border, left. The student: black, right. The time is below in 12px.
 - **Note:** `--track` background, radius 16, a white icon tile, a 15/600 title and a 13px line; a chevron when it opens another screen.
-- **Option card (student):** white, radius 14, 1px `--border`; selected 1.5px black border; after Check the right/wrong answer colours with an icon and a label ("Your answer", "Correct answer").
+- **Topic row:** a lesson or a scenario in a topic: the whole card is one link on `--fill-secondary`, radius 16, padding 14, with a 44px white icon tile (black with a check when it is done), a 15/600 title, a 13px line with the state and a chevron at the end. A row never has a button inside.
+- **Option card (student):** white, radius 14, 1px `--border`; the marker stands level with the first line of the text, and both stay in place when a label makes the card higher; selected 1.5px black border; after Check the right/wrong answer colours with an icon and a label ("Your answer", "Correct answer").
 - **Bottom sheet:** white, radius 24 on top, a 36×4 handle (answer feedback has a 56px badge next to the title instead), over `--scrim`; used for answer feedback, hints and "Continue or start over". A sheet never opens another sheet.
 - **Dialog:** for leaving or finishing a test or exam; it states what happens to the attempt.
 - **Instructor dialog:** white, radius 24, padding 32, 480, 560 or 620px wide, over `--scrim-desktop`: a `title-2` title, text, and the buttons at the bottom right above a thin line.

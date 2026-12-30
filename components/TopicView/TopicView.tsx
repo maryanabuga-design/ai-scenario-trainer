@@ -1,10 +1,9 @@
 "use client";
 
-import { BookOpen, Check, ChevronRight, RotateCcw, Signpost } from "lucide-react";
+import { BookOpen, Check, ChevronRight, Signpost, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/Button/Button";
-import { IconTile } from "@/components/IconTile/IconTile";
 import { LearnScreen } from "@/components/LearnScreen/LearnScreen";
 import { PracticeButton } from "@/components/PracticeButton/PracticeButton";
 import { useStudent } from "@/components/StudentGate/StudentGate";
@@ -12,7 +11,8 @@ import { TopicPicture } from "@/components/TopicPicture/TopicPicture";
 import { courses, type Course, type Lesson, type Scenario, type Topic } from "@/lib/content";
 import { dayAndTimeInText } from "@/lib/dates";
 import { demoNow } from "@/lib/demo-date";
-import { topicTestStatus, type StudentProgress } from "@/lib/progress";
+import { answeredCount } from "@/lib/practice";
+import { topicTestStatus, type Practice, type StudentProgress } from "@/lib/progress";
 import { restartQuiz, restartScenario } from "@/lib/progress-store";
 import { lessonHref, quizHref, scenarioHref, scenarioPlayHref, testExtraHref, testHref, testRunHref, topicHref } from "@/lib/routes";
 import { percent } from "@/lib/scoring";
@@ -217,27 +217,64 @@ function LessonRow({ lesson, progress }: { lesson: Lesson; progress: StudentProg
     : readAt === undefined
       ? `Read + quiz · ${lesson.quiz.length} questions`
       : "Read · quiz not taken yet";
-  const Icon = score ? Check : BookOpen;
   return (
-    <Link
-      href={lessonHref(lesson.id)}
-      className="flex items-start gap-3 rounded-card bg-fill-secondary p-3.5 hover:bg-border-strong"
-    >
+    <TopicRow href={lessonHref(lesson.id)} icon={BookOpen} title={lesson.title} line={line} done={score !== undefined} chevron={score !== undefined}>
+      {lesson.minutes} min
+    </TopicRow>
+  );
+}
+
+/** One lesson or scenario of the topic: the whole card is the link. */
+function TopicRow({
+  href,
+  icon,
+  title,
+  line,
+  done,
+  chevron = true,
+  label,
+  children,
+}: {
+  href: string;
+  icon: LucideIcon;
+  title: string;
+  line: string;
+  done: boolean;
+  chevron?: boolean;
+  /** For screen readers, instead of the texts of the row. */
+  label?: string;
+  /** On the right, before the chevron. */
+  children?: ReactNode;
+}) {
+  const Icon = done ? Check : icon;
+  return (
+    <Link href={href} aria-label={label} className="flex items-start gap-3 rounded-card bg-fill-secondary p-3.5 hover:bg-border-strong">
       <span
         aria-hidden
-        className={`flex size-11 shrink-0 items-center justify-center rounded-control ${score ? "bg-text text-text-on-dark" : "bg-surface"}`}
+        className={`flex size-11 shrink-0 items-center justify-center rounded-control ${done ? "bg-text text-text-on-dark" : "bg-surface"}`}
       >
-        <Icon size={20} strokeWidth={score ? 2 : 1.5} />
+        <Icon size={20} strokeWidth={done ? 2 : 1.5} />
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-1">
-        <span className="text-body font-semibold">{lesson.title}</span>
+        <span className="text-body font-semibold">{title}</span>
         <span className="text-caption text-text-muted">{line}</span>
       </span>
-      <span className="self-center text-caption whitespace-nowrap text-text-muted">{lesson.minutes} min</span>
-      {score && <ChevronRight aria-hidden size={18} strokeWidth={1.5} className="shrink-0 self-center text-text-muted" />}
+      {children && <span className="self-center text-caption whitespace-nowrap text-text-muted">{children}</span>}
+      {chevron && <ChevronRight aria-hidden size={18} strokeWidth={1.5} className="shrink-0 self-center text-text-muted" />}
     </Link>
   );
 }
+
+/** What the row of a scenario says: an unfinished try comes before the score of the first one. */
+function scenarioState(scenario: Scenario, practice: Practice | undefined) {
+  const score = practice?.firstScore;
+  if (practice?.answers) return `In progress · step ${answeredCount(questionsOf(scenario), practice) + 1} of ${scenario.stepCount}`;
+  return score ? `Done · ${score.correct} of ${score.total} correct` : `Scenario · ${scenario.stepCount} steps`;
+}
+
+/** "Moving through smoke, scenario, in progress, step 3 of 6" */
+const scenarioLabel = (title: string, state: string) =>
+  `${title}, scenario, ${state.replace("Scenario · ", "").replace(" · ", ", ").toLowerCase()}`;
 
 /** Only for a passed topic: before that, the next step suggests the scenario. */
 function Scenarios({ topic, progress }: { topic: Topic; progress: StudentProgress }) {
@@ -247,28 +284,20 @@ function Scenarios({ topic, progress }: { topic: Topic; progress: StudentProgres
         Practise again
       </h2>
       <p className="mt-1 text-body-sm text-text-muted">Play a scenario, just for practice.</p>
-      <ul className="mt-3 divide-y divide-border overflow-hidden rounded-card-lg border border-border bg-surface">
+      <ul className="mt-3 flex flex-col gap-2.5">
         {topic.scenarios.map((scenario) => {
           const practice = progress.scenarios[scenario.id];
-          const score = practice?.firstScore;
-          const action = practice?.answers ? "Continue" : score ? "Play again" : "Play";
+          const state = scenarioState(scenario, practice);
           return (
-            <li key={scenario.id} className="flex items-center gap-3 px-3.5 py-3">
-              <IconTile icon={Signpost} />
-              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className="text-body font-semibold">{scenario.title}</span>
-                <span className="text-caption text-text-subtle">
-                  Scenario · {score ? `${score.correct} of ${score.total}` : `${scenario.stepCount} steps`}
-                </span>
-              </span>
-              <Link
+            <li key={scenario.id}>
+              <TopicRow
                 href={scenarioHref(scenario.id)}
-                aria-label={`${action}: ${scenario.title}`}
-                className="flex h-11 shrink-0 items-center gap-1.5 rounded-nav border border-border-input bg-surface px-3 text-body-sm font-medium hover:bg-surface-muted"
-              >
-                {action === "Play again" && <RotateCcw aria-hidden size={16} strokeWidth={1.75} />}
-                {action}
-              </Link>
+                icon={Signpost}
+                title={scenario.title}
+                line={state}
+                done={practice?.firstScore !== undefined}
+                label={scenarioLabel(scenario.title, state)}
+              />
             </li>
           );
         })}

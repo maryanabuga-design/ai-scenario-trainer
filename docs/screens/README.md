@@ -25,5 +25,6 @@ Taken on 29 December 2026 from the finished app. The numbers are the screen grou
 | The controls of a section in "Edit lesson" | [`section-controls/`](section-controls/) | 3 |
 | Before and after the fixes from the review on the phone, at 390px | [`phone-review/`](phone-review/) | 6 |
 | Before and after the new First aid cover and the pictures on Awards, at 390px | [`new-images/`](new-images/) | 3 |
+| Before and after the scenario rows of a topic and the marker of an answer option, at 390px; the answer sheet is hidden | [`scenario-rows/`](scenario-rows/) | 5 |
 
 `stage-2/` shows the foundation before the screens were built. The numbered pictures next to this file and `desktop/` show the version before the redesign.
