@@ -75,6 +75,7 @@ export function ScenarioEditor({ scenario, topic, base, onSaved }: { scenario?: 
             name="Step"
             rows={rows}
             titleOf={({ situation, question }) => situation.trim() || question.text || "Nothing written yet"}
+            deleteText={() => "Its situation, question and answers will be removed from this scenario."}
             openKey={openKey}
             onOpen={setOpenKey}
             onChange={setRows}

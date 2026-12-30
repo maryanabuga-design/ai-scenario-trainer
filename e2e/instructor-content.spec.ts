@@ -80,50 +80,72 @@ test("a lesson and a scenario are edited", async ({ page }) => {
   await page.goto(`${CONTENT}?scenario=evacuating-a-crowded-hall&edit=1`);
   await page.getByRole("button", { name: /^Step 3/ }).click();
   await page.getByLabel("Feedback the student sees after this choice").nth(1).fill("The hall is not safe.");
-  await page.getByRole("button", { name: "Actions for step 3" }).click();
-  await page.getByRole("menuitem", { name: "Move up" }).click();
-  await expect(page.getByRole("button", { name: "Actions for step 2" })).toBeFocused();
+  await page.getByRole("button", { name: "Reorder step 3" }).press("Space");
+  await page.keyboard.press("ArrowUp");
+  await page.keyboard.press("Space");
+  await expect(page.getByRole("button", { name: "Reorder step 2" })).toBeFocused();
   expect(await accessibilityProblems(page)).toEqual([]);
   await page.getByRole("button", { name: "Save changes" }).click();
   await expect(page.getByRole("status").getByText("Changes saved")).toBeVisible();
   await expect(page.getByRole("region", { name: "Evacuating a crowded hall" }).getByRole("listitem").nth(1)).toContainText("thin smoke");
 });
 
-test("sections are dragged, moved with the keyboard, deleted and put back", async ({ page }) => {
+test("sections are dragged, moved with the keyboard and deleted after a question", async ({ page }) => {
   await page.goto(`${SMOKE}&edit=1`);
   const sections = page.locator("[data-row]");
   const names = () => sections.evaluateAll((rows) => rows.map((row) => row.querySelector("h3")!.textContent!.replace(/^Section \d/, "")));
+  const handle = (place: number) => page.getByRole("button", { name: `Reorder section ${place}` });
   // all closed: every section shows its heading
   await page.getByRole("button", { name: /^Section 1/ }).click();
   const [first, second, third, fourth] = await names();
 
-  const from = (await sections.nth(0).locator("[title='Drag to reorder']").boundingBox())!;
+  const from = (await handle(1).boundingBox())!;
   const to = (await sections.nth(2).boundingBox())!;
   await page.mouse.move(from.x + 20, from.y + 20);
   await page.mouse.down();
   await page.mouse.move(to.x + 20, to.y + to.height - 5, { steps: 8 });
   await page.mouse.up();
   expect(await names()).toEqual([second, third, first, fourth]);
+  await expect(page.locator("[aria-pressed=true][aria-label^=Reorder]")).toHaveCount(0);
 
-  await page.getByRole("button", { name: "Actions for section 3" }).focus();
-  await page.keyboard.press("Enter");
-  await expect(page.getByRole("menuitem", { name: "Move up" })).toBeFocused();
+  // the arrow keys do nothing until it is picked up
+  await handle(3).focus();
+  await page.keyboard.press("ArrowUp");
+  expect(await names()).toEqual([second, third, first, fourth]);
+  await page.keyboard.press("Space");
+  await expect(page.getByText(/^Section 3 of 4 picked up/)).toBeAttached();
+  expect(await accessibilityProblems(page)).toEqual([]);
+  await page.keyboard.press("ArrowUp");
+  await expect(page.getByText("Place 2 of 4.")).toBeAttached();
+  await expect(handle(2)).toBeFocused();
+  await page.keyboard.press("ArrowUp");
+  await page.keyboard.press("ArrowUp");
+  await page.keyboard.press("Space");
+  await expect(page.getByText("Dropped. It is now section 1 of 4.")).toBeAttached();
+  expect(await names()).toEqual([first, second, third, fourth]);
+  await page.keyboard.press("Space");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Escape");
+  expect(await names()).toEqual([first, second, third, fourth]);
+
+  await page.getByRole("button", { name: /^Section 2/ }).click();
+  const remove = page.getByRole("button", { name: "Delete section" });
+  await remove.first().click();
+  const dialog = page.getByRole("dialog", { name: "Delete section 2?" });
+  await expect(dialog).toContainText(`“${second}” and its text will be removed from this lesson.`);
+  await expect(dialog.getByRole("button", { name: "Cancel" })).toBeFocused();
   expect(await accessibilityProblems(page)).toEqual([]);
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("button", { name: "Actions for section 2" })).toBeFocused();
-  expect(await names()).toEqual([second, first, third, fourth]);
-
-  // the open one comes back open, with what was written
-  await page.getByRole("button", { name: /^Section 2/ }).click();
-  await page.getByLabel("Heading").fill("My heading");
-  await page.getByRole("button", { name: "Actions for section 2" }).click();
-  await page.getByRole("menuitem", { name: "Delete" }).click();
-  await expect(page.getByText("Section deleted")).toBeVisible();
-  expect(await names()).toEqual([second, third, fourth]);
-  await page.getByRole("button", { name: "Undo" }).click();
-  await expect(page.getByLabel("Heading")).toHaveValue("My heading");
+  await expect(dialog).toBeHidden();
   await expect(sections).toHaveCount(4);
-  await expect(page.getByRole("button", { name: "Actions for section 2" })).toBeFocused();
+  await expect(remove).toBeFocused();
+  await remove.click();
+  await dialog.getByRole("button", { name: "Delete section" }).click();
+  await expect(page.getByText("Section deleted")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Undo" })).toHaveCount(0);
+  expect(await names()).toEqual([first, third, fourth]);
+  await expect(page.getByRole("button", { name: /^Section 2/ })).toBeFocused();
 });
 
 test("the list of lessons opens over the dialog", async ({ page }) => {
