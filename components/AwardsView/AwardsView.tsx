@@ -6,7 +6,7 @@ import Link from "next/link";
 import { BackButton } from "@/components/BackButton/BackButton";
 import { useStudent } from "@/components/StudentGate/StudentGate";
 import { TRAINING_TITLE } from "@/lib/assessment";
-import { awardsOf } from "@/lib/awards";
+import { awardsOf, type AwardImage } from "@/lib/awards";
 import { formatDayYear } from "@/lib/dates";
 import { demoNow } from "@/lib/demo-date";
 import { certificate } from "@/lib/progress";
@@ -18,7 +18,7 @@ export function AwardsView() {
   const now = demoNow();
   const current = certificate(progress, now);
   const earned = [
-    ...(current ? [{ ...current, title: TRAINING_TITLE, href: trainingAwardHref }] : []),
+    ...(current ? [{ ...current, title: TRAINING_TITLE, href: trainingAwardHref, image: undefined }] : []),
     ...awardsOf(id).map((award) => ({ ...award, href: awardHref(award.id) })),
   ];
   return (
@@ -47,8 +47,8 @@ export function AwardsView() {
           <p className="mt-2 text-body-sm text-text-muted">No certificates yet. The first one will be here.</p>
         ) : (
           <ul className="mt-3.5 grid grid-cols-2 gap-x-3.5 gap-y-6">
-            {earned.map(({ href, title, issuedAt, validUntil }) => (
-              <Badge key={href} href={href} title={title} text={`${formatDayYear(issuedAt)}${validUntil <= now ? " · expired" : ""}`} />
+            {earned.map(({ href, title, issuedAt, validUntil, image }) => (
+              <Badge key={href} href={href} title={title} image={image} text={`${formatDayYear(issuedAt)}${validUntil <= now ? " · expired" : ""}`} />
             ))}
           </ul>
         )}
@@ -57,19 +57,23 @@ export function AwardsView() {
   );
 }
 
-function Badge({ href, title, text, locked = false }: { href: string; title: string; text: string; locked?: boolean }) {
+function Badge({ href, title, text, image, locked = false }: { href: string; title: string; text: string; image?: AwardImage; locked?: boolean }) {
   return (
     <li>
       <Link href={href} className="flex flex-col gap-2.5 rounded-sheet text-center">
-        <span className="relative flex aspect-square w-full items-center justify-center rounded-sheet bg-track">
-          <Image
-            src="/images/badge-passed.png"
-            alt=""
-            width={256}
-            height={256}
-            loading="eager"
-            className={`size-[72%] object-contain ${locked ? "opacity-35 grayscale" : ""}`}
-          />
+        <span className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-sheet bg-track">
+          {image ? (
+            <Image src={image.src} alt={image.alt} fill loading="eager" sizes="200px" className="object-cover" />
+          ) : (
+            <Image
+              src="/images/badge-passed.png"
+              alt=""
+              width={256}
+              height={256}
+              loading="eager"
+              className={`size-[72%] object-contain ${locked ? "opacity-35 grayscale" : ""}`}
+            />
+          )}
           {locked && (
             <span className="absolute right-2.5 bottom-2.5 flex size-7.5 items-center justify-center rounded-full border-2 border-page bg-text-subtle text-text-on-dark">
               <Lock aria-hidden size={14} strokeWidth={1.75} />

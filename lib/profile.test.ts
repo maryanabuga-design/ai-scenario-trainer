@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { expect, it } from "vitest";
 import { awardIds, awardsOf } from "@/lib/awards";
 import { cleanProfile, isPhone } from "@/lib/profile";
@@ -24,6 +25,8 @@ it("lists earlier certificates, newest first and valid for 12 months", () => {
   expect(new Date(awards[0].validUntil).getFullYear()).toBe(2027);
   const now = new Date(2026, 11, 17, 12).getTime();
   expect(awards.filter((award) => award.validUntil <= now)).toHaveLength(4);
+  expect(awards.filter(({ image }) => image).map(({ title }) => title)).toEqual(["Fire extinguishers", "First aid at work"]);
+  expect(awards.every(({ image }) => !image || (image.alt && existsSync(`public${image.src}`)))).toBe(true);
   expect(awardsOf("maryana-invited")).toEqual([]);
   expect(new Set(awardIds).size).toBe(awardIds.length);
 });

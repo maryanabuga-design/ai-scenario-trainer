@@ -31,7 +31,7 @@ export function TopicView({ topicId }: { topicId: string }) {
   return (
     <LearnScreen back={{ href: "/materials", label: "Back to Materials" }}>
       <div className="mt-4">
-        <TopicPicture topicId={topic.id} course={course.id} eager />
+        <TopicPicture topicId={topic.id} course={course.id} eager header />
       </div>
       <p className="mt-4 text-caption text-text-subtle">{course.title} · topic</p>
       <h1 className="mt-0.5 text-title-1">{topic.title}</h1>

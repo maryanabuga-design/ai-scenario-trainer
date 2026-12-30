@@ -15,13 +15,13 @@ const pictures: Record<string, string> = {
 };
 
 /** Decorative: the topic name is always next to it. Without an illustration: an icon on the course colour. */
-export function TopicPicture({ topicId, course, eager = false, small = false }: { topicId: string; course: CourseId; eager?: boolean; /** 44px, in a list to choose from. */ small?: boolean }) {
+export function TopicPicture({ topicId, course, eager = false, small = false, header = false }: { topicId: string; course: CourseId; eager?: boolean; /** 44px, in a list to choose from. */ small?: boolean; /** At the top of the topic, not inside a card. */ header?: boolean }) {
   const picture = pictures[topicId];
   const Icon = course === "height" ? HardHat : FlaskConical;
   return (
     <div
       aria-hidden
-      className={`relative flex shrink-0 items-center justify-center overflow-hidden ${small ? "size-11 rounded-control" : "h-37.5 rounded-option"} ${courseLooks[course]}`}
+      className={`relative flex shrink-0 items-center justify-center overflow-hidden ${small ? "size-11 rounded-control" : header ? "h-37.5 rounded-card-lg" : "h-37.5 rounded-option"} ${courseLooks[course]}`}
     >
       {picture ? (
         <Image

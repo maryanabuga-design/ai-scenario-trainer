@@ -8,7 +8,7 @@ export const covers: Record<string, string> = {
   "scenario-smoke-in-corridor": "People walk to the exit below smoke under the ceiling",
   "scenario-assembly-point": "People wait at the assembly point while one of them turns back to the building",
   "topic-calling-for-help": "A person on the phone waves to two responders in a corridor",
-  "topic-first-aid": "A person kneels next to someone lying on their side",
+  "topic-first-aid": "A man in a mustard jacket takes supplies from a first aid cabinet next to a wall-mounted AED",
   "topic-flood": "A person carries a box down the stairs to a flooded floor",
   "electrical-frayed-cable": "A colleague looks at the damaged cable of a coffee machine",
   "topic-working-near-panels": "A person stands at a distance from an electrical panel",

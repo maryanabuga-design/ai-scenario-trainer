@@ -1,10 +1,13 @@
 import earlier from "@/content/awards.json";
 import { validUntil } from "@/lib/progress";
 
-/** A certificate of an earlier training. */
-export type Award = { id: string; title: string; number: string; issuedAt: number; validUntil: number };
+/** The picture on the tile of an award. Without one the tile has the badge. */
+export type AwardImage = { src: string; alt: string };
 
-type Prepared = { id: string; title: string; number: string; issuedAt: string };
+/** A certificate of an earlier training. */
+export type Award = { id: string; title: string; number: string; issuedAt: number; validUntil: number; image?: AwardImage };
+
+type Prepared = { id: string; title: string; number: string; issuedAt: string; image?: AwardImage };
 
 const prepared = earlier as Record<string, Prepared[]>;
 
