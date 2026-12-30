@@ -285,9 +285,9 @@ export function GiveAttemptDialog({
         </label>
         <textarea id={`${id}-note`} rows={2} maxLength={300} value={note} onChange={(event) => setNote(event.target.value)} className={`resize-y py-3 ${field}`} />
       </div>
-      <div className="flex items-center gap-3">
+      <div className="flex items-start gap-3">
         <IconTile icon={Bell} />
-        <p className="text-body-sm text-text-secondary">{firstName} gets a notification with these tasks. The attempt opens when they are done.</p>
+        <p className="flex min-h-10 items-center text-body-sm text-text-secondary">{firstName} gets a notification with these tasks. The attempt opens when they are done.</p>
       </div>
     </DesktopDialog>
   );

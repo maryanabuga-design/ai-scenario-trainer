@@ -88,13 +88,13 @@ export function UploadCheckView() {
             {`Adding to ${placeName(exampleFile.place)}`}
           </p>
         </div>
-        <div className="flex items-center gap-3 rounded-option bg-page p-4">
+        <div className="flex items-start gap-3 rounded-option bg-page p-4">
           <IconTile icon={FileText} tone="white" />
-          <p className="flex flex-1 flex-col gap-0.5">
+          <p className="flex min-h-10 min-w-0 flex-1 flex-col justify-center gap-0.5">
             <span className="text-body font-semibold">{exampleFile.name}</span>
             <span className="text-caption text-text-muted">{`${list.length} questions`}</span>
           </p>
-          <button type="button" aria-label="Remove the file" title="Remove the file" onClick={() => router.push(uploadHref)} className="flex size-11 items-center justify-center rounded-control hover:bg-surface-muted">
+          <button type="button" aria-label="Remove the file" title="Remove the file" onClick={() => router.push(uploadHref)} className="-my-0.5 flex size-11 shrink-0 items-center justify-center self-center rounded-control hover:bg-surface-muted">
             <Trash2 aria-hidden size={18} strokeWidth={1.75} />
           </button>
         </div>

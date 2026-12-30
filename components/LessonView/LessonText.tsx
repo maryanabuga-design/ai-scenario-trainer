@@ -33,9 +33,9 @@ export function LessonText({ lesson }: { lesson: Lesson }) {
           aria-labelledby="remember"
           className="mt-2.5 flex flex-col gap-3.5 rounded-card-lg border border-segment-off bg-track p-4.5"
         >
-          <div className="flex items-center gap-3">
+          <div className="flex items-start gap-3">
             <IconTile icon={Lightbulb} tone="white" />
-            <div className="flex flex-col">
+            <div className="flex min-h-10 flex-col justify-center">
               <h2 id="remember" className="text-heading text-text">
                 Remember
               </h2>

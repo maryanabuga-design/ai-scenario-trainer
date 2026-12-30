@@ -54,7 +54,7 @@ export function ExamsView() {
       />
       <PathCard progress={progress} passed={passed} total={total} />
       {!started && (
-        <div className="mt-3.5 flex items-center gap-3 rounded-card bg-track px-3.5 py-3">
+        <div className="mt-3.5 flex items-start gap-3 rounded-card bg-track px-3.5 py-3">
           <IconTile icon={BookOpen} tone="white" />
           <p className="text-body-sm">
             <strong className="font-semibold">Start with the lessons.</strong> Read all lessons in a topic to open its test.

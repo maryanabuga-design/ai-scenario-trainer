@@ -159,9 +159,9 @@ export function AddContentDialog({ open, exam, first, lessonId, onClose }: { ope
             <Download aria-hidden size={16} strokeWidth={1.75} />
             Download the template
           </a>
-          <p className="flex items-center gap-3 text-body-sm text-text-secondary">
+          <p className="flex items-start gap-3 text-body-sm text-text-secondary">
             <IconTile icon={Shield} />
-            New content goes live as soon as you publish it.
+            <span className="flex min-h-10 items-center">New content goes live as soon as you publish it.</span>
           </p>
         </div>
       )}
