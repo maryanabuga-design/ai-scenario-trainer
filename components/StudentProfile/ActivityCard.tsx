@@ -23,17 +23,24 @@ export function ActivityCard({ student, now }: { student: GroupStudent; now: num
   return (
     <ProfileCard icon={Activity} title="Activity" text={`What ${student.firstName} did in the app, newest first.`}>
       {events.length === 0 && <p className="text-body-sm text-text-secondary">Nothing yet.</p>}
-      <ul>
-        {(all ? events : events.slice(0, FIRST)).map(({ key, kind, text, at }) => (
-          <li key={key} className="flex items-start gap-3 border-t border-border py-2.5 first:border-t-0">
-            <IconTile icon={looks[kind].icon} tone={looks[kind].tone} size={32} />
-            <span className="flex min-w-0 flex-col gap-px">
-              <span className="text-body-sm">{text}</span>
-              <span className="text-micro font-normal text-text-subtle">{dayName(at, now)}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
+      {events.length > 0 && (
+        <ul
+          aria-label="Activity"
+          // the keyboard scrolls the list too
+          tabIndex={0}
+          className="max-h-[480px] overflow-y-auto pr-3 scrollbar-visible"
+        >
+          {(all ? events : events.slice(0, FIRST)).map(({ key, kind, text, at }) => (
+            <li key={key} className="flex items-start gap-3 border-t border-border py-2.5 first:border-t-0">
+              <IconTile icon={looks[kind].icon} tone={looks[kind].tone} size={32} />
+              <span className="flex min-w-0 flex-col gap-px">
+                <span className="text-body-sm">{text}</span>
+                <span className="text-micro font-normal text-text-subtle">{dayName(at, now)}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
       {events.length > FIRST && (
         <Button variant="secondary" size="desktop" wide aria-expanded={all} onClick={() => setAll(!all)}>
           {all ? "Show less" : `Show all ${events.length}`}

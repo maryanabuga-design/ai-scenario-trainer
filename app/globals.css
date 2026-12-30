@@ -350,6 +350,25 @@ button:not(:disabled) {
 }
 
 /* In the base layer, so a component can change its ring. */
+/* A scrollbar that stays on the screen, also where the system hides it until something scrolls. */
+@utility scrollbar-visible {
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  &::-webkit-scrollbar-track {
+    border-radius: 4px;
+    background: var(--track);
+  }
+  &::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background: var(--border-control);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-color: var(--border-control) var(--track);
+    scrollbar-width: thin;
+  }
+}
+
 @layer base {
   :focus-visible {
     outline: 2px solid var(--focus-ring);

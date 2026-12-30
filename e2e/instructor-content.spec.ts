@@ -80,12 +80,68 @@ test("a lesson and a scenario are edited", async ({ page }) => {
   await page.goto(`${CONTENT}?scenario=evacuating-a-crowded-hall&edit=1`);
   await page.getByRole("button", { name: /^Step 3/ }).click();
   await page.getByLabel("Feedback the student sees after this choice").nth(1).fill("The hall is not safe.");
-  await page.getByRole("button", { name: "Move up" }).click();
-  await expect(page.getByRole("heading", { name: "Step 2", exact: true })).toBeFocused();
+  await page.getByRole("button", { name: "Actions for step 3" }).click();
+  await page.getByRole("menuitem", { name: "Move up" }).click();
+  await expect(page.getByRole("button", { name: "Actions for step 2" })).toBeFocused();
   expect(await accessibilityProblems(page)).toEqual([]);
   await page.getByRole("button", { name: "Save changes" }).click();
   await expect(page.getByRole("status").getByText("Changes saved")).toBeVisible();
   await expect(page.getByRole("region", { name: "Evacuating a crowded hall" }).getByRole("listitem").nth(1)).toContainText("thin smoke");
+});
+
+test("sections are dragged, moved with the keyboard, deleted and put back", async ({ page }) => {
+  await page.goto(`${SMOKE}&edit=1`);
+  const sections = page.locator("[data-row]");
+  const names = () => sections.evaluateAll((rows) => rows.map((row) => row.querySelector("h3")!.textContent!.replace(/^Section \d/, "")));
+  // all closed: every section shows its heading
+  await page.getByRole("button", { name: /^Section 1/ }).click();
+  const [first, second, third, fourth] = await names();
+
+  const from = (await sections.nth(0).locator("[title='Drag to reorder']").boundingBox())!;
+  const to = (await sections.nth(2).boundingBox())!;
+  await page.mouse.move(from.x + 20, from.y + 20);
+  await page.mouse.down();
+  await page.mouse.move(to.x + 20, to.y + to.height - 5, { steps: 8 });
+  await page.mouse.up();
+  expect(await names()).toEqual([second, third, first, fourth]);
+
+  await page.getByRole("button", { name: "Actions for section 3" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("menuitem", { name: "Move up" })).toBeFocused();
+  expect(await accessibilityProblems(page)).toEqual([]);
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "Actions for section 2" })).toBeFocused();
+  expect(await names()).toEqual([second, first, third, fourth]);
+
+  // the open one comes back open, with what was written
+  await page.getByRole("button", { name: /^Section 2/ }).click();
+  await page.getByLabel("Heading").fill("My heading");
+  await page.getByRole("button", { name: "Actions for section 2" }).click();
+  await page.getByRole("menuitem", { name: "Delete" }).click();
+  await expect(page.getByText("Section deleted")).toBeVisible();
+  expect(await names()).toEqual([second, third, fourth]);
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(page.getByLabel("Heading")).toHaveValue("My heading");
+  await expect(sections).toHaveCount(4);
+  await expect(page.getByRole("button", { name: "Actions for section 2" })).toBeFocused();
+});
+
+test("the list of lessons opens over the dialog", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 800 });
+  await page.goto(CONTENT);
+  await page.getByRole("button", { name: "Add content" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Continue" }).click();
+  await dialog.getByRole("combobox", { name: /Which lesson/ }).click();
+  for (const option of await dialog.getByRole("option").all()) {
+    const seen = await option.evaluate((row) => {
+      const { x, y, width, height } = row.getBoundingClientRect();
+      return row.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+    });
+    expect(seen).toBe(true);
+  }
+  await dialog.getByRole("option", { name: "Checking the route" }).click();
+  await expect(dialog.getByRole("combobox", { name: /Which lesson/ })).toContainText("Checking the route");
 });
 
 test("a new lesson with a quiz question reaches the student", async ({ page }) => {

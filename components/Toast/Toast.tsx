@@ -4,6 +4,8 @@ import { Check, X } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
 
 const SHOWN_FOR_MS = 6000;
+/** There is time to reach its button. */
+const WITH_ACTION_MS = 10_000;
 
 const places = {
   /** Above the bottom navigation, inside the phone column. */
@@ -32,7 +34,7 @@ export function Toast({
 }) {
   useEffect(() => {
     if (!message) return;
-    const timer = setTimeout(onClose, SHOWN_FOR_MS);
+    const timer = setTimeout(onClose, message.action ? WITH_ACTION_MS : SHOWN_FOR_MS);
     return () => clearTimeout(timer);
   }, [message, onClose]);
 

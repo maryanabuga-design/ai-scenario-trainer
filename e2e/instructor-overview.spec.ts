@@ -79,6 +79,8 @@ test("invites more students and sends invites again", async ({ page }) => {
 
 test("shows a new update once", async ({ page }) => {
   const update = page.getByRole("status").filter({ hasText: "Dario Pell used all attempts on the final exam" });
+  const actions = await Promise.all(["Give one more attempt", "Open student"].map((name) => update.getByRole("button", { name }).boundingBox()));
+  expect(actions[0]!.y).toBe(actions[1]!.y);
   await update.getByRole("button", { name: "Open student" }).click();
   await expect(page.getByRole("dialog", { name: "Dario Pell" })).toBeVisible();
   await page.reload();
