@@ -2,6 +2,7 @@
 
 import { GripVertical } from "lucide-react";
 import { useRef, useState, type PointerEvent } from "react";
+import { firstLine } from "@/components/OptionCard/OptionCard";
 import type { Question } from "@/lib/content";
 
 /** How far a pointer moves before it is a drag and not a tap. */
@@ -118,16 +119,16 @@ export function OrderInput({
                 type="button"
                 aria-pressed={picked === id}
                 onClick={({ detail }) => tap(id, index, detail > 0)}
-                className={`flex min-h-14 w-full items-center gap-2.5 rounded-option bg-surface py-3 pr-4 pl-3 text-left text-body ${active ? "border-[1.5px] border-text shadow-toast" : "border border-border"}`}
+                className={`flex min-h-14 w-full items-start gap-2.5 rounded-option bg-surface py-3.25 pr-4 pl-3 text-left text-body ${active ? "border-[1.5px] border-text shadow-toast" : "border border-border"}`}
               >
-                <span aria-hidden data-handle className="-my-3 -mr-2 -ml-3 flex w-12 shrink-0 cursor-grab touch-none items-center justify-center self-stretch text-text-subtle">
+                <span aria-hidden data-handle className="-my-3.25 -mr-2 -ml-3 flex w-12 shrink-0 cursor-grab touch-none items-center justify-center self-stretch text-text-subtle">
                   <GripVertical size={18} strokeWidth={1.75} />
                 </span>
                 <span className="flex size-7 shrink-0 items-center justify-center rounded-tile bg-surface-muted text-caption font-semibold">
                   {(dragged ? drag.to : index + shift) + 1}
                 </span>
-                <span className="flex-1">{textOf(id)}</span>
-                {picked === id && <span className="shrink-0 text-micro text-text-secondary">Tap its new place</span>}
+                <span className={`flex-1 ${firstLine}`}>{textOf(id)}</span>
+                {picked === id && <span className="flex min-h-7 shrink-0 items-center text-micro text-text-secondary">Tap its new place</span>}
               </button>
             </li>
           );

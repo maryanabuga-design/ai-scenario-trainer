@@ -1,12 +1,12 @@
 "use client";
 
-import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { InfoLink } from "@/components/HowItWorks/HowItWorks";
 import { ProgressBar } from "@/components/ProgressBar/ProgressBar";
 import { ScenarioPicture } from "@/components/ScenarioPicture/ScenarioPicture";
 import { useStudent } from "@/components/StudentGate/StudentGate";
 import { TabHeader } from "@/components/TabHeader/TabHeader";
+import { RowChevron, TileRow } from "@/components/TileRow/TileRow";
 import { courses, findCourse, type CourseId, type Scenario } from "@/lib/content";
 import { answeredCount } from "@/lib/practice";
 import type { Practice } from "@/lib/progress";
@@ -52,15 +52,13 @@ function ScenarioCard({ scenario, course, practice }: { scenario: Scenario; cour
   return (
     <Link
       href={scenarioHref(id)}
-      className="flex items-center gap-3.5 rounded-card-lg border border-border bg-surface p-3 hover:bg-surface-muted"
+      className="flex items-start gap-3.5 rounded-card-lg border border-border bg-surface p-3 hover:bg-surface-muted"
     >
-      <ScenarioPicture scenarioId={id} course={course} size="list" />
-      <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+      <TileRow tile={<ScenarioPicture scenarioId={id} course={course} size="list" />} height={64} gap="gap-1.5" end={<RowChevron />}>
         <span className="truncate text-body-lg leading-snug font-semibold">{title}</span>
         <ProgressBar label={`${title} progress`} percent={percent} fill={course} />
         <span className="text-caption text-text-subtle">{line}</span>
-      </span>
-      <ChevronRight aria-hidden size={18} strokeWidth={1.5} className="shrink-0 text-text-subtle" />
+      </TileRow>
     </Link>
   );
 }

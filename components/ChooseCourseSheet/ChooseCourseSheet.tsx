@@ -2,6 +2,7 @@ import { Check } from "lucide-react";
 import { BottomSheet } from "@/components/BottomSheet/BottomSheet";
 import { CourseImage } from "@/components/CourseImage/CourseImage";
 import { ProgressBar } from "@/components/ProgressBar/ProgressBar";
+import { RowEnd, TileRow } from "@/components/TileRow/TileRow";
 import { courses, type Course } from "@/lib/content";
 import { topicsPassed, type StudentProgress } from "@/lib/progress";
 import { percent } from "@/lib/scoring";
@@ -34,17 +35,26 @@ export function ChooseCourseSheet({
                 type="button"
                 aria-current={current || undefined}
                 onClick={() => onChoose(course)}
-                className={`flex min-h-23 w-full items-center gap-3 rounded-card px-3 py-2.5 text-left hover:bg-surface-muted ${current ? "border-[1.5px] border-text" : "border border-border"}`}
+                className={`flex min-h-23 w-full items-start gap-3 rounded-card px-3 text-left hover:bg-surface-muted ${current ? "border-[1.5px] border-text py-[calc(1rem-0.5px)]" : "border border-border py-4"}`}
               >
-                <CourseImage course={course.id} size={48} />
-                <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+                <TileRow
+                  tile={<CourseImage course={course.id} size={48} />}
+                  height={58}
+                  gap="gap-1.5"
+                  end={
+                    current && (
+                      <RowEnd>
+                        <Check aria-hidden size={20} strokeWidth={2} />
+                      </RowEnd>
+                    )
+                  }
+                >
                   <span className="text-body font-semibold">{course.title}</span>
                   <ProgressBar label={`${course.title} progress`} percent={done} fill={course.id} />
                   <span className="text-caption text-text-subtle">
                     {passed} of {total} topics · {done}%
                   </span>
-                </span>
-                {current && <Check aria-hidden size={20} strokeWidth={2} className="shrink-0" />}
+                </TileRow>
               </button>
             </li>
           );

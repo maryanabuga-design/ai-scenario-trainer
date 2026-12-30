@@ -41,7 +41,7 @@ function Banner({ icon, tone, title, text, children }: { icon: LucideIcon; tone:
         <h2 className="text-heading">{title}</h2>
         <p className="text-body-sm text-text-secondary">{text}</p>
       </div>
-      <div className="flex shrink-0 self-center">{children}</div>
+      <div className="flex min-h-12 shrink-0 items-center">{children}</div>
     </section>
   );
 }

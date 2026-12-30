@@ -101,9 +101,9 @@ export function UploadFileView() {
           </div>
         </section>
         <section aria-labelledby="template" className={`${cardLook} flex flex-col gap-4`}>
-          <div className="flex items-center gap-3">
+          <div className="flex items-start gap-3">
             <IconTile icon={FileText} />
-            <h2 id="template" className="text-title-3">
+            <h2 id="template" className="py-[calc((2.5rem-1lh)/2)] text-title-3">
               Use our template
             </h2>
           </div>

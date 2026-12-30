@@ -64,9 +64,9 @@ export function LessonDetail({ lesson, topic, group, base }: { lesson: Lesson; t
           <h3 className="text-body font-semibold">Sections</h3>
           <ol>
             {lesson.sections.map(({ heading }, position) => (
-              <li key={position} className="flex min-h-12 items-center gap-3 border-t border-border py-2 text-body-sm first:border-t-0">
+              <li key={position} className="flex min-h-12 items-start gap-3 border-t border-border py-2 text-body-sm first:border-t-0">
                 <NumberTile round>{position + 1}</NumberTile>
-                {heading}
+                <span className="py-[calc((2rem-1lh)/2)]">{heading}</span>
               </li>
             ))}
           </ol>

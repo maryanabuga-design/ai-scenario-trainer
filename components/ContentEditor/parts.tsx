@@ -19,7 +19,7 @@ export function ActionBar({ note, children }: { note: string; children: ReactNod
     <div className="flex items-start gap-3 rounded-card-lg border border-border bg-surface p-5">
       <IconTile icon={Shield} />
       <p className="flex min-h-10 flex-1 items-center text-body-sm text-text-secondary">{note}</p>
-      <div className="-my-0.5 flex gap-2 self-center">{children}</div>
+      <div className="-my-0.5 flex gap-2">{children}</div>
     </div>
   );
 }

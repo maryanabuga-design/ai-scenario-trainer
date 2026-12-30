@@ -1,6 +1,7 @@
 import { KeyRound, LockOpen } from "lucide-react";
 import { Button } from "@/components/Button/Button";
 import { IconTile } from "@/components/IconTile/IconTile";
+import { RowTop } from "@/components/TileRow/TileRow";
 import { formatDay } from "@/lib/dates";
 import type { TestRecord } from "@/lib/progress";
 import { percent } from "@/lib/scoring";
@@ -54,12 +55,14 @@ export function AllowedCard({ firstName, extra, onCancel }: { firstName: string;
   return (
     <section aria-label="Extra attempt" className="flex flex-col gap-2 rounded-card-lg border border-border bg-surface p-5">
       <div className="flex items-start gap-3.5">
-        <IconTile icon={LockOpen} tone="done" size={36} />
-        <p className="flex-1 self-center text-body-sm">
+        <RowTop height={44}>
+          <IconTile icon={LockOpen} tone="done" size={36} />
+        </RowTop>
+        <p className="flex-1 py-[calc((2.75rem-1lh)/2)] text-body-sm">
           <strong className="font-semibold">{`Extra ${inText(title)} attempt allowed`}</strong>
           {` · opens after the revision tasks${given.dueAt === undefined ? "" : ` · deadline ${formatDay(given.dueAt)}`} · ${firstName} was notified`}
         </p>
-        <button type="button" onClick={onCancel} className="min-h-11 self-center px-1 text-body-sm font-semibold underline underline-offset-4">
+        <button type="button" onClick={onCancel} className="min-h-11 px-1 text-body-sm font-semibold underline underline-offset-4">
           Cancel<span className="sr-only"> the extra attempt</span>
         </button>
       </div>

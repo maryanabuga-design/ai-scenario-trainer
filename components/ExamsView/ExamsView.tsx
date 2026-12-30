@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Award, BookOpen, Check, ChevronRight, Lock, RotateCcw } from "lucide-react";
+import { ArrowRight, Award, BookOpen, Check, Lock, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/Button/Button";
@@ -21,6 +21,7 @@ import {
   TRAINING_TITLE,
   type Assessment,
 } from "@/lib/assessment";
+import { RowChevron, TileRow } from "@/components/TileRow/TileRow";
 import { courses, findCourse } from "@/lib/content";
 import { dayAndTimeInText, deadlineDay, formatDay } from "@/lib/dates";
 import { demoNow } from "@/lib/demo-date";
@@ -289,8 +290,7 @@ function FinalExamCard({ progress, now, passed, total }: { progress: StudentProg
           className="flex flex-col gap-3 rounded-card-lg border border-border bg-surface p-4 hover:bg-surface-muted"
         >
           <span className="flex items-start gap-3">
-            <IconTile icon={Lock} />
-            <span className="flex min-w-0 flex-1 flex-col gap-1">
+            <TileRow tile={<IconTile icon={Lock} />} height={40} gap="gap-1" end={<RowChevron />}>
               <span className="text-body-lg leading-snug font-semibold">
                 <span className="sr-only">Locked: </span>
                 {exam.title}
@@ -302,8 +302,7 @@ function FinalExamCard({ progress, now, passed, total }: { progress: StudentProg
               <span className="text-caption">
                 Opens after all {total} topic tests · {passed} of {total} passed
               </span>
-            </span>
-            <ChevronRight aria-hidden size={18} strokeWidth={1.5} className="mt-0.5 shrink-0 text-text-subtle" />
+            </TileRow>
           </span>
           {passed === 0 && (
             <span className="flex items-center gap-2 border-t border-border pt-3 text-caption text-text-secondary">

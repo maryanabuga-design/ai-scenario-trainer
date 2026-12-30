@@ -21,7 +21,7 @@ export const thick = "before:border-[1.5px]";
 // everything starts at the top, so nothing moves when a label makes the card higher
 const layout = `${optionBorder} flex items-start gap-3.5 px-4.25 py-3.75 text-body`;
 /** The first line stands level with the middle of the 28px marker. */
-const firstLine = "py-[calc((1.75rem-1lh)/2)]";
+export const firstLine = "py-[calc((1.75rem-1lh)/2)]";
 const markLayout = "flex size-7 shrink-0 items-center justify-center rounded-tile text-caption font-semibold";
 
 /** One answer option before Check. Put the options of a question in a fieldset. */

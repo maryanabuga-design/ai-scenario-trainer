@@ -169,7 +169,7 @@ export function ContentView() {
               {`Our check found ${[kinds.has("noAnswer") && "a missing answer", kinds.has("mismatch") && "a mismatch with the lesson"].filter(Boolean).join(" and ")}. Students don’t see ${toFix.length === 1 ? "it until you fix it" : "them until you fix them"}.`}
             </p>
           </div>
-          <Link href={contentPageHref({ course: fixCourse, show: "fix", draft: firstToFix.id })} scroll={false} className="flex min-h-11 items-center self-center px-3 text-body-sm font-semibold hover:underline">
+          <Link href={contentPageHref({ course: fixCourse, show: "fix", draft: firstToFix.id })} scroll={false} className="flex min-h-11 items-center px-3 text-body-sm font-semibold hover:underline">
             See what to fix
           </Link>
         </section>

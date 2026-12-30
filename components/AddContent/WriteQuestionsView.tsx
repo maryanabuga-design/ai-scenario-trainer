@@ -9,6 +9,7 @@ import { QuestionFields } from "@/components/ContentEditor/QuestionFields";
 import { QuestionsPreview } from "@/components/ContentEditor/QuestionsPreview";
 import { counted } from "@/components/InstructorTraining/parts";
 import { cardLook } from "@/components/StudentProfile/parts";
+import { TileRow } from "@/components/TileRow/TileRow";
 import { FINAL_ID } from "@/lib/assessment";
 import type { Place } from "@/lib/content";
 import { newDraftId, placeName, type Draft } from "@/lib/content-drafts";
@@ -103,14 +104,19 @@ function WriteQuestions({ place }: { place: Place }) {
               const chosen = id === open.id;
               return (
                 <li key={id}>
-                  <button type="button" aria-current={chosen ? "true" : undefined} onClick={() => show(id)} className={`flex min-h-16 w-full items-center gap-3 rounded-control px-4 py-2 text-left ${chosen ? "bg-surface-muted" : "hover:bg-page"}`}>
-                    <span aria-hidden className={`flex size-7 shrink-0 items-center justify-center rounded-tile text-caption font-semibold ${chosen ? "bg-text text-text-on-dark" : "bg-surface-muted"}`}>
-                      {index + 1}
-                    </span>
-                    <span className="flex min-w-0 flex-col gap-px">
+                  <button type="button" aria-current={chosen ? "true" : undefined} onClick={() => show(id)} className={`flex min-h-16 w-full items-start gap-3 rounded-control px-4 py-3.25 text-left ${chosen ? "bg-surface-muted" : "hover:bg-page"}`}>
+                    <TileRow
+                      tile={
+                        <span aria-hidden className={`flex size-7 shrink-0 items-center justify-center rounded-tile text-caption font-semibold ${chosen ? "bg-text text-text-on-dark" : "bg-surface-muted"}`}>
+                          {index + 1}
+                        </span>
+                      }
+                      height={38}
+                      gap="gap-px"
+                    >
                       <span className="line-clamp-1 text-body-sm font-medium wrap-anywhere">{question.text || "New question"}</span>
                       <span className="text-micro font-normal text-text-muted">{isReady(question) ? "Ready" : chosen ? "Editing" : "Not finished"}</span>
-                    </span>
+                    </TileRow>
                   </button>
                 </li>
               );

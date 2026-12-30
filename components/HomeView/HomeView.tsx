@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRightLeft, Award, Bell, ChevronRight, ClipboardCheck, MessageCircle, RotateCcw, Signpost, type LucideIcon } from "lucide-react";
+import { ArrowRightLeft, Award, Bell, ClipboardCheck, MessageCircle, RotateCcw, Signpost, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { Avatar } from "@/components/Avatar/Avatar";
 import { ButtonLink } from "@/components/Button/Button";
@@ -11,6 +11,7 @@ import { IconTile } from "@/components/IconTile/IconTile";
 import { ProgressBar } from "@/components/ProgressBar/ProgressBar";
 import { ProgressRing } from "@/components/ProgressRing/ProgressRing";
 import { useStudent } from "@/components/StudentGate/StudentGate";
+import { RowChevron, TileRow } from "@/components/TileRow/TileRow";
 import { UnreadDot } from "@/components/UnreadDot/UnreadDot";
 import { entryHref, findAssessment, FINAL_ID, openExtra } from "@/lib/assessment";
 import { courses, type Course } from "@/lib/content";
@@ -79,9 +80,8 @@ function CourseCard({ course, progress, onChange }: { course: Course; progress: 
   const done = percent({ correct: passed, total });
   return (
     <section aria-labelledby="course" className={`mt-5 flex flex-col gap-4 rounded-sheet p-4 ${courseLooks[course.id]}`}>
-      <div className="flex items-center gap-3.5">
-        <CourseImage course={course.id} size={72} />
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+      <div className="flex items-start gap-3.5">
+        <TileRow tile={<CourseImage course={course.id} size={72} />} height={72} as="div">
           <p className="text-caption font-medium">Your course</p>
           <h2 id="course" className="text-title-3 text-text">
             {course.title}
@@ -89,7 +89,7 @@ function CourseCard({ course, progress, onChange }: { course: Course; progress: 
           <p className="text-caption text-text-secondary">
             {passed} of {total} topics
           </p>
-        </div>
+        </TileRow>
         {/* 36px high in the design; the touch area is 44px */}
         <button
           type="button"
@@ -119,17 +119,23 @@ function UpNext({ course, tasks: [next, ...more], started }: { course: Course; t
       <div className="overflow-hidden rounded-card-lg border border-border bg-surface">
         {next ? (
           <div className="flex flex-col gap-3.5 p-4">
-            <div className="flex items-center gap-3.5">
-              {next.percent === undefined ? (
-                <IconTile icon={next.extra ? RotateCcw : ClipboardCheck} tone={next.extra ? "black" : "neutral"} size={48} />
-              ) : (
-                <ProgressRing percent={next.percent} course={course.id} />
-              )}
-              <div className="flex min-w-0 flex-col gap-1">
+            <div className="flex items-start gap-3.5">
+              <TileRow
+                tile={
+                  next.percent === undefined ? (
+                    <IconTile icon={next.extra ? RotateCcw : ClipboardCheck} tone={next.extra ? "black" : "neutral"} size={48} />
+                  ) : (
+                    <ProgressRing percent={next.percent} course={course.id} />
+                  )
+                }
+                height={next.percent === undefined ? 48 : 56}
+                gap="gap-1"
+                as="div"
+              >
                 {next.extra?.due && <p className="text-micro text-text-muted">{next.extra.due}</p>}
                 <p className="text-body font-semibold">{next.headline}</p>
                 <p className="text-caption text-text-subtle">{next.detail}</p>
-              </div>
+              </TileRow>
             </div>
             <ButtonLink href={next.href} wide>
               {next.extra?.button ?? (next.inProgress || next.kind === "lessons" ? "Continue" : "Start")}
@@ -143,16 +149,14 @@ function UpNext({ course, tasks: [next, ...more], started }: { course: Course; t
         {more.length > 0 && (
           <Link
             href="/tasks"
-            className="flex min-h-16 items-center gap-3 border-t border-border px-4 py-3 hover:bg-surface-muted focus-visible:-outline-offset-2"
+            className="flex min-h-16 items-start gap-3 border-t border-border px-4 py-3 hover:bg-surface-muted focus-visible:-outline-offset-2"
           >
-            <IconTile icon={more[0].kind === "test" ? ClipboardCheck : Signpost} />
-            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <TileRow tile={<IconTile icon={more[0].kind === "test" ? ClipboardCheck : Signpost} />} height={42} end={<RowChevron />}>
               <span className="text-body font-semibold">
                 {more.length} more {more.length === 1 ? "task" : "tasks"} in {course.title}
               </span>
               <span className="text-caption text-text-subtle">{more.map((task) => task.short).join(" · ")}</span>
-            </span>
-            <ChevronRight aria-hidden size={18} strokeWidth={1.5} className="shrink-0 text-text-subtle" />
+            </TileRow>
           </Link>
         )}
         {!started && (
@@ -200,10 +204,9 @@ function FinalExam({ course, progress }: { course: Course; progress: StudentProg
       </div>
       <Link
         href={exam ? entryHref(progress, exam, now) : "/exams"}
-        className="flex items-center gap-3 rounded-card-lg border border-border bg-surface px-4 py-3.5 hover:bg-surface-muted"
+        className="flex items-start gap-3 rounded-card-lg border border-border bg-surface px-4 py-3.5 hover:bg-surface-muted"
       >
-        <IconTile icon={Award} />
-        <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+        <TileRow tile={<IconTile icon={Award} />} height={42} gap="gap-1.5" end={<RowChevron />}>
           <span className="text-body font-semibold">{examTitle(status, total)}</span>
           <span className="flex items-center gap-2.5">
             <ProgressBar label="Topic tests passed in all courses" percent={percent({ correct: passed, total })} />
@@ -214,8 +217,7 @@ function FinalExam({ course, progress }: { course: Course; progress: StudentProg
           <span className="text-caption text-text-subtle">{status.state === "passed"
               ? "Your certificate is ready"
               : `Due ${formatDay(extra?.dueAt ?? trainingDeadline())} · one certificate for all courses`}</span>
-        </span>
-        <ChevronRight aria-hidden size={18} strokeWidth={1.5} className="shrink-0 text-text-subtle" />
+        </TileRow>
       </Link>
     </section>
   );

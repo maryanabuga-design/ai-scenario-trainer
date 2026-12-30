@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, ChevronRight, ClipboardCheck, RotateCcw, Users } from "lucide-react";
+import { BookOpen, ClipboardCheck, RotateCcw, Users } from "lucide-react";
 import Link from "next/link";
 import { ButtonLink } from "@/components/Button/Button";
 import { EmptyState } from "@/components/EmptyState/EmptyState";
@@ -8,6 +8,7 @@ import { IconTile } from "@/components/IconTile/IconTile";
 import { Note } from "@/components/InfoRow/InfoRow";
 import { LearnScreen } from "@/components/LearnScreen/LearnScreen";
 import { ResultScreen, ScoreCard } from "@/components/ResultScreen/ResultScreen";
+import { RowChevron, TileRow } from "@/components/TileRow/TileRow";
 import { bestScore, coursesToRevise, FINAL_ID, openExtra, questionsOf } from "@/lib/assessment";
 import type { Course, Topic } from "@/lib/content";
 import { formatDayTime } from "@/lib/dates";
@@ -208,14 +209,12 @@ function Revise({ title, text, rows }: { title: string; text: string; rows: { id
           <li key={row.id}>
             <Link
               href={row.href}
-              className="flex min-h-16 items-center gap-3 rounded-card border border-border bg-surface px-3 py-2.5 hover:bg-surface-muted"
+              className="flex min-h-16 items-start gap-3 rounded-card border border-border bg-surface px-3 py-2.5 hover:bg-surface-muted"
             >
-              <IconTile icon={BookOpen} size={36} />
-              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <TileRow tile={<IconTile icon={BookOpen} size={36} />} height={42} end={<RowChevron />}>
                 <span className="text-body font-medium">{row.title}</span>
                 <span className="text-caption text-text-subtle">{row.text}</span>
-              </span>
-              <ChevronRight aria-hidden size={18} strokeWidth={1.5} className="shrink-0 text-text-subtle" />
+              </TileRow>
             </Link>
           </li>
         ))}

@@ -1,12 +1,13 @@
 "use client";
 
-import { BookOpen, Calendar, Check, ChevronRight, CircleQuestionMark, Lock, MessageCircle, RotateCcw, Signpost } from "lucide-react";
+import { BookOpen, Calendar, Check, CircleQuestionMark, Lock, MessageCircle, RotateCcw, Signpost } from "lucide-react";
 import Link from "next/link";
 import { ButtonLink } from "@/components/Button/Button";
 import { EmptyState } from "@/components/EmptyState/EmptyState";
 import { Note } from "@/components/InfoRow/InfoRow";
 import { LearnScreen } from "@/components/LearnScreen/LearnScreen";
 import { StepStrip } from "@/components/StepStrip/StepStrip";
+import { RowChevron, TileRow } from "@/components/TileRow/TileRow";
 import { openExtra } from "@/lib/assessment";
 import { findLesson, findScenario, findTopic } from "@/lib/content";
 import { formatDay, formatDayTime } from "@/lib/dates";
@@ -131,19 +132,23 @@ export function TestExtraView({ testId }: { testId: string }) {
               <li key={`${kind}-${id}`}>
                 <Link
                   href={href}
-                  className="flex min-h-16 items-center gap-3 rounded-card border border-border bg-surface px-3 py-2.5 hover:bg-surface-muted"
+                  className="flex min-h-16 items-start gap-3 rounded-card border border-border bg-surface px-3 py-2.5 hover:bg-surface-muted"
                 >
-                  <span
-                    aria-hidden
-                    className={`flex size-9 shrink-0 items-center justify-center rounded-nav ${finished ? "bg-text text-text-on-dark" : "bg-surface-muted"}`}
+                  <TileRow
+                    tile={
+                      <span
+                        aria-hidden
+                        className={`flex size-9 shrink-0 items-center justify-center rounded-nav ${finished ? "bg-text text-text-on-dark" : "bg-surface-muted"}`}
+                      >
+                        <Icon size={18} strokeWidth={finished ? 2 : 1.5} />
+                      </span>
+                    }
+                    height={42}
+                    end={<RowChevron />}
                   >
-                    <Icon size={18} strokeWidth={finished ? 2 : 1.5} />
-                  </span>
-                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="text-body font-medium">{title}</span>
                     <span className="text-caption text-text-subtle">{text}</span>
-                  </span>
-                  <ChevronRight aria-hidden size={18} strokeWidth={1.5} className="shrink-0 text-text-subtle" />
+                  </TileRow>
                 </Link>
               </li>
             );

@@ -11,6 +11,7 @@ import { IconTile } from "@/components/IconTile/IconTile";
 import { PanelButton, SidePanel } from "@/components/SidePanel/SidePanel";
 import { StatusChip } from "@/components/StatusChip/StatusChip";
 import { cell, SmallTable } from "@/components/StudentProfile/parts";
+import { TileRow } from "@/components/TileRow/TileRow";
 import { findLesson } from "@/lib/content";
 import { exampleFile, newDraftId, placeName, problemOf, type Draft } from "@/lib/content-drafts";
 import { addDrafts, publishQuestions } from "@/lib/content-editing";
@@ -94,7 +95,7 @@ export function UploadCheckView() {
             <span className="text-body font-semibold">{exampleFile.name}</span>
             <span className="text-caption text-text-muted">{`${list.length} questions`}</span>
           </p>
-          <button type="button" aria-label="Remove the file" title="Remove the file" onClick={() => router.push(uploadHref)} className="-my-0.5 flex size-11 shrink-0 items-center justify-center self-center rounded-control hover:bg-surface-muted">
+          <button type="button" aria-label="Remove the file" title="Remove the file" onClick={() => router.push(uploadHref)} className="-my-0.5 flex size-11 shrink-0 items-center justify-center rounded-control hover:bg-surface-muted">
             <Trash2 aria-hidden size={18} strokeWidth={1.75} />
           </button>
         </div>
@@ -111,12 +112,11 @@ export function UploadCheckView() {
           { icon: Check, tone: "done" as const, title: `${ready.length} ready`, text: fresh.length === ready.length ? "Will be added now" : fresh.length === 0 ? "Already in the quiz" : `${ready.length - fresh.length} already in the quiz` },
           { icon: CircleAlert, tone: "blocking" as const, title: `${toFix.length} ${toFix.length === 1 ? "needs" : "need"} fixing`, text: toFix.length ? "Won’t be added now. They stay as drafts." : "Everything is fixed" },
         ].map(({ icon, tone, title, text }) => (
-          <li key={tone} className="flex items-center gap-4 rounded-card-lg border border-border bg-surface p-5">
-            <IconTile icon={icon} tone={tone} size={48} />
-            <p className="flex flex-col">
+          <li key={tone} className="flex items-start gap-4 rounded-card-lg border border-border bg-surface p-5">
+            <TileRow tile={<IconTile icon={icon} tone={tone} size={48} />} height={48} gap="" as="div">
               <span className="text-title-2">{title}</span>
               <span className="text-caption text-text-muted">{text}</span>
-            </p>
+            </TileRow>
           </li>
         ))}
       </ul>

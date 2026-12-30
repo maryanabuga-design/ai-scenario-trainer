@@ -1,12 +1,12 @@
 "use client";
 
-import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/Button/Button";
 import { useGroupStudents } from "@/components/GroupOverview/useGroupStudents";
 import { PageHeader } from "@/components/PageHeader/PageHeader";
 import { StatusChip } from "@/components/StatusChip/StatusChip";
 import { BackLink, BigFact, cardLook } from "@/components/StudentProfile/parts";
+import { RowChevron, TileRow } from "@/components/TileRow/TileRow";
 import { Toast } from "@/components/Toast/Toast";
 import groups from "@/content/groups.json";
 import { findCourse } from "@/lib/content";
@@ -62,18 +62,24 @@ export function CourseView({ courseId }: { courseId: string }) {
           <NewTopics list={after(null)} />
           {topics.map(({ topic, read, passed, score }, index) => (
             <li key={topic.id} className="contents">
-              <Link href={trainingTopicHref(topic.id)} className="group flex min-h-18 items-center gap-4 border-t border-border py-3">
-                <NumberTile round>{numberOf(index)}</NumberTile>
-                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <Link href={trainingTopicHref(topic.id)} className="group flex min-h-18 items-start gap-4 border-t border-border py-[0.90625rem]">
+                <TileRow
+                  tile={<NumberTile round>{numberOf(index)}</NumberTile>}
+                  height={42}
+                  end={
+                    <span className="flex items-baseline gap-4">
+                      <RowFact label="Read lessons" value={`${read} of ${total}`} />
+                      <RowFact label="Topic test passed" value={`${passed} of ${total}`} />
+                      <RowFact label="Avg. test score" value={percentText(score)} />
+                      <RowChevron />
+                    </span>
+                  }
+                >
                   <span className="text-body font-semibold group-hover:underline">{topic.title}</span>
                   <span className="text-caption text-text-muted">
                     {[counted(topic.lessons.length, "lesson"), counted(topic.lessons.length, "quiz", "quizzes"), counted(topic.scenarios.length, "scenario")].join(" · ")}
                   </span>
-                </span>
-                <RowFact label="Read lessons" value={`${read} of ${total}`} />
-                <RowFact label="Topic test passed" value={`${passed} of ${total}`} />
-                <RowFact label="Avg. test score" value={percentText(score)} />
-                <ChevronRight aria-hidden size={18} strokeWidth={1.75} className="shrink-0 text-text-subtle" />
+                </TileRow>
               </Link>
               <NewTopics list={after(topic.id)} />
             </li>
@@ -92,13 +98,15 @@ function NewTopics({ list }: { list: NewTopic[] }) {
   return (
     <ol>
       {list.map(({ id, title }) => (
-        <li key={id} className="flex min-h-18 items-center gap-4 border-t border-border py-3">
-          <span aria-hidden className="size-8 shrink-0 rounded-full border-[1.5px] border-dashed border-border-control" />
-          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <li key={id} className="flex min-h-18 items-start gap-4 border-t border-border py-[0.90625rem]">
+          <TileRow
+            tile={<span aria-hidden className="size-8 rounded-full border-[1.5px] border-dashed border-border-control" />}
+            height={42}
+            end={<StatusChip level="neutral">No lessons yet</StatusChip>}
+          >
             <span className="text-body font-semibold wrap-anywhere">{title}</span>
             <span className="text-caption text-text-muted">Students see it when it has lessons.</span>
-          </span>
-          <StatusChip level="neutral">No lessons yet</StatusChip>
+          </TileRow>
         </li>
       ))}
     </ol>

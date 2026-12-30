@@ -13,14 +13,14 @@ export function HowScenariosWork({ back }: { back: { href: string; label: string
     >
       <ol className="flex flex-col gap-3.5">
         {steps.map((step, index) => (
-          <li key={step} className="flex items-center gap-3.5 text-body">
+          <li key={step} className="flex items-start gap-3.5 text-body">
             <span
               aria-hidden
               className="flex size-8 shrink-0 items-center justify-center rounded-full border-[1.5px] border-text text-caption font-semibold"
             >
               {index + 1}
             </span>
-            {step}
+            <span className="py-[calc((2rem-1lh)/2)]">{step}</span>
           </li>
         ))}
       </ol>

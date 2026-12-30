@@ -1,12 +1,13 @@
 "use client";
 
-import { BookOpen, Check, ChevronRight, Signpost, type LucideIcon } from "lucide-react";
+import { BookOpen, Check, Signpost, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/Button/Button";
 import { LearnScreen } from "@/components/LearnScreen/LearnScreen";
 import { PracticeButton } from "@/components/PracticeButton/PracticeButton";
 import { useStudent } from "@/components/StudentGate/StudentGate";
+import { RowChevron, TileRow } from "@/components/TileRow/TileRow";
 import { TopicPicture } from "@/components/TopicPicture/TopicPicture";
 import { courses, type Course, type Lesson, type Scenario, type Topic } from "@/lib/content";
 import { dayAndTimeInText } from "@/lib/dates";
@@ -249,18 +250,24 @@ function TopicRow({
   const Icon = done ? Check : icon;
   return (
     <Link href={href} aria-label={label} className="flex items-start gap-3 rounded-card bg-fill-secondary p-3.5 hover:bg-border-strong">
-      <span
-        aria-hidden
-        className={`flex size-11 shrink-0 items-center justify-center rounded-control ${done ? "bg-text text-text-on-dark" : "bg-surface"}`}
+      <TileRow
+        tile={
+          <span aria-hidden className={`flex size-11 items-center justify-center rounded-control ${done ? "bg-text text-text-on-dark" : "bg-surface"}`}>
+            <Icon size={20} strokeWidth={done ? 2 : 1.5} />
+          </span>
+        }
+        height={44}
+        gap="gap-1"
+        end={
+          <>
+            {children && <span className="text-caption whitespace-nowrap text-text-muted">{children}</span>}
+            {chevron && <RowChevron tone="text-text-muted" />}
+          </>
+        }
       >
-        <Icon size={20} strokeWidth={done ? 2 : 1.5} />
-      </span>
-      <span className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="text-body font-semibold">{title}</span>
         <span className="text-caption text-text-muted">{line}</span>
-      </span>
-      {children && <span className="self-center text-caption whitespace-nowrap text-text-muted">{children}</span>}
-      {chevron && <ChevronRight aria-hidden size={18} strokeWidth={1.5} className="shrink-0 self-center text-text-muted" />}
+      </TileRow>
     </Link>
   );
 }
