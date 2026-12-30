@@ -6,9 +6,9 @@ import type { StatusLevel } from "@/components/StatusChip/StatusChip";
 /** What happens with a change, at the bottom of an editor. */
 export function SaveNote({ children }: { children: string }) {
   return (
-    <p className="flex items-center gap-3 rounded-option border border-status-on-track-card-border bg-status-on-track-card p-4 text-body-sm">
+    <p className="flex items-start gap-3 rounded-option border border-status-on-track-card-border bg-status-on-track-card p-4 text-body-sm">
       <IconTile icon={Shield} tone="on-track" />
-      {children}
+      <span className="flex min-h-10 items-center">{children}</span>
     </p>
   );
 }
@@ -16,10 +16,10 @@ export function SaveNote({ children }: { children: string }) {
 /** The white bar with the buttons under a page that adds questions. */
 export function ActionBar({ note, children }: { note: string; children: ReactNode }) {
   return (
-    <div className="flex items-center gap-3 rounded-card-lg border border-border bg-surface p-5">
+    <div className="flex items-start gap-3 rounded-card-lg border border-border bg-surface p-5">
       <IconTile icon={Shield} />
-      <p className="flex-1 text-body-sm text-text-secondary">{note}</p>
-      <div className="flex gap-2">{children}</div>
+      <p className="flex min-h-10 flex-1 items-center text-body-sm text-text-secondary">{note}</p>
+      <div className="-my-0.5 flex gap-2 self-center">{children}</div>
     </div>
   );
 }

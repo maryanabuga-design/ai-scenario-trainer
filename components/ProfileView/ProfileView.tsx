@@ -20,7 +20,7 @@ import { useProfile } from "@/lib/profile";
 import { certificate, type StudentProgress } from "@/lib/progress";
 import { awardsHref, editProfileHref, howExamsWorkHref, howScenariosWorkHref, notificationSettingsHref } from "@/lib/routes";
 import { isCourseStarted } from "@/lib/tasks";
-import { ResetDemo } from "./ResetDemo";
+import { DemoActions } from "./DemoActions";
 
 const { instructor } = accounts;
 
@@ -95,7 +95,7 @@ export function ProfileView() {
         </LinkList>
       </Section>
       <Section title="Demo">
-        <ResetDemo />
+        <DemoActions />
       </Section>
       <div className="mt-7 flex flex-col gap-2.5">
         <Button variant="secondary" wide onClick={logOut}>

@@ -134,9 +134,9 @@ export function EditTrainingDialog({
         {section === "rules" && <RulesForm {...form} />}
         {other && <OtherForm {...form} />}
       </div>
-      <div className="flex items-center gap-3">
+      <div className="flex items-start gap-3">
         <IconTile icon={Shield} />
-        <p className="text-caption text-text-secondary">
+        <p className="flex min-h-10 items-center text-caption text-text-secondary">
           {section === "topics" ? topicNotes[action] : notes[section]}
         </p>
       </div>

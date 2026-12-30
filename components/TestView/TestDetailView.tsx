@@ -1,7 +1,7 @@
 "use client";
 
 import { CircleQuestionMark, Clock, Eye, Pencil, RotateCcw, Target, type LucideIcon } from "lucide-react";
-import { useRef, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/Button/Button";
 import { DarkHeader } from "@/components/DarkHeader/DarkHeader";
 import { IconTile } from "@/components/IconTile/IconTile";
@@ -12,7 +12,6 @@ import { dayAndTimeInText, daysLeft, deadlineTime } from "@/lib/dates";
 import { topicsPassed } from "@/lib/progress";
 import { testResultHref, topicHref } from "@/lib/routes";
 import { HOURS_BETWEEN_ATTEMPTS } from "@/lib/training-rules";
-import { SkipWait } from "./SkipWait";
 import { StartTest } from "./StartTest";
 import { useAssessment } from "./useAssessment";
 
@@ -20,7 +19,6 @@ import { useAssessment } from "./useAssessment";
 export function TestDetailView({ testId }: { testId: string }) {
   const { progress, test, now, record, status } = useAssessment(testId);
   const { topic } = test;
-  const bar = useRef<HTMLDivElement>(null);
   const { passed, total } = topicsPassed(progress);
   const left = Math.max(0, test.attempts - record.attempts.length);
   const days = daysLeft(now);
@@ -94,15 +92,9 @@ export function TestDetailView({ testId }: { testId: string }) {
           )}
         </ul>
       </main>
-      <div
-        ref={bar}
-        tabIndex={-1}
-        className="sticky bottom-0 z-10 flex flex-col gap-2.5 border-t border-border bg-surface px-4 pt-3 pb-[max(1.75rem,env(safe-area-inset-bottom))]"
-      >
+      <div className="sticky bottom-0 z-10 flex flex-col gap-2.5 border-t border-border bg-surface px-4 pt-3 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
         {note && <p className="text-center text-caption text-text-muted">{note}</p>}
         {action}
-        {/* the link goes away, so the focus moves to the bar with the start button */}
-        {status.state === "waiting" && <SkipWait test={test} onSkipped={() => bar.current?.focus()} />}
       </div>
     </>
   );

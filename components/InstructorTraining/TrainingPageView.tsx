@@ -62,9 +62,9 @@ export function TrainingPageView() {
 function CoursesCard({ group, now }: { group: GroupStudent[]; now: number }) {
   return (
     <ProfileCard icon={BookOpen} title="Courses" text={`${courses.length} courses for this group. Open a course to see its topics, lessons, quizzes and scenarios.`}>
-      <div className="flex items-center gap-3 rounded-card border border-status-on-track-card-border bg-status-on-track-card p-4">
+      <div className="flex items-start gap-3 rounded-card border border-status-on-track-card-border bg-status-on-track-card p-4">
         <IconTile icon={Calendar} tone="on-track" />
-        <p className="flex flex-col gap-0.5">
+        <p className="flex min-h-10 flex-col justify-center gap-0.5">
           <span className="text-body font-semibold">One deadline for all courses: {deadlineDay()}</span>
           <span className="text-caption text-text-secondary">{timeLeft(now)}. Students can take the courses in any order, at the same time.</span>
         </p>
@@ -151,9 +151,9 @@ function ExamCard({ group, now }: { group: GroupStudent[]; now: number }) {
 
 function Rule({ icon, title, text }: { icon: LucideIcon; title: string; text: string }) {
   return (
-    <li className="flex items-center gap-3.5 py-2.5">
+    <li className="flex items-start gap-3.5 py-2.5">
       <IconTile icon={icon} />
-      <p className="flex flex-col gap-0.5">
+      <p className="flex min-h-10 flex-col justify-center gap-0.5">
         <span className="text-body font-semibold">{title}</span>
         <span className="text-caption text-text-secondary">{text}</span>
       </p>

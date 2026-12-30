@@ -34,14 +34,14 @@ function Banner({ icon, tone, title, text, children }: { icon: LucideIcon; tone:
   return (
     <section
       aria-label={title}
-      className={`flex items-center gap-4 rounded-card-lg border p-5 ${tone === "blue" ? "border-status-on-track-border bg-status-on-track-card" : "border-border bg-track"}`}
+      className={`flex items-start gap-4 rounded-card-lg border p-5 ${tone === "blue" ? "border-status-on-track-border bg-status-on-track-card" : "border-border bg-track"}`}
     >
       <IconTile icon={icon} tone={tone === "blue" ? "on-track" : "white"} size={48} />
-      <div className="flex flex-1 flex-col gap-1">
+      <div className="flex min-h-12 flex-1 flex-col justify-center gap-1">
         <h2 className="text-heading">{title}</h2>
         <p className="text-body-sm text-text-secondary">{text}</p>
       </div>
-      {children}
+      <div className="flex shrink-0 self-center">{children}</div>
     </section>
   );
 }
