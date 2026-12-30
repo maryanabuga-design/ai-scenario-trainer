@@ -1,16 +1,28 @@
-# Final pass: width, keyboard and contrast
+# Final pass: accessibility
 
-Checked on 8 October 2026 against `DESIGN.md` (WCAG AA, 44px targets, visible focus, 360px minimum width).
+Checked on 29 December 2026 against WCAG 2.2, levels A and AA, and the rules in `DESIGN.md`.
 
-## 360px width
-Every screen was loaded at 360px wide with saved sample data: onboarding, Home, Materials, the material page, Session setup, the decision step with all three parts open, feedback, results, Progress and Profile. No element extends past the screen edge and nothing scrolls sideways. Screenshots: `screens/13-width-360-*.png`.
+## How it was checked
+`e2e/student-every-page.spec.ts` and `e2e/instructor-every-page.spec.ts` open every kind of page: the student app at 390px and 320px, the instructor app at 1440px and 1024px. They run with `npm run test:e2e`, so a later change cannot break this quietly. On every page they check that:
 
-## Keyboard
-- Every control is reachable with Tab and shows the 2px indigo focus ring with a 2px offset, including the option cards and confidence pills (their radio inputs are visually hidden, so the ring is drawn on the card).
-- Arrow keys move between options inside a group.
-- The source sheet opens from a chip with Enter, moves focus inside, closes with Escape, and returns focus to the chip. The reset confirmation behaves the same way.
+- axe finds no problem of level A or AA;
+- there is one main heading, and a title that names the page or the app;
+- nothing scrolls sideways;
+- no text is under 12px;
+- a control that gets the focus is not hidden behind a bar.
 
-## Contrast
-All text pairs used on the screens pass AA. Lowest values: `--correct` on `--correct-bg` 4.7:1, `--caution` on `--caution-bg` 5.2:1, secondary text on `--surface-muted` 5.8:1, secondary text on the peach gradient 4.4:1 (only used for headlines of 28px and larger, which need 3:1).
+The other browser tests run axe on open dialogs, sheets, menus and side panels too. In addition, all pages were walked through once with the Tab key in Chromium: every stop has a visible focus ring.
 
-Fixed in this pass: the explanation field's only visible edge was `--border` (about 1.2:1). It now uses a new `--border-strong` token (3.6:1 on white, 3.2:1 on the page). Option cards and pills keep the light border because their radio circle or text label identifies them.
+## Found and fixed
+| Problem | Now |
+| --- | --- |
+| With the Tab key, a row could stay hidden behind the bar at the bottom of the student app, for example in the answers of the final exam | The page scrolls the row clear of the bar |
+| An instructor had to pass the whole sidebar with the Tab key on every page | "Skip to the page" is the first stop |
+| An unknown address showed an unstyled page without a main area or a way back | "We can’t find this page", with buttons to both apps |
+| Results and Content scrolled sideways by 34px at a width of 1024px | The course switcher goes to a second line |
+
+## Known limits
+- The instructor app is made for a desktop screen. In a window narrower than 1024px, or with a large zoom, it scrolls sideways.
+- On some student screens the bar with the main button is outside the main area of the page. Screen readers reach it after the text. This is a recommendation of axe, not a WCAG rule.
+- The titles of some instructor pages are general ("Course", "Student profile"). The main heading has the name.
+- Nobody has tested the app with a screen reader or with people who use one. The checks here are automatic, plus the keyboard walk.

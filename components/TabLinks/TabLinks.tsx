@@ -3,7 +3,7 @@ import Link from "next/link";
 /** The grey switcher of the instructor app when every choice is an address. */
 export function TabLinks({ label, links, current }: { label: string; links: { id: string; title: string; href: string }[]; current: string }) {
   return (
-    <nav aria-label={label} className="inline-flex gap-0.5 rounded-control bg-track p-1">
+    <nav aria-label={label} className="inline-flex flex-wrap gap-0.5 rounded-control bg-track p-1">
       {links.map(({ id, title, href }) => {
         const chosen = id === current;
         return (

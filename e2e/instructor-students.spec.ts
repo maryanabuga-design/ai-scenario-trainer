@@ -130,5 +130,5 @@ test("the demo student gets the extra attempt in the student app", async ({ page
 
 test("a student who is not known has no profile", async ({ page }) => {
   await page.goto("/instructor/students/nobody");
-  await expect(page.getByText("This page could not be found.")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "We can’t find this page" })).toBeVisible();
 });

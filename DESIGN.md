@@ -204,6 +204,7 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes. Each
 - **Emails to invite:** a list with a thin border, radius 12, rows of 48px with a 28px letter circle and a button to remove the email. It scrolls after five rows; the end of a longer list fades to white.
 - **Instructor sign-in:** a picture on the left (44% of the width) with the logo on it, and a 420px column on the right with the title in `display`.
 - **Toast:** a short confirmation, black with white text and a check icon or a small picture, closes by itself. It can have one action, 40px on `--chip-on-dark`. Student: above the bottom navigation, radius 14. Instructor: bottom left of the content area, radius 16, with a Dismiss button.
+- **Skip link (instructor):** "Skip to the page", the first stop of the Tab key: a black 44px button at the top left, seen only while it has the focus. It jumps over the sidebar.
 - **Group menu (instructor):** opened by the group button (44px, thin border, radius 10, an up and down chevron); white, 300px wide, radius 16, `shadow-menu`: a 12/600 title, rows of 56px with the name (15/500) and one 12px line, a note below a line. The open group is `--surface-muted` with 600 weight and a check.
 - **Account menu (instructor):** opened by the name at the bottom of the sidebar, upwards; white, 280px wide, radius 16: the name and the email, then rows of 48px with an 18px icon and a 15/500 label; "Log out" is last, below a line. On "Profile and settings" the name in the sidebar has the active background.
 - **Profile and settings (instructor):** a wide card with an 88px avatar, a black "Instructor" chip and rows of 44px (a lock icon where only the admin can change it), then two columns of cards. A group is a row on `--page`, radius 16, padding 16, with a 64px picture.
@@ -218,6 +219,8 @@ One family: **Inter** (400, 500, 600). No other families, no one-off sizes. Each
 - **Tasks:** Home shows one "Up next" task; "N more tasks" opens Your tasks, grouped In progress / Ready for you.
 - **Empty states:** a grey icon tile, one sentence, one action.
 - **Errors:** say what happened and what to do, next to the field.
+- **Page not found:** the frame of the sign-in screens with a grey icon tile, one sentence and a button to each of the two apps.
+- **Bars that stay at the bottom:** a control that gets the focus scrolls clear of them, so the focus ring is always seen.
 - **Changing the course:** the student picks a course in the "Choose a course" sheet (from "Change" on Home or the course switcher on any tab). The choice applies to the whole app: Home, Materials, Scenarios, Exams and Progress all show that course; progress in the other courses stays. After a change the app opens Home with a short toast "Switched to <course> for the whole app". There is no colour animation; the card and the switcher simply show the new course. The final exam, the deadline, the certificate and messages are shared by all courses.
 - **Moved to a new group:** shown once at the first opening after the move (from a push, the app or the email link); one button "Open my training", certificates stay in Profile → Awards.
 

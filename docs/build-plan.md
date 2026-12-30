@@ -139,4 +139,8 @@ Decisions:
 9. [x] Account: menu, group, profile and settings. Screenshots: `docs/screens/stage-4-account/`.
 
 ## Stage 5 — Final pass
-Accessibility check, README, release notes, screenshots of every group.
+1. [x] Accessibility check of every page, with tests that keep it: `docs/final-pass.md`.
+2. [x] README and release notes: `docs/release-notes.md`; how to publish: `docs/release-plan.md`.
+3. [x] Screenshots of every group, taken again from the finished app: `docs/screens/README.md`.
+
+Still to do, only after the owner's "GO": merge `feat/stage-2-foundation` into `main`.

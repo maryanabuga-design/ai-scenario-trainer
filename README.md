@@ -4,7 +4,7 @@ A clickable prototype of a workplace safety training app. A student takes one tr
 
 All data is prepared and kept in this browser. There is no server, no email, no live AI and no API keys. The demo sign-in code is `482913`.
 
-> **Redesign in progress (December 2026).** The app is being rebuilt from the new design in stages (`docs/build-plan.md`). The design rules are in `DESIGN.md`, the scope and screen list in `docs/mvp-matrix-and-ia.md`.
+The design rules are in `DESIGN.md`, the scope and screen list in `docs/mvp-matrix-and-ia.md`, the decisions in `docs/build-plan.md`, what is new in `docs/release-notes.md` and pictures of every screen group in `docs/screens/README.md`.
 
 ## Run it
 
@@ -41,7 +41,7 @@ npm run build
 npm run test:e2e
 ```
 
-`npm run test:e2e` builds the app, starts it on port 3100 and checks navigation and accessibility in a browser. The first time, run `npx playwright install`.
+`npm run test:e2e` builds the app, starts it on port 3100 and checks the main flows and the accessibility of every kind of page in a browser (`docs/final-pass.md`). The first time, run `npx playwright install`.
 
 ## Environment variables
 
@@ -51,31 +51,32 @@ None. No secrets are needed, and the app deploys to Vercel without configuration
 
 Scope comes from `docs/mvp-matrix-and-ia.md`; see `CLAUDE.md` for the product model and constraints. Out of scope: live AI and Ask AI, students uploading their own materials, a public sign-up, real accounts, email and push, payments, dark theme, gamification.
 
-## Status
+## What is in it
 
-Ready:
-- Launch and sign-in of the student app: splash, invite, name check, code, errors, moved to a new team, log out (Stage 3, group 1).
-- Home with the next task, changing the course, Your tasks, messages to the instructor, notifications (Stage 3, group 2).
-- Materials: the course with search and filters, topics in every state, lessons, quizzes with an explanation after each answer, results and review (Stage 3, group 3).
-- Scenarios: the list, briefing, steps with feedback, result, review, continue or start over (Stage 3, group 4).
-- Exams: the path to the certificate, topic tests and the final exam with a timer, results, review, the certificate and one more attempt from the instructor (Stage 3, group 5).
-- Progress: the final exam readiness, the score per topic and what to practise next (Stage 3, group 6).
-- Profile: details with a photo, awards with earlier certificates, notification settings, help, log out (Stage 3, group 7).
-- Instructor sign-in, invite and the first students: add them by email, send an invite again, change an email, remove (Stage 4, group 1).
-- Instructor Overview: the group in numbers for all courses or one, who needs help, the student panel with reminders and messages, inviting more students (Stage 4, group 2).
-- Message students: one message to the whole group, a part of it or chosen students (Stage 4, group 3).
-- Students: search, filters, sorting, messages and invites for several students at once; the full profile of a student with the answers of every test; one more attempt with revision tasks and a deadline (Stage 4, group 4).
-- Training: courses, topics and lessons with the results of the group, the final exam, rules and automatic reminders; the instructor can move the deadline, change rules and topics and edit lessons, and the student app follows (Stage 4, group 5).
-- Results: every topic test and the final exam with scores, the answers to each question, who got it wrong, who is close to passing and who is ready for the exam (Stage 4, group 6).
-- Content: every lesson, scenario, test and exam question with its results; edit them, preview them as a student, write new ones or check a file with questions; the student app follows (Stage 4, group 7).
-- Messages and Updates: conversations with students, messages to the whole group, and what needs attention in the group and the content (Stage 4, group 8).
-- Account of the instructor: the account menu, the groups, and "Profile and settings" with the details, a photo, email settings and who to contact (Stage 4, group 9).
+- Launch and sign-in of the student app: splash, invite, name check, code, errors, moved to a new team, log out.
+- Home with the next task, changing the course, Your tasks, messages to the instructor, notifications.
+- Materials: the course with search and filters, topics in every state, lessons, quizzes with an explanation after each answer, results and review.
+- Scenarios: the list, briefing, steps with feedback, result, review, continue or start over.
+- Exams: the path to the certificate, topic tests and the final exam with a timer, results, review, the certificate and one more attempt from the instructor.
+- Progress: the final exam readiness, the score per topic and what to practise next.
+- Profile: details with a photo, awards with earlier certificates, notification settings, help, log out.
+- Instructor sign-in, invite and the first students: add them by email, send an invite again, change an email, remove.
+- Instructor Overview: the group in numbers for all courses or one, who needs help, the student panel with reminders and messages, inviting more students.
+- Message students: one message to the whole group, a part of it or chosen students.
+- Students: search, filters, sorting, messages and invites for several students at once; the full profile of a student with the answers of every test; one more attempt with revision tasks and a deadline.
+- Training: courses, topics and lessons with the results of the group, the final exam, rules and automatic reminders; the instructor can move the deadline, change rules and topics and edit lessons, and the student app follows.
+- Results: every topic test and the final exam with scores, the answers to each question, who got it wrong, who is close to passing and who is ready for the exam.
+- Content: every lesson, scenario, test and exam question with its results; edit them, preview them as a student, write new ones or check a file with questions; the student app follows.
+- Messages and Updates: conversations with students, messages to the whole group, and what needs attention in the group and the content.
+- Account of the instructor: the account menu, the groups, and "Profile and settings" with the details, a photo, email settings and who to contact.
 - Design tokens and the base components.
 - The student bottom navigation and the instructor sidebar.
 - The content model with 4 courses, 14 topics, 50 lessons and 16 scenarios (`content/`, `lib/content.ts`).
 - The rules for tests, attempts, the final exam and the certificate, and progress saved per account (`lib/progress.ts`, `lib/progress-store.ts`).
 
-Known limits:
+## Known limits
+
+- The instructor app is made for a desktop screen: in a window narrower than 1024px it scrolls sideways.
 - The check of a question file is a prepared example: the app does not read the file you choose, and says so on the page.
 - Only one group of the instructor has students and results; the other two can be seen in the group menu, but not opened. The invite shows the instructor app with an empty group.
 - The email settings of the instructor are saved, but no email is sent.

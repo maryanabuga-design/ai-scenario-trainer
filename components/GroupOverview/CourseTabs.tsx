@@ -7,7 +7,7 @@ export function CourseTabs({ course, onChoose }: { course?: Course; onChoose: (c
       <span aria-hidden className="text-caption font-medium text-text-subtle">
         Showing
       </span>
-      <div role="group" aria-label="Choose a course" className="inline-flex gap-0.5 rounded-control bg-track p-1">
+      <div role="group" aria-label="Choose a course" className="inline-flex flex-wrap gap-0.5 rounded-control bg-track p-1">
         {[undefined, ...courses].map((item) => {
           const chosen = item?.id === course?.id;
           return (
