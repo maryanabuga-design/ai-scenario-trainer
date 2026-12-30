@@ -1,19 +1,27 @@
 import { Check, X } from "lucide-react";
 
 const results = {
-  right: { card: "border-[1.5px] border-answer-right bg-answer-right-bg", note: "Correct answer", noteLook: "text-answer-right" },
-  wrong: { card: "border-[1.5px] border-answer-wrong bg-answer-wrong-bg", note: "Your answer", noteLook: "text-answer-wrong-text" },
+  right: { card: "before:border-answer-right bg-answer-right-bg", note: "Correct answer", noteLook: "text-answer-right" },
+  wrong: { card: "before:border-answer-wrong bg-answer-wrong-bg", note: "Your answer", noteLook: "text-answer-wrong-text" },
   missed: {
-    card: "border-[1.5px] border-dashed border-answer-right bg-surface",
+    card: "before:border-dashed before:border-answer-right bg-surface",
     note: "Correct answer · you missed it",
     noteLook: "text-answer-right",
   },
-  other: { card: "border border-border bg-surface text-text-subtle", note: null, noteLook: "" },
+  other: { card: "before:border-border bg-surface text-text-subtle", note: null, noteLook: "" },
 };
 
 export type OptionResult = keyof typeof results;
 
-const layout = "flex items-center gap-3.5 rounded-option px-4 py-3.5 text-body";
+/** The border is a layer over the card: a thicker one does not move what is inside. */
+export const optionBorder = "relative rounded-option before:pointer-events-none before:absolute before:inset-0 before:rounded-option";
+export const thin = "before:border";
+export const thick = "before:border-[1.5px]";
+
+// everything starts at the top, so nothing moves when a label makes the card higher
+const layout = `${optionBorder} flex items-start gap-3.5 px-4.25 py-3.75 text-body`;
+/** The first line stands level with the middle of the 28px marker. */
+const firstLine = "py-[calc((1.75rem-1lh)/2)]";
 const markLayout = "flex size-7 shrink-0 items-center justify-center rounded-tile text-caption font-semibold";
 
 /** One answer option before Check. Put the options of a question in a fieldset. */
@@ -35,7 +43,7 @@ export function OptionCard({
 }) {
   return (
     <label
-      className={`${layout} cursor-pointer bg-surface outline-offset-2 has-focus-visible:outline-2 has-focus-visible:outline-focus-ring ${checked ? "border-[1.5px] border-text" : "border border-border"}`}
+      className={`${layout} cursor-pointer bg-surface outline-offset-2 has-focus-visible:outline-2 has-focus-visible:outline-focus-ring ${checked ? `${thick} before:border-text` : `${thin} before:border-border`}`}
     >
       <input type={type} name={name} checked={checked} onChange={(event) => onChange(event.target.checked)} className="sr-only" />
       {(letter || type === "checkbox") && (
@@ -43,7 +51,7 @@ export function OptionCard({
           {type === "checkbox" ? checked && <Check size={16} strokeWidth={2} /> : letter}
         </span>
       )}
-      {text}
+      <span className={firstLine}>{text}</span>
     </label>
   );
 }
@@ -63,7 +71,7 @@ export function OptionResultCard({
 }) {
   const { card, noteLook } = results[result];
   return (
-    <div className={`${layout} ${card}`}>
+    <div className={`${layout} ${result === "other" ? thin : thick} ${card}`}>
       <span
         aria-hidden
         className={`${markLayout} ${
@@ -77,7 +85,7 @@ export function OptionResultCard({
       >
         {result === "wrong" ? <X size={16} strokeWidth={2} /> : result === "other" ? letter : <Check size={16} strokeWidth={2} />}
       </span>
-      <span className="flex flex-col gap-0.5">
+      <span className={`flex flex-col gap-0.5 ${firstLine}`}>
         {text}
         {note && <span className={`text-micro ${noteLook}`}>{note}</span>}
       </span>
