@@ -23,5 +23,6 @@ Taken on 29 December 2026 from the finished app. The numbers are the screen grou
 | Not in the design: page not found, the skip link, Results at 1024px | [`stage-5/`](stage-5/) | 3 |
 | Before and after the fixes from the review of the live instructor app | [`review-fixes/`](review-fixes/) | 7 |
 | The controls of a section in "Edit lesson" | [`section-controls/`](section-controls/) | 3 |
+| Before and after the fixes from the review on the phone, at 390px | [`phone-review/`](phone-review/) | 6 |
 
 `stage-2/` shows the foundation before the screens were built. The numbered pictures next to this file and `desktop/` show the version before the redesign.

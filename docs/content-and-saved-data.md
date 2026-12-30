@@ -18,7 +18,7 @@
 | `instructor-auth` | the same as `auth`, for the instructor |
 | `group.<instructor id>` | the students the instructor invited or invited again, and if the welcome message was closed |
 
-The first sign-in of the demo student writes the prepared progress; later sign-ins keep what is saved. Accepting the invite always starts from the beginning, for the instructor too. "Reset demo progress" in Profile writes the first progress again (`lib/demo-reset.ts`) and clears `notifications-seen` and `reminders`; the name, the profile and the messages stay. To clear everything, clear the site data in the browser. "Demo: skip the 24-hour wait" moves the saved attempts of that test back in time.
+The first sign-in of the demo student writes the prepared progress; later sign-ins keep what is saved. Accepting the invite always starts from the beginning, for the instructor too. "Reset demo progress" in Profile writes the first progress again (`lib/demo-reset.ts`) and clears `notifications-seen` and `reminders`; the name, the profile and the messages stay. To clear everything, clear the site data in the browser. "Skip the 24-hour wait for tests" in Profile moves the saved attempts of every waiting test back in time.
 
 ## The group of the instructor
 

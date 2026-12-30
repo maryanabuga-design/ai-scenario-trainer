@@ -151,7 +151,9 @@ A tile or a photo at the start of a box has the same space on the left as above 
 - **Status chip:** 12/16 500, padding 2px 8px, radius 6, with a 12px icon (alert, check, clock) and the status colours above. In a row with a title the chip is aligned to the right edge.
 - **Topic path:** three 28px circles joined by 2px lines: done black with a check, now a black ring with a dot, next a grey ring; 12/500 labels below.
 - **Learning screens:** a 44px back button, the title 15/600 in the middle or a 13px line on the right, and a white bar with the main button at the bottom. Results have a 180px badge, a `title-1` heading and a card with the score.
-- **Order card:** the option card with a drag handle and a number; drag it by the handle, or tap it and then its new place.
+- **Order card:** the option card with a drag handle (a 48px wide touch area over the full height) and a number. The handle drags at once, with a finger too; a finger on the rest of the card scrolls the page. The dragged card has a black border and the toast shadow, and the others slide to make room. Tapping a card and then its new place does the same.
+- **Test buttons:** "Previous" and "Next" under a question of a test or the exam. "Next" opens the next question without an answer and starts again from the first after the last one. When every question has an answer, every question shows "Submit test" or "Submit exam" instead. On the only question left without an answer the button is disabled and a line above it says why.
+- **Info card:** an icon tile and a text, often on a tinted background. The icon stays at the top of the text and is never centred on it: `items-start`, and the text is at least as high as the tile, so one or two short lines still sit level with the icon. A button or a chevron at the end is centred. Rows that open another screen and options to choose are not info cards: their icon is centred.
 - **Path card (Exams):** black, radius 20, padding 18: a 13px line, the training 22/600, a white date chip (radius 8, 13/600), a 6px white bar on `--track-on-dark` and a white 44px button.
 - **Path of tests (Exams):** 28px circles joined by a 2px line: passed black with a check, now a black ring with a dot, locked `--segment-off` with a lock. The card next to it is white; the one to do now has a 1.5px black border and a button; a locked one is `--track` with `--text-muted` text.
 - **Dark header:** the top of a test, the exam and the training details: black, a back button with `--border-on-dark`, a white date chip, the title in `title-1`.
@@ -230,7 +232,7 @@ A tile or a photo at the start of a box has the same space on the left as above 
 
 ## 7. States and patterns
 - **Launch:** opening the app at Home shows the splash. A signed-in student sees the mark turn over and Home appear behind it; a signed-out student goes to Sign in. Other pages show the skeleton while they load. With reduced motion there is no animation.
-- **Demo notes:** a small muted line ("Demo: …") tells what is simulated, for example the sign-in code. A demo action ("Demo: skip the 24-hour wait") is the same line, underlined, with a 44px touch area. They are not part of the design.
+- **Demo notes:** a small muted line ("Demo: …") tells what is simulated, for example the sign-in code. The demo actions are rows in Profile, in the "Demo" section: "Skip the 24-hour wait for tests" and "Reset demo progress". A row that acts at once has no chevron and answers with a toast. They are not part of the design.
 - **Continue:** "Continue" on Home opens the exact step or question where the student stopped, with no question asked. Opening an unfinished scenario or quiz from another place (a list, a topic page, a briefing) shows the "Continue or start over" sheet.
 - **Tasks:** Home shows one "Up next" task; "N more tasks" opens Your tasks, grouped In progress / Ready for you.
 - **Empty states:** a grey icon tile, one sentence, one action.

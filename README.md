@@ -86,7 +86,7 @@ Scope comes from `docs/mvp-matrix-and-ia.md`; see `CLAUDE.md` for the product mo
 - Earlier certificates in Awards are examples.
 - Both sign-ins are simulated: one demo email each, one code, no email is sent.
 - After "Open my training" on the moved screen the student sees the same training: the new team has none of its own.
-- Because the demo date never changes, the 24 hours between two attempts do not pass by themselves. "Demo: skip the 24-hour wait" on the waiting screen of a test opens the next attempt.
+- Because the demo date never changes, the 24 hours between two attempts do not pass by themselves. "Skip the 24-hour wait for tests" in Profile, in the "Demo" section, opens the next attempt of every test that is waiting.
 - "Reset demo progress" in Profile puts the progress back to the start of the demo. The name, the photo, the settings and the messages stay. It only changes data in this browser.
 - The answers of the prepared students are made up from their scores. Only the demo student has real ones.
 - The certificate number, the code on it and the address to check it are examples. "Download PDF" opens the print window of the browser, where the certificate can be saved as PDF.
