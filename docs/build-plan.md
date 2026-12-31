@@ -65,7 +65,7 @@ Decisions:
 - The design has an older Overview behind the welcome message; the app shows the newer one. The invite by one shared link is left out of the welcome text, because the newer screens invite by email only.
 - The design has the menu of an invited student, but no screens behind it: "Change email" and "Remove from group" use the instructor dialog, "Send invite again" the toast.
 - An email with a typo stays in the field with a message. An email that is already in the group, or in another group (`content/other-group-emails.json`), is not added.
-- "Demo: add 24 example students" is not in the design: it is for the demo only.
+- "Add 24 example students" is not in the design: it is for the demo only.
 
 - Every number on Overview is calculated from the progress of 26 students (`content/group-students.json`), so a few differ from the design pictures: the readiness, the weakest topic and how many students read a topic or played every scenario.
 - A student needs attention with no attempts left, when falling behind (less than half of the topic tests passed and fewer than 3 lessons in 7 days), with a practice score under 60%, after 7 days without the app, or with no lesson opened (`lib/student-status.ts`). A certificate, or a finished course, clears it.
@@ -88,7 +88,7 @@ Decisions:
 - A profile has no "Send reminder" while the student waits for the instructor: a reminder says what the next step is, and there is none.
 - The answers show the explanation of a question instead of "Covered in Lesson 2": the questions have no link to a lesson. When a test has several attempts, the page can switch between them.
 - Some texts are neutral instead of "he" or "she", for example "If this person isn’t in the group yet, invite them."
-- What the instructor changes in Training is real: the student app in the same browser shows the new deadline, rules, topics and lesson texts (`lib/training-changes.ts`). "Demo: undo all changes in the training" puts everything back; it is not in the design.
+- What the instructor changes in Training is real: the student app in the same browser shows the new deadline, rules, topics and lesson texts (`lib/training-changes.ts`). "Undo all changes in the training" puts everything back; it is not in the design.
 - Results stay as they are after a change of the rules. An attempt that is running keeps the rules it started with. The number of attempts can only go up, to 5 at most, because students may have used theirs. A topic test has 10, 15 or 20 questions: there are 20 prepared ones. The final exam keeps its pass mark and its 60 questions.
 - "Add or remove courses" is "Add or remove topics, change their order": there is no content for a fifth course, and the final exam needs all four. A course keeps at least one topic. When a topic is removed, its results are kept and the final exam stays the same.
 - A new topic has no lessons yet. Only the instructor sees it, so it cannot block the final exam.
@@ -110,7 +110,7 @@ Decisions:
 - Questions that are not published have their own place in the list ("Not published"), so they can be found without a filter. The three prepared ones are in `content/content-drafts.json`.
 - A changed question reaches new attempts only; old attempts keep the version they were taken with. New questions of a topic test are asked first and the test keeps its length, so the last ones wait. In the final exam a new question takes the place of one of the same topic: it always has 60.
 - A new lesson is live when its quiz has a question, because a lesson is done when its quiz is finished. It does not close a topic test that is open. There is room for 10 new lessons and 10 new scenarios.
-- **The file check is prepared.** The app does not read the chosen file: it shows the result for an example file with 20 questions (`content/example-import.json`), and the page says so. The same question is not added twice. "Add another file" is "Choose another file", because there is one example.
+- **The file check is prepared.** The app does not read the chosen file: it shows the result for an example file with 20 questions (`content/example-import.json`). The page does not say so; README does. The same question is not added twice. "Add another file" is "Choose another file", because there is one example.
 - The cover of a lesson is one of the pictures of the app; there is no upload. The picture is the one students see after the first section.
 - Sections and steps are moved with "Move up" and "Move down", without the drag handles of the design. The editor also has what students see and the design leaves out: the introduction of a lesson, the role and the goal of a scenario and the question of a step.
 - Every choice of a scenario can have its own feedback. The prepared scenarios have one explanation per step: students read it after every choice until the instructor writes more.

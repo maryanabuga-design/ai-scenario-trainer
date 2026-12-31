@@ -77,19 +77,19 @@ Scope comes from `docs/mvp-matrix-and-ia.md`; see `CLAUDE.md` for the product mo
 ## Known limits
 
 - The instructor app is made for a desktop screen: in a window narrower than 1024px it scrolls sideways.
-- The check of a question file is a prepared example: the app does not read the file you choose, and says so on the page.
+- The check of a question file is a prepared example: the app never reads the file you choose. It stays on your computer, and every file gets the same result.
 - Only one group of the instructor has students and results; the other two can be seen in the group menu, but not opened. The invite shows the instructor app with an empty group.
 - The email settings of the instructor are saved, but no email is sent.
 - Students invited by a new instructor stay "Invited": nobody can join in the demo.
 - Notification settings are saved, but nothing is sent. "Contact your instructor" opens the email app with an example address.
 - Privacy policy, Terms of use and the Help centre are left out until their texts exist.
 - Earlier certificates in Awards are examples.
-- Both sign-ins are simulated: one demo email each, one code, no email is sent.
+- Both sign-ins are simulated: one email each, and one code that is shown on the screen. No email is sent.
 - After "Open my training" on the moved screen the student sees the same training: the new team has none of its own.
 - Because the demo date never changes, the 24 hours between two attempts do not pass by themselves. "Skip the 24-hour wait for tests" in Profile, in the "Demo" section, opens the next attempt of every test that is waiting.
 - "Reset demo progress" in Profile puts the progress back to the start of the demo. The name, the photo, the settings and the messages stay. It only changes data in this browser.
 - The answers of the prepared students are made up from their scores. Only the demo student has real ones.
-- The certificate number, the code on it and the address to check it are examples. "Download PDF" opens the print window of the browser, where the certificate can be saved as PDF.
+- The certificate number, the code on it and the address to check it are examples, and the link opens the certificate only in this browser. "Download PDF" opens the print window of the browser, where the certificate can be saved as PDF.
 - The topics and scenarios of Working at height and Hazardous substances have an icon instead of a picture: the design has no illustrations for them.
 - Nobody answers by themselves: open the student and the instructor app in the same browser to see messages and reminders on both sides. Only the demo student, Maryana Buga, can be opened as a student.
 - The automatic reminders in Training are a setting only: nothing is sent. A new topic has no lessons, so students do not see it. "Something else" in "Edit training" sends nothing.
