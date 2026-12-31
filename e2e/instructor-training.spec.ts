@@ -75,7 +75,7 @@ test("students see a new deadline, a new rule and a changed topic list", async (
   await expect(page.getByText(/10 Jan/).first()).toBeVisible();
 
   await page.goto("/instructor/training");
-  await button(page, "Demo: undo all changes in the training").click();
+  await button(page, "Undo all changes in the training").click();
   await expect(page.getByText("One deadline for all courses: 31 Dec")).toBeVisible();
 });
 

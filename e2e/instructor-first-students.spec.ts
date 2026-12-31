@@ -22,7 +22,7 @@ test("add the example students and see them as invited", async ({ page }) => {
   await expect(add.getByRole("button", { name: "Send invites" })).toBeDisabled();
   expect(await accessibilityProblems(page)).toEqual([]);
 
-  await add.getByRole("button", { name: "Demo: add 24 example students" }).click();
+  await add.getByRole("button", { name: "Add 24 example students" }).click();
   await expect(add.getByText("Showing 5 of 24 · scroll to see all")).toBeVisible();
   expect(await accessibilityProblems(page)).toEqual([]);
   await add.getByRole("button", { name: "Remove chloe.martin@example.com" }).click();

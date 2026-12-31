@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ComponentType } from "react";
-import { DemoNote, type AuthScreenProps } from "@/components/AuthScreen/AuthScreen";
+import { AuthNote, type AuthScreenProps } from "@/components/AuthScreen/AuthScreen";
 import { Button } from "@/components/Button/Button";
 import { TextField } from "@/components/TextField/TextField";
 import type { EmailResult } from "@/lib/code-sign-in";
@@ -14,7 +14,7 @@ export function SignInScreen({
   home,
   label,
   whoAdds,
-  demoEmail,
+  accountEmail,
   sendCode,
 }: {
   Frame: ComponentType<AuthScreenProps>;
@@ -24,7 +24,7 @@ export function SignInScreen({
   label: string;
   /** Who can add a person whose email is not known. */
   whoAdds: string;
-  demoEmail: string;
+  accountEmail: string;
   sendCode: (email: string) => EmailResult;
 }) {
   const router = useRouter();
@@ -73,7 +73,7 @@ export function SignInScreen({
         }}
         error={error}
       />
-      <DemoNote>Demo: use {demoEmail}. No email is sent.</DemoNote>
+      <AuthNote>Sign in with {accountEmail}.</AuthNote>
     </Frame>
   );
 }

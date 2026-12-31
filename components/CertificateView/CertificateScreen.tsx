@@ -130,9 +130,6 @@ export function CertificateScreen({
             </div>
           </div>
         </article>
-        <p className="mt-4 text-center text-caption text-text-muted print:hidden">
-          Demo: the number and the code are examples. The link opens the certificate only in this browser.
-        </p>
       </main>
       <div className="sticky bottom-0 z-10 flex flex-col gap-2 border-t border-border bg-surface px-4 pt-3 pb-[max(1.75rem,env(safe-area-inset-bottom))] print:hidden">
         <Button wide onClick={() => window.print()}>

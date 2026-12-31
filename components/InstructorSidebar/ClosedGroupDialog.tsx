@@ -4,7 +4,7 @@ import { DesktopDialog } from "@/components/Dialog/DesktopDialog";
 import groups from "@/content/groups.json";
 import { studentCount, type InstructorGroup } from "@/lib/instructor-groups";
 
-/** The demo has students and results for one group only. */
+/** Only one group has students and results. */
 export function ClosedGroupDialog({ group, onClose }: { group: InstructorGroup | null; onClose: () => void }) {
   return (
     <DesktopDialog
@@ -16,7 +16,7 @@ export function ClosedGroupDialog({ group, onClose }: { group: InstructorGroup |
         group && (
           <>
             <p>{`${studentCount(group.students)} · ${group.training} · ${group.when}`}</p>
-            <p className="mt-3">{`You can’t open this group in the demo: only ${groups.current.name} has students and results.`}</p>
+            <p className="mt-3">{`You can’t open this group. Only ${groups.current.name} has students and results.`}</p>
           </>
         )
       }

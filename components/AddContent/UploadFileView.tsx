@@ -129,7 +129,7 @@ export function UploadFileView() {
           Back
         </ButtonLink>
         <p className="ml-auto max-w-[480px] text-right text-caption text-text-muted">
-          {file ? "Demo: your file stays on your computer and is not read. Next you see the check of an example file." : "Choose a file to continue."}
+          {file ? "Next, check the questions before you add them." : "Choose a file to continue."}
         </p>
         <Button size="desktop" disabled={!file} onClick={() => router.push(addQuestionsHref("upload/check", place))}>
           Upload and check

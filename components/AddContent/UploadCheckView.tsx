@@ -99,12 +99,11 @@ export function UploadCheckView() {
             <Trash2 aria-hidden size={18} strokeWidth={1.75} />
           </button>
         </div>
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex">
           <ButtonLink href={uploadHref} variant="secondary" size="desktop">
             <Upload aria-hidden size={18} strokeWidth={1.75} />
             Choose another file
           </ButtonLink>
-          <p className="text-caption text-text-muted">Demo: this is the check of an example file. Your own file is not read.</p>
         </div>
       </section>
       <ul className="grid grid-cols-2 gap-4">

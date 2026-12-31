@@ -20,7 +20,7 @@ export function InstructorSignInView() {
       home={home}
       label="Work email"
       whoAdds="your admin"
-      demoEmail={INSTRUCTOR_EMAIL}
+      accountEmail={INSTRUCTOR_EMAIL}
       sendCode={sendInstructorCode}
     />
   );

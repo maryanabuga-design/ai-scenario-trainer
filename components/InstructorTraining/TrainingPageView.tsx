@@ -51,7 +51,7 @@ export function TrainingPageView() {
           }}
           className="min-h-11 self-start text-body-sm font-medium text-text-muted underline underline-offset-4"
         >
-          Demo: undo all changes in the training
+          Undo all changes in the training
         </button>
       )}
       {edit.section && <EditTrainingDialog first={edit.section} now={now} onClose={edit.close} onSaved={edit.saved} />}

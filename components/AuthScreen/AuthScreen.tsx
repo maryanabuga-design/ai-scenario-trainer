@@ -58,19 +58,7 @@ export function AuthScreen({
   );
 }
 
-export function DemoNote({ children }: { children: ReactNode }) {
+/** The email or the code to use, under the field. */
+export function AuthNote({ children }: { children: ReactNode }) {
   return <p className="text-caption text-text-muted">{children}</p>;
-}
-
-/** A demo action: it does what the demo cannot wait for or type. */
-export function DemoAction({ onClick, children }: { onClick: () => void; children: ReactNode }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="flex min-h-11 items-center self-start text-caption text-text-muted underline underline-offset-2"
-    >
-      {children}
-    </button>
-  );
 }
