@@ -218,7 +218,7 @@ test("a file is checked, fixed and added once", async ({ page }) => {
   await input.setInputFiles({ name: "quiz.pdf", mimeType: "application/pdf", buffer: Buffer.from("x") });
   await expect(page.getByText("Choose an Excel (.xlsx) or a CSV file.")).toBeVisible();
   await input.setInputFiles({ name: "quiz.csv", mimeType: "text/csv", buffer: Buffer.from("x") });
-  await expect(page.getByText(/your file stays on your computer and is not read/)).toBeVisible();
+  await expect(page.getByText("Next, check the questions before you add them.")).toBeVisible();
   expect(await accessibilityProblems(page)).toEqual([]);
   await upload.click();
 

@@ -31,7 +31,7 @@ export function LessonEditor({ lesson, topic, group, base, onSaved }: { lesson?:
     event.preventDefault();
     if (!check()) return;
     const id = lesson && !changed ? lesson.id : saveLesson(edit, topic.id, demoNow(), lesson?.id);
-    if (!id) onSaved({ new: "lesson", topic: topic.id }, { title: "Not saved", detail: "This demo has room for 10 new lessons." });
+    if (!id) onSaved({ new: "lesson", topic: topic.id }, { title: "Not saved", detail: "You can add up to 10 new lessons." });
     else if (lesson) onSaved({ lesson: id }, { title: "Changes saved", detail: "Students see the new version." });
     else onSaved({ lesson: id }, { title: "Lesson saved", detail: "Add a quiz question: then students can see it." });
   }

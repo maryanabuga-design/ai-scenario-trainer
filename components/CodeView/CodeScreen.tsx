@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ComponentType } from "react";
-import { DemoNote, type AuthScreenProps } from "@/components/AuthScreen/AuthScreen";
+import { AuthNote, type AuthScreenProps } from "@/components/AuthScreen/AuthScreen";
 import { Button } from "@/components/Button/Button";
 import { CodeField } from "@/components/CodeField/CodeField";
 import {
@@ -151,7 +151,7 @@ function CodeForm({
           </Link>
         )}
       </div>
-      <DemoNote>Demo: the code is {DEMO_CODE}. No email is sent.</DemoNote>
+      <AuthNote>Your code is {DEMO_CODE}.</AuthNote>
     </Frame>
   );
 }

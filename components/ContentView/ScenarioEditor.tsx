@@ -46,7 +46,7 @@ export function ScenarioEditor({ scenario, topic, base, onSaved }: { scenario?: 
     }
     const edit: ScenarioEdit = { title: texts.title.trim(), briefing: texts.briefing.trim(), role: texts.role.trim(), goal: texts.goal.trim(), steps: scenarioSteps(rows) };
     const id = saveScenario(edit, topic.id, demoNow(), scenario?.id);
-    if (!id) onSaved({ new: "scenario", topic: topic.id }, { title: "Not saved", detail: "This demo has room for 10 new scenarios." });
+    if (!id) onSaved({ new: "scenario", topic: topic.id }, { title: "Not saved", detail: "You can add up to 10 new scenarios." });
     else onSaved({ scenario: id }, scenario ? { title: "Changes saved", detail: "Students see the new version." } : { title: "Scenario published", detail: `Students see it in ${topic.title}.` });
   }
 

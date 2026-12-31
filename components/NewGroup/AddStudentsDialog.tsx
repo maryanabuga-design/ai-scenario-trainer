@@ -2,7 +2,6 @@
 
 import { Mail, Users, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
-import { DemoAction } from "@/components/AuthScreen/AuthScreen";
 import { Avatar } from "@/components/Avatar/Avatar";
 import { Button } from "@/components/Button/Button";
 import { DesktopDialog } from "@/components/Dialog/DesktopDialog";
@@ -154,7 +153,13 @@ export function AddStudentsDialog({
           Paste a whole list at once: commas, spaces or new lines all work.
         </p>
         {!count && !group.length && (
-          <DemoAction onClick={() => add(exampleStudents.join(" "))}>Demo: add {exampleStudents.length} example students</DemoAction>
+          <button
+            type="button"
+            onClick={() => add(exampleStudents.join(" "))}
+            className="flex min-h-11 items-center self-start text-caption text-text-muted underline underline-offset-2"
+          >
+            Add {exampleStudents.length} example students
+          </button>
         )}
       </form>
 

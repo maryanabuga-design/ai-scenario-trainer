@@ -241,7 +241,7 @@ In every card or row with a tile next to a text, the tile stands at the top and 
 
 ## 7. States and patterns
 - **Launch:** opening the app at Home shows the splash. A signed-in student sees the mark turn over and Home appear behind it; a signed-out student goes to Sign in. Other pages show the skeleton while they load. With reduced motion there is no animation.
-- **Demo notes:** a small muted line ("Demo: …") tells what is simulated, for example the sign-in code. The demo actions are rows in Profile, in the "Demo" section: "Skip the 24-hour wait for tests" and "Reset demo progress". A row that acts at once has no chevron and answers with a toast. They are not part of the design.
+- **Demo notes:** the word "demo" is only used in settings: the "Demo" section of the student Profile, the notification settings and the instructor profile. Other screens show what is needed without it, for example "Your code is 482913." The demo actions are rows in Profile, in the "Demo" section: "Skip the 24-hour wait for tests" and "Reset demo progress". A row that acts at once has no chevron and answers with a toast. They are not part of the design.
 - **Continue:** "Continue" on Home opens the exact step or question where the student stopped, with no question asked. Opening an unfinished scenario or quiz from another place (a list, a topic page, a briefing) shows the "Continue or start over" sheet.
 - **Tasks:** Home shows one "Up next" task; "N more tasks" opens Your tasks, grouped In progress / Ready for you.
 - **Empty states:** a grey icon tile, one sentence, one action.
