@@ -27,5 +27,6 @@ Taken on 29 December 2026 from the finished app. The numbers are the screen grou
 | Before and after the new First aid cover and the pictures on Awards, at 390px | [`new-images/`](new-images/) | 3 |
 | Before and after the scenario rows of a topic and the marker of an answer option, at 390px; the answer sheet is hidden | [`scenario-rows/`](scenario-rows/) | 5 |
 | Before and after "Tile at the top", with short and long titles: the student app at 390 by 844 and two instructor screens. The long titles are made longer only for the picture | [`tiles-at-the-top/`](tiles-at-the-top/) | 8 |
+| Before and after the word "demo" was taken out of every screen but settings: sign-in, code, certificate and upload | [`no-demo-labels/`](no-demo-labels/) | 7 |
 
 `stage-2/` shows the foundation before the screens were built. The numbered pictures next to this file and `desktop/` show the version before the redesign.
